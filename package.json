@@ -7,16 +7,32 @@
     "packages/*"
   ],
   "scripts": {
+    "prepare": "husky",
     "generate:sources": "node scripts/generate-source-map.mjs",
     "new:component": "node scripts/generate-component.js",
     "validate": "node scripts/validate-components.js",
     "dev": "node scripts/generate-source-map.mjs && npm run dev -w apps/web",
     "build": "node scripts/generate-source-map.mjs && npm run build --workspaces"
   },
+  "lint-staged": {
+    "packages/core/src/**/*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --config packages/core/eslint.config.mjs --fix"
+    ],
+    "apps/web/**/*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --config apps/web/eslint.config.mjs --fix"
+    ],
+    "*.{css,json,md,js,mjs}": [
+      "prettier --write"
+    ]
+  },
   "dependencies": {
     "shiki": "^4.4.3"
   },
   "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
     "prettier": "^3.10.1"
   }
 }

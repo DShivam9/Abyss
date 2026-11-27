@@ -7,7 +7,7 @@ const eslintConfig = [
     ignores: ["dist/**", "node_modules/**"],
   },
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["**/*.{ts,tsx}"],
     languageOptions: {
       parser: tsParser,
       parserOptions: {
