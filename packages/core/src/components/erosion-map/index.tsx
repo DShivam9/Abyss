@@ -6,8 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ErosionMapProps } from "./types";
 import { DEFAULT_IMAGES } from "./constants";
-import { usePerformance } from "../../engine/PerformanceProvider";
-import { useLatestRef } from "../../hooks/use-latest-ref";
 import { createErosionScene, ErosionSceneHandle } from "./scene";
 
 if (typeof window !== "undefined") {
@@ -34,7 +32,14 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
   const visibleCanvasRef = useRef<HTMLCanvasElement>(null);
   const sceneHandleRef = useRef<ErosionSceneHandle | null>(null);
 
-  const perf = usePerformance();
+  const perf = {
+    dpr: typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1,
+    reducedMotion:
+      typeof window !== "undefined"
+        ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+        : false,
+    tier: "high" as const,
+  };
 
   const grainScale = noiseScale !== undefined ? noiseScale : 0.005;
   const octaves = propOctaves;
@@ -48,7 +53,8 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
   const [localScrollProgress, setLocalScrollProgress] = useState(0);
   const scrollProgress =
     propScrollProgress !== undefined ? propScrollProgress : localScrollProgress;
-  const scrollProgressRef = useLatestRef(scrollProgress);
+  const scrollProgressRef = useRef(scrollProgress);
+  scrollProgressRef.current = scrollProgress;
 
   const displayImages = useMemo(() => {
     if (propImages && propImages.length > 1) return propImages;

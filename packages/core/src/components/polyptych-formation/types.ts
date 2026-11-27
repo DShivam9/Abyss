@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { AbyssComponentProps } from "../../engine/types";
 
 export type PolyptychRole =
   "hero" | "midLeft" | "midRight" | "topLeft" | "topRight" | "bottomLeft" | "bottomRight";
@@ -11,7 +10,11 @@ export interface PolyptychItem {
   role: PolyptychRole;
 }
 
-export interface PolyptychFormationProps extends AbyssComponentProps {
+export interface PolyptychFormationProps {
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   /** Array of media panel items */
   items?: PolyptychItem[];
   /** Intro text placard lines */

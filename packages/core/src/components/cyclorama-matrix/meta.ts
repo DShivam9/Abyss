@@ -1,6 +1,14 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "CycloramaMatrix",
+  description: "A curved 3D grid of cards you can drag in any direction with smooth momentum.",
+  type: "section" as const,
+  sizing: "fullscreen" as const,
+  peerDependencies: { three: "^0.168.0" },
+  files: ["index.tsx", "types.ts", "constants.ts", "scene.ts", "shaders.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+  ],
   id: "80",
   label: "Cyclorama Matrix",
   filename: "components/cyclorama-matrix/img-01.webp",

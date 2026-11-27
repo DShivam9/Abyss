@@ -1,5 +1,4 @@
 import React from "react";
-import { AbyssComponentProps } from "../../engine/types";
 
 export interface MediaDef {
   file: string;
@@ -12,7 +11,7 @@ export interface AssetMetadata {
   pill: string;
 }
 
-export interface CycloramaMatrixProps extends AbyssComponentProps {
+export interface CycloramaMatrixProps {
   media?: MediaDef[];
   metadata?: AssetMetadata[];
   radiusX?: number;
@@ -20,6 +19,10 @@ export interface CycloramaMatrixProps extends AbyssComponentProps {
   baseCamZ?: number;
   zoomCamZ?: number;
   friction?: number;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   className?: string;
   style?: React.CSSProperties;
   onCardClick?: (index: number, meta: AssetMetadata) => void;

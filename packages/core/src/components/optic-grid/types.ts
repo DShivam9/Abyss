@@ -1,4 +1,4 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
 export type OpticGridMode = "contact" | "cadence" | "editorial" | "panorama" | "drift" | "keystone";
 
@@ -13,7 +13,13 @@ export interface OpticImageItem {
   aspectRatio: string;
 }
 
-export interface OpticGridProps extends AbyssComponentProps {
+export interface OpticGridProps {
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   /**
    * Initial active layout mode.
    * @default "contact"

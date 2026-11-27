@@ -1,7 +1,13 @@
+import type { CSSProperties } from "react";
 import * as THREE from "three";
-import { AbyssComponentProps } from "../../engine/types";
 
-export interface AbyssCursorFallProps extends AbyssComponentProps {
+export interface AbyssCursorFallProps {
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   /**
    * Array of image URLs (WebP photos & SVGs) to texture onto 3D cards.
    */

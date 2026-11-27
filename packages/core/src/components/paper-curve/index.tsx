@@ -14,7 +14,6 @@ import {
   BAKED_SPAN_CAMBER,
 } from "./constants";
 import { POST_VERTEX_SHADER, POST_FRAGMENT_SHADER } from "./shaders";
-import { useLatestRef } from "../../hooks";
 import styles from "./styles.module.css";
 
 interface CardMeshItem {
@@ -64,13 +63,20 @@ export function PaperCurve({
   const activeExitCurl = exitCurl ?? exitArc ?? DEFAULT_EXIT_CURL;
   const activeDepthParallax = depthParallax ?? parallaxScale ?? DEFAULT_DEPTH_PARALLAX;
 
-  const baseCurveRef = useLatestRef(activeCurvature);
-  const distanceRef = useLatestRef(activeDistance);
-  const velocityBoostRef = useLatestRef(activeMomentumFlex);
-  const spanCamberRef = useLatestRef(activeSpanCamber);
-  const exitArcRef = useLatestRef(activeExitCurl);
-  const blurIntensityRef = useLatestRef(blurIntensity);
-  const parallaxScaleRef = useLatestRef(activeDepthParallax);
+  const baseCurveRef = useRef(activeCurvature);
+  baseCurveRef.current = activeCurvature;
+  const distanceRef = useRef(activeDistance);
+  distanceRef.current = activeDistance;
+  const velocityBoostRef = useRef(activeMomentumFlex);
+  velocityBoostRef.current = activeMomentumFlex;
+  const spanCamberRef = useRef(activeSpanCamber);
+  spanCamberRef.current = activeSpanCamber;
+  const exitArcRef = useRef(activeExitCurl);
+  exitArcRef.current = activeExitCurl;
+  const blurIntensityRef = useRef(blurIntensity);
+  blurIntensityRef.current = blurIntensity;
+  const parallaxScaleRef = useRef(activeDepthParallax);
+  parallaxScaleRef.current = activeDepthParallax;
 
   useEffect(() => {
     if (typeof window === "undefined" || !rootRef.current || !contentRef.current) {

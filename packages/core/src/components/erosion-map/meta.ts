@@ -1,6 +1,15 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "ErosionMap",
+  description:
+    "Full-screen photography that dissolves organically on scroll, transitioning between image layers with procedural noise and an illuminated edge contour.",
+  type: "effect" as const,
+  sizing: "any" as const,
+  peerDependencies: { gsap: "^3.12.5", "@gsap/react": "^2.1.1" },
+  files: ["index.tsx", "types.ts", "constants.ts", "scene.ts"],
+  added: "2025-06-15",
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+  ],
   id: "43",
   label: "Erosion Map",
   filename: "components/erosion-map/hero.webp",

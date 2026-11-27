@@ -1,6 +1,15 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "ShatterSphere",
+  description:
+    "Interactive 3D geometry gallery mapped across Fibonacci sphere and cuboid shells with inertia drag rotation, cursor proximity repulsion, and explosive radial shatter animations.",
+  type: "effect" as const,
+  sizing: "any" as const,
+  peerDependencies: { three: "^0.168.0" },
+  files: ["index.tsx", "types.ts", "constants.ts", "scene.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+  ],
   id: "62",
   label: "3d Shatter Sphere",
   filename: "components/3d-shatter-sphere/hero.webp",

@@ -1,15 +1,32 @@
-import { ComponentDetail } from "../../types/meta";
+export const meta = {
+  // Standardized registry metadata (Section 4.1)
+  name: "AccordionWall",
+  slug: "accordion-wall",
+  description:
+    "Vertical image pillars that rise on hover and expand into a fullscreen gallery with ambient mood lighting.",
+  type: "section" as const,
+  sizing: "any" as const,
+  peerDependencies: {
+    gsap: "^3.12.5",
+  },
+  files: ["index.tsx", "types.ts", "constants.ts", "use-accordion-motion.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [
+    {
+      date: "2026-11-27",
+      note: "Made standalone by removing shared engine/meta imports.",
+    },
+  ],
+  tags: ["GSAP", "Flexbox", "Crease Shadows"],
 
-export const meta: ComponentDetail = {
+  // Existing site fields kept until Phase 2 deletes component-details.ts
   id: "38",
   label: "Pillar Gallery",
   filename: "components/accordion-wall/art-01.webp",
   desc: "Vertical image pillars that rise on hover and expand into a towering fullscreen gallery with ambient lighting and floating typography.",
-  slug: "accordion-wall",
   category: "gallery",
   subtype: "accordion",
-  tags: ["GSAP", "Flexbox", "Crease Shadows"],
-  previewType: "transition",
+  previewType: "transition" as const,
   overview:
     "A row of monolithic image pillars that ascend and brighten on hover, expanding into an immersive fullscreen showcase with ambient color echoes and synchronized typographic reveals.",
   techStack: ["React", "GSAP", "Tailwind CSS"],
@@ -25,7 +42,7 @@ export const meta: ComponentDetail = {
   ],
   controls: [
     {
-      type: "slider",
+      type: "slider" as const,
       key: "panelCount",
       label: "Panels",
       default: 8,
@@ -36,7 +53,7 @@ export const meta: ComponentDetail = {
         "Controls the number of active image pillars rendered across the gallery matrix.",
     },
     {
-      type: "slider",
+      type: "slider" as const,
       key: "speed",
       label: "Speed",
       default: 1.35,

@@ -8,7 +8,6 @@ import React, {
 } from "react";
 import gsap from "gsap";
 import { AccordionWallItem } from "./types";
-import { AbyssComponentProps } from "../../engine/types";
 
 export interface UseAccordionMotionParams {
   activeItems: AccordionWallItem[];
@@ -19,7 +18,7 @@ export interface UseAccordionMotionParams {
   imgsRef: MutableRefObject<(HTMLImageElement | null)[]>;
   titlesRef: MutableRefObject<(HTMLHeadingElement | null)[]>;
   onExpand?: (index: number | null) => void;
-  onLifecycleChange?: AbyssComponentProps["onLifecycleChange"];
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
 }
 
 export function useAccordionMotion({

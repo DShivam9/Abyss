@@ -1,6 +1,13 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "PolyptychFormation",
+  description:
+    "Architectural hydraulic compression scroll sequence collapsing a multi-panel photographic formation into symmetric alignment.",
+  type: "section" as const,
+  sizing: "any" as const,
+  peerDependencies: { gsap: "^3.12.5" },
+  files: ["index.tsx", "types.ts", "constants.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
   id: "82",
   label: "Polyptych Formation",
   filename: "components/polyptych-formation/rubenimages-p-1Lj8CknZA-unsplash.webp",

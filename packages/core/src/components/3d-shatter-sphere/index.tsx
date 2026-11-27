@@ -2,8 +2,6 @@ import { useRef, useEffect, useState, useCallback } from "react";
 import * as THREE from "three";
 import { ShatterSphereProps, MeshData } from "./types";
 import { GALLERY_IMAGES } from "./constants";
-import { usePerformance } from "../../engine/PerformanceProvider";
-import { useLatestRef } from "../../hooks/use-latest-ref";
 import { createCenterText, loadCoverTextures, buildStructureMeshes } from "./scene";
 import styles from "./styles.module.css";
 
@@ -17,6 +15,7 @@ export function ShatterSphere({
   showCenterText = true,
   autoShatterDelay = 0,
   disableRebuildOnClick = false,
+  dpr,
   className = "",
   style = {},
   onLifecycleChange,
@@ -24,22 +23,38 @@ export function ShatterSphere({
   const containerRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
 
-  const perf = usePerformance();
-  const perfRef = useLatestRef(perf);
+  const resolvedDpr =
+    typeof window !== "undefined" ? Math.min(dpr ?? window.devicePixelRatio ?? 1, 2) : 1;
+  const reducedMotion =
+    typeof window !== "undefined"
+      ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+      : false;
+  const perfRef = useRef({
+    dpr: resolvedDpr,
+    reducedMotion,
+    tier: "high" as "high" | "medium" | "low",
+  });
+  perfRef.current = { dpr: resolvedDpr, reducedMotion, tier: "high" };
 
   useEffect(() => {
     if (rendererRef.current) {
-      rendererRef.current.setPixelRatio(perf.dpr);
+      rendererRef.current.setPixelRatio(resolvedDpr);
     }
-  }, [perf.dpr]);
+  }, [resolvedDpr]);
 
-  // Dynamic Prop Refs for 60FPS Slider Performance
-  const sphereRadiusRef = useLatestRef(sphereRadius);
-  const shatterForceRef = useLatestRef(shatterForce);
-  const cardScaleRef = useLatestRef(cardScale);
-  const autoRotateSpeedRef = useLatestRef(autoRotateSpeed);
-  const itemCountRef = useLatestRef(itemCount);
-  const shapeModeRef = useLatestRef(shapeMode);
+  // Dynamic Prop Refs for Slider Performance
+  const sphereRadiusRef = useRef(sphereRadius);
+  sphereRadiusRef.current = sphereRadius;
+  const shatterForceRef = useRef(shatterForce);
+  shatterForceRef.current = shatterForce;
+  const cardScaleRef = useRef(cardScale);
+  cardScaleRef.current = cardScale;
+  const autoRotateSpeedRef = useRef(autoRotateSpeed);
+  autoRotateSpeedRef.current = autoRotateSpeed;
+  const itemCountRef = useRef(itemCount);
+  itemCountRef.current = itemCount;
+  const shapeModeRef = useRef(shapeMode);
+  shapeModeRef.current = shapeMode;
 
   // 3D Shatter & Assembly State
   const mountTimeRef = useRef<number>(performance.now());

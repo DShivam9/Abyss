@@ -1,6 +1,13 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "AbyssCursorFall",
+  description:
+    "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
+  type: "cursor" as const,
+  sizing: "global" as const,
+  peerDependencies: { three: "^0.168.0", gsap: "^3.12.5" },
+  files: ["index.tsx", "types.ts", "constants.ts", "scene.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
   id: "70",
   label: "Abyss Cursor Fall",
   filename: "components/abyss-cursor-fall/hero.webp",

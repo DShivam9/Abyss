@@ -8,7 +8,6 @@ import {
   ALPHA_STR_TABLE,
 } from "./constants";
 import { getVariantSpecs, getWaveDistance } from "./helpers";
-import { usePerformance } from "../../engine/PerformanceProvider";
 
 export interface UseRippleCanvasParams {
   containerRef: RefObject<HTMLDivElement | null>;
@@ -36,9 +35,14 @@ export function useRippleCanvas({
   const animFrameRef = useRef<number | null>(null);
   const isVisibleRef = useRef<boolean>(true);
 
-  const perf = usePerformance();
-  const perfRef = useRef(perf);
-  perfRef.current = perf;
+  const perfRef = useRef({
+    dpr: typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1,
+    reducedMotion:
+      typeof window !== "undefined"
+        ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+        : false,
+    tier: "high" as "high" | "medium" | "low",
+  });
 
   // Variant cross-fade transition refs
   const prevVariantRef = useRef<RippleScrambleVariant>(variant);
@@ -412,7 +416,7 @@ export function useRippleCanvas({
   useEffect(() => {
     layoutTextOnCanvas();
     renderCanvas(performance.now());
-  }, [perf.dpr, layoutTextOnCanvas, renderCanvas]);
+  }, [layoutTextOnCanvas, renderCanvas]);
 
   // Click handler to launch fluid wave
   const handleClick = useCallback(

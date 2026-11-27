@@ -1,7 +1,13 @@
+import type { CSSProperties } from "react";
 import * as THREE from "three";
-import { AbyssComponentProps } from "../../engine/types";
 
-export interface ShatterSphereProps extends AbyssComponentProps {
+export interface ShatterSphereProps {
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   /**
    * 3D Sphere/Cuboid radius (200 - 650).
    * @default 420

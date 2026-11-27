@@ -25,28 +25,32 @@ import { meta as parallaxBleed } from "@abyss-ui/core/components/parallax-bleed/
 import { meta as gravityCursor } from "@abyss-ui/core/components/gravity-cursor/meta";
 
 // Ordered by release date descending (newest at top)
-export const COMPONENT_DETAILS: Record<string, ComponentDetail> = {
-  [logoFolio.slug]: logoFolio,
-  [scrollAnimation1.slug]: scrollAnimation1,
-  [gooeyLoop.slug]: gooeyLoop,
-  [paperCurve.slug]: paperCurve,
-  [polyptychFormation.slug]: polyptychFormation,
-  [opticGrid.slug]: opticGrid,
-  [cycloramaMatrix.slug]: cycloramaMatrix,
-  [cinemaAisle.slug]: cinemaAisle,
-  [mosaicLoader.slug]: mosaicLoader,
-  [cascadeGallery.slug]: cascadeGallery,
-  [themeToggleRedesign.slug]: themeToggleRedesign,
-  [gimbalStream.slug]: gimbalStream,
-  [abyssCursorFall.slug]: abyssCursorFall,
-  [hoverMediaStream.slug]: hoverMediaStream,
-  [tracklistGallery.slug]: tracklistGallery,
-  [parallaxColumn.slug]: parallaxColumn,
-  [_3dShatterSphere.slug]: _3dShatterSphere,
-  [rippleScramble.slug]: rippleScramble,
-  [dualWave.slug]: dualWave,
-  [accordionWall.slug]: accordionWall,
-  [erosionMap.slug]: erosionMap,
-  [parallaxBleed.slug]: parallaxBleed,
-  [gravityCursor.slug]: gravityCursor,
-};
+const ORDERED_DETAILS = [
+  logoFolio,
+  scrollAnimation1,
+  gooeyLoop,
+  paperCurve,
+  polyptychFormation,
+  opticGrid,
+  cycloramaMatrix,
+  cinemaAisle,
+  mosaicLoader,
+  cascadeGallery,
+  themeToggleRedesign,
+  gimbalStream,
+  abyssCursorFall,
+  hoverMediaStream,
+  tracklistGallery,
+  parallaxColumn,
+  _3dShatterSphere,
+  rippleScramble,
+  dualWave,
+  accordionWall,
+  erosionMap,
+  parallaxBleed,
+  gravityCursor,
+] as ComponentDetail[];
+
+export const COMPONENT_DETAILS: Record<string, ComponentDetail> = Object.fromEntries(
+  ORDERED_DETAILS.map((detail) => [detail.slug, detail]),
+);

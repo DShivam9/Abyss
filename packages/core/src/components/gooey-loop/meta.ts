@@ -1,6 +1,15 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "GooeyLoop",
+  description:
+    "An infinite horizontal card reel where photos show through bold letter cutouts that liquefy and drip on hover.",
+  type: "effect" as const,
+  sizing: "any" as const,
+  peerDependencies: { lenis: "^1.1.13" },
+  files: ["index.tsx", "types.ts", "constants.ts", "use-gooey-loop-engine.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+  ],
   id: "84",
   label: "Gooey Loop",
   filename: "components/gooey-loop/image-01.webp",

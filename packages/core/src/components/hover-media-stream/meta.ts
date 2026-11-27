@@ -1,6 +1,15 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "HoverMediaStream",
+  description:
+    "Kinetic tactile typography stream with Moiré fine-line interference baseline, alternating aperture unroll video stages, and frame-synchronized ambient backlighting.",
+  type: "section" as const,
+  sizing: "any" as const,
+  peerDependencies: { gsap: "^3.12.5" },
+  files: ["index.tsx", "types.ts", "constants.ts", "audio.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+  ],
   id: "74",
   label: "Hover Media Stream",
   filename: "components/hover-media-stream/hero.webp",

@@ -5,8 +5,6 @@ import * as THREE from "three";
 import gsap from "gsap";
 import { CascadeGalleryProps } from "./types";
 import { DEFAULT_IMAGES, PHOTO_CAPTIONS } from "./constants";
-import { usePerformance } from "../../engine/PerformanceProvider";
-import { useLatestRef } from "../../hooks";
 import { CardObject, CASCADE_CONSTANTS, loadCardsAndTextures, disposeCascadeScene } from "./scene";
 import styles from "./styles.module.css";
 
@@ -19,6 +17,7 @@ export function CascadeGallery({
   stepDist = 0.22,
   hoverLiftMultiplier = 1.75,
   dominoLean = 1.0,
+  dpr,
   className = "",
   style,
 }: CascadeGalleryProps) {
@@ -33,20 +32,35 @@ export function CascadeGallery({
   const minsRef = useRef<HTMLSpanElement>(null);
   const secsRef = useRef<HTMLSpanElement>(null);
 
-  const perf = usePerformance();
-  const perfRef = useLatestRef(perf);
+  const resolvedDpr =
+    typeof window !== "undefined" ? Math.min(dpr ?? window.devicePixelRatio ?? 1, 2) : 1;
+  const reducedMotion =
+    typeof window !== "undefined"
+      ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+      : false;
+  const perfRef = useRef({
+    dpr: resolvedDpr,
+    reducedMotion,
+    tier: "high" as "high" | "medium" | "low",
+  });
+  perfRef.current = { dpr: resolvedDpr, reducedMotion, tier: "high" };
 
-  const ambientDriftSpeedRef = useLatestRef(ambientDriftSpeed);
-  const scrollSensitivityRef = useLatestRef(scrollSensitivity);
-  const stepDistRef = useLatestRef(stepDist);
-  const hoverLiftMultiplierRef = useLatestRef(hoverLiftMultiplier);
-  const dominoLeanRef = useLatestRef(dominoLean);
+  const ambientDriftSpeedRef = useRef(ambientDriftSpeed);
+  ambientDriftSpeedRef.current = ambientDriftSpeed;
+  const scrollSensitivityRef = useRef(scrollSensitivity);
+  scrollSensitivityRef.current = scrollSensitivity;
+  const stepDistRef = useRef(stepDist);
+  stepDistRef.current = stepDist;
+  const hoverLiftMultiplierRef = useRef(hoverLiftMultiplier);
+  hoverLiftMultiplierRef.current = hoverLiftMultiplier;
+  const dominoLeanRef = useRef(dominoLean);
+  dominoLeanRef.current = dominoLean;
 
   useEffect(() => {
     if (rendererRef.current) {
-      rendererRef.current.setPixelRatio(perf.dpr);
+      rendererRef.current.setPixelRatio(resolvedDpr);
     }
-  }, [perf.dpr]);
+  }, [resolvedDpr]);
 
   useEffect(() => {
     const container = containerRef.current;

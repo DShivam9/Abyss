@@ -1,5 +1,5 @@
+import type { CSSProperties } from "react";
 import { Transition } from "framer-motion";
-import { AbyssComponentProps } from "../../engine/types";
 
 export interface ShowcaseItemMetadata {
   label: string;
@@ -18,10 +18,16 @@ export interface ShowcaseItem {
   href?: string;
 }
 
-export interface LogoFolioProps extends AbyssComponentProps {
+export interface LogoFolioProps {
   items?: ShowcaseItem[];
   sound?: boolean;
   onSelectItem?: (item: ShowcaseItem | null) => void;
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
 }
 
 // Pointer travel above this distance counts as a drag rather than a click

@@ -1,4 +1,4 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
 export interface ParallaxColumnRichItem {
   src: string;
@@ -28,7 +28,13 @@ export interface SelectedPrintState {
   targetSide: "left" | "right";
 }
 
-export interface ParallaxColumnProps extends AbyssComponentProps {
+export interface ParallaxColumnProps {
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   /**
    * List of images (or rich items with title/description) for Left Column.
    */

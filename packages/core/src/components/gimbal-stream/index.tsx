@@ -4,11 +4,12 @@ import { useRef, useEffect, useState } from "react";
 import * as THREE from "three";
 import { GimbalStreamProps } from "./types";
 import { CARD_TITLES, TIER_CONFIGS, GIMBAL_LAYOUT } from "./constants";
-import { usePerformance } from "../../engine/PerformanceProvider";
-import { useLatestRef } from "../../hooks";
-import { expDamp } from "../../engine/utils";
 import { setupGimbalScene, disposeGimbalScene } from "./scene";
 import styles from "./styles.module.css";
+
+function expDamp(current: number, target: number, rate: number, dt: number): number {
+  return current + (target - current) * (1.0 - Math.exp(-rate * dt));
+}
 
 export type { GimbalStreamProps };
 
@@ -20,11 +21,18 @@ export function GimbalStream({
   glowIntensity: _glowIntensity = 3.2,
   waveBrightness = 1.0,
   waveSpeed = 1.0,
+  dpr,
   className = "",
   style,
 }: GimbalStreamProps) {
-  const perf = usePerformance();
-  const perfRef = useLatestRef(perf);
+  const resolvedDpr =
+    typeof window !== "undefined" ? Math.min(dpr ?? window.devicePixelRatio ?? 1, 2) : 1;
+  const reducedMotion =
+    typeof window !== "undefined"
+      ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+      : false;
+  const perfRef = useRef({ dpr: resolvedDpr, reducedMotion, tier: "high" as const });
+  perfRef.current = { dpr: resolvedDpr, reducedMotion, tier: "high" as const };
 
   const containerRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -36,16 +44,20 @@ export function GimbalStream({
   const pillTextRef = useRef<HTMLSpanElement>(null);
 
   const targetWeightsRef = useRef(new THREE.Vector3(1.0, 0.0, 0.0));
-  const autoRotateSpeedRef = useLatestRef(autoRotateSpeed);
-  const scrollSpeedRef = useLatestRef(scrollSpeed);
-  const waveBrightnessRef = useLatestRef(waveBrightness);
-  const waveSpeedRef = useLatestRef(waveSpeed);
+  const autoRotateSpeedRef = useRef(autoRotateSpeed);
+  autoRotateSpeedRef.current = autoRotateSpeed;
+  const scrollSpeedRef = useRef(scrollSpeed);
+  scrollSpeedRef.current = scrollSpeed;
+  const waveBrightnessRef = useRef(waveBrightness);
+  waveBrightnessRef.current = waveBrightness;
+  const waveSpeedRef = useRef(waveSpeed);
+  waveSpeedRef.current = waveSpeed;
 
   useEffect(() => {
     if (rendererRef.current) {
-      rendererRef.current.setPixelRatio(perf.dpr);
+      rendererRef.current.setPixelRatio(resolvedDpr);
     }
-  }, [perf.dpr]);
+  }, [resolvedDpr]);
 
   useEffect(() => {
     if (gridVariant === "plus") targetWeightsRef.current.set(1.0, 0.0, 0.0);

@@ -2,8 +2,6 @@ import { useRef, useEffect } from "react";
 import * as THREE from "three";
 import { CinemaAisleProps } from "./types";
 import { DEFAULT_VIDEOS, CORRIDOR_CONFIG } from "./constants";
-import { usePerformance } from "../../engine/PerformanceProvider";
-import { useLatestRef } from "../../hooks";
 import {
   setupVideoStreams,
   buildCorridor,
@@ -12,9 +10,15 @@ import {
   easeInOutCubic,
   pickDistinctVideo,
 } from "./scene";
-import { dampedLerp } from "../../engine/motion";
-import { expDamp } from "../../engine/utils";
 import styles from "./styles.module.css";
+
+function dampedLerp(current: number, target: number, dampFactor = 0.08, dt = 0.016): number {
+  return current + (target - current) * (1 - Math.pow(1 - dampFactor, dt * 60));
+}
+
+function expDamp(current: number, target: number, rate: number, dt: number): number {
+  return current + (target - current) * (1.0 - Math.exp(-rate * dt));
+}
 
 export function CinemaAisle({
   videos = DEFAULT_VIDEOS,
@@ -24,6 +28,7 @@ export function CinemaAisle({
   corridorWidth = 3.5,
   driftSpeed = 2.0,
   title = "Cinema Aisle",
+  dpr,
   className = "",
   style = {},
 }: CinemaAisleProps) {
@@ -31,19 +36,35 @@ export function CinemaAisle({
   const headerRef = useRef<HTMLHeadingElement>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
 
-  const perf = usePerformance();
-  const perfRef = useLatestRef(perf);
-  const flareRef = useLatestRef(curveFlare);
-  const speedRef = useLatestRef(scrollSpeed);
-  const sheenRef = useLatestRef(reflectionSheen);
-  const widthRef = useLatestRef(corridorWidth);
-  const driftRef = useLatestRef(driftSpeed);
+  const resolvedDpr =
+    typeof window !== "undefined" ? Math.min(dpr ?? window.devicePixelRatio ?? 1, 2) : 1;
+  const reducedMotion =
+    typeof window !== "undefined"
+      ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+      : false;
+  const perfRef = useRef({
+    dpr: resolvedDpr,
+    reducedMotion,
+    tier: "high" as "high" | "medium" | "low",
+  });
+  perfRef.current = { dpr: resolvedDpr, reducedMotion, tier: "high" };
+
+  const flareRef = useRef(curveFlare);
+  flareRef.current = curveFlare;
+  const speedRef = useRef(scrollSpeed);
+  speedRef.current = scrollSpeed;
+  const sheenRef = useRef(reflectionSheen);
+  sheenRef.current = reflectionSheen;
+  const widthRef = useRef(corridorWidth);
+  widthRef.current = corridorWidth;
+  const driftRef = useRef(driftSpeed);
+  driftRef.current = driftSpeed;
 
   useEffect(() => {
     if (rendererRef.current) {
-      rendererRef.current.setPixelRatio(perf.dpr);
+      rendererRef.current.setPixelRatio(resolvedDpr);
     }
-  }, [perf.dpr]);
+  }, [resolvedDpr]);
 
   useEffect(() => {
     const container = containerRef.current;

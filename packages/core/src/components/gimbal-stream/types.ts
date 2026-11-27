@@ -1,6 +1,6 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
-export interface GimbalStreamProps extends AbyssComponentProps {
+export interface GimbalStreamProps {
   gridVariant?: "plus" | "ghost" | "hex";
   autoRotateSpeed?: number;
   scrollSpeed?: number;
@@ -8,6 +8,12 @@ export interface GimbalStreamProps extends AbyssComponentProps {
   glowIntensity?: number;
   waveBrightness?: number;
   waveSpeed?: number;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
+  className?: string;
+  style?: CSSProperties;
 }
 
 export interface TierConfig {

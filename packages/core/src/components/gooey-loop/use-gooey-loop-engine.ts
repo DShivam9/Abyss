@@ -1,7 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import { useLatestRef } from "../../hooks";
-import type { AbyssComponentProps } from "../../engine/types";
 import type { CardController, PlateItem } from "./types";
 import {
   PITCH,
@@ -30,7 +28,7 @@ interface EngineParams {
   parallaxIntensity: number;
   autoDrift?: boolean;
   autoDriftSpeed?: number;
-  onLifecycleChange?: AbyssComponentProps["onLifecycleChange"];
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
 }
 
 export function useGooeyLoopEngine({
@@ -46,11 +44,16 @@ export function useGooeyLoopEngine({
   autoDriftSpeed = 55,
   onLifecycleChange,
 }: EngineParams) {
-  const scrollSpeedRef = useLatestRef(scrollSpeed);
-  const parallaxIntensityRef = useLatestRef(parallaxIntensity);
-  const autoDriftRef = useLatestRef(autoDrift);
-  const autoDriftSpeedRef = useLatestRef(autoDriftSpeed);
-  const onLifecycleChangeRef = useLatestRef(onLifecycleChange);
+  const scrollSpeedRef = useRef(scrollSpeed);
+  scrollSpeedRef.current = scrollSpeed;
+  const parallaxIntensityRef = useRef(parallaxIntensity);
+  parallaxIntensityRef.current = parallaxIntensity;
+  const autoDriftRef = useRef(autoDrift);
+  autoDriftRef.current = autoDrift;
+  const autoDriftSpeedRef = useRef(autoDriftSpeed);
+  autoDriftSpeedRef.current = autoDriftSpeed;
+  const onLifecycleChangeRef = useRef(onLifecycleChange);
+  onLifecycleChangeRef.current = onLifecycleChange;
 
   useEffect(() => {
     if (

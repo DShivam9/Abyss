@@ -1,6 +1,12 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
-export interface ErosionMapProps extends AbyssComponentProps {
+export interface ErosionMapProps {
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   /**
    * List of images for the erosion layers.
    * If not provided, fallback to default collection.

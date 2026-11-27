@@ -3,7 +3,6 @@ import gsap from "gsap";
 import { HoverMediaStreamProps } from "./types";
 import { DEFAULT_ITEMS } from "./constants";
 import { playTactileHoverSound } from "./audio";
-import { useLatestRef } from "../../hooks";
 import styles from "./styles.module.css";
 
 export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
@@ -18,8 +17,10 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
   onLifecycleChange,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const lineDurationRef = useLatestRef(lineDuration);
-  const enableAudioRef = useLatestRef(enableAudio);
+  const lineDurationRef = useRef(lineDuration);
+  lineDurationRef.current = lineDuration;
+  const enableAudioRef = useRef(enableAudio);
+  enableAudioRef.current = enableAudio;
 
   const streamItems = useMemo(() => {
     return items && items.length > 0 ? items : DEFAULT_ITEMS;

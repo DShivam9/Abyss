@@ -1,6 +1,15 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "PaperCurve",
+  description:
+    "Photos and videos roll into view and flatten out like sheets of paper flowing across a printing press.",
+  type: "effect" as const,
+  sizing: "any" as const,
+  peerDependencies: { three: "^0.168.0", lenis: "^1.1.13" },
+  files: ["index.tsx", "types.ts", "constants.ts", "shaders.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+  ],
   id: "83",
   label: "Paper Curve",
   filename: "components/paper-curve/hero.webp",

@@ -1,6 +1,20 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "ParallaxColumn",
+  description:
+    "Two opposing image columns glide at split speeds with paper-roll edges, cursor repulsion, and full-height click inspection.",
+  type: "section" as const,
+  sizing: "any" as const,
+  peerDependencies: {},
+  files: [
+    "index.tsx",
+    "types.ts",
+    "constants.ts",
+    "motion.ts",
+    "InspectSpread.tsx",
+    "styles.module.css",
+  ],
+  added: "2025-06-15",
+  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
   id: "39",
   label: "Counter Reel",
   filename: "components/parallax-column/hero.webp",

@@ -1,6 +1,5 @@
 import * as THREE from "three";
 import gsap from "gsap";
-import { AbyssComponentProps } from "../../engine/types";
 import { SpawnedCard } from "./types";
 import {
   STARK_SVG_PALETTE,
@@ -30,7 +29,7 @@ export function createCursorFallScene(
   rawPool: string[],
   propsRef: React.MutableRefObject<CursorFallSceneProps>,
   activePoolRef: React.MutableRefObject<string[]>,
-  onLifecycleChange?: AbyssComponentProps["onLifecycleChange"],
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void,
 ): () => void {
   const width = container.clientWidth || window.innerWidth;
   const height = container.clientHeight || window.innerHeight;

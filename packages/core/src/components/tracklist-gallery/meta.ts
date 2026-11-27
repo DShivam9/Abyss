@@ -1,6 +1,15 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "TracklistGallery",
+  description:
+    "Minimalist editorial audio tracklist pairing responsive scroll scrub with album artwork crossfades, synthesized acoustic notch clicks, and dynamic track palette illumination.",
+  type: "section" as const,
+  sizing: "any" as const,
+  peerDependencies: { gsap: "^3.12.5" },
+  files: ["index.tsx", "types.ts", "constants.ts", "audio.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+  ],
   id: "73",
   label: "Tracklist Gallery",
   filename: "components/tracklist-gallery/hero.webp",

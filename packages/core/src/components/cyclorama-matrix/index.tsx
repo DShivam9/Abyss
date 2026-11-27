@@ -2,8 +2,6 @@
 
 import { useRef, useEffect } from "react";
 import { CycloramaMatrixProps } from "./types";
-import { usePerformance } from "../../engine/PerformanceProvider";
-import { useLatestRef } from "../../hooks/use-latest-ref";
 import {
   DEFAULT_RADIUS_X,
   DEFAULT_RADIUS_Y,
@@ -26,6 +24,7 @@ export default function CycloramaMatrix({
   baseCamZ = DEFAULT_BASE_CAM_Z,
   zoomCamZ = DEFAULT_ZOOM_OUT_CAM_Z,
   friction = DEFAULT_FRICTION_PER_SEC,
+  dpr,
   className = "",
   style,
   onCardClick,
@@ -34,15 +33,22 @@ export default function CycloramaMatrix({
   const fogVeilRef = useRef<HTMLDivElement>(null);
   const sceneHandleRef = useRef<CycloramaMatrixSceneHandle | null>(null);
 
-  const perf = usePerformance();
-  const perfRef = useLatestRef(perf);
-  const onCardClickRef = useLatestRef(onCardClick);
+  const resolvedDpr =
+    typeof window !== "undefined" ? Math.min(dpr ?? window.devicePixelRatio ?? 1, 2) : 1;
+  const reducedMotion =
+    typeof window !== "undefined"
+      ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+      : false;
+  const perfRef = useRef({ dpr: resolvedDpr, reducedMotion, tier: "high" as const });
+  perfRef.current = { dpr: resolvedDpr, reducedMotion, tier: "high" as const };
+  const onCardClickRef = useRef(onCardClick);
+  onCardClickRef.current = onCardClick;
 
   useEffect(() => {
     if (sceneHandleRef.current) {
-      sceneHandleRef.current.updateDpr(perf.dpr);
+      sceneHandleRef.current.updateDpr(resolvedDpr);
     }
-  }, [perf.dpr]);
+  }, [resolvedDpr]);
 
   useEffect(() => {
     if (sceneHandleRef.current) {

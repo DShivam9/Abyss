@@ -1,6 +1,12 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
-export interface CinemaAisleProps extends AbyssComponentProps {
+export interface CinemaAisleProps {
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   /**
    * Array of video source URLs to stream in the aisle corridor.
    * Defaults to 16 curated high-definition MP4 streams.

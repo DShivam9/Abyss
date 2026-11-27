@@ -1,6 +1,15 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "GravityCursor",
+  description:
+    "Interactive physics-driven cursor gallery where clicking or hold-dragging stream-spawns image bodies that fall with gravity, bounce elastically on the spatial floor, and dissolve cleanly.",
+  type: "cursor" as const,
+  sizing: "global" as const,
+  peerDependencies: {},
+  files: ["index.tsx", "types.ts", "constants.ts", "physics.ts"],
+  added: "2025-06-15",
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+  ],
   id: "61",
   label: "Gravity Cursor",
   filename: "components/gravity-cursor/hero.webp",

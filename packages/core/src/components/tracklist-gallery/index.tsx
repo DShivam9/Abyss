@@ -2,8 +2,6 @@ import React, { useMemo, useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { TracklistGalleryProps, ExtendedTrackItem } from "./types";
 import { DEFAULT_TRACKS } from "./constants";
-import { usePerformance } from "../../engine/PerformanceProvider";
-import { useLatestRef } from "../../hooks/use-latest-ref";
 import {
   BAKED_VOLUME,
   playHapticTick,
@@ -26,10 +24,18 @@ export const TracklistGallery: React.FC<TracklistGalleryProps> = ({
   const tracklistRef = useRef<HTMLDivElement>(null);
   const hasInteractedRef = useRef(false);
 
-  const perf = usePerformance();
-  const perfRef = useLatestRef(perf);
-  const titleSizeRef = useLatestRef(titleSize);
-  const onLifecycleChangeRef = useLatestRef(onLifecycleChange);
+  const perfRef = useRef({
+    dpr: typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1,
+    reducedMotion:
+      typeof window !== "undefined"
+        ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+        : false,
+    tier: "high" as const,
+  });
+  const titleSizeRef = useRef(titleSize);
+  titleSizeRef.current = titleSize;
+  const onLifecycleChangeRef = useRef(onLifecycleChange);
+  onLifecycleChangeRef.current = onLifecycleChange;
 
   const baseTracks = useMemo(() => {
     return tracks.length > 0 ? (tracks as ExtendedTrackItem[]) : DEFAULT_TRACKS;

@@ -1,4 +1,4 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
 export interface TrackItem {
   id: string;
@@ -17,7 +17,13 @@ export interface ExtendedTrackItem extends TrackItem {
   audioStartTime?: number;
 }
 
-export interface TracklistGalleryProps extends AbyssComponentProps {
+export interface TracklistGalleryProps {
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   /**
    * List of audio tracks to showcase in gallery.
    */

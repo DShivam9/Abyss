@@ -1,7 +1,5 @@
 import { useRef, useEffect, useCallback } from "react";
 import { GravityCursorProps } from "./types";
-import { usePerformance } from "../../engine/PerformanceProvider";
-import { useLatestRef } from "../../hooks/use-latest-ref";
 import { SHAPE_SVGS, BAKED_MAX_ITEMS } from "./constants";
 import { createInitialPool, spawnBody, releaseTrailBodies, updatePhysicsStep } from "./physics";
 
@@ -19,9 +17,16 @@ export function GravityCursor({
   const containerRef = useRef<HTMLDivElement>(null);
   const boundsRef = useRef<DOMRect | null>(null);
 
-  const perf = usePerformance();
-  const perfRef = useLatestRef(perf);
-  const onLifecycleChangeRef = useLatestRef(onLifecycleChange);
+  const perfRef = useRef({
+    dpr: typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1,
+    reducedMotion:
+      typeof window !== "undefined"
+        ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+        : false,
+    tier: "high" as const,
+  });
+  const onLifecycleChangeRef = useRef(onLifecycleChange);
+  onLifecycleChangeRef.current = onLifecycleChange;
 
   const currentMode = zeroGravity ? "zero-gravity" : gravityMode;
   const activeMediaList = images && images.length > 0 ? images : SHAPE_SVGS;

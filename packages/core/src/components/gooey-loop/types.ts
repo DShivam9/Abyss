@@ -1,4 +1,4 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
 export interface PlateItem {
   id: number;
@@ -11,7 +11,13 @@ export interface PlateItem {
   src: string;
 }
 
-export interface GooeyLoopProps extends AbyssComponentProps {
+export interface GooeyLoopProps {
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   /**
    * Title text displayed at the top center.
    * @default "GOOEY LOOP"

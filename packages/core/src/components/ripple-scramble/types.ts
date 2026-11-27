@@ -1,8 +1,14 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
 export type RippleScrambleVariant = "classic" | "editorial" | "matrix" | "nebula";
 
-export interface RippleScrambleProps extends AbyssComponentProps {
+export interface RippleScrambleProps {
+  className?: string;
+  style?: CSSProperties;
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   variant?: RippleScrambleVariant;
   /**
    * Radial expansion speed in px/s.

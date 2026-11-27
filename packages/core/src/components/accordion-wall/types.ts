@@ -1,4 +1,4 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
 export interface AccordionWallItem {
   id?: string;
@@ -7,7 +7,7 @@ export interface AccordionWallItem {
   moodColor?: string;
 }
 
-export interface PillarGalleryProps extends AbyssComponentProps {
+export interface PillarGalleryProps {
   /**
    * List of accordion items to display.
    */
@@ -52,9 +52,19 @@ export interface PillarGalleryProps extends AbyssComponentProps {
   className?: string;
 
   /**
+   * Optional lifecycle state callback.
+   */
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+
+  /**
+   * Optional device pixel ratio override.
+   */
+  dpr?: number;
+
+  /**
    * Custom inline styles.
    */
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }
 
 export type AccordionWallProps = PillarGalleryProps;

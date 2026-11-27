@@ -1,6 +1,13 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "OpticGrid",
+  description:
+    "Photographic lattice with in-flight optical processing, dynamic glass scale gauges, and seamless GSAP Flip morphing.",
+  type: "effect" as const,
+  sizing: "any" as const,
+  peerDependencies: { gsap: "^3.12.5" },
+  files: ["index.tsx", "types.ts", "constants.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
   id: "81",
   label: "Optic Grid",
   filename: "components/optic-grid/image-07.webp",

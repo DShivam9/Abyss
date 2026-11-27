@@ -1,6 +1,20 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "RippleScramble",
+  description:
+    "Interactive multi-column typography where clicks trigger a radial shockwave, scrambling text into glyphs before resolving with crisp focus.",
+  type: "effect" as const,
+  sizing: "any" as const,
+  peerDependencies: {},
+  files: [
+    "index.tsx",
+    "types.ts",
+    "constants.ts",
+    "helpers.ts",
+    "use-ripple-canvas.ts",
+    "styles.module.css",
+  ],
+  added: "2025-06-15",
+  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
   id: "65",
   label: "Ripple Scramble",
   filename: "components/ripple-scramble/hero.webp",

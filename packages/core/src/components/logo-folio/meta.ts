@@ -1,6 +1,23 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "LogoFolio",
+  description:
+    "Seven marks unfurl into a curved fan, toss with spring momentum, and lift into focus with 3D spin and matte shader cards.",
+  type: "section" as const,
+  sizing: "any" as const,
+  peerDependencies: { "framer-motion": "^11.5.4" },
+  files: [
+    "index.tsx",
+    "constants.ts",
+    "PlateShaderCanvas.tsx",
+    "ShowcaseDrawer.tsx",
+    "ShowcaseItemCard.tsx",
+    "deck-sound.ts",
+    "plate-shader.ts",
+    "use-idle-motion.ts",
+    "styles.module.css",
+  ],
+  added: "2025-06-15",
+  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
   id: "86",
   label: "Logo Folio",
   filename: "components/logo-folio/hero.webp",

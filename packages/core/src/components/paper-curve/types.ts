@@ -1,5 +1,4 @@
 import type React from "react";
-import { AbyssComponentProps } from "../../engine/types";
 
 export type MediaKind = "image" | "video";
 
@@ -51,12 +50,16 @@ export interface PaperCurveControls {
   parallaxScale?: number;
 }
 
-export interface PaperCurveProps extends AbyssComponentProps, PaperCurveControls {
+export interface PaperCurveProps extends PaperCurveControls {
   title?: string;
   subtitle?: string;
   tag?: string;
   scrollCue?: string;
   spreads?: SpreadGroup[];
+  dpr?: number;
+  imageSrc?: string;
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onControlChange?: (key: string, value: number | boolean | string) => void;
   className?: string;
   style?: React.CSSProperties;
 }

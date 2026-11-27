@@ -1,6 +1,12 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "ScrollAnimation1",
+  description: "Scroll-driven accordion gallery with an anchored kinetic ribbon header.",
+  type: "effect" as const,
+  sizing: "any" as const,
+  peerDependencies: {},
+  files: ["index.tsx", "types.ts", "constants.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
   id: "85",
   label: "Scroll Animation 1",
   filename: "components/scroll-animation-1/hero.webp",

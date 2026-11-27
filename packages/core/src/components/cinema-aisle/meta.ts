@@ -1,6 +1,15 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
+export const meta = {
+  name: "CinemaAisle",
+  description:
+    "An endless 3D cinematic corridor featuring streaming video panels along curved parabolic gallery walls with real-time video reflections across an obsidian glass runway.",
+  type: "section" as const,
+  sizing: "fullscreen" as const,
+  peerDependencies: { three: "^0.168.0" },
+  files: ["index.tsx", "types.ts", "constants.ts", "scene.ts", "styles.module.css"],
+  added: "2025-06-15",
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+  ],
   id: "79",
   label: "Cinema Aisle",
   filename: "components/cinema-aisle/hero.png",
