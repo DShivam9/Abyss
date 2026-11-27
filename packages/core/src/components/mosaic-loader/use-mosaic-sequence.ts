@@ -1,13 +1,28 @@
-import { useEffect, useRef, useCallback, RefObject, MutableRefObject } from "react";
-import { POSITIONS } from "./constants";
-import { usePerformance } from "../../engine/PerformanceProvider";
+import { useCallback, useEffect, useRef, type MutableRefObject, type RefObject } from "react";
+import {
+  CARD_PARALLAX_PX,
+  DEFAULT_FRAME_DELTA,
+  FINAL_LOCK_PERCENT,
+  HIDE_PRELOADER_DELAY_MS,
+  HUD_PARALLAX_PX,
+  IMPLOSION_DELAY_MS,
+  MAX_DELTA_TIME,
+  MOUSE_SMOOTHING_TIME_CONSTANT,
+} from "./constants";
+import {
+  buildShuffledIndices,
+  createSlotStates,
+  getContinuousPercentage,
+  getShuffleInterval,
+  preloadImages,
+} from "./mosaic-helpers";
 
 export interface UseMosaicSequenceParams {
   images: string[];
-  editorialImages: string[];
   duration: number;
   startDelay: number;
   onComplete?: () => void;
+  rootRef: RefObject<HTMLDivElement | null>;
   preloaderStageRef: RefObject<HTMLDivElement | null>;
   contentStageRef: RefObject<HTMLDivElement | null>;
   centerHudRef: RefObject<HTMLDivElement | null>;
@@ -22,10 +37,10 @@ export interface UseMosaicSequenceParams {
 
 export function useMosaicSequence({
   images,
-  editorialImages,
   duration,
   startDelay,
   onComplete,
+  rootRef,
   preloaderStageRef,
   contentStageRef,
   centerHudRef,
@@ -37,59 +52,61 @@ export function useMosaicSequence({
   colTensRef,
   cardRefs,
 }: UseMosaicSequenceParams) {
-  const perf = usePerformance();
-  const perfRef = useRef(perf);
-  perfRef.current = perf;
-
   const imagesRef = useRef<string[]>(images);
   imagesRef.current = images;
-
-  const animIdRef = useRef<number | null>(null);
-  const observerRef = useRef<IntersectionObserver | null>(null);
-  const isSequenceActiveRef = useRef<boolean>(true);
-  const isImplodingTriggeredRef = useRef<boolean>(false);
-  const timeoutIdsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
-
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
+  const animIdRef = useRef<number | null>(null);
+  const observerRef = useRef<IntersectionObserver | null>(null);
+  const visibilityHandlerRef = useRef<(() => void) | null>(null);
+  const isSequenceActiveRef = useRef(true);
+  const isImplodingTriggeredRef = useRef(false);
+  const timeoutIdsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
   const mouseTargetRef = useRef({ x: 0, y: 0 });
   const mouseCurrentRef = useRef({ x: 0, y: 0 });
-  const lastOdometerValRef = useRef<number>(-1);
+  const lastOdometerValRef = useRef(-1);
 
   const setOdometer = useCallback(
-    (val: number) => {
-      const v = Math.min(Math.max(val, 0), 100);
-      if (v === lastOdometerValRef.current) return;
-      lastOdometerValRef.current = v;
+    (value: number) => {
+      const clamped = Math.min(Math.max(value, 0), 100);
+      if (clamped === lastOdometerValRef.current) return;
+      lastOdometerValRef.current = clamped;
 
-      const hundreds = Math.floor(v / 100);
-      const tens = Math.floor((v % 100) / 10);
-      const ones = v % 10;
+      const hundreds = Math.floor(clamped / 100);
+      const tens = Math.floor((clamped % 100) / 10);
+      const ones = clamped % 10;
 
       if (trackHundredsRef.current)
         trackHundredsRef.current.style.transform = `translateY(-${hundreds * 50}%)`;
       if (trackTensRef.current) trackTensRef.current.style.transform = `translateY(-${tens * 10}%)`;
       if (trackOnesRef.current) trackOnesRef.current.style.transform = `translateY(-${ones * 10}%)`;
-
-      if (colHundredsRef.current) {
-        colHundredsRef.current.style.display = v >= 100 ? "inline-block" : "none";
-      }
-      if (colTensRef.current) {
-        colTensRef.current.style.display = v >= 10 ? "inline-block" : "none";
-      }
+      if (colHundredsRef.current)
+        colHundredsRef.current.style.display = clamped >= 100 ? "inline-block" : "none";
+      if (colTensRef.current)
+        colTensRef.current.style.display = clamped >= 10 ? "inline-block" : "none";
     },
     [trackHundredsRef, trackTensRef, trackOnesRef, colHundredsRef, colTensRef],
   );
 
   const runSequence = useCallback(() => {
     if (animIdRef.current) cancelAnimationFrame(animIdRef.current);
+    if (observerRef.current) {
+      observerRef.current.disconnect();
+      observerRef.current = null;
+    }
+    if (visibilityHandlerRef.current) {
+      document.removeEventListener("visibilitychange", visibilityHandlerRef.current);
+      visibilityHandlerRef.current = null;
+    }
 
     const hud = centerHudRef.current;
-    const odo = odometerWrapRef.current;
+    const odometerWrap = odometerWrapRef.current;
     const preloaderStage = preloaderStageRef.current;
     const contentStage = contentStageRef.current;
     const pool = imagesRef.current;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
     if (preloaderStage) {
       preloaderStage.classList.remove("is-sliding-up");
@@ -97,7 +114,7 @@ export function useMosaicSequence({
       preloaderStage.style.transform = "";
     }
     if (contentStage) {
-      contentStage.classList.remove("is-revealed", "is-settled");
+      contentStage.classList.remove("is-revealed");
       contentStage.style.transform = "";
     }
     if (hud) {
@@ -106,11 +123,11 @@ export function useMosaicSequence({
       hud.style.display = "";
       hud.style.transform = "";
     }
-    if (odo) {
-      odo.classList.remove("is-faded-out");
-      odo.style.opacity = "";
-      odo.style.filter = "";
-      odo.style.display = "";
+    if (odometerWrap) {
+      odometerWrap.classList.remove("is-faded-out");
+      odometerWrap.style.opacity = "";
+      odometerWrap.style.filter = "";
+      odometerWrap.style.display = "";
     }
     if (trackHundredsRef.current) trackHundredsRef.current.style.transform = "translateY(0%)";
     if (trackTensRef.current) trackTensRef.current.style.transform = "translateY(0%)";
@@ -120,63 +137,32 @@ export function useMosaicSequence({
 
     timeoutIdsRef.current.forEach(clearTimeout);
     timeoutIdsRef.current = [];
-
     isSequenceActiveRef.current = true;
     isImplodingTriggeredRef.current = false;
     lastOdometerValRef.current = -1;
     let hasLockedFinalUnique = false;
 
-    const safeTimeout = (fn: () => void, delay: number) => {
-      const id = setTimeout(fn, delay);
+    const scheduleTimeout = (callback: () => void, delay: number) => {
+      const id = setTimeout(callback, delay);
       timeoutIdsRef.current.push(id);
-      return id;
     };
 
     setOdometer(0);
-
-    const slotStates = POSITIONS.map((pos, i) => {
-      const el = cardRefs.current[i];
-      if (el) {
-        el.className = "mosaic-card-img";
-        el.style.display = "";
-        el.style.opacity = "";
-        el.style.filter = "";
-        el.style.transform = "translate3d(-50%, -50%, 0)";
-        el.src = pool[pos.initialIdx % pool.length] || pool[0] || "";
-      }
-      return {
-        pos,
-        spawnDelay: pos.spawnDelay,
-        depthFactor: pos.depthFactor,
-        isSpawned: false,
-        currentIndex: pos.initialIdx % pool.length,
-        lastSwapTime: 0,
-        baseSpeed: 50 + (i % 5) * 15,
-      };
-    });
-
+    const slotStates = createSlotStates(pool, cardRefs.current);
     const startTime = performance.now() + startDelay;
 
-    const getContinuousPercentage = (elapsed: number): number => {
-      const p = Math.min(Math.max(elapsed / duration, 0), 1);
-      if (p < 0.72) {
-        return (p / 0.72) * 80;
-      } else {
-        const sub = (p - 0.72) / 0.28;
-        const easeOut = 1 - Math.pow(1 - sub, 2.8);
-        return 80 + easeOut * 20;
-      }
-    };
-
-    let lastTickTime = performance.now();
+    let lastTickTime = 0;
     let isVisible = true;
 
     const tick = (now: number) => {
-      if (!isVisible) return;
-      const dt = Math.min((now - lastTickTime) / 1000, 0.1);
-      lastTickTime = now;
-      const mouseDamp = 1 - Math.pow(1 - 0.08, dt * 60);
+      animIdRef.current = null;
+      if (!isVisible || document.hidden) return;
 
+      const rawDt = lastTickTime ? (now - lastTickTime) / 1000 : DEFAULT_FRAME_DELTA;
+      const dt = Math.min(rawDt, MAX_DELTA_TIME);
+      lastTickTime = now;
+
+      const mouseDamp = 1 - Math.exp(-dt / MOUSE_SMOOTHING_TIME_CONSTANT);
       mouseCurrentRef.current.x +=
         (mouseTargetRef.current.x - mouseCurrentRef.current.x) * mouseDamp;
       mouseCurrentRef.current.y +=
@@ -187,136 +173,99 @@ export function useMosaicSequence({
         return;
       }
 
+      if (!isSequenceActiveRef.current) return;
+
       const elapsed = now - startTime;
+      slotStates.forEach((slot, index) => {
+        const element = cardRefs.current[index];
+        if (elapsed >= slot.spawnDelay && !slot.isSpawned && element) {
+          slot.isSpawned = true;
+          element.classList.add("is-entered");
+          slot.lastSwapTime = now;
+        }
+        if (slot.isSpawned && !isImplodingTriggeredRef.current && element) {
+          const offsetX = reducedMotion
+            ? 0
+            : mouseCurrentRef.current.x * CARD_PARALLAX_PX * slot.depthFactor;
+          const offsetY = reducedMotion
+            ? 0
+            : mouseCurrentRef.current.y * CARD_PARALLAX_PX * slot.depthFactor;
+          const rotation = reducedMotion ? 0 : slot.pos.rot;
+          element.style.transform = `translate3d(calc(-50% + ${offsetX.toFixed(1)}px), calc(-50% + ${offsetY.toFixed(1)}px), 0) rotate(${rotation}deg)`;
+        }
+      });
 
-      if (isSequenceActiveRef.current) {
-        const isMotionReduced = perfRef.current.reducedMotion;
-        const isLowTier = perfRef.current.tier === "low";
+      if (!isImplodingTriggeredRef.current && hud) {
+        const hudOffsetX = reducedMotion ? 0 : mouseCurrentRef.current.x * HUD_PARALLAX_PX;
+        const hudOffsetY = reducedMotion ? 0 : mouseCurrentRef.current.y * HUD_PARALLAX_PX;
+        hud.style.transform = `translate3d(calc(-50% + ${hudOffsetX.toFixed(1)}px), calc(-50% + ${hudOffsetY.toFixed(1)}px), 0)`;
+      }
 
-        slotStates.forEach((slot, i) => {
-          const el = cardRefs.current[i];
-          if (elapsed >= slot.spawnDelay && !slot.isSpawned && el) {
-            slot.isSpawned = true;
-            el.classList.add("is-entered");
+      const percent = Math.floor(Math.min(getContinuousPercentage(elapsed, duration), 100));
+      setOdometer(percent);
+      const swapInterval = getShuffleInterval(percent);
+
+      if (percent < FINAL_LOCK_PERCENT) {
+        slotStates.forEach((slot, index) => {
+          const element = cardRefs.current[index];
+          if (
+            slot.isSpawned &&
+            element &&
+            now - slot.lastSwapTime >= swapInterval + (slot.baseSpeed % 25)
+          ) {
             slot.lastSwapTime = now;
-          }
-
-          if (slot.isSpawned && !isImplodingTriggeredRef.current && el) {
-            const px = isMotionReduced ? 0 : mouseCurrentRef.current.x * 14 * slot.depthFactor;
-            const py = isMotionReduced ? 0 : mouseCurrentRef.current.y * 14 * slot.depthFactor;
-            const rot = isMotionReduced ? 0 : slot.pos.rot;
-            el.style.transform = `translate3d(calc(-50% + ${px.toFixed(1)}px), calc(-50% + ${py.toFixed(1)}px), 0) rotate(${rot}deg)`;
+            let nextIdx = Math.floor(Math.random() * pool.length);
+            if (nextIdx === slot.currentIndex) nextIdx = (nextIdx + 1) % pool.length;
+            slot.currentIndex = nextIdx;
+            element.src = pool[slot.currentIndex] || "";
           }
         });
+      } else if (!hasLockedFinalUnique) {
+        hasLockedFinalUnique = true;
+        const uniqueIndices = buildShuffledIndices(pool.length);
+        slotStates.forEach((slot, index) => {
+          const element = cardRefs.current[index];
+          slot.currentIndex = uniqueIndices[index % uniqueIndices.length];
+          if (element) element.src = pool[slot.currentIndex] || "";
+        });
+      }
 
-        if (!isImplodingTriggeredRef.current && hud) {
-          const hudPx = isMotionReduced ? 0 : mouseCurrentRef.current.x * 7;
-          const hudPy = isMotionReduced ? 0 : mouseCurrentRef.current.y * 7;
-          hud.style.transform = `translate3d(calc(-50% + ${hudPx.toFixed(1)}px), calc(-50% + ${hudPy.toFixed(1)}px), 0)`;
-        }
-
-        const exactPct = Math.min(getContinuousPercentage(elapsed), 100);
-        const intPct = Math.floor(exactPct);
-        setOdometer(intPct);
-
-        let currentInterval: number;
-        if (intPct < 40) currentInterval = 110;
-        else if (intPct < 60) currentInterval = 110 + ((intPct - 40) / 20) * 75;
-        else if (intPct < 80) currentInterval = 185 + ((intPct - 60) / 20) * 115;
-        else currentInterval = 300 + ((intPct - 80) / 20) * 180;
-
-        if (isLowTier) currentInterval *= 1.8;
-
-        if (intPct < 96) {
-          slotStates.forEach((slot, i) => {
-            const el = cardRefs.current[i];
-            if (
-              slot.isSpawned &&
-              el &&
-              now - slot.lastSwapTime >= currentInterval + (slot.baseSpeed % 25)
-            ) {
-              slot.lastSwapTime = now;
-              let nextIdx = Math.floor(Math.random() * pool.length);
-              if (nextIdx === slot.currentIndex) nextIdx = (nextIdx + 1) % pool.length;
-              slot.currentIndex = nextIdx;
-              el.src = pool[slot.currentIndex] || "";
-            }
-          });
-        } else if (!hasLockedFinalUnique) {
-          hasLockedFinalUnique = true;
-          const poolIndices = Array.from({ length: pool.length }, (_, k) => k);
-          for (let k = poolIndices.length - 1; k > 0; k--) {
-            const j = Math.floor(Math.random() * (k + 1));
-            [poolIndices[k], poolIndices[j]] = [poolIndices[j], poolIndices[k]];
-          }
-          slotStates.forEach((slot, idx) => {
-            const el = cardRefs.current[idx];
-            slot.currentIndex = poolIndices[idx % poolIndices.length];
-            if (el) el.src = pool[slot.currentIndex] || "";
-          });
-        }
-
-        if (intPct >= 100 && !isImplodingTriggeredRef.current) {
-          isSequenceActiveRef.current = false;
-          setOdometer(100);
-
-          safeTimeout(() => {
-            isImplodingTriggeredRef.current = true;
-            if (hud) {
-              hud.style.transform = "";
-            }
-
-            if (preloaderStage) {
-              preloaderStage.classList.add("is-sliding-up");
-            }
-            if (contentStage) {
-              contentStage.classList.add("is-revealed");
-            }
-
-            if (onCompleteRef.current) {
-              onCompleteRef.current();
-            }
-
-            safeTimeout(() => {
-              if (contentStage) {
-                contentStage.classList.add("is-settled");
-              }
-            }, 1600);
-
-            safeTimeout(() => {
-              if (preloaderStage) preloaderStage.style.display = "none";
-            }, 1400);
-          }, 140);
-        }
-      } else {
-        animIdRef.current = null;
+      if (percent >= 100 && !isImplodingTriggeredRef.current) {
+        isSequenceActiveRef.current = false;
+        setOdometer(100);
+        scheduleTimeout(() => {
+          isImplodingTriggeredRef.current = true;
+          if (hud) hud.style.transform = "";
+          if (preloaderStage) preloaderStage.classList.add("is-sliding-up");
+          if (contentStage) contentStage.classList.add("is-revealed");
+          onCompleteRef.current?.();
+          scheduleTimeout(() => {
+            if (preloaderStage) preloaderStage.style.display = "none";
+          }, HIDE_PRELOADER_DELAY_MS);
+        }, IMPLOSION_DELAY_MS);
         return;
       }
 
       animIdRef.current = requestAnimationFrame(tick);
     };
 
-    if (observerRef.current) {
-      observerRef.current.disconnect();
-      observerRef.current = null;
-    }
-    const targetElement = preloaderStageRef.current?.parentElement || preloaderStageRef.current;
+    const wake = () => {
+      if (!animIdRef.current && isVisible && !document.hidden && isSequenceActiveRef.current) {
+        lastTickTime = 0;
+        animIdRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    const targetElement = rootRef.current || preloaderStageRef.current;
     if (targetElement && typeof IntersectionObserver !== "undefined") {
       observerRef.current = new IntersectionObserver(
-        (entries) => {
-          const entry = entries[0];
-          const visible = entry ? entry.isIntersecting : true;
-          if (visible !== isVisible) {
-            isVisible = visible;
-            if (isVisible && isSequenceActiveRef.current) {
-              lastTickTime = performance.now();
-              if (!animIdRef.current) {
-                animIdRef.current = requestAnimationFrame(tick);
-              }
-            } else if (!isVisible && animIdRef.current) {
-              cancelAnimationFrame(animIdRef.current);
-              animIdRef.current = null;
-            }
+        ([entry]) => {
+          isVisible = entry ? entry.isIntersecting : true;
+          if (isVisible) {
+            wake();
+          } else if (animIdRef.current) {
+            cancelAnimationFrame(animIdRef.current);
+            animIdRef.current = null;
           }
         },
         { threshold: 0 },
@@ -324,11 +273,23 @@ export function useMosaicSequence({
       observerRef.current.observe(targetElement);
     }
 
-    animIdRef.current = requestAnimationFrame(tick);
+    const onVisibilityChange = () => {
+      if (document.hidden && animIdRef.current) {
+        cancelAnimationFrame(animIdRef.current);
+        animIdRef.current = null;
+      } else if (!document.hidden) {
+        wake();
+      }
+    };
+    visibilityHandlerRef.current = onVisibilityChange;
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    wake();
   }, [
     setOdometer,
     startDelay,
     duration,
+    rootRef,
     centerHudRef,
     odometerWrapRef,
     preloaderStageRef,
@@ -342,47 +303,51 @@ export function useMosaicSequence({
   ]);
 
   useEffect(() => {
-    const onMouseMove = (e: MouseEvent) => {
-      const w = window.innerWidth || 1;
-      const h = window.innerHeight || 1;
-      mouseTargetRef.current.x = (e.clientX / w - 0.5) * 2;
-      mouseTargetRef.current.y = (e.clientY / h - 0.5) * 2;
-    };
+    const container = rootRef.current;
+    let containerWidth = container?.clientWidth || 1;
+    let containerHeight = container?.clientHeight || 1;
 
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    const resizeObserver =
+      container && typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            containerWidth = container.clientWidth || 1;
+            containerHeight = container.clientHeight || 1;
+          })
+        : null;
+    if (container && resizeObserver) resizeObserver.observe(container);
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const width = rect.width || containerWidth;
+      const height = rect.height || containerHeight;
+      mouseTargetRef.current.x = ((event.clientX - rect.left) / width - 0.5) * 2;
+      mouseTargetRef.current.y = ((event.clientY - rect.top) / height - 0.5) * 2;
+    };
+    container?.addEventListener("pointermove", onPointerMove, { passive: true });
 
     let isCancelled = false;
-    const allUrls = [...images, ...editorialImages];
-    Promise.all(
-      allUrls.map(
-        (url) =>
-          new Promise<void>((resolve) => {
-            const img = new Image();
-            img.src = url;
-            if (img.decode) {
-              img.decode().then(resolve).catch(resolve);
-            } else {
-              img.onload = () => resolve();
-              img.onerror = () => resolve();
-            }
-          }),
-      ),
-    ).then(() => {
-      if (!isCancelled) {
-        runSequence();
-      }
+    preloadImages(images).then(() => {
+      if (!isCancelled) runSequence();
     });
 
     return () => {
       isCancelled = true;
-      window.removeEventListener("mousemove", onMouseMove);
+      resizeObserver?.disconnect();
+      container?.removeEventListener("pointermove", onPointerMove);
       if (observerRef.current) {
         observerRef.current.disconnect();
         observerRef.current = null;
+      }
+      if (visibilityHandlerRef.current) {
+        document.removeEventListener("visibilitychange", visibilityHandlerRef.current);
+        visibilityHandlerRef.current = null;
       }
       if (animIdRef.current) cancelAnimationFrame(animIdRef.current);
       timeoutIdsRef.current.forEach(clearTimeout);
       timeoutIdsRef.current = [];
     };
-  }, [images, editorialImages, runSequence]);
+  }, [images, rootRef, runSequence]);
+
+  return { replay: runSequence };
 }

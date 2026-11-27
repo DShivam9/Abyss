@@ -1,27 +1,32 @@
-import { MosaicSlotPosition } from "./types";
+import type { MosaicSlotPosition } from "./types";
+
+export const DEFAULT_DURATION_MS = 6200;
+export const DEFAULT_START_DELAY_MS = 800;
+
+export const MAX_DELTA_TIME = 0.05;
+export const DEFAULT_FRAME_DELTA = 1 / 60;
+// Equivalent to 0.08 per-frame lerp at 60fps: -1/60 / Math.log(1 - 0.08) ~= 0.20s
+export const MOUSE_SMOOTHING_TIME_CONSTANT = 0.2;
+
+export const CARD_PARALLAX_PX = 14;
+export const HUD_PARALLAX_PX = 7;
+
+export const PHASE_SPLIT_RATIO = 0.72;
+export const PHASE_SPLIT_PERCENT = 80;
+export const PHASE_EASE_POWER = 2.8;
+export const FINAL_LOCK_PERCENT = 96;
+
+export const IMPLOSION_DELAY_MS = 140;
+export const HIDE_PRELOADER_DELAY_MS = 1400;
+
+export const ODOMETER_DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+export const PLACEHOLDER_PIXEL =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 export const DEFAULT_IMAGES: string[] = Array.from(
   { length: 24 },
-  (_, i) => `/components/mosaic-loader/photo-${String(i + 1).padStart(2, "0")}.webp`,
+  (_, index) => `/components/mosaic-loader/photo-${String(index + 1).padStart(2, "0")}.webp`,
 );
-
-export const DEFAULT_EDITORIAL_LINES: string[] = [
-  "WHITE PHANTOM",
-  "MIDNIGHT COUNTACH",
-  "RONIN IN EMBERS",
-  "ALPINE DRIFT",
-  "AFTER HOURS",
-  "UTOPIA FREQUENCY",
-];
-
-export const DEFAULT_EDITORIAL_IMAGES: string[] = [
-  "/components/mosaic-loader/editorial-01.webp",
-  "/components/mosaic-loader/editorial-02.webp",
-  "/components/mosaic-loader/editorial-03.webp",
-  "/components/mosaic-loader/editorial-04.webp",
-  "/components/mosaic-loader/editorial-05.webp",
-  "/components/mosaic-loader/editorial-06.webp",
-];
 
 export const POSITIONS: MosaicSlotPosition[] = [
   // Row 0 (Top: 4 cards)

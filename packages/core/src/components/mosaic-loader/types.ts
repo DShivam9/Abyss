@@ -1,5 +1,4 @@
-import React from "react";
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
 export interface MosaicSlotPosition {
   xPct: number;
@@ -12,15 +11,13 @@ export interface MosaicSlotPosition {
   initialIdx: number;
 }
 
-export interface MosaicLoaderProps extends AbyssComponentProps {
+export interface MosaicLoaderProps {
   images?: string[];
-  title?: string;
-  lines?: string[];
-  editorialImages?: string[];
   duration?: number;
   startDelay?: number;
   onComplete?: () => void;
   showReplay?: boolean;
+  dpr?: number;
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }
