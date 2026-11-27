@@ -1,15 +1,39 @@
-import { ComponentDetail } from "../../types/meta";
+export const meta = {
+  // Standardized registry metadata (Section 4.1)
+  name: "ParallaxBleed",
+  slug: "parallax-bleed",
+  description:
+    "Four full-bleed image sections stacked with internal parallax displacement, inertial scroll momentum, and edge blur vignettes.",
+  type: "effect" as const,
+  sizing: "any" as const,
+  peerDependencies: {
+    gsap: "^3.12.5",
+  },
+  files: [
+    "index.tsx",
+    "types.ts",
+    "constants.ts",
+    "use-parallax-bleed.ts",
+    "blur-overlay.tsx",
+    "styles.module.css",
+  ],
+  added: "2025-06-15",
+  updates: [
+    {
+      date: "2026-11-27",
+      note: "Made standalone with wake/sleep loop, visibilitychange pause, reduced-motion handling, and tightened dt clamp.",
+    },
+  ],
+  tags: ["GSAP", "ScrollTrigger", "Parallax", "Full Bleed", "Cinematic", "Physics"],
 
-export const meta: ComponentDetail = {
+  // Existing site fields kept until Phase 2 deletes component-details.ts
   id: "60",
   label: "Parallax Bleed",
   filename: "components/parallax-bleed/hero.webp",
   desc: "4 full-bleed image sections stacked sequentially with deep internal parallax bounds, virtual camera momentum, and weighted layer micro-latency.",
-  slug: "parallax-bleed",
   category: "scroll",
   subtype: "full-bleed",
-  tags: ["GSAP", "ScrollTrigger", "Parallax", "Full Bleed", "Cinematic", "Physics"],
-  previewType: "scroll",
+  previewType: "scroll" as const,
   overview:
     "Sequential full-bleed editorial sections that glide with internal parallax displacement, weighted layer inertia, and progressive depth-of-field edge vignettes.",
   techStack: ["React", "GSAP", "Tailwind CSS"],
@@ -25,7 +49,7 @@ export const meta: ComponentDetail = {
   ],
   controls: [
     {
-      type: "slider",
+      type: "slider" as const,
       key: "parallaxIntensity",
       label: "Internal Parallax",
       default: 100,
@@ -37,7 +61,7 @@ export const meta: ComponentDetail = {
         "Controls the maximum percentage of internal image shift relative to scroll movement.",
     },
     {
-      type: "slider",
+      type: "slider" as const,
       key: "blurDepth",
       label: "Progressive Blur",
       default: 280,
@@ -49,7 +73,7 @@ export const meta: ComponentDetail = {
         "Adjusts the pixel spread of the progressive optical edge blur between sections.",
     },
     {
-      type: "slider",
+      type: "slider" as const,
       key: "imageBrightness",
       label: "Image Brightness",
       default: 90,
@@ -61,7 +85,7 @@ export const meta: ComponentDetail = {
         "Sets the baseline image brightness to balance visual contrast against white typography.",
     },
     {
-      type: "select",
+      type: "select" as const,
       key: "blurVariant",
       label: "Edge Falloff",
       default: "pure",

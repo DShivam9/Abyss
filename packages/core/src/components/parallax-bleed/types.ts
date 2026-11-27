@@ -1,4 +1,4 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
 export interface BleedSection {
   id: string;
@@ -9,8 +9,9 @@ export interface BleedSection {
 }
 
 export type BleedBlurVariant = "pure" | "refractive" | "liquid" | "crt" | "thermal";
+export type BleedLifecycleState = "idle" | "discovery" | "buildUp" | "peak" | "active";
 
-export interface ParallaxBleedProps extends AbyssComponentProps {
+export interface ParallaxBleedProps {
   /**
    * Array of bleed sections.
    */
@@ -45,4 +46,20 @@ export interface ParallaxBleedProps extends AbyssComponentProps {
    * @default 0
    */
   scrollProgress?: number;
+  /**
+   * Optional lifecycle state callback during scroll progression.
+   */
+  onLifecycleChange?: (state: BleedLifecycleState) => void;
+  /**
+   * Optional device pixel ratio override.
+   */
+  dpr?: number;
+  /**
+   * Optional CSS class name applied to the container.
+   */
+  className?: string;
+  /**
+   * Optional inline styles applied to the container.
+   */
+  style?: CSSProperties;
 }

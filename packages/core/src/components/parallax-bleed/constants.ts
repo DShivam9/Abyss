@@ -1,7 +1,5 @@
-import { BleedSection } from "./types";
+import type { BleedSection } from "./types";
 
-// Dedicated full-bleed image sections with asymmetrical editorial alignment & prose subtitles
-// ponytail: optimized webp assets and lightweight 60fps render loop
 export const DEFAULT_BLEED_SECTIONS: BleedSection[] = [
   {
     id: "01",
@@ -37,7 +35,15 @@ export const DEFAULT_BLEED_SECTIONS: BleedSection[] = [
   },
 ];
 
-// Baked defaults for smooth physics & kinetic drift
 export const BAKED_SCROLL_SPEED = 1.0;
 export const BAKED_INERTIAL_DAMPING = 6.0;
 export const BAKED_MOUSE_DRIFT = 4;
+
+export const WHEEL_DELTA_SCALE = 0.00045;
+export const TOUCH_DELTA_SCALE = 0.001;
+export const MAX_DELTA_TIME = 0.05;
+export const DEFAULT_FRAME_DELTA = 1 / 60;
+export const VELOCITY_DAMPING = 8.0;
+export const SETTLE_PROGRESS_EPSILON = 0.0005;
+export const SETTLE_VELOCITY_EPSILON = 0.001;
+export const TEXT_PARALLAX_PERCENT = 38;
