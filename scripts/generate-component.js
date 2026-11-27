@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
-const COMPONENTS_DIR = path.join(ROOT_DIR, "packages", "core", "src", "components");
+const COMPONENTS_DIR = path.join(ROOT_DIR, "src", "components");
 
 const VALID_TYPES = new Set(["effect", "section", "control", "cursor"]);
 const VALID_SIZINGS = new Set(["any", "fullscreen", "global"]);
@@ -286,7 +286,7 @@ function main() {
     fs.writeFileSync(path.join(targetDir, filename), content, "utf8");
   }
 
-  console.log(`Created ${pascalName} at packages/core/src/components/${slug}/`);
+  console.log(`Created ${pascalName} at src/components/${slug}/`);
   for (const filename of Object.keys(files)) {
     console.log(`  - ${filename}`);
   }

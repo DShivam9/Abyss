@@ -6,8 +6,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const ROOT_DIR = path.resolve(__dirname, "..");
-const COMPONENTS_DIR = path.join(ROOT_DIR, "packages/core/src/components");
-const OUTPUT_DIR = path.join(ROOT_DIR, "apps/web/src/lib/registry/sources");
+const COMPONENTS_DIR = path.join(ROOT_DIR, "src/components");
+const OUTPUT_DIR = path.join(ROOT_DIR, "src/lib/registry/sources");
 
 if (!fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });

@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
-const COMPONENTS_DIR = path.join(ROOT_DIR, "packages", "core", "src", "components");
+const COMPONENTS_DIR = path.join(ROOT_DIR, "src", "components");
 
 const CODE_EXTENSIONS = new Set([".ts", ".tsx"]);
 const REQUIRED_META_FIELDS = [

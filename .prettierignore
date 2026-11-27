@@ -1,11 +1,12 @@
 node_modules/
 .next/
 .next-dev/
+apps/
 dist/
 build/
 package-lock.json
 pnpm-lock.yaml
-apps/web/src/lib/registry/sources/
+src/lib/registry/sources/
 .agents/
 .claude/
 .vscode/
