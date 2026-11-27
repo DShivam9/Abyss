@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, type MutableRefObject, type RefObject } from "react";
-import gsap from "gsap";
 import {
   BAKED_INERTIAL_DAMPING,
   BAKED_SCROLL_SPEED,
@@ -50,12 +49,10 @@ export function useParallaxBleed({
   const propsRef = useRef({ parallaxOffsetRatio, indicatorStyle, onLifecycleChange });
   propsRef.current = { parallaxOffsetRatio, indicatorStyle, onLifecycleChange };
 
-  // Wake sleeping loop when visual props change
   useEffect(() => {
     wakeRef.current?.();
   }, [parallaxOffsetRatio, indicatorStyle]);
 
-  // Sync external scroll progress when provided
   useEffect(() => {
     if (externalProgress > 0) {
       targetProgressRef.current = externalProgress;
@@ -63,7 +60,6 @@ export function useParallaxBleed({
     }
   }, [externalProgress]);
 
-  // Container-scoped wheel and touch listeners
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -96,7 +92,6 @@ export function useParallaxBleed({
     };
   }, [containerRef]);
 
-  // Wake/sleep parallax loop with IntersectionObserver and tab visibility pause
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -106,7 +101,10 @@ export function useParallaxBleed({
     let rafId = 0;
     let lastTime = 0;
     let lastProgress = smoothProgressRef.current;
+    let lastActiveIndex = -1;
+    let lastRenderedIndicatorStyle = "";
     let isVisible = true;
+    const lastZIndices: number[] = [];
 
     const renderFrame = (now: number) => {
       rafId = 0;
@@ -142,18 +140,25 @@ export function useParallaxBleed({
 
       const totalCount = sections.length;
 
+      // Only write indicator width/height when active section or style actually changes
       if (currentIndicatorStyle !== "hidden") {
         const activeIndex = ((Math.round(progress) % totalCount) + totalCount) % totalCount;
-        dashRefs.current.forEach((dash, idx) => {
-          if (!dash || !document.body.contains(dash)) return;
-          const isActive = idx === activeIndex;
-          gsap.set(dash, {
-            height: currentIndicatorStyle === "dots" ? 6 : isActive ? 28 : 10,
-            width: currentIndicatorStyle === "dots" ? (isActive ? 12 : 6) : 2,
-            borderRadius: 9999,
-            opacity: isActive ? 1.0 : 0.25,
+        if (
+          activeIndex !== lastActiveIndex ||
+          currentIndicatorStyle !== lastRenderedIndicatorStyle
+        ) {
+          lastActiveIndex = activeIndex;
+          lastRenderedIndicatorStyle = currentIndicatorStyle;
+          dashRefs.current.forEach((dash, idx) => {
+            if (!dash) return;
+            const isActive = idx === activeIndex;
+            dash.style.height =
+              currentIndicatorStyle === "dots" ? "6px" : isActive ? "28px" : "10px";
+            dash.style.width =
+              currentIndicatorStyle === "dots" ? (isActive ? "12px" : "6px") : "2px";
+            dash.style.opacity = isActive ? "1" : "0.25";
           });
-        });
+        }
       }
 
       if (lifecycleCallback) {
@@ -172,29 +177,32 @@ export function useParallaxBleed({
         }
       }
 
-      sections.forEach((_, idx) => {
+      // Direct GPU transform writes avoid per-frame GSAP parsing and layout reads
+      for (let idx = 0; idx < totalCount; idx += 1) {
         const sectionEl = sectionRefs.current[idx];
         const imgEl = imageRefs.current[idx];
         const textEl = textRefs.current[idx];
-        if (!sectionEl || !imgEl || !document.body.contains(sectionEl)) return;
+        if (!sectionEl || !imgEl) continue;
 
         const rawPos = idx - progress;
         const wrappedPos =
           ((((rawPos + totalCount / 2) % totalCount) + totalCount) % totalCount) - totalCount / 2;
 
-        gsap.set(sectionEl, {
-          y: `${wrappedPos * 100}%`,
-          zIndex: Math.round(10 - Math.abs(wrappedPos) * 2),
-        });
-        gsap.set(imgEl, {
-          y: `${reducedMotion ? 0 : -wrappedPos * offsetRatio * 100}%`,
-        });
-        if (textEl) {
-          gsap.set(textEl, {
-            y: `${reducedMotion ? 0 : wrappedPos * TEXT_PARALLAX_PERCENT}%`,
-          });
+        sectionEl.style.transform = `translate3d(0, ${(wrappedPos * 100).toFixed(3)}%, 0)`;
+        const nextZ = Math.round(10 - Math.abs(wrappedPos) * 2);
+        if (lastZIndices[idx] !== nextZ) {
+          lastZIndices[idx] = nextZ;
+          sectionEl.style.zIndex = String(nextZ);
         }
-      });
+
+        const imgY = reducedMotion ? 0 : -wrappedPos * offsetRatio * 100;
+        imgEl.style.transform = `translate3d(0, ${imgY.toFixed(3)}%, 0)`;
+
+        if (textEl) {
+          const textY = reducedMotion ? 0 : wrappedPos * TEXT_PARALLAX_PERCENT;
+          textEl.style.transform = `translate3d(0, ${textY.toFixed(3)}%, 0)`;
+        }
+      }
 
       const isSettled =
         Math.abs(targetProgressRef.current - smoothProgressRef.current) < SETTLE_PROGRESS_EPSILON &&

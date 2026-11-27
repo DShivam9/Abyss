@@ -148,10 +148,10 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
 
     let posY = containerHeight / 2 - ITEM_HEIGHT / 2 + wrappedOffset;
     if (posY < -OFFSCREEN_CULL_MARGIN || posY > containerHeight + OFFSCREEN_CULL_MARGIN) {
-      element.style.display = "none";
+      if (element.style.visibility !== "hidden") element.style.visibility = "hidden";
       continue;
     }
-    element.style.display = "block";
+    if (element.style.visibility !== "visible") element.style.visibility = "visible";
 
     const centerY = containerHeight / 2;
     const itemCenterY = posY + ITEM_HEIGHT / 2;
@@ -188,7 +188,7 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
     const centerFocus = Math.exp(-Math.pow(distToCenter / 45, 2));
     const edgeFade = normalizedDist > 0.95 ? Math.max(0, (1.0 - normalizedDist) / 0.05) : 1.0;
     const opacity = Math.min(1.0, (0.35 + centerFocus * 0.65) * edgeFade);
-    const blurAmount = Math.min(1.0, Math.pow(normalizedDist, 1.35)) * maxBlur;
+    void maxBlur;
 
     const effectiveVelocity =
       scrollVelocity + (isLeft ? instantSpinSpeed * 0.4 : -instantSpinSpeed * 0.4);
@@ -216,7 +216,6 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
     element.style.opacity = Math.min(1.0, (opacity + hoverProximity * 0.25) * entranceFade).toFixed(
       3,
     );
-    element.style.filter = blurAmount > 0.2 ? `blur(${blurAmount.toFixed(1)}px)` : "none";
 
     const textSpan = element.firstElementChild as HTMLElement | null;
     if (textSpan) {

@@ -6,9 +6,7 @@ export const meta = {
     "Four full-bleed image sections stacked with internal parallax displacement, inertial scroll momentum, and edge blur vignettes.",
   type: "effect" as const,
   sizing: "any" as const,
-  peerDependencies: {
-    gsap: "^3.12.5",
-  },
+  peerDependencies: {},
   files: [
     "index.tsx",
     "types.ts",

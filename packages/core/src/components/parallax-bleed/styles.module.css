@@ -76,7 +76,7 @@
   font-weight: 800;
   text-transform: uppercase;
   color: #ffffff;
-  filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.8));
+  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
   max-width: 64rem;
   font-family: "Syne", sans-serif;
   font-size: clamp(3.8rem, 12vw, 10.5rem);
@@ -93,7 +93,7 @@
   max-width: 28rem;
   font-family: sans-serif;
   line-height: 1.625;
-  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.9));
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
 }
 
 @media (min-width: 768px) {

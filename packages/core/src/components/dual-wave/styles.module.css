@@ -27,7 +27,7 @@
   pointer-events: auto;
   cursor: pointer;
   opacity: 0;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .columnItemLeft {
