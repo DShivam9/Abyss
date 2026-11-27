@@ -1,4 +1,4 @@
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
 export interface DualWaveItem {
   id: string;
@@ -6,11 +6,16 @@ export interface DualWaveItem {
   imageSrc: string;
 }
 
-export interface DualWaveProps extends AbyssComponentProps {
+export interface DualWaveProps {
   /**
    * List of items with names and images.
    */
   items?: DualWaveItem[];
+
+  /**
+   * Fallback image source when an item has no imageSrc.
+   */
+  imageSrc?: string;
 
   /**
    * Normalized scroll progress (0 to 1).
@@ -59,4 +64,24 @@ export interface DualWaveProps extends AbyssComponentProps {
    * @default "barrel"
    */
   wavePattern?: "barrel" | "horizon";
+
+  /**
+   * Optional lifecycle state callback during scroll interaction.
+   */
+  onLifecycleChange?: (state: "idle" | "buildUp" | "active") => void;
+
+  /**
+   * Optional device pixel ratio override.
+   */
+  dpr?: number;
+
+  /**
+   * Optional CSS class name applied to the container.
+   */
+  className?: string;
+
+  /**
+   * Optional inline styles applied to the container.
+   */
+  style?: CSSProperties;
 }

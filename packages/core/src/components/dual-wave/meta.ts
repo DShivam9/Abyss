@@ -1,15 +1,40 @@
-import { ComponentDetail } from "../../types/meta";
+export const meta = {
+  // Standardized registry metadata (Section 4.1)
+  name: "DualWave",
+  slug: "dual-wave",
+  description:
+    "Two columns of text names gliding vertically along a wave curve, flanking a center photo that updates as items cross the equator.",
+  type: "effect" as const,
+  sizing: "any" as const,
+  peerDependencies: {
+    "framer-motion": "^11.0.0",
+  },
+  files: [
+    "index.tsx",
+    "types.ts",
+    "constants.ts",
+    "use-dual-wave.ts",
+    "wave-math.ts",
+    "progressive-blur.tsx",
+    "styles.module.css",
+  ],
+  added: "2025-06-15",
+  updates: [
+    {
+      date: "2026-11-27",
+      note: "Made standalone, extracted use-dual-wave and wave-math, added visibilitychange pause and exp-decay smoothing.",
+    },
+  ],
+  tags: ["Scroll Wave", "Twin Columns", "Editorial Index", "Typography", "Framer Motion"],
 
-export const meta: ComponentDetail = {
+  // Existing site fields kept until Phase 2 deletes component-details.ts
   id: "44",
   label: "Twin Wave",
   filename: "components/dual-wave/hero.webp",
   desc: "Two columns of text names gliding vertically along a wave curve, flanking a center photo that updates as items cross the screen equator.",
-  slug: "dual-wave",
   category: "scroll",
   subtype: "index",
-  tags: ["Scroll Wave", "Twin Columns", "Editorial Index", "Typography", "Framer Motion"],
-  previewType: "scroll",
+  previewType: "scroll" as const,
   overview:
     "Two columns of text names wrap around a center photo. Scrolling glides the names vertically along a smooth wave curve, tilting and softening as they travel. Whichever name crosses the center line instantly updates the photo.",
   techStack: ["React", "Framer Motion", "Lenis"],
@@ -27,7 +52,7 @@ export const meta: ComponentDetail = {
   ],
   controls: [
     {
-      type: "select",
+      type: "select" as const,
       key: "wavePattern",
       label: "Wave Pattern",
       default: "barrel",
@@ -38,7 +63,7 @@ export const meta: ComponentDetail = {
       ],
     },
     {
-      type: "slider",
+      type: "slider" as const,
       key: "scrollDamping",
       label: "Scroll Damping",
       default: 0.08,
@@ -48,7 +73,7 @@ export const meta: ComponentDetail = {
       description: "Controls how smoothly the scroll glides to a stop.",
     },
     {
-      type: "slider",
+      type: "slider" as const,
       key: "spacing",
       label: "Text Spacing",
       default: 72,
@@ -59,7 +84,7 @@ export const meta: ComponentDetail = {
       description: "Vertical spacing between text items in each column.",
     },
     {
-      type: "slider",
+      type: "slider" as const,
       key: "maxBlur",
       label: "Progressive Blur",
       default: 2.5,
@@ -70,7 +95,7 @@ export const meta: ComponentDetail = {
       description: "Maximum blur applied to names as they move toward the top and bottom edges.",
     },
     {
-      type: "slider",
+      type: "slider" as const,
       key: "amplitude",
       label: "Wave Amplitude",
       default: 55,
@@ -81,7 +106,7 @@ export const meta: ComponentDetail = {
       description: "How far the wave pushes text names horizontally across the screen.",
     },
     {
-      type: "slider",
+      type: "slider" as const,
       key: "maxRotation",
       label: "Tilt Angle",
       default: 7.0,
