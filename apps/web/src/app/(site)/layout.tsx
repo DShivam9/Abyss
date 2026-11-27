@@ -1,11 +1,7 @@
 import React from "react";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
-export default function SiteGroupLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function SiteGroupLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       {children}
@@ -13,4 +9,3 @@ export default function SiteGroupLayout({
     </>
   );
 }
-

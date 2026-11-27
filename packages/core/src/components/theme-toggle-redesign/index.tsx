@@ -14,7 +14,7 @@ export function ThemeToggleRedesign({
   variant = DEFAULT_THEME_TOGGLE_CONFIG.variant,
   enableAudio = DEFAULT_THEME_TOGGLE_CONFIG.enableAudio,
   className = "",
-  style = {}
+  style = {},
 }: ThemeToggleRedesignProps) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const themeRef = useLatestRef(theme);
@@ -57,13 +57,13 @@ export function ThemeToggleRedesign({
       const anim = wave.animate(
         [
           { clipPath: `circle(0px at ${ox}px ${oy}px)` },
-          { clipPath: `circle(${maxR}px at ${ox}px ${oy}px)` }
+          { clipPath: `circle(${maxR}px at ${ox}px ${oy}px)` },
         ],
         {
           duration: perfRef.current.reducedMotion ? 0 : DEFAULT_THEME_TOGGLE_CONFIG.waveDuration,
           easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-          fill: "forwards"
-        }
+          fill: "forwards",
+        },
       );
 
       activeAnimRef.current = anim;
@@ -94,7 +94,7 @@ export function ThemeToggleRedesign({
     enableAudio,
     tier: perf.tier,
     dpr: perf.dpr,
-    reducedMotion: perf.reducedMotion
+    reducedMotion: perf.reducedMotion,
   });
 
   const isDark = theme === "dark";
@@ -112,13 +112,15 @@ export function ThemeToggleRedesign({
       <div
         className={styles.lampGlow}
         style={{
-          opacity: variant === "lamp" && theme === "light" ? 1 : 0
+          opacity: variant === "lamp" && theme === "light" ? 1 : 0,
         }}
       />
 
       {/* VARIANT A: 3D Dial (Locked to Dead Center) */}
       {variant === "dial" && (
-        <div className={`${styles.dialWell} ${isDark ? styles.dialWellDark : styles.dialWellLight}`}>
+        <div
+          className={`${styles.dialWell} ${isDark ? styles.dialWellDark : styles.dialWellLight}`}
+        >
           <button
             ref={dialBtnRef}
             type="button"

@@ -9,7 +9,7 @@ import styles from "./styles.module.css";
 export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
   items = DEFAULT_ITEMS,
   backdropBlur = 80,
-  ambientBrightness = 0.40,
+  ambientBrightness = 0.4,
   lineDuration = 1.25,
   fontSize = 62,
   enableAudio = true,
@@ -48,7 +48,7 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
       weaves: row.querySelectorAll<HTMLElement>(`.${styles.flankWeave}`),
       stage: row.querySelector<HTMLElement>(`.${styles.rowImageStage}`),
       media: row.querySelector<HTMLVideoElement | HTMLImageElement>(`.${styles.stageMedia}`),
-      bgMedia: ambientBackdrops[index] as (HTMLVideoElement | HTMLImageElement | undefined),
+      bgMedia: ambientBackdrops[index] as HTMLVideoElement | HTMLImageElement | undefined,
     }));
 
     function dismissAll() {
@@ -87,7 +87,11 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
             ease: "power2.out",
             overwrite: "auto",
             onComplete: () => {
-              if (!currentlyHoveredRow && item.bgMedia instanceof HTMLVideoElement && item.bgMedia.pause) {
+              if (
+                !currentlyHoveredRow &&
+                item.bgMedia instanceof HTMLVideoElement &&
+                item.bgMedia.pause
+              ) {
                 item.bgMedia.classList.remove("active");
                 item.bgMedia.pause();
               }
@@ -177,10 +181,12 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
           item.bgMedia.currentTime = item.media.currentTime;
         }
 
-        if (item.media instanceof HTMLVideoElement && item.media.play) item.media.play().catch(() => {});
+        if (item.media instanceof HTMLVideoElement && item.media.play)
+          item.media.play().catch(() => {});
         if (item.bgMedia) {
           item.bgMedia.classList.add("active");
-          if (item.bgMedia instanceof HTMLVideoElement && item.bgMedia.play) item.bgMedia.play().catch(() => {});
+          if (item.bgMedia instanceof HTMLVideoElement && item.bgMedia.play)
+            item.bgMedia.play().catch(() => {});
         }
 
         // Velvet GSAP Cross-fade for active ambient backdrop
@@ -204,7 +210,11 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
                 ease: "power2.out",
                 overwrite: "auto",
                 onComplete: () => {
-                  if (currentlyHoveredRow !== other.row && other.bgMedia instanceof HTMLVideoElement && other.bgMedia.pause) {
+                  if (
+                    currentlyHoveredRow !== other.row &&
+                    other.bgMedia instanceof HTMLVideoElement &&
+                    other.bgMedia.pause
+                  ) {
                     other.bgMedia.classList.remove("active");
                     other.bgMedia.pause();
                   }
@@ -221,22 +231,45 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
             if (other.media instanceof HTMLVideoElement && other.media.pause) other.media.pause();
 
             if (other.titleText) {
-              gsap.to(other.titleText, { y: 0, letterSpacing: "-0.025em", color: "rgba(255, 255, 255, 0.35)", duration: 0.3, overwrite: true });
+              gsap.to(other.titleText, {
+                y: 0,
+                letterSpacing: "-0.025em",
+                color: "rgba(255, 255, 255, 0.35)",
+                duration: 0.3,
+                overwrite: true,
+              });
             }
             if (other.indexBadge) {
               gsap.to(other.indexBadge, { opacity: 0, y: 4, duration: 0.2, overwrite: true });
             }
             if (other.lineLeft && other.lineRight) {
-              gsap.to([other.lineLeft, other.lineRight], { scaleX: 0, opacity: 0, duration: 0.35, ease: "power2.out", overwrite: true });
+              gsap.to([other.lineLeft, other.lineRight], {
+                scaleX: 0,
+                opacity: 0,
+                duration: 0.35,
+                ease: "power2.out",
+                overwrite: true,
+              });
             }
             if (other.moireLeft && other.moireRight) {
-              gsap.to([other.moireLeft, other.moireRight], { scaleX: 0, opacity: 0, duration: 0.3, ease: "power2.out", overwrite: true });
+              gsap.to([other.moireLeft, other.moireRight], {
+                scaleX: 0,
+                opacity: 0,
+                duration: 0.3,
+                ease: "power2.out",
+                overwrite: true,
+              });
             }
             if (other.weaves && other.weaves.length > 0) {
               gsap.to(other.weaves, { opacity: 0, duration: 0.3, overwrite: true });
             }
             if (other.stage) {
-              gsap.to(other.stage, { clipPath: "inset(100% 0% 0% 0%)", duration: 0.4, ease: "power2.out", overwrite: true });
+              gsap.to(other.stage, {
+                clipPath: "inset(100% 0% 0% 0%)",
+                duration: 0.4,
+                ease: "power2.out",
+                overwrite: true,
+              });
             }
             if (other.media) {
               gsap.to(other.media, { scale: 1.12, duration: 0.4, overwrite: true });
@@ -250,7 +283,8 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
 
         // 1. Spatial Continuity & Optical Lift
         if (item.titleText) {
-          gsap.fromTo(item.titleText,
+          gsap.fromTo(
+            item.titleText,
             { y: 0, letterSpacing: "-0.025em" },
             {
               y: -3,
@@ -258,13 +292,14 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
               duration: 0.85,
               ease: "cubic-bezier(0.16, 1, 0.3, 1)",
               overwrite: "auto",
-            }
+            },
           );
         }
 
         // 2. Monospace Micro Index Badge Reveal
         if (item.indexBadge) {
-          gsap.fromTo(item.indexBadge,
+          gsap.fromTo(
+            item.indexBadge,
             { opacity: 0, y: 5 },
             {
               opacity: 1,
@@ -273,13 +308,14 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
               delay: 0.08,
               ease: "cubic-bezier(0.16, 1, 0.3, 1)",
               overwrite: "auto",
-            }
+            },
           );
         }
 
         // 3. Primary Line converges in sync
         if (item.lineLeft && item.lineRight) {
-          gsap.fromTo([item.lineLeft, item.lineRight], 
+          gsap.fromTo(
+            [item.lineLeft, item.lineRight],
             { scaleX: 0, opacity: 0 },
             {
               scaleX: 1,
@@ -288,13 +324,14 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
               delay: 0.06,
               ease: "cubic-bezier(0.16, 1, 0.3, 1)",
               overwrite: "auto",
-            }
+            },
           );
         }
 
         // 4. Moiré Secondary Interference Strand
         if (item.moireLeft && item.moireRight) {
-          gsap.fromTo([item.moireLeft, item.moireRight],
+          gsap.fromTo(
+            [item.moireLeft, item.moireRight],
             { scaleX: 0, opacity: 0 },
             {
               scaleX: 1,
@@ -303,13 +340,14 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
               delay: 0.12,
               ease: "cubic-bezier(0.16, 1, 0.3, 1)",
               overwrite: "auto",
-            }
+            },
           );
         }
 
         // 5. Kinetic Flank Weaves bloom
         if (item.weaves && item.weaves.length > 0) {
-          gsap.fromTo(item.weaves,
+          gsap.fromTo(
+            item.weaves,
             { opacity: 0, scale: 0.7 },
             {
               opacity: 1,
@@ -318,34 +356,36 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
               delay: 0.22,
               ease: "back.out(1.4)",
               overwrite: "auto",
-            }
+            },
           );
         }
 
         // 6. Row's own video/GIF unrolls in place
         if (item.stage) {
-          gsap.fromTo(item.stage, 
+          gsap.fromTo(
+            item.stage,
             { clipPath: "inset(100% 0% 0% 0%)" },
-            { 
+            {
               clipPath: "inset(0% 0% 0% 0%)",
               duration: 0.95,
-              delay: 0.10,
+              delay: 0.1,
               ease: "cubic-bezier(0.16, 1, 0.3, 1)",
               overwrite: "auto",
-            }
+            },
           );
         }
 
         if (item.media) {
-          gsap.fromTo(item.media, 
+          gsap.fromTo(
+            item.media,
             { scale: 1.14 },
-            { 
+            {
               scale: 1,
               duration: 1.25,
-              delay: 0.10,
+              delay: 0.1,
               ease: "cubic-bezier(0.16, 1, 0.3, 1)",
               overwrite: "auto",
-            }
+            },
           );
         }
       };
@@ -387,11 +427,7 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
   } as React.CSSProperties;
 
   return (
-    <div
-      ref={containerRef}
-      className={`${styles.wrapper} ${className}`}
-      style={dynamicCSSVars}
-    >
+    <div ref={containerRef} className={`${styles.wrapper} ${className}`} style={dynamicCSSVars}>
       {/* Full-Screen Ambient Video Backdrop */}
       <div className={styles.backdrop}>
         {streamItems.map((item, idx) => (
@@ -406,11 +442,7 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
                 className={styles.ambientMedia}
               />
             ) : (
-              <img
-                src={item.src}
-                alt={item.title}
-                className={styles.ambientMedia}
-              />
+              <img src={item.src} alt={item.title} className={styles.ambientMedia} />
             )}
           </div>
         ))}
@@ -427,15 +459,19 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
               key={item.id}
               className={styles.menuRow}
               data-index={idx}
-              style={{
-                "--c1": item.palette?.[0] || "#ffffff",
-                "--c2": item.palette?.[1] || "#ffffff",
-                "--c3": item.palette?.[2] || item.palette?.[0] || "#ffffff",
-                "--c4": item.palette?.[3] || item.palette?.[1] || "#ffffff",
-              } as React.CSSProperties}
+              style={
+                {
+                  "--c1": item.palette?.[0] || "#ffffff",
+                  "--c2": item.palette?.[1] || "#ffffff",
+                  "--c3": item.palette?.[2] || item.palette?.[0] || "#ffffff",
+                  "--c4": item.palette?.[3] || item.palette?.[1] || "#ffffff",
+                } as React.CSSProperties
+              }
             >
               {/* Media Stage */}
-              <div className={`${styles.rowImageStage} ${isEven ? styles.flankLeft : styles.flankRight}`}>
+              <div
+                className={`${styles.rowImageStage} ${isEven ? styles.flankLeft : styles.flankRight}`}
+              >
                 {item.mediaType === "video" ? (
                   <video
                     src={item.src}
@@ -446,11 +482,7 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
                     className={styles.stageMedia}
                   />
                 ) : (
-                  <img
-                    src={item.src}
-                    alt={item.title}
-                    className={styles.stageMedia}
-                  />
+                  <img src={item.src} alt={item.title} className={styles.stageMedia} />
                 )}
               </div>
 
@@ -467,7 +499,9 @@ export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({
                     </span>
                   ))}
                 </span>
-                <span className={`${styles.titleIndexBadge} ${isEven ? styles.badgeRight : styles.badgeLeft}`}>
+                <span
+                  className={`${styles.titleIndexBadge} ${isEven ? styles.badgeRight : styles.badgeLeft}`}
+                >
                   [{indexFormatted}]
                 </span>
               </div>

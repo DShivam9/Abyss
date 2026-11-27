@@ -65,7 +65,7 @@ export function dampedLerp(
   current: number,
   target: number,
   dampFactor: number = 0.08,
-  deltaTimeSeconds: number = 0.016
+  deltaTimeSeconds: number = 0.016,
 ): number {
   const smoothFactor = 1 - Math.pow(1 - dampFactor, deltaTimeSeconds * 60);
   return current + (target - current) * smoothFactor;

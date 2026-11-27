@@ -10,12 +10,13 @@ export const meta: ComponentDetail = {
   subtype: "galleries",
   tags: ["3D Amphitheater", "Curved Gallery", "WebGL", "Pan Matrix", "Momentum"],
   previewType: "shader",
-  overview: "A curved 3D grid of cards that wraps around your screen. Drag to pan in any direction. The camera zooms out slightly while you move, then springs right back into place when you let go. Cards along the outer edges softly fade into the dark background.",
+  overview:
+    "A curved 3D grid of cards that wraps around your screen. Drag to pan in any direction. The camera zooms out slightly while you move, then springs right back into place when you let go. Cards along the outer edges softly fade into the dark background.",
   techStack: ["React", "Three.js", "WebGL"],
   useCases: [
     "Creative studio archives showcasing dozens of client projects on an interactive panoramic wall.",
     "Documentary and film festival screening catalogs mapping director reels across an immersive curved wall.",
-    "Music and entertainment releases presenting albums, tour photography, and music videos."
+    "Music and entertainment releases presenting albums, tour photography, and music videos.",
   ],
   engineeringNotes: [
     "Uses 32×32 grid segments so cards curve smoothly without creasing.",
@@ -23,7 +24,7 @@ export const meta: ComponentDetail = {
     "The camera pulls back with a spring while you drag, then snaps back when you release.",
     "Cards loop infinitely in all directions using modulo math, so the grid never runs out.",
     "Hovering a card glows its colors into the dark card plate.",
-    "Cards fade out smoothly along the edges using screen-space pixel smoothing."
+    "Cards fade out smoothly along the edges using screen-space pixel smoothing.",
   ],
   controls: [
     {
@@ -34,7 +35,7 @@ export const meta: ComponentDetail = {
       min: 8.0,
       max: 24.0,
       step: 0.5,
-      description: "Controls how tightly the cards wrap horizontally around the screen."
+      description: "Controls how tightly the cards wrap horizontally around the screen.",
     },
     {
       type: "slider",
@@ -44,7 +45,7 @@ export const meta: ComponentDetail = {
       min: 4.0,
       max: 14.0,
       step: 0.5,
-      description: "Controls how much the top and bottom rows curve toward you."
+      description: "Controls how much the top and bottom rows curve toward you.",
     },
     {
       type: "slider",
@@ -54,7 +55,7 @@ export const meta: ComponentDetail = {
       min: 1.0,
       max: 10.0,
       step: 0.2,
-      description: "Controls how quickly the drag momentum glides to a stop."
-    }
-  ]
+      description: "Controls how quickly the drag momentum glides to a stop.",
+    },
+  ],
 };

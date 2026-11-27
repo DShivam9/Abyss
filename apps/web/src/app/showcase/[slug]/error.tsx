@@ -21,7 +21,8 @@ export default function ShowcaseError({
       </div>
       <h1 className="text-xl font-semibold mb-2 tracking-tight">Component Encountered an Error</h1>
       <p className="text-sm text-[#8e8e93] max-w-md text-center mb-8">
-        This interactive component failed to load or render. You can try refreshing it or explore the collection.
+        This interactive component failed to load or render. You can try refreshing it or explore
+        the collection.
       </p>
       <div className="flex items-center gap-3">
         <button

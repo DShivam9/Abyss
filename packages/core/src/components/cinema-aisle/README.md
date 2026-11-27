@@ -31,17 +31,17 @@ export default function Example() {
 
 ## Props
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `videos` | `string[]` | `DEFAULT_VIDEOS` | Array of video URLs to stream across the corridor panels. Defaults to 16 video clips. |
-| `curveFlare` | `number` | `6.2` | Parabolic flare curvature of the aisle walls (0.0 straight to 10.0 deep curve). |
-| `scrollSpeed` | `number` | `1.0` | Navigation scroll velocity multiplier (0.5x to 2.0x). |
-| `reflectionSheen` | `number` | `0.88` | Obsidian floor reflection sheen opacity (0.0 void to 1.0 high-gloss satin). |
-| `corridorWidth` | `number` | `3.5` | Lateral corridor width between left and right video walls (2.4 to 5.2). |
-| `driftSpeed` | `number` | `2.0` | Ambient auto-drift cruise velocity (0.0 paused to 4.0 fast cruise). |
-| `title` | `string` | `"Cinema Aisle"` | Optional title displayed in the cinematic font at top-center. Set to empty string to hide. |
-| `className` | `string` | `""` | Optional CSS class name passed to the container element. |
-| `style` | `React.CSSProperties` | `{}` | Optional inline styles passed to the container element. |
+| Prop              | Type                  | Default          | Description                                                                                |
+| :---------------- | :-------------------- | :--------------- | :----------------------------------------------------------------------------------------- |
+| `videos`          | `string[]`            | `DEFAULT_VIDEOS` | Array of video URLs to stream across the corridor panels. Defaults to 16 video clips.      |
+| `curveFlare`      | `number`              | `6.2`            | Parabolic flare curvature of the aisle walls (0.0 straight to 10.0 deep curve).            |
+| `scrollSpeed`     | `number`              | `1.0`            | Navigation scroll velocity multiplier (0.5x to 2.0x).                                      |
+| `reflectionSheen` | `number`              | `0.88`           | Obsidian floor reflection sheen opacity (0.0 void to 1.0 high-gloss satin).                |
+| `corridorWidth`   | `number`              | `3.5`            | Lateral corridor width between left and right video walls (2.4 to 5.2).                    |
+| `driftSpeed`      | `number`              | `2.0`            | Ambient auto-drift cruise velocity (0.0 paused to 4.0 fast cruise).                        |
+| `title`           | `string`              | `"Cinema Aisle"` | Optional title displayed in the cinematic font at top-center. Set to empty string to hide. |
+| `className`       | `string`              | `""`             | Optional CSS class name passed to the container element.                                   |
+| `style`           | `React.CSSProperties` | `{}`             | Optional inline styles passed to the container element.                                    |
 
 ## Features
 

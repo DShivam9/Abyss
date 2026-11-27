@@ -95,7 +95,8 @@ export const metadata: Metadata = {
     default: "Abyss",
     template: "%s ✶ Abyss",
   },
-  description: "An open-source React component library for immersive, physics-driven image interactions.",
+  description:
+    "An open-source React component library for immersive, physics-driven image interactions.",
   icons: {
     icon: "/favicon.svg",
   },
@@ -107,7 +108,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`h-full ${soehne.variable} ${neueMachina.variable} ${newBlack.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`h-full ${soehne.variable} ${neueMachina.variable} ${newBlack.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <script
           dangerouslySetInnerHTML={{

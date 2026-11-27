@@ -49,103 +49,101 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
   fxRef.current = fx;
 
   // Synchronous prototype transition executor: captures state, mutates DOM, runs Flip
-  const applyTransition = useCallback(
-    (changeFn: () => void, isStagger: boolean) => {
-      if (introTlRef.current && introTlRef.current.isActive()) {
-        introTlRef.current.progress(1);
-      }
+  const applyTransition = useCallback((changeFn: () => void, isStagger: boolean) => {
+    if (introTlRef.current && introTlRef.current.isActive()) {
+      introTlRef.current.progress(1);
+    }
 
-      const grid = gridRef.current;
-      if (!grid) return;
-      const imgs = Array.from(grid.querySelectorAll<HTMLImageElement>(`.${styles.latticeImg}`));
-      if (imgs.length === 0) {
-        changeFn();
-        return;
-      }
-
-      // 1. Capture instantaneous positions and dimensions before DOM reflow
-      const state = Flip.getState(imgs);
-
-      // 2. Instantaneous DOM layout update
+    const grid = gridRef.current;
+    if (!grid) return;
+    const imgs = Array.from(grid.querySelectorAll<HTMLImageElement>(`.${styles.latticeImg}`));
+    if (imgs.length === 0) {
       changeFn();
+      return;
+    }
 
-      // 3. Stagger config
-      const staggerConfig = isStagger
-        ? { amount: 0.22, from: "center" as const, grid: "auto" as const, ease: "power1.inOut" }
-        : { amount: 0.14, from: "center" as const, grid: "auto" as const, ease: "power1.inOut" };
+    // 1. Capture instantaneous positions and dimensions before DOM reflow
+    const state = Flip.getState(imgs);
 
-      // 4. Optical in-flight fluid filter
-      gsap.killTweensOf(imgs, "filter");
-      const profile = FX_PROFILES[fxRef.current];
-      if (profile) {
-        gsap
-          .timeline({ overwrite: "auto" })
-          .fromTo(
-            imgs,
-            { filter: NEUTRAL_FILTER },
-            {
-              filter: profile.mid,
-              duration: profile.durMid,
-              ease: "sine.out",
-              stagger: staggerConfig,
-            }
-          )
-          .to(imgs, {
-            filter: NEUTRAL_FILTER,
-            duration: profile.durEnd,
-            ease: "sine.inOut",
-            stagger: staggerConfig,
-          });
-      } else {
-        gsap
-          .timeline({ overwrite: "auto" })
-          .fromTo(
-            imgs,
-            { filter: NEUTRAL_FILTER },
-            {
-              filter: "contrast(1) grayscale(0) brightness(1.02) invert(0) sepia(0) hue-rotate(0deg) blur(0.5px)",
-              duration: 0.50,
-              ease: "sine.out",
-              stagger: staggerConfig,
-            }
-          )
-          .to(imgs, {
-            filter: NEUTRAL_FILTER,
-            duration: 0.70,
-            ease: "sine.inOut",
-            stagger: staggerConfig,
-          });
-      }
+    // 2. Instantaneous DOM layout update
+    changeFn();
 
-      // 5. Subliminal Parabolic Z-Depth (+6px fg / -6px bg)
-      gsap.killTweensOf(imgs, "z");
-      const fgImgs = imgs.filter((_, i) => i % 2 === 0);
-      const bgImgs = imgs.filter((_, i) => i % 2 !== 0);
+    // 3. Stagger config
+    const staggerConfig = isStagger
+      ? { amount: 0.22, from: "center" as const, grid: "auto" as const, ease: "power1.inOut" }
+      : { amount: 0.14, from: "center" as const, grid: "auto" as const, ease: "power1.inOut" };
 
+    // 4. Optical in-flight fluid filter
+    gsap.killTweensOf(imgs, "filter");
+    const profile = FX_PROFILES[fxRef.current];
+    if (profile) {
       gsap
         .timeline({ overwrite: "auto" })
-        .to(fgImgs, { z: 6, duration: 0.50, ease: "sine.out", stagger: staggerConfig }, 0)
-        .to(fgImgs, { z: 0, duration: 0.70, ease: "sine.inOut", stagger: staggerConfig }, 0.50);
-
+        .fromTo(
+          imgs,
+          { filter: NEUTRAL_FILTER },
+          {
+            filter: profile.mid,
+            duration: profile.durMid,
+            ease: "sine.out",
+            stagger: staggerConfig,
+          },
+        )
+        .to(imgs, {
+          filter: NEUTRAL_FILTER,
+          duration: profile.durEnd,
+          ease: "sine.inOut",
+          stagger: staggerConfig,
+        });
+    } else {
       gsap
         .timeline({ overwrite: "auto" })
-        .to(bgImgs, { z: -6, duration: 0.50, ease: "sine.out", stagger: staggerConfig }, 0)
-        .to(bgImgs, { z: 0, duration: 0.70, ease: "sine.inOut", stagger: staggerConfig }, 0.50);
+        .fromTo(
+          imgs,
+          { filter: NEUTRAL_FILTER },
+          {
+            filter:
+              "contrast(1) grayscale(0) brightness(1.02) invert(0) sepia(0) hue-rotate(0deg) blur(0.5px)",
+            duration: 0.5,
+            ease: "sine.out",
+            stagger: staggerConfig,
+          },
+        )
+        .to(imgs, {
+          filter: NEUTRAL_FILTER,
+          duration: 0.7,
+          ease: "sine.inOut",
+          stagger: staggerConfig,
+        });
+    }
 
-      // Fluid liquid silk morph without non-uniform scale distortion
-      Flip.from(state, {
-        duration: 1.20,
-        ease: "liquidSilk",
-        stagger: staggerConfig,
-        absolute: true,
-        overwrite: "auto",
-        onComplete: () => {
-          gsap.set(imgs, { clearProps: "transform,scale,scaleX,scaleY,width,height" });
-        },
-      });
-    },
-    []
-  );
+    // 5. Subliminal Parabolic Z-Depth (+6px fg / -6px bg)
+    gsap.killTweensOf(imgs, "z");
+    const fgImgs = imgs.filter((_, i) => i % 2 === 0);
+    const bgImgs = imgs.filter((_, i) => i % 2 !== 0);
+
+    gsap
+      .timeline({ overwrite: "auto" })
+      .to(fgImgs, { z: 6, duration: 0.5, ease: "sine.out", stagger: staggerConfig }, 0)
+      .to(fgImgs, { z: 0, duration: 0.7, ease: "sine.inOut", stagger: staggerConfig }, 0.5);
+
+    gsap
+      .timeline({ overwrite: "auto" })
+      .to(bgImgs, { z: -6, duration: 0.5, ease: "sine.out", stagger: staggerConfig }, 0)
+      .to(bgImgs, { z: 0, duration: 0.7, ease: "sine.inOut", stagger: staggerConfig }, 0.5);
+
+    // Fluid liquid silk morph without non-uniform scale distortion
+    Flip.from(state, {
+      duration: 1.2,
+      ease: "liquidSilk",
+      stagger: staggerConfig,
+      absolute: true,
+      overwrite: "auto",
+      onComplete: () => {
+        gsap.set(imgs, { clearProps: "transform,scale,scaleX,scaleY,width,height" });
+      },
+    });
+  }, []);
 
   // Set Layout Mode with Flip
   const handleSelectMode = useCallback(
@@ -160,7 +158,7 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
       }, newMode !== "contact");
       setLayoutDropdownOpen(false);
     },
-    [mode, applyTransition]
+    [mode, applyTransition],
   );
 
   // Set Scale with Flip
@@ -172,7 +170,7 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
         setScale(newScale);
       }, mode !== "contact");
     },
-    [scale, mode, applyTransition]
+    [scale, mode, applyTransition],
   );
 
   const handleStepScale = useCallback(
@@ -183,7 +181,7 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
         handleSelectScale(SCALE_LEVELS[nextIdx]);
       }
     },
-    [scale, handleSelectScale]
+    [scale, handleSelectScale],
   );
 
   const handleCycleScale = useCallback(() => {
@@ -249,7 +247,7 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
       if (!img) return;
 
       const launchDelay = 0.04 + seqIdx * 0.036;
-      const flightDuration = 0.90;
+      const flightDuration = 0.9;
 
       gsap.set(img, {
         opacity: 0,
@@ -270,7 +268,7 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
           duration: flightDuration,
           ease: "ultraSilky",
         },
-        launchDelay
+        launchDelay,
       );
     });
 
@@ -283,7 +281,7 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
           duration: 1.1,
           ease: "ultraSilky",
         },
-        0.20
+        0.2,
       );
     }
 
@@ -304,7 +302,9 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
         <header ref={topBarRef} className={styles.topBar}>
           {/* Left: Layout Dropdown */}
           <div className={styles.modeControls} aria-label="Layout Modes">
-            <div className={`${styles.fxDropdown} ${layoutDropdownOpen ? styles.fxDropdownOpen : ""}`}>
+            <div
+              className={`${styles.fxDropdown} ${layoutDropdownOpen ? styles.fxDropdownOpen : ""}`}
+            >
               <button
                 className={`${styles.pillBtn} ${styles.dropdownTrigger}`}
                 type="button"
@@ -318,8 +318,20 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
               >
                 <span className={styles.dropdownLabel}>LAYOUT</span>
                 <span className={styles.dropdownSelected}>{currentModeLabel}</span>
-                <svg className={styles.dropdownChevron} width="8" height="5" viewBox="0 0 8 5" fill="none">
-                  <path d="M1 1L4 4L7 1" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                <svg
+                  className={styles.dropdownChevron}
+                  width="8"
+                  height="5"
+                  viewBox="0 0 8 5"
+                  fill="none"
+                >
+                  <path
+                    d="M1 1L4 4L7 1"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
               <div className={`${styles.dropdownMenu} ${styles.dropdownMenuLeft}`} role="menu">
@@ -356,8 +368,20 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
               >
                 <span className={styles.dropdownLabel}>OPTICS</span>
                 <span className={styles.dropdownSelected}>{currentFxLabel}</span>
-                <svg className={styles.dropdownChevron} width="8" height="5" viewBox="0 0 8 5" fill="none">
-                  <path d="M1 1L4 4L7 1" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                <svg
+                  className={styles.dropdownChevron}
+                  width="8"
+                  height="5"
+                  viewBox="0 0 8 5"
+                  fill="none"
+                >
+                  <path
+                    d="M1 1L4 4L7 1"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </button>
               <div className={styles.dropdownMenu} role="menu">
@@ -387,10 +411,19 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
                 onClick={() => handleStepScale(-1)}
               >
                 <svg width="7" height="2" viewBox="0 0 7 2" fill="none">
-                  <path d="M0.5 1H6.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                  <path
+                    d="M0.5 1H6.5"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </button>
-              <div className={styles.stepperGauge} title="Click to cycle scale" onClick={handleCycleScale}>
+              <div
+                className={styles.stepperGauge}
+                title="Click to cycle scale"
+                onClick={handleCycleScale}
+              >
                 <span className={styles.stepperValue}>{scale}%</span>
                 <div className={styles.stepperPips} aria-hidden="true">
                   {SCALE_LEVELS.map((step) => (
@@ -414,7 +447,12 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
                 onClick={() => handleStepScale(1)}
               >
                 <svg width="7" height="7" viewBox="0 0 7 7" fill="none">
-                  <path d="M3.5 0.5V6.5M0.5 3.5H6.5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                  <path
+                    d="M3.5 0.5V6.5M0.5 3.5H6.5"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </button>
             </div>
@@ -424,7 +462,13 @@ export const OpticGrid: React.FC<OpticGridProps> = ({
 
       {/* Main Stage */}
       <main className={styles.stage}>
-        <div ref={gridRef} className={styles.latticeGrid} data-scale={scale} data-mode={mode} data-intro={isIntroRunning ? "active" : undefined}>
+        <div
+          ref={gridRef}
+          className={styles.latticeGrid}
+          data-scale={scale}
+          data-mode={mode}
+          data-intro={isIntroRunning ? "active" : undefined}
+        >
           {DEFAULT_OPTIC_IMAGES.map((img, i) => (
             <img
               key={img.src}

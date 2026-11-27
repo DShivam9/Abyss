@@ -34,8 +34,7 @@ export const AccordionWall: React.FC<AccordionWallProps> = ({
         title: titles?.[idx] || `Exhibition 0${idx + 1}`,
         image: img,
         moodColor:
-          DEFAULT_ACCORDION_ITEMS[idx % DEFAULT_ACCORDION_ITEMS.length]?.moodColor ||
-          "#16171b",
+          DEFAULT_ACCORDION_ITEMS[idx % DEFAULT_ACCORDION_ITEMS.length]?.moodColor || "#16171b",
       }));
     }
     return DEFAULT_ACCORDION_ITEMS.slice(0, panelCount);

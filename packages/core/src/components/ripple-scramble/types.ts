@@ -1,11 +1,6 @@
 import { AbyssComponentProps } from "../../engine/types";
 
-export type RippleScrambleVariant =
-  | "classic"
-  | "editorial"
-  | "matrix"
-  | "nebula";
-
+export type RippleScrambleVariant = "classic" | "editorial" | "matrix" | "nebula";
 
 export interface RippleScrambleProps extends AbyssComponentProps {
   variant?: RippleScrambleVariant;
@@ -35,7 +30,6 @@ export interface RippleScrambleProps extends AbyssComponentProps {
    */
   staticOpacity?: number;
 }
-
 
 export interface WaveInstance {
   cx: number;

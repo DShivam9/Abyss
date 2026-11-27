@@ -9,16 +9,21 @@ import { toggleTheme as runThemeTransition } from "@/components/layout/ThemeTran
 import { buildDockCommands, type CommandItem } from "./dock-commands";
 
 const MENU_ARROW_ICON = (
-  <svg className="link-diagonal-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    className="link-diagonal-arrow"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     <line x1="6" y1="18" x2="18" y2="6" />
     <polyline points="9 6 18 6 18 15" />
   </svg>
 );
 
-import {
-  ComponentHoverPreview,
-  ComponentHoverPreviewHandle,
-} from "./ComponentHoverPreview";
+import { ComponentHoverPreview, ComponentHoverPreviewHandle } from "./ComponentHoverPreview";
 
 export function DockNavbar() {
   const router = useRouter();
@@ -63,7 +68,7 @@ export function DockNavbar() {
         router.push(path);
       });
     },
-    [handleItemLeave, router]
+    [handleItemLeave, router],
   );
 
   const toggleTheme = useCallback((target: "dark" | "light") => {
@@ -72,7 +77,7 @@ export function DockNavbar() {
 
   const allCommands = useMemo<CommandItem[]>(
     () => buildDockCommands({ navigateTo, toggleTheme }),
-    [navigateTo, toggleTheme]
+    [navigateTo, toggleTheme],
   );
 
   // Filtered commands list
@@ -83,7 +88,7 @@ export function DockNavbar() {
       (cmd) =>
         cmd.title.toLowerCase().includes(q) ||
         cmd.category.toLowerCase().includes(q) ||
-        (cmd.slug && cmd.slug.toLowerCase().includes(q))
+        (cmd.slug && cmd.slug.toLowerCase().includes(q)),
     );
   }, [searchQuery, allCommands]);
 
@@ -156,8 +161,6 @@ export function DockNavbar() {
           activePillRef.current.style.opacity = "1";
         }
       }
-
-
 
       animId = requestAnimationFrame(loop);
     };
@@ -292,7 +295,11 @@ export function DockNavbar() {
               aria-label="Global Search (⌘K)"
               title="Global Search (⌘K)"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="120 -840 720 720" fill="currentColor">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="120 -840 720 720"
+                fill="currentColor"
+              >
                 <path d="M260-120q-58 0-99-41t-41-99q0-58 41-99t99-41h60v-160h-60q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99v60h160v-60q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41h-60v160h60q58 0 99 41t41 99q0 58-41 99t-99 41q-58 0-99-41t-41-99v-60H400v60q0 58-41 99t-99 41Zm0-80q25 0 42.5-17.5T320-260v-60h-60q-25 0-42.5 17.5T200-260q0 25 17.5 42.5T260-200Zm440 0q25 0 42.5-17.5T760-260q0-25-17.5-42.5T700-320h-60v60q0 25 17.5 42.5T700-200ZM400-400h160v-160H400v160ZM260-640h60v-60q0-25-17.5-42.5T260-760q-25 0-42.5 17.5T200-700q0 25 17.5 42.5T260-640Zm380 0h60q25 0 42.5-17.5T760-700q0-25-17.5-42.5T700-760q-25 0-42.5 17.5T640-700v60Z" />
               </svg>
             </button>
@@ -303,10 +310,20 @@ export function DockNavbar() {
               onClick={() => setMode((prev) => (prev === "menu" ? "closed" : "menu"))}
               aria-label="Toggle Navigation"
             >
-              <svg className="icon-menu-default" xmlns="http://www.w3.org/2000/svg" viewBox="120 -720 720 480" fill="currentColor">
+              <svg
+                className="icon-menu-default"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="120 -720 720 480"
+                fill="currentColor"
+              >
                 <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
               </svg>
-              <svg className="icon-menu-open" xmlns="http://www.w3.org/2000/svg" viewBox="120 -720 720 480" fill="currentColor">
+              <svg
+                className="icon-menu-open"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="120 -720 720 480"
+                fill="currentColor"
+              >
                 <path d="M120-240v-80h520v80H120Zm664-40L584-480l200-200 56 56-144 144 144 144-56 56ZM120-440v-80h400v80H120Zm0-200v-80h520v80H120Z" />
               </svg>
             </button>
@@ -318,27 +335,15 @@ export function DockNavbar() {
           {/* VIEW A: MENU LINKS LIST */}
           <div className="dock-deck-view deck-view-menu">
             <nav className="menu-links-list">
-              <Link
-                href="/collection"
-                className="menu-item-link"
-                onClick={() => setMode("closed")}
-              >
+              <Link href="/collection" className="menu-item-link" onClick={() => setMode("closed")}>
                 <span>Collection</span>
                 {MENU_ARROW_ICON}
               </Link>
-              <Link
-                href="/docs"
-                className="menu-item-link"
-                onClick={() => setMode("closed")}
-              >
+              <Link href="/docs" className="menu-item-link" onClick={() => setMode("closed")}>
                 <span>How It Works</span>
                 {MENU_ARROW_ICON}
               </Link>
-              <Link
-                href="/releases"
-                className="menu-item-link"
-                onClick={() => setMode("closed")}
-              >
+              <Link href="/releases" className="menu-item-link" onClick={() => setMode("closed")}>
                 <span>Releases</span>
                 {MENU_ARROW_ICON}
               </Link>
@@ -358,13 +363,25 @@ export function DockNavbar() {
 
             {/* Corner Policy Links with Cookies button */}
             <footer className="card-corner-footer">
-              <Link href="/privacy-policy" className="card-corner-link" onClick={() => setMode("closed")}>
+              <Link
+                href="/privacy-policy"
+                className="card-corner-link"
+                onClick={() => setMode("closed")}
+              >
                 Privacy Policy
               </Link>
-              <Link href="/cookie-policy" className="card-corner-link" onClick={() => setMode("closed")}>
+              <Link
+                href="/cookie-policy"
+                className="card-corner-link"
+                onClick={() => setMode("closed")}
+              >
                 Cookie Policy
               </Link>
-              <Link href="/terms-and-conditions" className="card-corner-link" onClick={() => setMode("closed")}>
+              <Link
+                href="/terms-and-conditions"
+                className="card-corner-link"
+                onClick={() => setMode("closed")}
+              >
                 Terms &amp; Conditions
               </Link>
             </footer>
@@ -395,12 +412,16 @@ export function DockNavbar() {
                   if (e.key === "ArrowDown") {
                     e.preventDefault();
                     const total = Math.max(1, filteredCommands.length);
-                    const nextIdx = selectedIndexRef.current < 0 ? 0 : (selectedIndexRef.current + 1) % total;
+                    const nextIdx =
+                      selectedIndexRef.current < 0 ? 0 : (selectedIndexRef.current + 1) % total;
                     syncKeyboardSelection(nextIdx);
                   } else if (e.key === "ArrowUp") {
                     e.preventDefault();
                     const total = Math.max(1, filteredCommands.length);
-                    const nextIdx = selectedIndexRef.current < 0 ? total - 1 : (selectedIndexRef.current - 1 + total) % total;
+                    const nextIdx =
+                      selectedIndexRef.current < 0
+                        ? total - 1
+                        : (selectedIndexRef.current - 1 + total) % total;
                     syncKeyboardSelection(nextIdx);
                   } else if (e.key === "Enter") {
                     e.preventDefault();
@@ -446,7 +467,9 @@ export function DockNavbar() {
                   <React.Fragment key={cmd.id}>
                     {showHeader && (
                       <div className="search-group-header">
-                        {cmd.category === "Components" ? `Components (${SEARCH_INDEX.length})` : cmd.category}
+                        {cmd.category === "Components"
+                          ? `Components (${SEARCH_INDEX.length})`
+                          : cmd.category}
                       </div>
                     )}
                     <div
@@ -495,10 +518,7 @@ export function DockNavbar() {
       </div>
 
       {/* ── CURSOR PREVIEW WINDOW (HOVER STREAM) ── */}
-      <ComponentHoverPreview
-        ref={previewRef}
-        active={mode === "search"}
-      />
+      <ComponentHoverPreview ref={previewRef} active={mode === "search"} />
     </>
   );
 }

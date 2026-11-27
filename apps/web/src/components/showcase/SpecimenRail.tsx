@@ -45,8 +45,14 @@ export function SpecimenRail({
       }
 
       if (isDragging) {
-        const newLeft = Math.max(12, Math.min(window.innerWidth - rail.offsetWidth - 12, initialLeft + deltaX));
-        const newTop = Math.max(12, Math.min(window.innerHeight - rail.offsetHeight - 12, initialTop + deltaY));
+        const newLeft = Math.max(
+          12,
+          Math.min(window.innerWidth - rail.offsetWidth - 12, initialLeft + deltaX),
+        );
+        const newTop = Math.max(
+          12,
+          Math.min(window.innerHeight - rail.offsetHeight - 12, initialTop + deltaY),
+        );
         setPosition({ x: newLeft, y: newTop });
       }
     };
@@ -62,11 +68,7 @@ export function SpecimenRail({
 
   const handleToggleFullscreen = () => {
     if (currentSlug) {
-      window.open(
-        `/preview/${encodeURIComponent(currentSlug)}`,
-        "_blank",
-        "noopener,noreferrer"
-      );
+      window.open(`/preview/${encodeURIComponent(currentSlug)}`, "_blank", "noopener,noreferrer");
     } else if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(() => {});
     } else {

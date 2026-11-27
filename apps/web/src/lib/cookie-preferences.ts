@@ -57,8 +57,5 @@ export function writeCookiePreferences(prefs: CookiePreferences): void {
     console.warn("[cookie-preferences] failed to persist preferences", err);
   }
 
-  window.dispatchEvent(
-    new CustomEvent<CookiePreferences>(COOKIE_PREFS_EVENT, { detail: prefs })
-  );
+  window.dispatchEvent(new CustomEvent<CookiePreferences>(COOKIE_PREFS_EVENT, { detail: prefs }));
 }
-

@@ -4,7 +4,14 @@ import { LucideIcon, ArrowUpRight, ArrowRight } from "lucide-react";
 interface PaletteItemRowProps {
   isSelected: boolean;
   label: string;
-  icon: LucideIcon | ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: React.CSSProperties }>;
+  icon:
+    | LucideIcon
+    | ComponentType<{
+        size?: number;
+        strokeWidth?: number;
+        className?: string;
+        style?: React.CSSProperties;
+      }>;
   iconType?: string;
   isPage?: boolean;
   onSelect: () => void;
@@ -25,7 +32,7 @@ export const PaletteItemRow = memo(function PaletteItemRow({
   activeRef,
 }: PaletteItemRowProps) {
   const ArrowIcon = isPage ? ArrowUpRight : ArrowRight;
-  const resolvedIconClass = iconType ? `icon-${iconType}` : (isPage ? "icon-compass" : "icon-cuboid");
+  const resolvedIconClass = iconType ? `icon-${iconType}` : isPage ? "icon-compass" : "icon-cuboid";
 
   return (
     <button
@@ -36,7 +43,15 @@ export const PaletteItemRow = memo(function PaletteItemRow({
       onMouseMove={onMouseMove}
       onMouseEnter={onMouseEnter}
     >
-      <div style={{ position: "relative", zIndex: 2, display: "flex", alignItems: "center", gap: "10px" }}>
+      <div
+        style={{
+          position: "relative",
+          zIndex: 2,
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
+        }}
+      >
         <Icon
           size={16}
           strokeWidth={1.6}

@@ -1,6 +1,6 @@
 @font-face {
-  font-family: 'PPEditorialNew';
-  src: url('/fonts/editorial-new/PPEditorialNew-Regular.otf') format('opentype');
+  font-family: "PPEditorialNew";
+  src: url("/fonts/editorial-new/PPEditorialNew-Regular.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -12,7 +12,7 @@
   height: 100vh;
   background-color: #060608;
   color: #ffffff;
-  font-family: 'PPEditorialNew', Georgia, serif;
+  font-family: "PPEditorialNew", Georgia, serif;
   -webkit-font-smoothing: antialiased;
   overflow-y: auto;
   overflow-x: hidden;
@@ -71,11 +71,22 @@
   will-change: transform;
 }
 
-.reticleLine:nth-child(1) { left: clamp(20px, 3.5vw, 48px); }
-.reticleLine:nth-child(2) { left: calc(25vw - 7px); }
-.reticleLine:nth-child(3) { left: 50vw; }
-.reticleLine:nth-child(4) { left: calc(75vw + 7px); }
-.reticleLine:nth-child(5) { right: clamp(20px, 3.5vw, 48px); left: auto; }
+.reticleLine:nth-child(1) {
+  left: clamp(20px, 3.5vw, 48px);
+}
+.reticleLine:nth-child(2) {
+  left: calc(25vw - 7px);
+}
+.reticleLine:nth-child(3) {
+  left: 50vw;
+}
+.reticleLine:nth-child(4) {
+  left: calc(75vw + 7px);
+}
+.reticleLine:nth-child(5) {
+  right: clamp(20px, 3.5vw, 48px);
+  left: auto;
+}
 
 /* SECTION 1: Intro Dialogue Stage */
 .stageIntro {
@@ -121,8 +132,12 @@
   line-height: 1.12;
 }
 
-.dialogueLine:first-child { padding-top: 11px; }
-.dialogueLine:last-child { padding-bottom: 8px; }
+.dialogueLine:first-child {
+  padding-top: 11px;
+}
+.dialogueLine:last-child {
+  padding-bottom: 8px;
+}
 
 .stripBg {
   position: absolute;
@@ -182,11 +197,13 @@
   width: 100vw;
 }
 
-.rowTop, .rowBot {
+.rowTop,
+.rowBot {
   height: 42vh;
 }
 
-.rowTop .scrubItem, .rowBot .scrubItem {
+.rowTop .scrubItem,
+.rowBot .scrubItem {
   width: 54vw;
   height: 100%;
   flex-shrink: 0;
@@ -200,7 +217,7 @@
   z-index: 5;
   opacity: 0;
   pointer-events: none;
-  font-size: clamp(20px, 2.0vw, 30px);
+  font-size: clamp(20px, 2vw, 30px);
 }
 
 .outroSpan {
@@ -250,7 +267,8 @@
 }
 
 /* Middle Row Dynamic Members */
-.itemMidLeft, .itemMidRight {
+.itemMidLeft,
+.itemMidRight {
   width: 0vw;
   height: 100%;
   overflow: hidden;

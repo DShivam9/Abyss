@@ -42,12 +42,12 @@ function DropMediaStage({
       ([entry]) => {
         if (!videoEl) return;
         if (entry.isIntersecting) {
-          videoEl.play().catch(() => { });
+          videoEl.play().catch(() => {});
         } else {
           videoEl.pause();
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.15 },
     );
 
     observer.observe(videoEl);
@@ -90,18 +90,13 @@ export function ReleaseMajorDrop({ entry, priority = false }: ReleaseMajorDropPr
   const imageSrc = rawFilename.startsWith("/") ? rawFilename : `/images/${rawFilename}`;
   const compName =
     compDetail?.label ||
-    entry.title
-      .replace(/^(New in the collection:\s*|Added\s+)/i, "")
-      .replace(/\s+Component$/i, "");
+    entry.title.replace(/^(New in the collection:\s*|Added\s+)/i, "").replace(/\s+Component$/i, "");
   const displaySummary = cleanSummary(entry.summary);
 
   return (
     <article className="release-row relative py-12 md:py-14 -mx-4 px-4 rounded-xl">
       {/* Left Rail Date aligned consistently with regular log items */}
-      <ReleaseDate
-        date={entry.date}
-        className="mb-3 md:mb-0 md:absolute md:left-4 md:top-[64px]"
-      />
+      <ReleaseDate date={entry.date} className="mb-3 md:mb-0 md:absolute md:left-4 md:top-[64px]" />
 
       {/* Centered Header: max-w-xl keeps long wrapped titles clear of the left date rail */}
       <div className="max-w-xl mx-auto text-left md:text-center">
@@ -110,10 +105,7 @@ export function ReleaseMajorDrop({ entry, priority = false }: ReleaseMajorDropPr
           style={{ fontFamily: "var(--font-newblack, sans-serif)", textWrap: "balance" }}
         >
           {primarySlug ? (
-            <Link
-              href={`/showcase/${primarySlug}`}
-              className="group transition-colors"
-            >
+            <Link href={`/showcase/${primarySlug}`} className="group transition-colors">
               <span>{entry.title}</span>
               <ExternalLink
                 aria-hidden="true"

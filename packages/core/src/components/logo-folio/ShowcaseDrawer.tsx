@@ -134,11 +134,7 @@ export const ShowcaseDrawer = React.memo(function ShowcaseDrawer({
             </svg>
           </button>
 
-          <div
-            className={styles["showcase-control-dots"]}
-            role="tablist"
-            aria-label="Select item"
-          >
+          <div className={styles["showcase-control-dots"]} role="tablist" aria-label="Select item">
             {items.map((entry, idx) => {
               const isCurrent = idx === activeIndex;
               return (
@@ -200,9 +196,7 @@ export const ShowcaseDrawer = React.memo(function ShowcaseDrawer({
                   }
             }
           >
-            <p
-              className={`${styles["showcase-plate-summary"]} ${styles["showcase-photo-reveal"]}`}
-            >
+            <p className={`${styles["showcase-plate-summary"]} ${styles["showcase-photo-reveal"]}`}>
               {item.summary}
             </p>
 
@@ -212,12 +206,8 @@ export const ShowcaseDrawer = React.memo(function ShowcaseDrawer({
               >
                 {item.metadata.map((entry) => (
                   <li key={entry.label} className={styles["showcase-plate-meta-row"]}>
-                    <span className={styles["showcase-plate-meta-label"]}>
-                      {entry.label}
-                    </span>
-                    <span className={styles["showcase-plate-meta-value"]}>
-                      {entry.value}
-                    </span>
+                    <span className={styles["showcase-plate-meta-label"]}>{entry.label}</span>
+                    <span className={styles["showcase-plate-meta-value"]}>{entry.value}</span>
                   </li>
                 ))}
               </ul>

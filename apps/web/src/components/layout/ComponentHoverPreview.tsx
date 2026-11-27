@@ -12,14 +12,9 @@ import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
 
 const PREVIEW_SRC_BY_SLUG = new Map<string, string>(
   Object.values(COMPONENT_DETAILS).map((detail) => {
-    const rawSrc = detail.filename.startsWith("/")
-      ? detail.filename
-      : `/images/${detail.filename}`;
-    return [
-      detail.slug,
-      `/_next/image?url=${encodeURIComponent(rawSrc)}&w=384&q=75`,
-    ];
-  })
+    const rawSrc = detail.filename.startsWith("/") ? detail.filename : `/images/${detail.filename}`;
+    return [detail.slug, `/_next/image?url=${encodeURIComponent(rawSrc)}&w=384&q=75`];
+  }),
 );
 
 export interface ComponentHoverPreviewHandle {
@@ -91,7 +86,7 @@ export const ComponentHoverPreview = forwardRef<
           }
 
           windowRef.current.style.transform = `translate3d(${Math.round(
-            mousePos.current.curX
+            mousePos.current.curX,
           )}px, ${Math.round(mousePos.current.curY)}px, 0) scale(1)`;
         }
       }
@@ -125,7 +120,7 @@ export const ComponentHoverPreview = forwardRef<
       isVisibleRef.current = true;
       startLoop();
     },
-    [hide, startLoop]
+    [hide, startLoop],
   );
 
   useImperativeHandle(ref, () => ({ show, hide }), [show, hide]);
@@ -166,15 +161,9 @@ export const ComponentHoverPreview = forwardRef<
     >
       <div className="preview-media-container">
         {activeSrc && (
-          <img
-            src={activeSrc}
-            alt=""
-            decoding="async"
-            className="preview-media-img is-visible"
-          />
+          <img src={activeSrc} alt="" decoding="async" className="preview-media-img is-visible" />
         )}
       </div>
     </div>
   );
 });
-

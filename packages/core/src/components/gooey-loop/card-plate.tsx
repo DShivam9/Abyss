@@ -100,7 +100,7 @@ export const CardPlate = forwardRef<HTMLDivElement, CardPlateProps>(
         </svg>
       </div>
     );
-  }
+  },
 );
 
 CardPlate.displayName = "CardPlate";

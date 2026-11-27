@@ -60,7 +60,7 @@ export const InspectSpread: React.FC<InspectSpreadProps> = ({
 
   // Parse clicked card's exact inner parallax offset & scale so Beat 2A handoff has ZERO zoom/crop pop
   const parsedTransform = selected.originImgTransform.match(
-    /translate3d\(\s*([-\d.]+)px,\s*([-\d.]+)px,\s*0(?:px)?\)\s*scale\(\s*([\d.]+)\s*\)/
+    /translate3d\(\s*([-\d.]+)px,\s*([-\d.]+)px,\s*0(?:px)?\)\s*scale\(\s*([\d.]+)\s*\)/,
   );
   const originImgTx = parsedTransform ? parseFloat(parsedTransform[1]) : 0;
   const originImgTy = parsedTransform ? parseFloat(parsedTransform[2]) : 0;
@@ -70,7 +70,7 @@ export const InspectSpread: React.FC<InspectSpreadProps> = ({
   const exactStartScale =
     Math.max(
       selected.originRect.width / Math.max(targetRect.width, 1),
-      selected.originRect.height / Math.max(targetRect.height, 1)
+      selected.originRect.height / Math.max(targetRect.height, 1),
     ) * originCardScale;
   const startImgTransform = `translate3d(${originImgTx.toFixed(2)}px, ${originImgTy.toFixed(2)}px, 0) scale(${exactStartScale.toFixed(4)})`;
 
@@ -104,25 +104,21 @@ export const InspectSpread: React.FC<InspectSpreadProps> = ({
           clipPath: cardInsetClip,
         },
       ],
-      { duration: 620, easing: EASE_GLIDE, fill: "forwards" }
+      { duration: 620, easing: EASE_GLIDE, fill: "forwards" },
     );
 
     // Beat 2B (580 -> 1340ms): Pure GPU clip-path expansion outward evenly from all 4 corners
-    heroFrame.animate(
-      [
-        { clipPath: cardInsetClip },
-        { clipPath: fullInsetClip },
-      ],
-      { duration: 760, delay: 580, easing: EASE_EXPAND, fill: "forwards" }
-    );
+    heroFrame.animate([{ clipPath: cardInsetClip }, { clipPath: fullInsetClip }], {
+      duration: 760,
+      delay: 580,
+      easing: EASE_EXPAND,
+      fill: "forwards",
+    });
 
     // Inner photo holds exact 1:1 card crop during glide, then settles smoothly into full-bleed 1.0 during expand
     heroImage.animate(
-      [
-        { transform: startImgTransform },
-        { transform: "translate3d(0px, 0px, 0) scale(1)" },
-      ],
-      { duration: 840, delay: 540, easing: EASE_EXPAND, fill: "both" }
+      [{ transform: startImgTransform }, { transform: "translate3d(0px, 0px, 0) scale(1)" }],
+      { duration: 840, delay: 540, easing: EASE_EXPAND, fill: "both" },
     );
 
     // Beat 3 (starts at 1180ms as expansion settles): pure word-by-word heading + subheading + Close
@@ -139,7 +135,7 @@ export const InspectSpread: React.FC<InspectSpreadProps> = ({
             delay: 1180 + idx * 38,
             easing: EASE_EXPAND,
             fill: "both",
-          }
+          },
         );
       });
 
@@ -154,7 +150,7 @@ export const InspectSpread: React.FC<InspectSpreadProps> = ({
           delay: 1200 + Math.min(words.length * 38, 420) + 80,
           easing: EASE_EXPAND,
           fill: "both",
-        }
+        },
       );
     }
   }, [isReady, startDx, startDy, cardInsetClip, fullInsetClip, startImgTransform]);
@@ -183,7 +179,7 @@ export const InspectSpread: React.FC<InspectSpreadProps> = ({
             { transform: "translate3d(0, 0, 0)", opacity: 1 },
             { transform: "translate3d(0, 118%, 0)", opacity: 0 },
           ],
-          { duration: 280, delay: Math.min(idx * 12, 90), easing: EASE_EXPAND, fill: "forwards" }
+          { duration: 280, delay: Math.min(idx * 12, 90), easing: EASE_EXPAND, fill: "forwards" },
         );
       });
 
@@ -193,25 +189,21 @@ export const InspectSpread: React.FC<InspectSpreadProps> = ({
           { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
           { opacity: 0, transform: "translate3d(0, 8px, 0) scale(0.95)" },
         ],
-        { duration: 220, easing: "ease-out", fill: "forwards" }
+        { duration: 220, easing: "ease-out", fill: "forwards" },
       );
     }
 
     // Close Beat 2A (220 -> 780ms): Pure GPU clip-path contract evenly from all 4 corners
-    heroFrame.animate(
-      [
-        { clipPath: fullInsetClip },
-        { clipPath: cardInsetClip },
-      ],
-      { duration: 560, delay: 220, easing: EASE_EXPAND, fill: "forwards" }
-    );
+    heroFrame.animate([{ clipPath: fullInsetClip }, { clipPath: cardInsetClip }], {
+      duration: 560,
+      delay: 220,
+      easing: EASE_EXPAND,
+      fill: "forwards",
+    });
 
     heroImage.animate(
-      [
-        { transform: "translate3d(0px, 0px, 0) scale(1)" },
-        { transform: startImgTransform },
-      ],
-      { duration: 580, delay: 220, easing: EASE_EXPAND, fill: "forwards" }
+      [{ transform: "translate3d(0px, 0px, 0) scale(1)" }, { transform: startImgTransform }],
+      { duration: 580, delay: 220, easing: EASE_EXPAND, fill: "forwards" },
     );
 
     // Close Beat 2B (740 -> 1260ms): Pure GPU translate3d glide smoothly back to frozen runway slot
@@ -220,7 +212,7 @@ export const InspectSpread: React.FC<InspectSpreadProps> = ({
         { transform: "translate3d(0px, 0px, 0)" },
         { transform: `translate3d(${startDx.toFixed(1)}px, ${startDy.toFixed(1)}px, 0)` },
       ],
-      { duration: 520, delay: 740, easing: EASE_GLIDE, fill: "forwards" }
+      { duration: 520, delay: 740, easing: EASE_GLIDE, fill: "forwards" },
     );
 
     returnAnim.onfinish = () => {
@@ -270,11 +262,7 @@ export const InspectSpread: React.FC<InspectSpreadProps> = ({
         />
       </div>
 
-      <div
-        ref={textPanelRef}
-        className={styles.inspectTextPanel}
-        data-side={selected.targetSide}
-      >
+      <div ref={textPanelRef} className={styles.inspectTextPanel} data-side={selected.targetSide}>
         <div className={styles.inspectTextInner}>
           <h2 className={styles.inspectHeading}>
             {titleWords.map((word, idx) => (

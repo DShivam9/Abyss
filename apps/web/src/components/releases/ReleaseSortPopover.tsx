@@ -266,8 +266,16 @@ export function ReleaseSortPopover({
           !hasInteracted || prefersReduced
             ? undefined
             : isOpen
-              ? { y: [0, 2.5, 0], scaleX: [1, 1.03, 1], transition: { duration: 0.28, ease: EMIL_EASE } }
-              : { y: [0, -2, 0], scaleX: [1, 0.97, 1], transition: { duration: 0.22, ease: EMIL_EASE } }
+              ? {
+                  y: [0, 2.5, 0],
+                  scaleX: [1, 1.03, 1],
+                  transition: { duration: 0.28, ease: EMIL_EASE },
+                }
+              : {
+                  y: [0, -2, 0],
+                  scaleX: [1, 0.97, 1],
+                  transition: { duration: 0.22, ease: EMIL_EASE },
+                }
         }
         className={`releases-sort-btn relative z-[41] ${isOpen ? "is-open" : ""}`}
       >
@@ -297,7 +305,14 @@ export function ReleaseSortPopover({
       {/* Hidden SVG filter defining metaball threshold for liquid drop neck */}
       <svg aria-hidden="true" className="absolute w-0 h-0 overflow-hidden pointer-events-none">
         <defs>
-          <filter id={gooFilterId} x="-40%" y="-40%" width="180%" height="180%" colorInterpolationFilters="sRGB">
+          <filter
+            id={gooFilterId}
+            x="-40%"
+            y="-40%"
+            width="180%"
+            height="180%"
+            colorInterpolationFilters="sRGB"
+          >
             <feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="blur" />
             <feColorMatrix
               in="blur"

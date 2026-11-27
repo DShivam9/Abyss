@@ -98,11 +98,7 @@ function FooterArcLink({
             <span ref={leftBaseRef} className="abyss-footer-arc-layer is-base">
               {left}
             </span>
-            <span
-              ref={leftHoverRef}
-              className="abyss-footer-arc-layer is-hover"
-              aria-hidden="true"
-            >
+            <span ref={leftHoverRef} className="abyss-footer-arc-layer is-hover" aria-hidden="true">
               {left}
             </span>
           </span>
@@ -125,11 +121,7 @@ function FooterArcLink({
           <span ref={singleBaseRef} className="abyss-footer-arc-layer is-base">
             {label}
           </span>
-          <span
-            ref={singleHoverRef}
-            className="abyss-footer-arc-layer is-hover"
-            aria-hidden="true"
-          >
+          <span ref={singleHoverRef} className="abyss-footer-arc-layer is-hover" aria-hidden="true">
             {label}
           </span>
         </span>
@@ -264,11 +256,7 @@ export function SiteFooter() {
             <FooterArcLink href="/privacy-policy" left="Privacy" right="Policy" />
             <FooterArcLink href="/terms-and-conditions" left="Terms &" right="Conditions" />
             <FooterArcLink href="/cookie-policy" left="Cookie" right="Policy" />
-            <FooterArcLink
-              onClick={openCookieSettings}
-              left="Cookie"
-              right="Settings"
-            />
+            <FooterArcLink onClick={openCookieSettings} left="Cookie" right="Settings" />
           </div>
         </nav>
       </div>

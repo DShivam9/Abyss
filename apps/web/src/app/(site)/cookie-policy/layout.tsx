@@ -4,11 +4,6 @@ export const metadata: Metadata = {
   title: "Cookie Policy",
 };
 
-export default function CookiePolicyLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function CookiePolicyLayout({ children }: { children: React.ReactNode }) {
   return children;
 }
-

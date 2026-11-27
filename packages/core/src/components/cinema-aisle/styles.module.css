@@ -14,7 +14,7 @@
   top: 36px;
   left: 50%;
   transform: translate(-50%, -8px);
-  font-family: 'Allura', cursive;
+  font-family: "Allura", cursive;
   font-size: 40px;
   color: rgba(255, 255, 255, 0.94);
   letter-spacing: 0.18em;
@@ -23,7 +23,7 @@
   pointer-events: none;
   user-select: none;
   opacity: 0;
-  transition: 
+  transition:
     opacity 2.4s cubic-bezier(0.16, 1, 0.3, 1),
     filter 2.4s cubic-bezier(0.16, 1, 0.3, 1),
     letter-spacing 2.6s cubic-bezier(0.16, 1, 0.3, 1),

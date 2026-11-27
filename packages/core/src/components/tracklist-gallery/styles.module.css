@@ -155,11 +155,17 @@
 }
 
 .trackTitle {
-  font-family: 'Ranade', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "Ranade",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   letter-spacing: -0.015em;
   line-height: 1.15;
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
   text-align: right;
-  transition: color 500ms ease, font-weight 300ms ease;
+  transition:
+    color 500ms ease,
+    font-weight 300ms ease;
 }

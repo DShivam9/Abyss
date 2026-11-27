@@ -27,13 +27,15 @@
   --accent: #9be5fb;
 
   /* Typography: The 3 Site Fonts */
-  --font-display: var(--font-newblack), 'NewBlack', sans-serif;
-  --font-headline: var(--font-newblack), 'NewBlack', sans-serif;
-  --font-body: var(--font-soehne), 'Soehne', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: var(--font-soehne), 'Soehne', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-ui: var(--font-soehne), 'Soehne', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-section: var(--font-newblack), 'NewBlack', sans-serif;
-  --font-mono: var(--font-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-newblack), "NewBlack", sans-serif;
+  --font-headline: var(--font-newblack), "NewBlack", sans-serif;
+  --font-body: var(--font-soehne), "Soehne", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-soehne), "Soehne", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: var(--font-soehne), "Soehne", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-section: var(--font-newblack), "NewBlack", sans-serif;
+  --font-mono:
+    var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 
   /* Easing curves */
   --ease-emil: cubic-bezier(0.23, 1, 0.32, 1);
@@ -87,11 +89,13 @@ body.light-theme {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  transition: color 200ms var(--ease-out), font-weight 200ms var(--ease-out);
+  transition:
+    color 200ms var(--ease-out),
+    font-weight 200ms var(--ease-out);
 }
 
 .shutter-hover::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: #9be5fb !important;
@@ -128,27 +132,32 @@ body.light-theme {
 @keyframes chromaticRefract {
   0% {
     color: #ffffff;
-    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 8px rgba(155, 229, 251, 0.3));
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.7))
+      drop-shadow(0 0 8px rgba(155, 229, 251, 0.3));
   }
 
   30% {
     color: #9be5fb;
-    filter: drop-shadow(0 0 5px rgba(155, 229, 251, 0.85)) drop-shadow(0 0 12px rgba(155, 229, 251, 0.45));
+    filter: drop-shadow(0 0 5px rgba(155, 229, 251, 0.85))
+      drop-shadow(0 0 12px rgba(155, 229, 251, 0.45));
   }
 
   55% {
     color: #f0f9ff;
-    filter: drop-shadow(0 0 3px rgba(240, 249, 255, 0.8)) drop-shadow(0 0 9px rgba(155, 229, 251, 0.35));
+    filter: drop-shadow(0 0 3px rgba(240, 249, 255, 0.8))
+      drop-shadow(0 0 9px rgba(155, 229, 251, 0.35));
   }
 
   80% {
     color: #38bdf8;
-    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.5));
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85))
+      drop-shadow(0 0 14px rgba(56, 189, 248, 0.5));
   }
 
   100% {
     color: #ffffff;
-    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 8px rgba(155, 229, 251, 0.3));
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.7))
+      drop-shadow(0 0 8px rgba(155, 229, 251, 0.3));
   }
 }
 

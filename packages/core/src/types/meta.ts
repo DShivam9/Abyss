@@ -32,5 +32,3 @@ export interface ComponentDetail {
   bgColor?: string;
   isNew?: boolean;
 }
-
-

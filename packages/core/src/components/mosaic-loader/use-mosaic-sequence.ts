@@ -57,26 +57,30 @@ export function useMosaicSequence({
   const mouseCurrentRef = useRef({ x: 0, y: 0 });
   const lastOdometerValRef = useRef<number>(-1);
 
-  const setOdometer = useCallback((val: number) => {
-    const v = Math.min(Math.max(val, 0), 100);
-    if (v === lastOdometerValRef.current) return;
-    lastOdometerValRef.current = v;
+  const setOdometer = useCallback(
+    (val: number) => {
+      const v = Math.min(Math.max(val, 0), 100);
+      if (v === lastOdometerValRef.current) return;
+      lastOdometerValRef.current = v;
 
-    const hundreds = Math.floor(v / 100);
-    const tens = Math.floor((v % 100) / 10);
-    const ones = v % 10;
+      const hundreds = Math.floor(v / 100);
+      const tens = Math.floor((v % 100) / 10);
+      const ones = v % 10;
 
-    if (trackHundredsRef.current) trackHundredsRef.current.style.transform = `translateY(-${hundreds * 50}%)`;
-    if (trackTensRef.current) trackTensRef.current.style.transform = `translateY(-${tens * 10}%)`;
-    if (trackOnesRef.current) trackOnesRef.current.style.transform = `translateY(-${ones * 10}%)`;
+      if (trackHundredsRef.current)
+        trackHundredsRef.current.style.transform = `translateY(-${hundreds * 50}%)`;
+      if (trackTensRef.current) trackTensRef.current.style.transform = `translateY(-${tens * 10}%)`;
+      if (trackOnesRef.current) trackOnesRef.current.style.transform = `translateY(-${ones * 10}%)`;
 
-    if (colHundredsRef.current) {
-      colHundredsRef.current.style.display = v >= 100 ? "inline-block" : "none";
-    }
-    if (colTensRef.current) {
-      colTensRef.current.style.display = v >= 10 ? "inline-block" : "none";
-    }
-  }, [trackHundredsRef, trackTensRef, trackOnesRef, colHundredsRef, colTensRef]);
+      if (colHundredsRef.current) {
+        colHundredsRef.current.style.display = v >= 100 ? "inline-block" : "none";
+      }
+      if (colTensRef.current) {
+        colTensRef.current.style.display = v >= 10 ? "inline-block" : "none";
+      }
+    },
+    [trackHundredsRef, trackTensRef, trackOnesRef, colHundredsRef, colTensRef],
+  );
 
   const runSequence = useCallback(() => {
     if (animIdRef.current) cancelAnimationFrame(animIdRef.current);
@@ -173,8 +177,10 @@ export function useMosaicSequence({
       lastTickTime = now;
       const mouseDamp = 1 - Math.pow(1 - 0.08, dt * 60);
 
-      mouseCurrentRef.current.x += (mouseTargetRef.current.x - mouseCurrentRef.current.x) * mouseDamp;
-      mouseCurrentRef.current.y += (mouseTargetRef.current.y - mouseCurrentRef.current.y) * mouseDamp;
+      mouseCurrentRef.current.x +=
+        (mouseTargetRef.current.x - mouseCurrentRef.current.x) * mouseDamp;
+      mouseCurrentRef.current.y +=
+        (mouseTargetRef.current.y - mouseCurrentRef.current.y) * mouseDamp;
 
       if (now < startTime) {
         animIdRef.current = requestAnimationFrame(tick);
@@ -224,7 +230,11 @@ export function useMosaicSequence({
         if (intPct < 96) {
           slotStates.forEach((slot, i) => {
             const el = cardRefs.current[i];
-            if (slot.isSpawned && el && (now - slot.lastSwapTime >= (currentInterval + (slot.baseSpeed % 25)))) {
+            if (
+              slot.isSpawned &&
+              el &&
+              now - slot.lastSwapTime >= currentInterval + (slot.baseSpeed % 25)
+            ) {
               slot.lastSwapTime = now;
               let nextIdx = Math.floor(Math.random() * pool.length);
               if (nextIdx === slot.currentIndex) nextIdx = (nextIdx + 1) % pool.length;
@@ -309,7 +319,7 @@ export function useMosaicSequence({
             }
           }
         },
-        { threshold: 0 }
+        { threshold: 0 },
       );
       observerRef.current.observe(targetElement);
     }
@@ -355,8 +365,8 @@ export function useMosaicSequence({
               img.onload = () => resolve();
               img.onerror = () => resolve();
             }
-          })
-      )
+          }),
+      ),
     ).then(() => {
       if (!isCancelled) {
         runSequence();

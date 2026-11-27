@@ -37,13 +37,7 @@ export const TracklistGallery: React.FC<TracklistGalleryProps> = ({
 
   // 5x set buffer guarantees zero empty gaps on any screen size while minimizing DOM overhead
   const activeTracks = useMemo(() => {
-    return [
-      ...baseTracks,
-      ...baseTracks,
-      ...baseTracks,
-      ...baseTracks,
-      ...baseTracks,
-    ];
+    return [...baseTracks, ...baseTracks, ...baseTracks, ...baseTracks, ...baseTracks];
   }, [baseTracks]);
 
   const initialCenterIndex = baseTracks.length * 2;
@@ -61,7 +55,8 @@ export const TracklistGallery: React.FC<TracklistGalleryProps> = ({
     return () => clearTimeout(timer);
   }, [activeCenterIndex]);
 
-  const activeTrackRealIndex = ((settledCenterIndex % baseTracks.length) + baseTracks.length) % baseTracks.length;
+  const activeTrackRealIndex =
+    ((settledCenterIndex % baseTracks.length) + baseTracks.length) % baseTracks.length;
   const currentTrack = baseTracks[activeTrackRealIndex] || baseTracks[0];
 
   // Full-Screen Background Color Transition
@@ -81,7 +76,10 @@ export const TracklistGallery: React.FC<TracklistGalleryProps> = ({
 
     const audio = getGlobalAudio();
     const targetVol = BAKED_VOLUME;
-    const isSameTrack = audio.src && (audio.src.endsWith(track.audioSrc) || audio.src.includes(encodeURIComponent(track.audioSrc)));
+    const isSameTrack =
+      audio.src &&
+      (audio.src.endsWith(track.audioSrc) ||
+        audio.src.includes(encodeURIComponent(track.audioSrc)));
     let isCancelled = false;
 
     if (!audio.src) {
@@ -119,13 +117,16 @@ export const TracklistGallery: React.FC<TracklistGalleryProps> = ({
 
     const handleUnlock = () => unlockAndPlayAudio(audio, targetVol);
 
-    audio.play().then(() => {
-      audio.muted = false;
-      audio.volume = targetVol;
-    }).catch(() => {
-      audio.muted = true;
-      audio.play().catch(() => {});
-    });
+    audio
+      .play()
+      .then(() => {
+        audio.muted = false;
+        audio.volume = targetVol;
+      })
+      .catch(() => {
+        audio.muted = true;
+        audio.play().catch(() => {});
+      });
 
     const handleVisibilityChange = () => {
       const activeAudio = getGlobalAudio();
@@ -139,20 +140,30 @@ export const TracklistGallery: React.FC<TracklistGalleryProps> = ({
           },
         });
       } else {
-        activeAudio.play().then(() => {
-          activeAudio.muted = false;
-          gsap.to(activeAudio, {
-            volume: targetVol,
-            duration: 0.3,
-            ease: "power1.out",
-          });
-        }).catch(() => {});
+        activeAudio
+          .play()
+          .then(() => {
+            activeAudio.muted = false;
+            gsap.to(activeAudio, {
+              volume: targetVol,
+              duration: 0.3,
+              ease: "power1.out",
+            });
+          })
+          .catch(() => {});
       }
     };
 
     const unlockEvents = [
-      "pointerdown", "mousedown", "pointermove", "mousemove",
-      "wheel", "keydown", "touchstart", "scroll", "click",
+      "pointerdown",
+      "mousedown",
+      "pointermove",
+      "mousemove",
+      "wheel",
+      "keydown",
+      "touchstart",
+      "scroll",
+      "click",
     ];
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
@@ -164,7 +175,9 @@ export const TracklistGallery: React.FC<TracklistGalleryProps> = ({
       isCancelled = true;
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       unlockEvents.forEach((evt) => {
-        window.removeEventListener(evt, handleUnlock, { capture: true } as unknown as EventListenerOptions);
+        window.removeEventListener(evt, handleUnlock, {
+          capture: true,
+        } as unknown as EventListenerOptions);
       });
     };
   }, [activeTrackRealIndex, baseTracks, titleSizeRef]);
@@ -331,7 +344,7 @@ export const TracklistGallery: React.FC<TracklistGalleryProps> = ({
             }
           }
         },
-        { threshold: 0 }
+        { threshold: 0 },
       );
       observer.observe(container);
     }
@@ -388,23 +401,13 @@ export const TracklistGallery: React.FC<TracklistGalleryProps> = ({
           />
         </div>
 
-        <div
-          onClick={handleScrub}
-          className={styles.progressTrack}
-          title="Click to seek audio"
-        >
-          <div
-            className={styles.progressBar}
-            style={{ width: `${audioProgress}%` }}
-          />
+        <div onClick={handleScrub} className={styles.progressTrack} title="Click to seek audio">
+          <div className={styles.progressBar} style={{ width: `${audioProgress}%` }} />
         </div>
       </div>
 
       {/* Right Column: Track Titles Queue */}
-      <div
-        ref={tracklistRef}
-        className={`${styles.tracklist} ${styles.razorText}`}
-      >
+      <div ref={tracklistRef} className={`${styles.tracklist} ${styles.razorText}`}>
         {activeTracks.map((track, idx) => {
           const isActive = idx === activeCenterIndex;
           const realIdx = ((idx % baseTracks.length) + baseTracks.length) % baseTracks.length;

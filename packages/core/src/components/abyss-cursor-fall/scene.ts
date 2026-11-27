@@ -30,7 +30,7 @@ export function createCursorFallScene(
   rawPool: string[],
   propsRef: React.MutableRefObject<CursorFallSceneProps>,
   activePoolRef: React.MutableRefObject<string[]>,
-  onLifecycleChange?: AbyssComponentProps["onLifecycleChange"]
+  onLifecycleChange?: AbyssComponentProps["onLifecycleChange"],
 ): () => void {
   const width = container.clientWidth || window.innerWidth;
   const height = container.clientHeight || window.innerHeight;
@@ -146,7 +146,14 @@ export function createCursorFallScene(
   let hasStarted = false;
   let targetZoomZ = 18;
 
-  const spawnCardAt3D = (worldX: number, worldY: number, timeNow: number, dX = 0, dY = 0, moveMag = 1.0) => {
+  const spawnCardAt3D = (
+    worldX: number,
+    worldY: number,
+    timeNow: number,
+    dX = 0,
+    dY = 0,
+    moveMag = 1.0,
+  ) => {
     let slotIndex = -1;
     for (let k = 0; k < poolCapacity; k++) {
       const checkIdx = (poolIndex + k) % poolCapacity;
@@ -344,7 +351,11 @@ export function createCursorFallScene(
 
       const desaturateProgress = Math.max(0, (progress - 0.3) / 0.7);
       if (card.isSvg) {
-        card.mesh.material.color.lerpColors(card.initialColor, DESATURATED_SVG_GREY, desaturateProgress);
+        card.mesh.material.color.lerpColors(
+          card.initialColor,
+          DESATURATED_SVG_GREY,
+          desaturateProgress,
+        );
       } else {
         card.mesh.material.color.lerpColors(PURE_WHITE, DESATURATED_PHOTO_GREY, desaturateProgress);
       }

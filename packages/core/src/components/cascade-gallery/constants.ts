@@ -1,7 +1,8 @@
 import { PhotoCaption } from "./types";
 
-export const DEFAULT_IMAGES = Array.from({ length: 24 }, (_, i) => 
-  `/components/cascade-gallery/photo-${String(i + 1).padStart(2, '0')}.webp`
+export const DEFAULT_IMAGES = Array.from(
+  { length: 24 },
+  (_, i) => `/components/cascade-gallery/photo-${String(i + 1).padStart(2, "0")}.webp`,
 );
 
 export const PHOTO_CAPTIONS: PhotoCaption[] = [
@@ -28,5 +29,5 @@ export const PHOTO_CAPTIONS: PhotoCaption[] = [
   { left: "A flash of burning fury,", right: "roaring into legend." },
   { left: "A battle of wills,", right: "suspended in the dust." },
   { left: "A clean solitary line,", right: "across the silent slope." },
-  { left: "Wings against the canopy,", right: "rising in unison." }
+  { left: "Wings against the canopy,", right: "rising in unison." },
 ];

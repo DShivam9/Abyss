@@ -16,7 +16,7 @@ function buildDoubleCapsulePath(width: number, splitX: number): string {
   const maxHalf = Math.min(
     WAIST_HALF_WIDTH,
     Math.max(8, splitX - r),
-    Math.max(8, width - r - splitX)
+    Math.max(8, width - r - splitX),
   );
   const split = Math.min(Math.max(splitX, r + maxHalf), width - r - maxHalf);
   const leftStart = split - maxHalf;
@@ -66,14 +66,10 @@ export function LegalDatePill({ label, value, dateTime }: LegalDatePillProps) {
       const labelRect = labelEl.getBoundingClientRect();
       const valueRect = valueEl.getBoundingClientRect();
       const w = Math.round(pillRect.width);
-      const split = Math.round(
-        (labelRect.right + valueRect.left) / 2 - pillRect.left
-      );
+      const split = Math.round((labelRect.right + valueRect.left) / 2 - pillRect.left);
       if (w > 0 && split > 0) {
         setMetrics((prev) =>
-          prev.width === w && prev.splitX === split
-            ? prev
-            : { width: w, splitX: split }
+          prev.width === w && prev.splitX === split ? prev : { width: w, splitX: split },
         );
       }
     };
@@ -93,10 +89,7 @@ export function LegalDatePill({ label, value, dateTime }: LegalDatePillProps) {
         className="legal-doc-date-svg"
         aria-hidden="true"
       >
-        <path
-          d={buildDoubleCapsulePath(width, splitX)}
-          fill="var(--legal-pill-bg)"
-        />
+        <path d={buildDoubleCapsulePath(width, splitX)} fill="var(--legal-pill-bg)" />
       </svg>
       <span ref={labelRef} className="legal-doc-date-label">
         {label}
@@ -107,4 +100,3 @@ export function LegalDatePill({ label, value, dateTime }: LegalDatePillProps) {
     </div>
   );
 }
-

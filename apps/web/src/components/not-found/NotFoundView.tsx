@@ -44,11 +44,7 @@ export function NotFoundView() {
       style={{ backgroundColor: "var(--bg, #0d0d0f)", color: "var(--text-primary, #ffffff)" }}
     >
       {/* WebGL Three.js Ambient Fluid Atmosphere */}
-      <NotFoundCanvas
-        titleRef={titleRef}
-        descRef={descRef}
-        actionsRef={actionsRef}
-      />
+      <NotFoundCanvas titleRef={titleRef} descRef={descRef} actionsRef={actionsRef} />
 
       {/* Central Editorial Hero */}
       <main className={styles.heroContent}>

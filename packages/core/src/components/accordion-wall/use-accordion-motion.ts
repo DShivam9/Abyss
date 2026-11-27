@@ -1,4 +1,11 @@
-import React, { useRef, useState, useEffect, useCallback, RefObject, MutableRefObject } from "react";
+import React, {
+  useRef,
+  useState,
+  useEffect,
+  useCallback,
+  RefObject,
+  MutableRefObject,
+} from "react";
 import gsap from "gsap";
 import { AccordionWallItem } from "./types";
 import { AbyssComponentProps } from "../../engine/types";
@@ -34,7 +41,7 @@ export function useAccordionMotion({
     (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => {
       onLifecycleChange?.(state);
     },
-    [onLifecycleChange]
+    [onLifecycleChange],
   );
 
   // Entrance animation
@@ -55,7 +62,7 @@ export function useAccordionMotion({
         stagger: 0.08,
         ease: "expo.out",
       },
-      0
+      0,
     );
 
     return () => {
@@ -71,10 +78,20 @@ export function useAccordionMotion({
       // If nothing selected and no hover: return everything to baseline
       if (targetIdx === null && selected === null) {
         if (ambientEchoRef.current) {
-          gsap.to(ambientEchoRef.current, { opacity: 0, duration: 0.8, ease: "power2.out", overwrite: "auto" });
+          gsap.to(ambientEchoRef.current, {
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
         }
         if (centerCueRef.current) {
-          gsap.to(centerCueRef.current, { opacity: 1, duration: 0.5, ease: "power2.out", overwrite: "auto" });
+          gsap.to(centerCueRef.current, {
+            opacity: 1,
+            duration: 0.5,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
         }
 
         pillarWrapsRef.current.forEach((p, i) => {
@@ -84,7 +101,13 @@ export function useAccordionMotion({
           const pImg = imgsRef.current[i];
           const pTitle = titlesRef.current[i];
 
-          gsap.to(p, { flexGrow: 1, opacity: 1, duration: 0.6, ease: "cubic-bezier(0.25, 1, 0.5, 1)", overwrite: "auto" });
+          gsap.to(p, {
+            flexGrow: 1,
+            opacity: 1,
+            duration: 0.6,
+            ease: "cubic-bezier(0.25, 1, 0.5, 1)",
+            overwrite: "auto",
+          });
           if (pWrap) {
             gsap.to(pWrap, {
               height: "220px",
@@ -95,10 +118,21 @@ export function useAccordionMotion({
             });
           }
           if (pImg) {
-            gsap.to(pImg, { scale: 1.04, duration: 0.6, ease: "cubic-bezier(0.25, 1, 0.5, 1)", overwrite: "auto" });
+            gsap.to(pImg, {
+              scale: 1.04,
+              duration: 0.6,
+              ease: "cubic-bezier(0.25, 1, 0.5, 1)",
+              overwrite: "auto",
+            });
           }
           if (pTitle) {
-            gsap.to(pTitle, { opacity: 0, y: 4, duration: 0.35, ease: "power2.out", overwrite: "auto" });
+            gsap.to(pTitle, {
+              opacity: 0,
+              y: 4,
+              duration: 0.35,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
           }
         });
         return;
@@ -141,7 +175,13 @@ export function useAccordionMotion({
             p.classList.remove("is-hovered");
 
             if (isHeroPermanent) {
-              gsap.to(p, { flexGrow: 2.6, opacity: 1, duration: 0.85, ease: "cubic-bezier(0.25, 1, 0.5, 1)", overwrite: "auto" });
+              gsap.to(p, {
+                flexGrow: 2.6,
+                opacity: 1,
+                duration: 0.85,
+                ease: "cubic-bezier(0.25, 1, 0.5, 1)",
+                overwrite: "auto",
+              });
               if (pWrap) {
                 gsap.to(pWrap, {
                   height: "82vh",
@@ -152,13 +192,31 @@ export function useAccordionMotion({
                 });
               }
               if (pImg) {
-                gsap.to(pImg, { scale: 1.0, duration: 0.85, ease: "cubic-bezier(0.25, 1, 0.5, 1)", overwrite: "auto" });
+                gsap.to(pImg, {
+                  scale: 1.0,
+                  duration: 0.85,
+                  ease: "cubic-bezier(0.25, 1, 0.5, 1)",
+                  overwrite: "auto",
+                });
               }
               if (pTitle) {
-                gsap.to(pTitle, { opacity: 1, y: 0, duration: 0.5, delay: 0.1, ease: "power2.out", overwrite: "auto" });
+                gsap.to(pTitle, {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.5,
+                  delay: 0.1,
+                  ease: "power2.out",
+                  overwrite: "auto",
+                });
               }
             } else {
-              gsap.to(p, { flexGrow: 1.15, opacity: 1, duration: 0.45, ease: "power2.out", overwrite: "auto" });
+              gsap.to(p, {
+                flexGrow: 1.15,
+                opacity: 1,
+                duration: 0.45,
+                ease: "power2.out",
+                overwrite: "auto",
+              });
               if (pWrap) {
                 gsap.to(pWrap, {
                   height: "280px",
@@ -169,10 +227,21 @@ export function useAccordionMotion({
                 });
               }
               if (pImg) {
-                gsap.to(pImg, { scale: 1.08, duration: 0.45, ease: "power2.out", overwrite: "auto" });
+                gsap.to(pImg, {
+                  scale: 1.08,
+                  duration: 0.45,
+                  ease: "power2.out",
+                  overwrite: "auto",
+                });
               }
               if (pTitle) {
-                gsap.to(pTitle, { opacity: 0.85, y: 0, duration: 0.35, ease: "power2.out", overwrite: "auto" });
+                gsap.to(pTitle, {
+                  opacity: 0.85,
+                  y: 0,
+                  duration: 0.35,
+                  ease: "power2.out",
+                  overwrite: "auto",
+                });
               }
             }
           } else {
@@ -181,7 +250,13 @@ export function useAccordionMotion({
             const siblingOpacity = isHeroPermanent ? 0.45 : 0.9;
             const siblingHeight = "220px";
 
-            gsap.to(p, { flexGrow: siblingFlex, opacity: siblingOpacity, duration: 0.65, ease: "power2.out", overwrite: "auto" });
+            gsap.to(p, {
+              flexGrow: siblingFlex,
+              opacity: siblingOpacity,
+              duration: 0.65,
+              ease: "power2.out",
+              overwrite: "auto",
+            });
             if (pWrap) {
               gsap.to(pWrap, {
                 height: siblingHeight,
@@ -195,13 +270,19 @@ export function useAccordionMotion({
               gsap.to(pImg, { scale: 1.04, duration: 0.65, ease: "power2.out", overwrite: "auto" });
             }
             if (pTitle) {
-              gsap.to(pTitle, { opacity: 0, y: 4, duration: 0.3, ease: "power2.out", overwrite: "auto" });
+              gsap.to(pTitle, {
+                opacity: 0,
+                y: 4,
+                duration: 0.3,
+                ease: "power2.out",
+                overwrite: "auto",
+              });
             }
           }
         });
       }
     },
-    [activeItems, ambientEchoRef, centerCueRef, pillarWrapsRef, imgWrapsRef, imgsRef, titlesRef]
+    [activeItems, ambientEchoRef, centerCueRef, pillarWrapsRef, imgWrapsRef, imgsRef, titlesRef],
   );
 
   const handlePillarMouseEnter = useCallback(
@@ -212,13 +293,19 @@ export function useAccordionMotion({
         const pWrap = imgWrapsRef.current[idx];
         const pTitle = titlesRef.current[idx];
         if (p) gsap.to(p, { opacity: 0.75, duration: 0.3, overwrite: "auto" });
-        if (pWrap) gsap.to(pWrap, { height: "245px", duration: 0.35, ease: "power2.out", overwrite: "auto" });
+        if (pWrap)
+          gsap.to(pWrap, {
+            height: "245px",
+            duration: 0.35,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
         if (pTitle) gsap.to(pTitle, { opacity: 0.5, y: 0, duration: 0.25, overwrite: "auto" });
         return;
       }
       applyVisualState(idx, true);
     },
-    [applyVisualState, pillarWrapsRef, imgWrapsRef, titlesRef]
+    [applyVisualState, pillarWrapsRef, imgWrapsRef, titlesRef],
   );
 
   const handlePillarMouseLeave = useCallback(
@@ -229,13 +316,19 @@ export function useAccordionMotion({
         const pWrap = imgWrapsRef.current[idx];
         const pTitle = titlesRef.current[idx];
         if (p) gsap.to(p, { opacity: 0.45, duration: 0.3, overwrite: "auto" });
-        if (pWrap) gsap.to(pWrap, { height: "220px", duration: 0.35, ease: "power2.out", overwrite: "auto" });
+        if (pWrap)
+          gsap.to(pWrap, {
+            height: "220px",
+            duration: 0.35,
+            ease: "power2.out",
+            overwrite: "auto",
+          });
         if (pTitle) gsap.to(pTitle, { opacity: 0, y: 4, duration: 0.25, overwrite: "auto" });
         return;
       }
       applyVisualState(null, false);
     },
-    [applyVisualState, pillarWrapsRef, imgWrapsRef, titlesRef]
+    [applyVisualState, pillarWrapsRef, imgWrapsRef, titlesRef],
   );
 
   const handlePillarClick = useCallback(
@@ -255,7 +348,7 @@ export function useAccordionMotion({
         applyVisualState(idx, false);
       }
     },
-    [onExpand, triggerLifecycle, applyVisualState]
+    [onExpand, triggerLifecycle, applyVisualState],
   );
 
   const handleContainerClick = useCallback(() => {

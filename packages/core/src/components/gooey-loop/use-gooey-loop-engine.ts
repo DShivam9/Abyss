@@ -16,7 +16,7 @@ import {
   LAMBDA_BLUR,
   LAMBDA_BLUR_FADE,
   LAMBDA_DRIP_IN,
-  LAMBDA_DRIP_OUT
+  LAMBDA_DRIP_OUT,
 } from "./constants";
 
 interface EngineParams {
@@ -44,7 +44,7 @@ export function useGooeyLoopEngine({
   parallaxIntensity,
   autoDrift = true,
   autoDriftSpeed = 55,
-  onLifecycleChange
+  onLifecycleChange,
 }: EngineParams) {
   const scrollSpeedRef = useLatestRef(scrollSpeed);
   const parallaxIntensityRef = useLatestRef(parallaxIntensity);
@@ -127,7 +127,7 @@ export function useGooeyLoopEngine({
         dripEdgeY: item.yTop > 0 ? item.yTop : item.yBottom,
         yTop: item.yTop,
         yBottom: item.yBottom,
-        yMid: item.yMid
+        yMid: item.yMid,
       };
     });
 
@@ -163,7 +163,7 @@ export function useGooeyLoopEngine({
       lerp: 0.03,
       wheelMultiplier: 1.0,
       smoothWheel: true,
-      autoRaf: false
+      autoRaf: false,
     });
 
     lenis.on("virtual-scroll", (e: { deltaX: number; deltaY: number }) => {
@@ -171,8 +171,7 @@ export function useGooeyLoopEngine({
       lastUserInteractionTime = performance.now();
       autoDriftWeight = 0;
       const delta =
-        (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) *
-        scrollSpeedRef.current;
+        (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * scrollSpeedRef.current;
       targetX -= delta;
     });
 
@@ -249,8 +248,6 @@ export function useGooeyLoopEngine({
         const ease = 1.0 - Math.pow(1.0 - glideProgress, 4.4);
         currentX = introStartX * (1.0 - ease);
         targetX = currentX;
-
-
 
         if (elapsed > 2400 && !uiRevealed) {
           uiRevealed = true;
@@ -379,14 +376,12 @@ export function useGooeyLoopEngine({
       } else {
         // Auto-drift: autonomous right-to-left glide when user is idle
         if (autoDriftRef.current) {
-          const isUserInteracting =
-            isDragging || time - lastUserInteractionTime < 800;
+          const isUserInteracting = isDragging || time - lastUserInteractionTime < 800;
           if (isUserInteracting) {
             autoDriftWeight = 0.0;
           } else {
             // Seamlessly and gently ramp back up once user leaves the scroll
-            autoDriftWeight +=
-              (1.0 - autoDriftWeight) * (1.0 - Math.exp(-2.2 * dt));
+            autoDriftWeight += (1.0 - autoDriftWeight) * (1.0 - Math.exp(-2.2 * dt));
           }
 
           if (!isDragging && autoDriftWeight > 0.001) {
@@ -405,9 +400,7 @@ export function useGooeyLoopEngine({
           const decaySpeed = 3.0; // 0.03 * 100
           const lerpFactor = 1.0 - Math.exp(-decaySpeed * dt);
           const ease =
-            absDist < 0.8
-              ? Math.min(1.0, lerpFactor * (1.0 + (0.8 - absDist) * 1.5))
-              : lerpFactor;
+            absDist < 0.8 ? Math.min(1.0, lerpFactor * (1.0 + (0.8 - absDist) * 1.5)) : lerpFactor;
           currentX += dist * ease;
         }
 
@@ -494,8 +487,7 @@ export function useGooeyLoopEngine({
           }
         }
 
-        const radiusDecay =
-          targetRadius > ctrl.lensRadius ? lensApproachDecay : lensLeaveDecay;
+        const radiusDecay = targetRadius > ctrl.lensRadius ? lensApproachDecay : lensLeaveDecay;
         ctrl.lensRadius += (targetRadius - ctrl.lensRadius) * radiusDecay;
 
         if (ctrl.lensRadius > 0.15) {
@@ -569,7 +561,7 @@ export function useGooeyLoopEngine({
             { cx: 75, sag: 1.0, phase: 0 },
             { cx: 165, sag: 1.45, phase: 1.9 },
             { cx: 275, sag: 0.95, phase: 3.5 },
-            { cx: 365, sag: 1.35, phase: 5.1 }
+            { cx: 365, sag: 1.35, phase: 5.1 },
           ];
 
           for (let j = 0; j < dripConfigs.length; j++) {

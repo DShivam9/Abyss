@@ -85,15 +85,10 @@ export function ShowcaseChrome({
       </div>
 
       {/* Chameleon Ruler Drawer Navigator */}
-      <RulerDrawer
-        currentSlug={component?.slug || ""}
-        onClose={() => setDrawerOpen(false)}
-      />
+      <RulerDrawer currentSlug={component?.slug || ""} onClose={() => setDrawerOpen(false)} />
 
       {/* Main Specimen Viewport */}
-      <div className="w-full h-full relative z-0">
-        {children}
-      </div>
+      <div className="w-full h-full relative z-0">{children}</div>
 
       {/* Floating Bottom Specimen Rail Dock */}
       <SpecimenRail

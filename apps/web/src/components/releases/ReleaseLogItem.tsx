@@ -34,13 +34,7 @@ export function splitItems(items: string[]): {
   return { improvements, fixes };
 }
 
-export function LogChevron({
-  isOpen,
-  size = 15,
-}: {
-  isOpen: boolean;
-  size?: number;
-}) {
+export function LogChevron({ isOpen, size = 15 }: { isOpen: boolean; size?: number }) {
   const prefersReduced = useReducedMotion();
 
   return (
@@ -64,13 +58,7 @@ export function LogChevron({
   );
 }
 
-function AccordionDisclosure({
-  isOpen,
-  children,
-}: {
-  isOpen: boolean;
-  children: React.ReactNode;
-}) {
+function AccordionDisclosure({ isOpen, children }: { isOpen: boolean; children: React.ReactNode }) {
   const prefersReduced = useReducedMotion();
 
   return (
@@ -84,21 +72,21 @@ function AccordionDisclosure({
             transition: prefersReduced
               ? { duration: 0 }
               : {
-                height: { duration: 0.32, ease: ABYSS_EASE },
-                opacity: { duration: 0.24, delay: 0.04, ease: ABYSS_EASE },
-              },
+                  height: { duration: 0.32, ease: ABYSS_EASE },
+                  opacity: { duration: 0.24, delay: 0.04, ease: ABYSS_EASE },
+                },
           }}
           exit={
             prefersReduced
               ? { height: 0, opacity: 0, transition: { duration: 0 } }
               : {
-                height: 0,
-                opacity: 0,
-                transition: {
-                  height: { duration: 0.26, ease: ABYSS_EASE },
-                  opacity: { duration: 0.14, ease: "easeOut" },
-                },
-              }
+                  height: 0,
+                  opacity: 0,
+                  transition: {
+                    height: { duration: 0.26, ease: ABYSS_EASE },
+                    opacity: { duration: 0.14, ease: "easeOut" },
+                  },
+                }
           }
           className="overflow-hidden"
         >
@@ -109,9 +97,7 @@ function AccordionDisclosure({
               transition: prefersReduced ? { duration: 0 } : { duration: 0.3, ease: ABYSS_EASE },
             }}
             exit={
-              prefersReduced
-                ? { y: 0 }
-                : { y: -4, transition: { duration: 0.16, ease: "easeOut" } }
+              prefersReduced ? { y: 0 } : { y: -4, transition: { duration: 0.16, ease: "easeOut" } }
             }
           >
             {children}
@@ -171,15 +157,18 @@ function LogBulletSection({ label, items, isOpen, onToggle }: LogBulletSectionPr
                 transition: prefersReduced
                   ? { duration: 0 }
                   : {
-                    duration: 0.24,
-                    delay: Math.min(idx * 0.025, 0.125),
-                    ease: ABYSS_EASE,
-                  },
+                      duration: 0.24,
+                      delay: Math.min(idx * 0.025, 0.125),
+                      ease: ABYSS_EASE,
+                    },
               }}
               className="flex items-baseline gap-2.5 text-[14.5px] text-[var(--rel-bullet-text)] leading-[1.6]"
               style={{ fontFamily: "var(--font-soehne, sans-serif)", fontWeight: 400 }}
             >
-              <span className="text-[var(--rel-bullet-dot)] select-none text-xs leading-none shrink-0" aria-hidden="true">
+              <span
+                className="text-[var(--rel-bullet-dot)] select-none text-xs leading-none shrink-0"
+                aria-hidden="true"
+              >
                 •
               </span>
               <span>{item}</span>

@@ -4,11 +4,6 @@ export const metadata: Metadata = {
   title: "Terms & Conditions",
 };
 
-export default function TermsAndConditionsLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function TermsAndConditionsLayout({ children }: { children: React.ReactNode }) {
   return children;
 }
-

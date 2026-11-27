@@ -2,16 +2,8 @@ import { useRef, useEffect, useCallback } from "react";
 import { GravityCursorProps } from "./types";
 import { usePerformance } from "../../engine/PerformanceProvider";
 import { useLatestRef } from "../../hooks/use-latest-ref";
-import {
-  SHAPE_SVGS,
-  BAKED_MAX_ITEMS,
-} from "./constants";
-import {
-  createInitialPool,
-  spawnBody,
-  releaseTrailBodies,
-  updatePhysicsStep,
-} from "./physics";
+import { SHAPE_SVGS, BAKED_MAX_ITEMS } from "./constants";
+import { createInitialPool, spawnBody, releaseTrailBodies, updatePhysicsStep } from "./physics";
 
 export function GravityCursor({
   gravity = 0.28,
@@ -89,12 +81,12 @@ export function GravityCursor({
         src,
         zIndexRef.current,
         mouseVelRef.current,
-        isMotionReduced
+        isMotionReduced,
       );
 
       onLifecycleChangeRef.current?.("buildUp");
     },
-    [imageSize, activeMediaList, onLifecycleChangeRef, perfRef]
+    [imageSize, activeMediaList, onLifecycleChangeRef, perfRef],
   );
 
   // Mouse & interaction listeners
@@ -237,7 +229,7 @@ export function GravityCursor({
             }
           }
         },
-        { threshold: 0 }
+        { threshold: 0 },
       );
       observer.observe(container);
     }

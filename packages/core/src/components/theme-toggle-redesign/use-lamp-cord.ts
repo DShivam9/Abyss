@@ -26,7 +26,7 @@ export function useLampCord({
   enableAudio = true,
   tier = "high",
   dpr = 1,
-  reducedMotion = false
+  reducedMotion = false,
 }: UseLampCordProps) {
   const themeRef = useLatestRef(theme);
   const onToggleThemeRef = useLatestRef(onToggleTheme);
@@ -70,7 +70,7 @@ export function useLampCord({
       y: (i / segs) * restL,
       oldX: anchorX,
       oldY: (i / segs) * restL,
-      pinned: i === 0
+      pinned: i === 0,
     }));
 
     let isDrag = false;
@@ -224,7 +224,12 @@ export function useLampCord({
       ctx.beginPath();
       ctx.moveTo(pts[0].x, pts[0].y);
       for (let i = 1; i < pts.length - 1; i++) {
-        ctx.quadraticCurveTo(pts[i].x, pts[i].y, (pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
+        ctx.quadraticCurveTo(
+          pts[i].x,
+          pts[i].y,
+          (pts[i].x + pts[i + 1].x) / 2,
+          (pts[i].y + pts[i + 1].y) / 2,
+        );
       }
       ctx.strokeStyle = isL ? "#71717a" : "#444450";
       ctx.lineWidth = 1.2;
@@ -354,7 +359,7 @@ export function useLampCord({
             }
           }
         },
-        { threshold: 0 }
+        { threshold: 0 },
       );
       observer.observe(container);
     }

@@ -51,18 +51,12 @@ export const PLATE_SHADER_PALETTES: Record<string, PlateShaderPalette> = {
   },
 };
 
-export function resolvePlatePalette(
-  itemId: string,
-  accentHex: string
-): PlateShaderPalette {
+export function resolvePlatePalette(itemId: string, accentHex: string): PlateShaderPalette {
   const preset = PLATE_SHADER_PALETTES[itemId];
   if (preset) return preset;
 
   const clean = accentHex.replace("#", "");
-  const num = parseInt(
-    clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean,
-    16
-  );
+  const num = parseInt(clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean, 16);
   const r = Number.isNaN(num) ? 0.5 : ((num >> 16) & 255) / 255;
   const g = Number.isNaN(num) ? 0.5 : ((num >> 8) & 255) / 255;
   const b = Number.isNaN(num) ? 0.5 : (num & 255) / 255;

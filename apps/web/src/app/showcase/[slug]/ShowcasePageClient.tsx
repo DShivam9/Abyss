@@ -29,7 +29,8 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
     return init;
   }, [componentControls]);
 
-  const [controlValues, setControlValues] = useState<Record<string, number | boolean | string>>(initialValues);
+  const [controlValues, setControlValues] =
+    useState<Record<string, number | boolean | string>>(initialValues);
 
   const handleControlChange = (key: string, value: number | boolean | string) => {
     setControlValues((prev) => ({ ...prev, [key]: value }));
@@ -49,11 +50,18 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
       : `/${meta.filename}`
     : "";
 
-  const { isSelfContainedScroll, isFullBleed, isText, isScroll, isGallery, isTransition } = getLayoutType(meta, slug);
+  const { isSelfContainedScroll, isFullBleed, isText, isScroll, isGallery, isTransition } =
+    getLayoutType(meta, slug);
   const bgColor = getComponentBg(slug, meta);
 
   const renderComponent = () => {
-    return <Component imageSrc={defaultImageSrc} {...controlValues} onControlChange={handleControlChange} />;
+    return (
+      <Component
+        imageSrc={defaultImageSrc}
+        {...controlValues}
+        onControlChange={handleControlChange}
+      />
+    );
   };
 
   const renderLayout = () => {
@@ -67,7 +75,10 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
 
     if (isSelfContainedScroll) {
       return (
-        <div className="relative w-full min-h-screen h-screen overflow-hidden" style={{ backgroundColor: bgColor }}>
+        <div
+          className="relative w-full min-h-screen h-screen overflow-hidden"
+          style={{ backgroundColor: bgColor }}
+        >
           {renderComponent()}
         </div>
       );
@@ -75,39 +86,26 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
 
     if (isText) {
       return (
-        <div className="relative w-full h-screen overflow-y-auto overflow-x-hidden" style={{ backgroundColor: bgColor }}>
+        <div
+          className="relative w-full h-screen overflow-y-auto overflow-x-hidden"
+          style={{ backgroundColor: bgColor }}
+        >
           {renderComponent()}
         </div>
       );
     }
 
     if (isScroll) {
-      return (
-        <ScrollShowcaseLayout accentColor="#dfb15b">
-          {renderComponent()}
-        </ScrollShowcaseLayout>
-      );
+      return <ScrollShowcaseLayout accentColor="#dfb15b">{renderComponent()}</ScrollShowcaseLayout>;
     }
 
     if (isGallery) {
-      return (
-        <GalleryShowcaseLayout>
-          {renderComponent()}
-        </GalleryShowcaseLayout>
-      );
+      return <GalleryShowcaseLayout>{renderComponent()}</GalleryShowcaseLayout>;
     }
     if (isTransition) {
-      return (
-        <TransitionShowcaseLayout>
-          {renderComponent()}
-        </TransitionShowcaseLayout>
-      );
+      return <TransitionShowcaseLayout>{renderComponent()}</TransitionShowcaseLayout>;
     }
-    return (
-      <ShaderShowcaseLayout fullBleed={isFullBleed}>
-        {renderComponent()}
-      </ShaderShowcaseLayout>
-    );
+    return <ShaderShowcaseLayout fullBleed={isFullBleed}>{renderComponent()}</ShaderShowcaseLayout>;
   };
 
   return (
@@ -119,9 +117,7 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
         onToggleControls={() => setControlsOpen((prev) => !prev)}
         controlsOpen={controlsOpen}
       >
-        <ComponentErrorBoundary fallbackSlug={slug}>
-          {renderLayout()}
-        </ComponentErrorBoundary>
+        <ComponentErrorBoundary fallbackSlug={slug}>{renderLayout()}</ComponentErrorBoundary>
 
         <ControlsDrawer
           controls={componentControls}

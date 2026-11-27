@@ -18,11 +18,11 @@ export const meta: ComponentDetail = {
   useCases: [
     "Product studios presenting interactive brand marks or visual studies.",
     "Portfolio showcases pairing tactile pointer physics with a clean detail drawer.",
-    "Interactive emblem galleries with weighted 360-degree spin inspection."
+    "Interactive emblem galleries with weighted 360-degree spin inspection.",
   ],
   engineeringNotes: [
     "Isolated transform layers prevent entrance, focus, drag, hover, spin, and idle motion from colliding.",
-    "2x supersampled SVG rendering keeps focused marks sharp at 1.85x zoom without GPU upscaling blur."
+    "2x supersampled SVG rendering keeps focused marks sharp at 1.85x zoom without GPU upscaling blur.",
   ],
   controls: [],
 };

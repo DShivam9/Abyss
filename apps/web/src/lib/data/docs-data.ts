@@ -8,11 +8,23 @@ export interface PeerDep {
 }
 
 export const PEER_DEPS: PeerDep[] = [
-  { name: "@abyss-ui/core", version: "^0.1.0", purpose: "Core WebGL, Three.js & GSAP component primitives" },
+  {
+    name: "@abyss-ui/core",
+    version: "^0.1.0",
+    purpose: "Core WebGL, Three.js & GSAP component primitives",
+  },
   { name: "three", version: "^0.168.0", purpose: "3D scene graph & WebGL rendering engine" },
   { name: "@react-three/fiber", version: "^9.0.0", purpose: "React renderer for Three.js scenes" },
-  { name: "@react-three/drei", version: "^10.0.0", purpose: "Useful helpers and controls for React Three Fiber" },
-  { name: "gsap", version: "^3.12.5", purpose: "Animation engine for scroll & timeline choreography" },
+  {
+    name: "@react-three/drei",
+    version: "^10.0.0",
+    purpose: "Useful helpers and controls for React Three Fiber",
+  },
+  {
+    name: "gsap",
+    version: "^3.12.5",
+    purpose: "Animation engine for scroll & timeline choreography",
+  },
   { name: "@gsap/react", version: "^2.1.1", purpose: "React hook wrappers for safe GSAP cleanup" },
 ];
 
@@ -46,7 +58,5 @@ export default function GalleryPage() {
  * Returns all 34 components sorted alphabetically by label for direct flat listing.
  */
 export function getAllDocsComponents(): ComponentDetail[] {
-  return Object.values(COMPONENT_DETAILS).sort((a, b) =>
-    a.label.localeCompare(b.label)
-  );
+  return Object.values(COMPONENT_DETAILS).sort((a, b) => a.label.localeCompare(b.label));
 }

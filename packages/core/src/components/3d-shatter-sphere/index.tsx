@@ -4,11 +4,7 @@ import { ShatterSphereProps, MeshData } from "./types";
 import { GALLERY_IMAGES } from "./constants";
 import { usePerformance } from "../../engine/PerformanceProvider";
 import { useLatestRef } from "../../hooks/use-latest-ref";
-import {
-  createCenterText,
-  loadCoverTextures,
-  buildStructureMeshes,
-} from "./scene";
+import { createCenterText, loadCoverTextures, buildStructureMeshes } from "./scene";
 import styles from "./styles.module.css";
 
 export function ShatterSphere({
@@ -218,10 +214,10 @@ export function ShatterSphere({
       const title = isShatteredRef.current
         ? "SHATTERED"
         : mode === "cuboid"
-        ? "MONOLITH CUBE"
-        : mode === "cuboid-grid"
-        ? "SHATTER CUBOID"
-        : "SHATTER SPHERE";
+          ? "MONOLITH CUBE"
+          : mode === "cuboid-grid"
+            ? "SHATTER CUBOID"
+            : "SHATTER SPHERE";
       const subtext = `LEFT DRAG TO MOVE · RIGHT DRAG TO ROTATE · CLICK TO ${
         isShatteredRef.current ? "REASSEMBLE" : "EXPLODE"
       }`;
@@ -305,10 +301,7 @@ export function ShatterSphere({
       }
       const dt = Math.min(rawDt, 0.033);
 
-      if (
-        shapeModeRef.current !== activeShapeMode ||
-        itemCountRef.current !== activeItemCount
-      ) {
+      if (shapeModeRef.current !== activeShapeMode || itemCountRef.current !== activeItemCount) {
         activeShapeMode = shapeModeRef.current;
         activeItemCount = itemCountRef.current;
         rebuildMeshes();
@@ -328,9 +321,15 @@ export function ShatterSphere({
       posRef.current.y = Math.max(-boundY, Math.min(boundY, posRef.current.y));
 
       const isMotionReduced = perfRef.current.reducedMotion;
-      const bioFloatX = isMotionReduced ? 0 : Math.sin(time * 0.00072) * 18 + Math.cos(time * 0.00038) * 12;
-      const bioFloatY = isMotionReduced ? 0 : Math.sin(time * 0.00095) * 36 + Math.cos(time * 0.00052) * 20;
-      const bioFloatZ = isMotionReduced ? 0 : Math.sin(time * 0.00082) * 28 + Math.cos(time * 0.00044) * 14;
+      const bioFloatX = isMotionReduced
+        ? 0
+        : Math.sin(time * 0.00072) * 18 + Math.cos(time * 0.00038) * 12;
+      const bioFloatY = isMotionReduced
+        ? 0
+        : Math.sin(time * 0.00095) * 36 + Math.cos(time * 0.00052) * 20;
+      const bioFloatZ = isMotionReduced
+        ? 0
+        : Math.sin(time * 0.00082) * 28 + Math.cos(time * 0.00044) * 14;
       const bioRoll = isMotionReduced ? 0 : Math.sin(time * 0.00065) * 0.04;
       const bioPitch = isMotionReduced ? 0 : Math.cos(time * 0.00058) * 0.035;
 
@@ -339,8 +338,10 @@ export function ShatterSphere({
 
       const targetX = posRef.current.x + bioFloatX;
       const targetY = posRef.current.y + bioFloatY;
-      structureGroup.position.x += (targetX - structureGroup.position.x) * (1 - Math.exp(-10.0 * dt));
-      structureGroup.position.y += (targetY - structureGroup.position.y) * (1 - Math.exp(-10.0 * dt));
+      structureGroup.position.x +=
+        (targetX - structureGroup.position.x) * (1 - Math.exp(-10.0 * dt));
+      structureGroup.position.y +=
+        (targetY - structureGroup.position.y) * (1 - Math.exp(-10.0 * dt));
 
       const moveVx = (structureGroup.position.x - prevX) / (dt || 0.016);
       const moveVy = (structureGroup.position.y - prevY) / (dt || 0.016);
@@ -355,8 +356,16 @@ export function ShatterSphere({
       const spinBulgeX = spinStretch * (Math.abs(rotVelRef.current.y) / (rotSpeedMag || 1));
       const spinBulgeY = spinStretch * (Math.abs(rotVelRef.current.x) / (rotSpeedMag || 1));
 
-      const targetScaleX = 1.0 + stretchAmount * Math.abs(Math.cos(moveAngle)) - squashAmount * Math.abs(Math.sin(moveAngle)) + spinBulgeX * 0.75;
-      const targetScaleY = 1.0 + stretchAmount * Math.abs(Math.sin(moveAngle)) - squashAmount * Math.abs(Math.cos(moveAngle)) + spinBulgeY * 0.75;
+      const targetScaleX =
+        1.0 +
+        stretchAmount * Math.abs(Math.cos(moveAngle)) -
+        squashAmount * Math.abs(Math.sin(moveAngle)) +
+        spinBulgeX * 0.75;
+      const targetScaleY =
+        1.0 +
+        stretchAmount * Math.abs(Math.sin(moveAngle)) -
+        squashAmount * Math.abs(Math.cos(moveAngle)) +
+        spinBulgeY * 0.75;
       const targetScaleZ = 1.0 - (stretchAmount - squashAmount) * 0.5 - spinStretch * 0.6;
 
       structureGroup.scale.x += (targetScaleX - structureGroup.scale.x) * (1 - Math.exp(-8.5 * dt));
@@ -365,8 +374,10 @@ export function ShatterSphere({
 
       const targetTiltZ = isMotionReduced ? 0 : -moveVx * 0.00009;
       const targetTiltX = isMotionReduced ? 0 : moveVy * 0.00009;
-      momentumTiltRef.current.z += (targetTiltZ - momentumTiltRef.current.z) * (1 - Math.exp(-8.0 * dt));
-      momentumTiltRef.current.x += (targetTiltX - momentumTiltRef.current.x) * (1 - Math.exp(-8.0 * dt));
+      momentumTiltRef.current.z +=
+        (targetTiltZ - momentumTiltRef.current.z) * (1 - Math.exp(-8.0 * dt));
+      momentumTiltRef.current.x +=
+        (targetTiltX - momentumTiltRef.current.x) * (1 - Math.exp(-8.0 * dt));
 
       const speed = isMotionReduced ? 0 : autoRotateSpeedRef.current;
       const dtRatio = dt * 60;
@@ -390,10 +401,12 @@ export function ShatterSphere({
       structureGroup.rotation.z = momentumTiltRef.current.z + spinTorsion + bioRoll;
 
       const targetPosZ = (isDraggingPosRef.current ? -100 : 0) + bioFloatZ;
-      structureGroup.position.z += (targetPosZ - structureGroup.position.z) * (1 - Math.exp(-5.5 * dt));
+      structureGroup.position.z +=
+        (targetPosZ - structureGroup.position.z) * (1 - Math.exp(-5.5 * dt));
 
       const targetShatter = isShatteredRef.current ? 1 : 0;
-      shatterProgressRef.current += (targetShatter - shatterProgressRef.current) * (1 - Math.exp(-6.5 * dt));
+      shatterProgressRef.current +=
+        (targetShatter - shatterProgressRef.current) * (1 - Math.exp(-6.5 * dt));
       const sP = shatterProgressRef.current;
 
       const currentRadius = sphereRadiusRef.current;
@@ -405,7 +418,7 @@ export function ShatterSphere({
 
       const targetCameraZ = Math.max(
         1900,
-        effectiveDistance * (1 + sP * currentShatterForce * 0.7) * 1.5
+        effectiveDistance * (1 + sP * currentShatterForce * 0.7) * 1.5,
       );
       camera.position.z += (targetCameraZ - camera.position.z) * (1 - Math.exp(-8 * dt));
 
@@ -442,11 +455,19 @@ export function ShatterSphere({
           }
         }
 
-        const pushMultiplier = activeShapeMode === "cuboid" ? 1.25 : activeShapeMode === "cuboid-grid" ? 1.1 : 0.85;
-        const pushDist = (1 + buildDisplacement + anticipationDisplace) + progress * currentShatterForce * pushMultiplier;
+        const pushMultiplier =
+          activeShapeMode === "cuboid" ? 1.25 : activeShapeMode === "cuboid-grid" ? 1.1 : 0.85;
+        const pushDist =
+          1 +
+          buildDisplacement +
+          anticipationDisplace +
+          progress * currentShatterForce * pushMultiplier;
         let dist = effectiveDistance * pushDist;
 
-        tempWorldPos.copy(data.unitPos).multiplyScalar(dist).applyMatrix4(structureGroup.matrixWorld);
+        tempWorldPos
+          .copy(data.unitPos)
+          .multiplyScalar(dist)
+          .applyMatrix4(structureGroup.matrixWorld);
         tempNDC.copy(tempWorldPos).project(camera);
 
         let targetProx = 0;
@@ -458,11 +479,13 @@ export function ShatterSphere({
           }
         }
 
-        data.currentProx = (data.currentProx ?? 0) + (targetProx - (data.currentProx ?? 0)) * (1 - Math.exp(-7.5 * dt));
+        data.currentProx =
+          (data.currentProx ?? 0) +
+          (targetProx - (data.currentProx ?? 0)) * (1 - Math.exp(-7.5 * dt));
         const proximity = data.currentProx;
 
         dist += proximity * 48;
-        buildScale *= (1.0 + proximity * 0.12);
+        buildScale *= 1.0 + proximity * 0.12;
         const proxTiltX = (mouseNDC.y - tempNDC.y) * proximity * 0.22;
         const proxTiltY = (mouseNDC.x - tempNDC.x) * proximity * 0.22;
 
@@ -474,20 +497,20 @@ export function ShatterSphere({
           data.mesh.rotation.set(
             data.baseRot.x + proxTiltX + hAngle,
             data.baseRot.y + proxTiltY + hAngle * 0.5,
-            data.baseRot.z
+            data.baseRot.z,
           );
         } else if (activeShapeMode === "cuboid-grid") {
           const zSpin = progress * Math.PI * (i % 2 === 0 ? 0.4 : -0.4);
           data.mesh.rotation.set(
             data.baseRot.x + proxTiltX,
             data.baseRot.y + proxTiltY,
-            data.baseRot.z + zSpin
+            data.baseRot.z + zSpin,
           );
         } else {
           data.mesh.rotation.set(
             data.baseRot.x + proxTiltX,
             data.baseRot.y + proxTiltY,
-            data.baseRot.z
+            data.baseRot.z,
           );
         }
 
@@ -525,13 +548,7 @@ export function ShatterSphere({
     };
   }, []);
 
-  return (
-    <div
-      ref={containerRef}
-      className={`${styles.wrapper} ${className}`}
-      style={style}
-    />
-  );
+  return <div ref={containerRef} className={`${styles.wrapper} ${className}`} style={style} />;
 }
 
 export const ThreeDShatterSphere = ShatterSphere;

@@ -118,8 +118,22 @@ body.ruler-drawer-open .ruler-drawer {
   -ms-overflow-style: none;
   padding-top: 180px;
   padding-bottom: 120px;
-  mask-image: linear-gradient(to bottom, transparent 0%, transparent 40px, black 120px, black calc(100% - 80px), transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 40px, black 120px, black calc(100% - 80px), transparent 100%);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 40px,
+    black 120px,
+    black calc(100% - 80px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 40px,
+    black 120px,
+    black calc(100% - 80px),
+    transparent 100%
+  );
   contain: content;
   transform: translateZ(0);
   will-change: scroll-position;
@@ -148,7 +162,11 @@ body.ruler-drawer-open .ruler-drawer {
   cursor: pointer;
   text-align: left;
   border-radius: 4px;
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
   transition: transform 140ms ease;
 }
 
@@ -159,7 +177,9 @@ body.ruler-drawer-open .ruler-drawer {
   width: 14px;
   height: 14px;
   color: #52525b;
-  transition: color 140ms ease, transform 140ms ease;
+  transition:
+    color 140ms ease,
+    transform 140ms ease;
   flex-shrink: 0;
 }
 
@@ -174,8 +194,14 @@ body.ruler-drawer-open .ruler-drawer {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: #a1a1aa;
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
-  transition: color 140ms ease, transform 140ms ease;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
+  transition:
+    color 140ms ease,
+    transform 140ms ease;
 }
 
 .ruler-drawer .top-nav-link:hover .label {
@@ -199,7 +225,11 @@ body.ruler-drawer-open .ruler-drawer {
   gap: 8px;
   padding: 0 4px;
   margin-bottom: 12px;
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
 }
 
 .ruler-drawer .section-divider .divider-line {
@@ -216,7 +246,12 @@ body.ruler-drawer-open .ruler-drawer {
   top: 0;
   height: 100%;
   width: 48px;
-  background: linear-gradient(90deg, transparent 0%, rgba(155, 229, 251, 0.85) 50%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(155, 229, 251, 0.85) 50%,
+    transparent 100%
+  );
   animation-duration: 3.4s;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   animation-iteration-count: infinite;
@@ -274,7 +309,11 @@ body.ruler-drawer-open .ruler-drawer {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: #71717a;
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
 }
 
 .ruler-drawer .section-divider .divider-count {
@@ -297,7 +336,11 @@ body.ruler-drawer-open .ruler-drawer {
   text-align: left;
   gap: 10px;
   flex-shrink: 0;
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -312,7 +355,11 @@ body.ruler-drawer-open .ruler-drawer {
   color: rgba(255, 255, 255, 0.28);
   letter-spacing: -0.02em;
   flex-shrink: 0;
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
   transition: color 100ms ease;
 }
 
@@ -322,8 +369,14 @@ body.ruler-drawer-open .ruler-drawer {
   letter-spacing: -0.01em;
   font-weight: 500;
   white-space: nowrap;
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
-  transition: color 100ms ease, transform 140ms ease;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
+  transition:
+    color 100ms ease,
+    transform 140ms ease;
 }
 
 .ruler-drawer .nav-item:hover .bracket,
@@ -464,7 +517,9 @@ body.ruler-drawer-open .ruler-drawer {
   transform: translateX(calc(100% + 40px));
   visibility: hidden;
   pointer-events: none;
-  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), visibility 620ms step-end;
+  transition:
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 620ms step-end;
   overflow: hidden;
 }
 
@@ -472,7 +527,9 @@ body.ruler-drawer-open .ruler-drawer {
   transform: translateX(0);
   visibility: visible;
   pointer-events: auto;
-  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0ms;
+  transition:
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0ms;
 }
 
 /* ponytail: solid opaque background blocks scrolled text bleeding underneath */
@@ -483,7 +540,9 @@ body.ruler-drawer-open .ruler-drawer {
   z-index: 20;
   background: #141417;
   border: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 8px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 2px 8px rgba(0, 0, 0, 0.5);
   color: #71717a;
   cursor: pointer;
   width: 36px;
@@ -499,7 +558,9 @@ body.ruler-drawer-open .ruler-drawer {
   background: #141417;
   color: #9be5fb;
   transform: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 2px 8px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .ledger-close-btn:active {
@@ -510,7 +571,9 @@ body.ruler-drawer-open .ruler-drawer {
     inset 0 2.5px 5px rgba(0, 0, 0, 0.95),
     inset 0 -1px 0 rgba(255, 255, 255, 0.04),
     0 1px 2px rgba(0, 0, 0, 0.8) !important;
-  transition: box-shadow 40ms ease, background 40ms ease;
+  transition:
+    box-shadow 40ms ease,
+    background 40ms ease;
 }
 
 .ledger-body {
@@ -538,7 +601,11 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .section-tag {
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -548,7 +615,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-title {
-  font-family: var(--font-headline), 'NewBlack', sans-serif;
+  font-family: var(--font-headline), "NewBlack", sans-serif;
   font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -557,7 +624,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-desc {
-  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), "Soehne", -apple-system, sans-serif);
   font-size: 17px;
   line-height: 1.65;
   letter-spacing: -0.005em;
@@ -594,7 +661,6 @@ body.ruler-drawer-open .ruler-drawer {
   flex-shrink: 0;
 }
 
-
 .ledger-list {
   display: flex;
   flex-direction: column;
@@ -608,7 +674,7 @@ body.ruler-drawer-open .ruler-drawer {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), "Soehne", -apple-system, sans-serif);
   font-size: 17px;
   line-height: 1.65;
   letter-spacing: -0.005em;
@@ -646,7 +712,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-use-title {
-  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), "Soehne", -apple-system, sans-serif);
   font-size: 16.5px;
   font-weight: 600;
   color: #f4f4f5;
@@ -654,7 +720,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-use-desc {
-  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), "Soehne", -apple-system, sans-serif);
   font-size: 15.5px;
   line-height: 1.6;
   letter-spacing: -0.005em;
@@ -669,7 +735,6 @@ body.ruler-drawer-open .ruler-drawer {
   flex-shrink: 0;
   margin-top: 10px;
 }
-
 
 .ledger-props-table {
   width: 100%;
@@ -689,7 +754,11 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .props-col-header {
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -734,7 +803,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-prop-meta {
-  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), "Soehne", -apple-system, sans-serif);
   font-size: 12.5px;
   color: #71717a;
   letter-spacing: 0.02em;
@@ -748,7 +817,7 @@ body.ruler-drawer-open .ruler-drawer {
 
 .ledger-prop-text {
   margin: 0;
-  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), "Soehne", -apple-system, sans-serif);
   font-size: 14.5px;
   line-height: 1.65;
   letter-spacing: -0.005em;
@@ -789,7 +858,10 @@ body.ruler-drawer-open .ruler-drawer {
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 10px;
   cursor: pointer;
-  transition: background 150ms ease, border-color 150ms ease, transform 150ms ease;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
 }
 
 .ledger-action-btn:hover {
@@ -807,7 +879,7 @@ body.ruler-drawer-open .ruler-drawer {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), "Soehne", -apple-system, sans-serif);
   font-size: 13.5px;
   font-weight: 500;
   color: #e4e4e7;
@@ -844,7 +916,9 @@ body.ruler-drawer-open .ruler-drawer {
   font-size: 12.5px;
   font-family: var(--font-body);
   cursor: pointer;
-  transition: color 140ms var(--ease-out), background 140ms var(--ease-out);
+  transition:
+    color 140ms var(--ease-out),
+    background 140ms var(--ease-out);
 }
 
 .pkg-tab.active {
@@ -1099,10 +1173,12 @@ body.ruler-drawer-open .ruler-drawer {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 14px rgba(0, 0, 0, 0.4);
   border-radius: 999px;
   padding: 6px 14px;
-  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), "Soehne", -apple-system, sans-serif);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1131,7 +1207,9 @@ body.ruler-drawer-open .ruler-drawer {
 
 .ledger-scroll-top-btn:hover {
   background: rgba(255, 255, 255, 0.04);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 14px rgba(0, 0, 0, 0.4);
   color: #f4f4f5;
   transform: none;
 }
@@ -1371,7 +1449,9 @@ body.controls-drawer-open .controls-drawer {
   box-shadow: none !important;
   -webkit-tap-highlight-color: transparent;
   transform: scale(1);
-  transition: color 150ms ease, transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    color 150ms ease,
+    transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .controls-action-btn:hover {
@@ -1410,4 +1490,3 @@ body.controls-drawer-open .controls-drawer {
     scroll-behavior: auto !important;
   }
 }
-

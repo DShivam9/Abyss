@@ -32,11 +32,7 @@ function measureTypedTextWidth(text: string, font: string): number {
   return cachedMeasureCtx.measureText(text).width;
 }
 
-export function ReleaseSearchInput({
-  value,
-  onChange,
-  onClear,
-}: ReleaseSearchInputProps) {
+export function ReleaseSearchInput({ value, onChange, onClear }: ReleaseSearchInputProps) {
   const prefersReduced = useReducedMotion();
   const gooFilterId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -157,4 +153,3 @@ export function ReleaseSearchInput({
     </div>
   );
 }
-

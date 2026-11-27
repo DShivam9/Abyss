@@ -17,7 +17,7 @@ export const GooeyLoop: FC<GooeyLoopProps> = ({
   autoDriftSpeed = 55,
   className = "",
   style,
-  onLifecycleChange
+  onLifecycleChange,
 }) => {
   const instanceRawId = useId();
   const instanceId = instanceRawId.replace(/[^a-zA-Z0-9_-]/g, "_");
@@ -39,7 +39,7 @@ export const GooeyLoop: FC<GooeyLoopProps> = ({
     parallaxIntensity,
     autoDrift,
     autoDriftSpeed,
-    onLifecycleChange
+    onLifecycleChange,
   });
 
   return (
@@ -63,16 +63,12 @@ export const GooeyLoop: FC<GooeyLoopProps> = ({
                 setIndex={setIdx}
                 instanceId={instanceId}
               />
-            ))
+            )),
           )}
         </div>
       </div>
 
-      <footer
-        ref={uiBottomRef}
-        className={`${styles.uiChrome} ${styles.uiBottom}`}
-        id="uiBottom"
-      >
+      <footer ref={uiBottomRef} className={`${styles.uiChrome} ${styles.uiBottom}`} id="uiBottom">
         <p className={styles.uiCaption}>{caption}</p>
       </footer>
     </div>

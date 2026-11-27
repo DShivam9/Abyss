@@ -12,11 +12,7 @@ export interface SpreadItem {
   maxWidth?: number;
   parallax?: number; // Differential scroll speed (e.g. -0.3 to +0.3)
   offsetClass?:
-    | "offset-down-sm"
-    | "offset-down-md"
-    | "offset-down-lg"
-    | "offset-up-sm"
-    | "offset-up-md";
+    "offset-down-sm" | "offset-down-md" | "offset-down-lg" | "offset-up-sm" | "offset-up-md";
 }
 
 export interface SpreadGroup {

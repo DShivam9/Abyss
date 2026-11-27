@@ -143,7 +143,7 @@ export function createCurvedMaterial(
   tex: THREE.VideoTexture,
   isLeft: boolean,
   curvePower: number,
-  fogDensity: number
+  fogDensity: number,
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: {
@@ -165,7 +165,7 @@ export function createReflectedVideoMaterial(
   isLeft: boolean,
   curvePower: number,
   sheen: number,
-  fogDensity: number
+  fogDensity: number,
 ): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: {

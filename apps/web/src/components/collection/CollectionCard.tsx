@@ -30,15 +30,10 @@ export function CollectionCard({
 }: CollectionCardProps) {
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const imageSrc = filename.startsWith("/")
-    ? filename
-    : `/${filename}`;
+  const imageSrc = filename.startsWith("/") ? filename : `/${filename}`;
 
   return (
-    <Link
-      href={`/showcase/${slug}`}
-      className="card"
-    >
+    <Link href={`/showcase/${slug}`} className="card">
       <div className="card-media">
         <Image
           src={imageSrc}

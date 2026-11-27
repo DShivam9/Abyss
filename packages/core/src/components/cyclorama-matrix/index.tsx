@@ -11,7 +11,7 @@ import {
   DEFAULT_ZOOM_OUT_CAM_Z,
   DEFAULT_FRICTION_PER_SEC,
   DEFAULT_MEDIA_DEF,
-  DEFAULT_ASSET_META
+  DEFAULT_ASSET_META,
 } from "./constants";
 import { createCycloramaMatrixScene, CycloramaMatrixSceneHandle } from "./scene";
 import styles from "./styles.module.css";
@@ -28,7 +28,7 @@ export default function CycloramaMatrix({
   friction = DEFAULT_FRICTION_PER_SEC,
   className = "",
   style,
-  onCardClick
+  onCardClick,
 }: CycloramaMatrixProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const fogVeilRef = useRef<HTMLDivElement>(null);
@@ -53,7 +53,7 @@ export default function CycloramaMatrix({
         zoomCamZ,
         friction,
         onCardClick: onCardClickRef.current,
-        reducedMotion: perfRef.current.reducedMotion
+        reducedMotion: perfRef.current.reducedMotion,
       });
     }
   }, [radiusX, radiusY, baseCamZ, zoomCamZ, friction, onCardClickRef, perfRef]);
@@ -84,7 +84,7 @@ export default function CycloramaMatrix({
       onCardClick: (index, meta) => onCardClickRef.current?.(index, meta),
       tier: perfRef.current.tier,
       dpr: perfRef.current.dpr,
-      reducedMotion: perfRef.current.reducedMotion
+      reducedMotion: perfRef.current.reducedMotion,
     });
 
     sceneHandleRef.current = handle;
@@ -99,11 +99,7 @@ export default function CycloramaMatrix({
   }, [media, metadata]);
 
   return (
-    <div
-      ref={containerRef}
-      className={`${styles.container} ${className}`.trim()}
-      style={style}
-    >
+    <div ref={containerRef} className={`${styles.container} ${className}`.trim()} style={style}>
       <div ref={fogVeilRef} className={styles.fogVeil} />
     </div>
   );

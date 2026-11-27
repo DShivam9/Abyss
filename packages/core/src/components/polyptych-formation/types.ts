@@ -2,13 +2,7 @@ import type { CSSProperties } from "react";
 import { AbyssComponentProps } from "../../engine/types";
 
 export type PolyptychRole =
-  | "hero"
-  | "midLeft"
-  | "midRight"
-  | "topLeft"
-  | "topRight"
-  | "bottomLeft"
-  | "bottomRight";
+  "hero" | "midLeft" | "midRight" | "topLeft" | "topRight" | "bottomLeft" | "bottomRight";
 
 export interface PolyptychItem {
   id: string;

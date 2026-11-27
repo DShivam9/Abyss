@@ -46,7 +46,7 @@ interface ShowcaseItemCardProps {
   onDragEnd: (
     item: ShowcaseItem,
     event: PointerEvent | MouseEvent | TouchEvent,
-    info: { offset: { x: number; y: number }; velocity: { x: number; y: number } }
+    info: { offset: { x: number; y: number }; velocity: { x: number; y: number } },
   ) => void;
   onClick: (event: React.MouseEvent, index: number, item: ShowcaseItem) => void;
 }
@@ -68,8 +68,7 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
   onClick,
 }: ShowcaseItemCardProps) {
   const isDragging = draggingIndex === index;
-  const distanceFromActive =
-    isFocused && activeIndex !== null ? Math.abs(index - activeIndex) : 0;
+  const distanceFromActive = isFocused && activeIndex !== null ? Math.abs(index - activeIndex) : 0;
   const isFocalItem = isFocused && distanceFromActive === 0;
   const isRecessed = isFocused && !isFocalItem;
   const idleMode = !isFocused ? "rest" : isFocalItem ? item.id : "still";
@@ -78,7 +77,7 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
     index,
     isDragging,
     prefersReducedMotion,
-    isStageVisible
+    isStageVisible,
   );
 
   // Separate X/Y motion values so release velocity projects momentum and stays catchable mid-air
@@ -131,14 +130,10 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
   const fanArchY = deckNorm * deckNorm * 72 - 26;
   const fanArchRotate = deckNorm * 16;
 
-  const signedOffset =
-    isFocused && activeIndex !== null ? index - activeIndex : 0;
-  const focusedArcY =
-    distanceFromActive === 0 ? -138 : distanceFromActive === 1 ? -32 : 54;
+  const signedOffset = isFocused && activeIndex !== null ? index - activeIndex : 0;
+  const focusedArcY = distanceFromActive === 0 ? -138 : distanceFromActive === 1 ? -32 : 54;
   const focusedArcRotate =
-    distanceFromActive === 0
-      ? 0
-      : Math.sign(signedOffset) * (distanceFromActive === 1 ? 13 : 24);
+    distanceFromActive === 0 ? 0 : Math.sign(signedOffset) * (distanceFromActive === 1 ? 13 : 24);
 
   const targetScale = !isFocused ? 1 : isFocalItem ? 1.95 : 0.78;
   const targetOpacity = !isFocused ? 1 : isFocalItem ? 1 : 0.22;
@@ -166,7 +161,7 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
 
   const handleInternalDragEnd = (
     event: PointerEvent | MouseEvent | TouchEvent,
-    info: { offset: { x: number; y: number }; velocity: { x: number; y: number } }
+    info: { offset: { x: number; y: number }; velocity: { x: number; y: number } },
   ) => {
     animate(localDragX, 0, {
       type: "spring",
@@ -218,18 +213,14 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
 
     spinTargetY.set(spinTargetY.get() + deltaYDeg);
     spinTargetX.set(spinTargetX.get() + deltaXDeg);
-    state.velocityYDegPerSec =
-      state.velocityYDegPerSec * 0.55 + (deltaYDeg / dtSec) * 0.45;
-    state.velocityXDegPerSec =
-      state.velocityXDegPerSec * 0.55 + (deltaXDeg / dtSec) * 0.45;
+    state.velocityYDegPerSec = state.velocityYDegPerSec * 0.55 + (deltaYDeg / dtSec) * 0.45;
+    state.velocityXDegPerSec = state.velocityXDegPerSec * 0.55 + (deltaXDeg / dtSec) * 0.45;
     state.lastX = event.clientX;
     state.lastY = event.clientY;
     state.lastTime = now;
   };
 
-  const handleFocalPointerRelease = (
-    event: React.PointerEvent<HTMLButtonElement>
-  ) => {
+  const handleFocalPointerRelease = (event: React.PointerEvent<HTMLButtonElement>) => {
     const state = spinStateRef.current;
     if (!state || !state.active || state.pointerId !== event.pointerId) return;
 
@@ -250,12 +241,12 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
     const targetDegX = clamp(
       Math.round((curX + vx * 0.28) / 360) * 360,
       baseTurnX - 360,
-      baseTurnX + 360
+      baseTurnX + 360,
     );
     const targetDegY = clamp(
       Math.round((curY + vy * 0.28) / 360) * 360,
       baseTurnY - 360,
-      baseTurnY + 360
+      baseTurnY + 360,
     );
 
     animate(spinTargetX, targetDegX, {
@@ -292,12 +283,12 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
           : isCenterItem
             ? { x: 0, y: 42, rotate: 0, scale: 0.84, opacity: 0 }
             : {
-              x: collapseX,
-              y: collapseY,
-              rotate: collapseRotate,
-              scale: 0.88,
-              opacity: 0,
-            }
+                x: collapseX,
+                y: collapseY,
+                rotate: collapseRotate,
+                scale: 0.88,
+                opacity: 0,
+              }
       }
       animate={{ x: 0, y: 0, rotate: 0, scale: 1, opacity: 1 }}
       transition={
@@ -305,21 +296,21 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
           ? { duration: 0.2 }
           : isCenterItem
             ? {
-              y: { duration: 0.52, delay: 0.05, ease: UNFURL_EASE },
-              scale: { duration: 0.52, delay: 0.05, ease: UNFURL_EASE },
-              opacity: { duration: 0.36, delay: 0.05, ease: UNFURL_FADE_EASE },
-            }
+                y: { duration: 0.52, delay: 0.05, ease: UNFURL_EASE },
+                scale: { duration: 0.52, delay: 0.05, ease: UNFURL_EASE },
+                opacity: { duration: 0.36, delay: 0.05, ease: UNFURL_FADE_EASE },
+              }
             : {
-              x: { duration: 0.82, delay: unfurlDelay, ease: UNFURL_EASE },
-              y: { duration: 0.82, delay: unfurlDelay, ease: UNFURL_EASE },
-              rotate: { duration: 0.82, delay: unfurlDelay, ease: UNFURL_EASE },
-              scale: { duration: 0.78, delay: unfurlDelay, ease: UNFURL_EASE },
-              opacity: {
-                duration: 0.24,
-                delay: unfurlDelay + 0.02,
-                ease: UNFURL_FADE_EASE,
-              },
-            }
+                x: { duration: 0.82, delay: unfurlDelay, ease: UNFURL_EASE },
+                y: { duration: 0.82, delay: unfurlDelay, ease: UNFURL_EASE },
+                rotate: { duration: 0.82, delay: unfurlDelay, ease: UNFURL_EASE },
+                scale: { duration: 0.78, delay: unfurlDelay, ease: UNFURL_EASE },
+                opacity: {
+                  duration: 0.24,
+                  delay: unfurlDelay + 0.02,
+                  ease: UNFURL_FADE_EASE,
+                },
+              }
       }
     >
       {/* Layer 1: Focus position, focal-plane scale, arc Y, and optical recess */}
@@ -337,20 +328,18 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
           prefersReducedMotion
             ? { duration: 0.15 }
             : {
-              x: isFocused
-                ? { ...FOCUS_SPRING_TRANSITION, delay: pushDelay }
-                : FOCUS_SPRING_TRANSITION,
-              y: FOCUS_SPRING_TRANSITION,
-              rotate: FOCUS_SPRING_TRANSITION,
-              scale: isFocalItem
-                ? FOCAL_SCALE_TRANSITION
-                : FOCUS_SPRING_TRANSITION,
-              opacity: {
-                duration: 0.42,
-                delay: pushDelay,
-                ease: YIELD_OPACITY_EASE,
-              },
-            }
+                x: isFocused
+                  ? { ...FOCUS_SPRING_TRANSITION, delay: pushDelay }
+                  : FOCUS_SPRING_TRANSITION,
+                y: FOCUS_SPRING_TRANSITION,
+                rotate: FOCUS_SPRING_TRANSITION,
+                scale: isFocalItem ? FOCAL_SCALE_TRANSITION : FOCUS_SPRING_TRANSITION,
+                opacity: {
+                  duration: 0.42,
+                  delay: pushDelay,
+                  ease: YIELD_OPACITY_EASE,
+                },
+              }
         }
       >
         {/* Layer 2: Velocity-projected drag and press only */}
@@ -370,9 +359,7 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
             y: localDragY,
             rotate: prefersReducedMotion || isFocused ? 0 : tiltRotate,
           }}
-          whileTap={
-            prefersReducedMotion || isFocused ? undefined : { scale: 0.96 }
-          }
+          whileTap={prefersReducedMotion || isFocused ? undefined : { scale: 0.96 }}
           onPointerDown={handleFocalPointerDown}
           onPointerMove={handleFocalPointerMove}
           onPointerUp={handleFocalPointerRelease}
@@ -381,9 +368,7 @@ export const ShowcaseItemCard = React.memo(function ShowcaseItemCard({
           onDragEnd={handleInternalDragEnd}
           onClick={(event) => onClick(event, index, item)}
         >
-          {!isFocused && (
-            <span className={styles["showcase-item-label"]}>{item.title}</span>
-          )}
+          {!isFocused && <span className={styles["showcase-item-label"]}>{item.title}</span>}
           {/* Layer 3: Pure CSS hover scale (never fights Framer focus scale) */}
           <span className={styles["showcase-item-hover-wrap"]}>
             {/* Layer 3.5: Focused all-direction 3D spin layer */}

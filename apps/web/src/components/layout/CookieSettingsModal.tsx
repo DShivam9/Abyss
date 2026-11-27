@@ -41,11 +41,7 @@ const STEP_VARIANTS = {
   }),
 };
 
-export function CookieSettingsModal({
-  initialOpen = false,
-}: {
-  initialOpen?: boolean;
-}) {
+export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boolean }) {
   const prefersReducedMotion = useReducedMotion();
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -69,12 +65,7 @@ export function CookieSettingsModal({
     const sheetEl = sheetRef.current;
     if (!sheetEl) return;
     const rect = sheetEl.getBoundingClientRect();
-    applySheetHullGeometry(
-      hullSvgRef.current,
-      hullPathRef.current,
-      rect.width,
-      rect.height
-    );
+    applySheetHullGeometry(hullSvgRef.current, hullPathRef.current, rect.width, rect.height);
   }, []);
 
   const openModal = useCallback(() => {
@@ -157,8 +148,7 @@ export function CookieSettingsModal({
   useLayoutEffect(() => {
     if (!mounted) return;
     const morphEl = morphRef.current;
-    const stepEl =
-      step === "overview" ? overviewStepRef.current : configureStepRef.current;
+    const stepEl = step === "overview" ? overviewStepRef.current : configureStepRef.current;
     const fromH = previousHeightRef.current;
 
     if (!morphEl || !stepEl || fromH === null || prefersReducedMotion) {
@@ -301,9 +291,7 @@ export function CookieSettingsModal({
                   animate="center"
                   exit={prefersReducedMotion ? undefined : "exit"}
                   transition={
-                    prefersReducedMotion
-                      ? { duration: 0 }
-                      : { duration: 0.24, ease: STEP_EASE }
+                    prefersReducedMotion ? { duration: 0 } : { duration: 0.24, ease: STEP_EASE }
                   }
                   className="abyss-cookie-step"
                 >
@@ -314,10 +302,14 @@ export function CookieSettingsModal({
 
                     <div className="abyss-cookie-copy">
                       <p>
-                        Abyss works without accounts, ad trackers, or marketing cookies. We store your theme choice locally in your browser so dark or light mode stays consistent when you return.
+                        Abyss works without accounts, ad trackers, or marketing cookies. We store
+                        your theme choice locally in your browser so dark or light mode stays
+                        consistent when you return.
                       </p>
                       <p>
-                        With your consent, Vercel Analytics and Speed Insights also measure aggregate route visits and page load timing so we can keep interactive demos smooth. Read more in our{" "}
+                        With your consent, Vercel Analytics and Speed Insights also measure
+                        aggregate route visits and page load timing so we can keep interactive demos
+                        smooth. Read more in our{" "}
                         <Link
                           href="/cookie-policy"
                           className="abyss-cookie-inline-link"
@@ -366,9 +358,7 @@ export function CookieSettingsModal({
                   animate="center"
                   exit={prefersReducedMotion ? undefined : "exit"}
                   transition={
-                    prefersReducedMotion
-                      ? { duration: 0 }
-                      : { duration: 0.24, ease: STEP_EASE }
+                    prefersReducedMotion ? { duration: 0 } : { duration: 0.24, ease: STEP_EASE }
                   }
                   className="abyss-cookie-step"
                 >
@@ -398,9 +388,7 @@ export function CookieSettingsModal({
                     <h2 id="abyss-cookie-heading" className="abyss-cookie-title">
                       Cookie Settings
                     </h2>
-                    <p className="abyss-cookie-desc">
-                      Changes save right away on this device.
-                    </p>
+                    <p className="abyss-cookie-desc">Changes save right away on this device.</p>
 
                     <div className="abyss-cookie-rows">
                       <div className="abyss-cookie-row">
@@ -441,10 +429,7 @@ export function CookieSettingsModal({
 
                       <div className="abyss-cookie-row">
                         <div className="abyss-cookie-row-info">
-                          <label
-                            htmlFor="abyss-toggle-speed"
-                            className="abyss-cookie-row-label"
-                          >
+                          <label htmlFor="abyss-toggle-speed" className="abyss-cookie-row-label">
                             Vercel Speed Insights
                           </label>
                           <span className="abyss-cookie-row-sub">

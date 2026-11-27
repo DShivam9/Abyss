@@ -46,11 +46,10 @@ export function toggleTheme(forceTarget?: "light" | "dark") {
       applyTheme();
     });
 
-    transition.finished
-      .finally(() => {
-        document.documentElement.classList.remove("theme-transitioning");
-        themeTransitionRunning = false;
-      });
+    transition.finished.finally(() => {
+      document.documentElement.classList.remove("theme-transitioning");
+      themeTransitionRunning = false;
+    });
   } catch {
     applyTheme();
     document.documentElement.classList.remove("theme-transitioning");
@@ -74,7 +73,10 @@ export function ThemeTransition() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "t" || e.key === "T") {
         const target = e.target as HTMLElement | null;
-        if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+        if (
+          target &&
+          (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
+        ) {
           return;
         }
         if (!e.metaKey && !e.ctrlKey && !e.altKey) {

@@ -9,10 +9,6 @@ import { ErosionMap } from "@abyss-ui/core";
 
 <ErosionMap
   imageSrc="/showcase/1.jpg"
-  images={[
-    "/showcase/1.jpg",
-    "/showcase/2.jpg",
-    "/showcase/3.jpg",
-  ]}
-/>
+  images={["/showcase/1.jpg", "/showcase/2.jpg", "/showcase/3.jpg"]}
+/>;
 ```

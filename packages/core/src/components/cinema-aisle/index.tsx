@@ -55,7 +55,12 @@ export function CinemaAisle({
     const FOG_DENSITY = CORRIDOR_CONFIG.FOG_DENSITY;
     scene.fog = new THREE.FogExp2(0x000000, FOG_DENSITY);
 
-    const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(
+      65,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      100,
+    );
     camera.position.set(0, 0, 4);
     camera.lookAt(0, 0, -12);
 
@@ -79,7 +84,7 @@ export function CinemaAisle({
       scene,
       videoTextures,
       flareRef.current,
-      sheenRef.current
+      sheenRef.current,
     );
 
     const { TOTAL_COLUMNS, Z_STEP, FRONT_WRAP } = CORRIDOR_CONFIG;
@@ -150,7 +155,8 @@ export function CinemaAisle({
       if (e.deltaMode === 1) dy *= 18;
       else if (e.deltaMode === 2) dy *= 80;
 
-      const normalizedDelta = (Math.sign(dy) * Math.min(Math.abs(dy), 100) * 0.0022 + dy * 0.0008) * speedRef.current;
+      const normalizedDelta =
+        (Math.sign(dy) * Math.min(Math.abs(dy), 100) * 0.0022 + dy * 0.0008) * speedRef.current;
       targetScroll += normalizedDelta;
       scrollVel = scrollVel * 0.45 + normalizedDelta * 28.0;
     };
@@ -231,7 +237,7 @@ export function CinemaAisle({
 
       // Ambient Auto-Drift after intro completes
       if (!introActive && !isDown && !perfRef.current.reducedMotion) {
-        const driftMultiplier = hoveredIndex !== -1 ? 0.30 : 1.0;
+        const driftMultiplier = hoveredIndex !== -1 ? 0.3 : 1.0;
         targetScroll += 0.0035 * speedRef.current * driftMultiplier * driftRef.current * dtRatio;
       }
 
@@ -249,7 +255,8 @@ export function CinemaAisle({
       floorGlassMaterial.uniforms.uScroll.value = currentScroll + introDashOffset;
       floorGlassMaterial.uniforms.uIntroEase.value = introActive ? surgeEase : 1.0;
 
-      const isMotionActive = Math.abs(scrollVel) > 0.0005 || Math.abs(targetScroll - currentScroll) > 0.0005;
+      const isMotionActive =
+        Math.abs(scrollVel) > 0.0005 || Math.abs(targetScroll - currentScroll) > 0.0005;
       if (pointerDirty || isMotionActive) {
         if (!isDown && mousePointer.x > -900) {
           raycaster.setFromCamera(mousePointer, camera);
@@ -278,15 +285,15 @@ export function CinemaAisle({
         const isHoverL = hasHover && hoveredIndex === i && hoveredIsLeft;
         const isHoverR = hasHover && hoveredIndex === i && !hoveredIsLeft;
 
-        const targetFocusL = isHoverL ? 1.10 : hasHover ? 0.94 : 1.0;
-        const targetFocusR = isHoverR ? 1.10 : hasHover ? 0.94 : 1.0;
+        const targetFocusL = isHoverL ? 1.1 : hasHover ? 0.94 : 1.0;
+        const targetFocusR = isHoverR ? 1.1 : hasHover ? 0.94 : 1.0;
         const targetPopL = isHoverL ? 1.0 : 0.0;
         const targetPopR = isHoverR ? 1.0 : 0.0;
 
         item.focusL = dampedLerp(item.focusL, targetFocusL, 0.09, dtSec);
         item.focusR = dampedLerp(item.focusR, targetFocusR, 0.09, dtSec);
-        item.hoverPopL = dampedLerp(item.hoverPopL, targetPopL, 0.10, dtSec);
-        item.hoverPopR = dampedLerp(item.hoverPopR, targetPopR, 0.10, dtSec);
+        item.hoverPopL = dampedLerp(item.hoverPopL, targetPopL, 0.1, dtSec);
+        item.hoverPopR = dampedLerp(item.hoverPopR, targetPopR, 0.1, dtSec);
 
         (item.meshL.material as THREE.ShaderMaterial).uniforms.uFocus.value = item.focusL;
         (item.meshL_refl.material as THREE.ShaderMaterial).uniforms.uFocus.value = item.focusL;
@@ -347,7 +354,7 @@ export function CinemaAisle({
 
         const depthWeight = Math.max(0.12, 1.0 - Math.min(1.0, Math.abs(z - 1.5) / 18.0));
         const slideX = currentMouseX * 0.12 * depthWeight;
-        const slideY = currentMouseY * 0.10 * depthWeight;
+        const slideY = currentMouseY * 0.1 * depthWeight;
 
         const activeFlare = flareRef.current;
         const activeSheen = sheenRef.current;
@@ -421,16 +428,9 @@ export function CinemaAisle({
   }, [videos]);
 
   return (
-    <div
-      ref={containerRef}
-      className={`${styles.container} ${className}`}
-      style={{ ...style }}
-    >
+    <div ref={containerRef} className={`${styles.container} ${className}`} style={{ ...style }}>
       {title && (
-        <h1
-          ref={headerRef}
-          className={styles.brandHeader}
-        >
+        <h1 ref={headerRef} className={styles.brandHeader}>
           {title}
         </h1>
       )}

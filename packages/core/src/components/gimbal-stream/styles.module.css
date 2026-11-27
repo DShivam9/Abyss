@@ -88,7 +88,11 @@
 }
 
 .textSpan {
-  font-family: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family:
+    "Syne",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
   font-weight: 800;
   display: block;
   text-transform: uppercase;

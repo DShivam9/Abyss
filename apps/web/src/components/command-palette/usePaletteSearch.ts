@@ -5,7 +5,7 @@ import type { SearchIndexItem } from "@/lib/registry/search-index";
 
 export function usePaletteSearch(
   deferredQuery: string,
-  components: (SearchIndexItem | ComponentDetail)[]
+  components: (SearchIndexItem | ComponentDetail)[],
 ) {
   const cleanQuery = deferredQuery.toLowerCase().trim();
 
@@ -16,7 +16,9 @@ export function usePaletteSearch(
 
     for (const p of STATIC_PAGES) {
       const nameLower = p.name.toLowerCase();
-      const matchesKeyword = p.keywords?.some((k) => k.includes(cleanQuery) || cleanQuery.includes(k));
+      const matchesKeyword = p.keywords?.some(
+        (k) => k.includes(cleanQuery) || cleanQuery.includes(k),
+      );
       let score = 0;
       if (nameLower === cleanQuery) score = 1000;
       else if (nameLower.startsWith(cleanQuery)) score = 600;
@@ -68,10 +70,13 @@ export function usePaletteSearch(
     return scored.map((s) => s.item);
   }, [components, cleanQuery]);
 
-  const allItems = useMemo(() => [
-    ...filteredPages.map((p) => ({ type: "page" as const, item: p })),
-    ...filteredComponents.map((c) => ({ type: "comp" as const, item: c })),
-  ], [filteredPages, filteredComponents]);
+  const allItems = useMemo(
+    () => [
+      ...filteredPages.map((p) => ({ type: "page" as const, item: p })),
+      ...filteredComponents.map((c) => ({ type: "comp" as const, item: c })),
+    ],
+    [filteredPages, filteredComponents],
+  );
 
   return {
     cleanQuery,

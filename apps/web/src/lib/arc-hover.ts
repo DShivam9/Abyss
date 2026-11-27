@@ -61,25 +61,129 @@ function sampleArcFrames(
 // Tangent banking in screen space (Y down):
 //   top-left climb  -> positive clockwise (\)
 //   top-right climb -> negative counter-clockwise (/)
-export const LEFT_OUT_FRAMES = sampleArcFrames({ x: 0, y: 0 }, { x: -112, y: -4 }, { x: -156, y: -54 }, 0, 18, "exit");
-export const RIGHT_OUT_FRAMES = sampleArcFrames({ x: 0, y: 0 }, { x: 112, y: -4 }, { x: 156, y: -54 }, 0, -18, "exit");
-export const LEFT_IN_FRAMES = sampleArcFrames({ x: -156, y: 54 }, { x: -112, y: 4 }, { x: 0, y: 0 }, -18, 0, "enter");
-export const RIGHT_IN_FRAMES = sampleArcFrames({ x: 156, y: 54 }, { x: 112, y: 4 }, { x: 0, y: 0 }, 18, 0, "enter");
+export const LEFT_OUT_FRAMES = sampleArcFrames(
+  { x: 0, y: 0 },
+  { x: -112, y: -4 },
+  { x: -156, y: -54 },
+  0,
+  18,
+  "exit",
+);
+export const RIGHT_OUT_FRAMES = sampleArcFrames(
+  { x: 0, y: 0 },
+  { x: 112, y: -4 },
+  { x: 156, y: -54 },
+  0,
+  -18,
+  "exit",
+);
+export const LEFT_IN_FRAMES = sampleArcFrames(
+  { x: -156, y: 54 },
+  { x: -112, y: 4 },
+  { x: 0, y: 0 },
+  -18,
+  0,
+  "enter",
+);
+export const RIGHT_IN_FRAMES = sampleArcFrames(
+  { x: 156, y: 54 },
+  { x: 112, y: 4 },
+  { x: 0, y: 0 },
+  18,
+  0,
+  "enter",
+);
 
-export const SINGLE_OUT_FRAMES = sampleArcFrames({ x: 0, y: 0 }, { x: 128, y: -4 }, { x: 184, y: -54 }, 0, -18, "exit");
-export const SINGLE_IN_FRAMES = sampleArcFrames({ x: -184, y: 54 }, { x: -128, y: 4 }, { x: 0, y: 0 }, -18, 0, "enter");
+export const SINGLE_OUT_FRAMES = sampleArcFrames(
+  { x: 0, y: 0 },
+  { x: 128, y: -4 },
+  { x: 184, y: -54 },
+  0,
+  -18,
+  "exit",
+);
+export const SINGLE_IN_FRAMES = sampleArcFrames(
+  { x: -184, y: 54 },
+  { x: -128, y: 4 },
+  { x: 0, y: 0 },
+  -18,
+  0,
+  "enter",
+);
 
-export const ICON_OUT_FRAMES = sampleArcFrames({ x: 0, y: 0 }, { x: 38, y: -4 }, { x: 52, y: -52 }, 0, -18, "exit");
-export const ICON_IN_FRAMES = sampleArcFrames({ x: -52, y: 52 }, { x: -38, y: 4 }, { x: 0, y: 0 }, -18, 0, "enter");
+export const ICON_OUT_FRAMES = sampleArcFrames(
+  { x: 0, y: 0 },
+  { x: 38, y: -4 },
+  { x: 52, y: -52 },
+  0,
+  -18,
+  "exit",
+);
+export const ICON_IN_FRAMES = sampleArcFrames(
+  { x: -52, y: 52 },
+  { x: -38, y: 4 },
+  { x: 0, y: 0 },
+  -18,
+  0,
+  "enter",
+);
 
 // Calibrated sweet-spot arc (~280ms total) with silk opacity crossfade for footer links
-export const SOFT_LEFT_OUT_FRAMES = sampleArcFrames({ x: 0, y: 0 }, { x: -12, y: -4 }, { x: -18, y: -13 }, 0, 5.5, "exit", "out");
-export const SOFT_RIGHT_OUT_FRAMES = sampleArcFrames({ x: 0, y: 0 }, { x: 12, y: -4 }, { x: 18, y: -13 }, 0, -5.5, "exit", "out");
-export const SOFT_LEFT_IN_FRAMES = sampleArcFrames({ x: -18, y: 13 }, { x: -12, y: 4 }, { x: 0, y: 0 }, -5.5, 0, "enter", "in");
-export const SOFT_RIGHT_IN_FRAMES = sampleArcFrames({ x: 18, y: 13 }, { x: 12, y: 4 }, { x: 0, y: 0 }, 5.5, 0, "enter", "in");
+export const SOFT_LEFT_OUT_FRAMES = sampleArcFrames(
+  { x: 0, y: 0 },
+  { x: -12, y: -4 },
+  { x: -18, y: -13 },
+  0,
+  5.5,
+  "exit",
+  "out",
+);
+export const SOFT_RIGHT_OUT_FRAMES = sampleArcFrames(
+  { x: 0, y: 0 },
+  { x: 12, y: -4 },
+  { x: 18, y: -13 },
+  0,
+  -5.5,
+  "exit",
+  "out",
+);
+export const SOFT_LEFT_IN_FRAMES = sampleArcFrames(
+  { x: -18, y: 13 },
+  { x: -12, y: 4 },
+  { x: 0, y: 0 },
+  -5.5,
+  0,
+  "enter",
+  "in",
+);
+export const SOFT_RIGHT_IN_FRAMES = sampleArcFrames(
+  { x: 18, y: 13 },
+  { x: 12, y: 4 },
+  { x: 0, y: 0 },
+  5.5,
+  0,
+  "enter",
+  "in",
+);
 
-export const SOFT_SINGLE_OUT_FRAMES = sampleArcFrames({ x: 0, y: 0 }, { x: 14, y: -4 }, { x: 20, y: -13 }, 0, -5.5, "exit", "out");
-export const SOFT_SINGLE_IN_FRAMES = sampleArcFrames({ x: -20, y: 13 }, { x: -14, y: 4 }, { x: 0, y: 0 }, -5.5, 0, "enter", "in");
+export const SOFT_SINGLE_OUT_FRAMES = sampleArcFrames(
+  { x: 0, y: 0 },
+  { x: 14, y: -4 },
+  { x: 20, y: -13 },
+  0,
+  -5.5,
+  "exit",
+  "out",
+);
+export const SOFT_SINGLE_IN_FRAMES = sampleArcFrames(
+  { x: -20, y: 13 },
+  { x: -14, y: 4 },
+  { x: 0, y: 0 },
+  -5.5,
+  0,
+  "enter",
+  "in",
+);
 
 let lastPointerX = -1;
 let lastPointerY = -1;
@@ -163,4 +267,3 @@ export function runOneShotArc(
       inFlightRef.current = false;
     });
 }
-

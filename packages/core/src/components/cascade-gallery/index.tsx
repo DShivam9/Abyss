@@ -7,12 +7,7 @@ import { CascadeGalleryProps } from "./types";
 import { DEFAULT_IMAGES, PHOTO_CAPTIONS } from "./constants";
 import { usePerformance } from "../../engine/PerformanceProvider";
 import { useLatestRef } from "../../hooks";
-import {
-  CardObject,
-  CASCADE_CONSTANTS,
-  loadCardsAndTextures,
-  disposeCascadeScene,
-} from "./scene";
+import { CardObject, CASCADE_CONSTANTS, loadCardsAndTextures, disposeCascadeScene } from "./scene";
 import styles from "./styles.module.css";
 
 export type { CascadeGalleryProps };
@@ -25,7 +20,7 @@ export function CascadeGallery({
   hoverLiftMultiplier = 1.75,
   dominoLean = 1.0,
   className = "",
-  style
+  style,
 }: CascadeGalleryProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const monthRef = useRef<HTMLSpanElement>(null);
@@ -81,7 +76,12 @@ export function CascadeGallery({
     rendererRef.current = renderer;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(17, window.innerWidth / window.innerHeight, 0.1, 200);
+    const camera = new THREE.PerspectiveCamera(
+      17,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      200,
+    );
     camera.position.set(0, 0, 42);
 
     const { cardWidth, cardHeight, dirX, dirY, dirZ, totalCards } = CASCADE_CONSTANTS;
@@ -137,41 +137,60 @@ export function CascadeGallery({
       heroAnim.expandScale = 0;
 
       const scrollObj = { p: currentProgress };
-      heroTimeline.to(scrollObj, {
-        p: currentProgress + offset,
-        duration: scrollDuration,
-        ease: "power2.inOut",
-        onUpdate: () => {
-          currentProgress = scrollObj.p;
-          targetProgress = scrollObj.p;
-        }
-      }, 0);
+      heroTimeline.to(
+        scrollObj,
+        {
+          p: currentProgress + offset,
+          duration: scrollDuration,
+          ease: "power2.inOut",
+          onUpdate: () => {
+            currentProgress = scrollObj.p;
+            targetProgress = scrollObj.p;
+          },
+        },
+        0,
+      );
 
       const arriveTime = scrollDuration;
-      heroTimeline.to(heroAnim, { gapOpening: 0.5, duration: 0.85, ease: "power2.out" }, arriveTime);
+      heroTimeline.to(
+        heroAnim,
+        { gapOpening: 0.5, duration: 0.85, ease: "power2.out" },
+        arriveTime,
+      );
       heroTimeline.to(heroAnim, { liftY: 2.2, duration: 0.55, ease: "power1.out" }, arriveTime);
-      heroTimeline.to(heroAnim, { liftY: 0.0, duration: 0.55, ease: "power2.inOut" }, arriveTime + 0.55);
-      heroTimeline.to(heroAnim, { flyProgress: 1.0, duration: 0.95, ease: "power2.out" }, arriveTime);
+      heroTimeline.to(
+        heroAnim,
+        { liftY: 0.0, duration: 0.55, ease: "power2.inOut" },
+        arriveTime + 0.55,
+      );
+      heroTimeline.to(
+        heroAnim,
+        { flyProgress: 1.0, duration: 0.95, ease: "power2.out" },
+        arriveTime,
+      );
 
-      const bloomTime = arriveTime + 0.90;
-      heroTimeline.to(heroAnim, { expandScale: 1.0, duration: 0.70, ease: "power2.out" }, bloomTime);
-      heroTimeline.to(heroAnim, { gapOpening: 1.0, duration: 0.70, ease: "power2.out" }, bloomTime);
+      const bloomTime = arriveTime + 0.9;
+      heroTimeline.to(heroAnim, { expandScale: 1.0, duration: 0.7, ease: "power2.out" }, bloomTime);
+      heroTimeline.to(heroAnim, { gapOpening: 1.0, duration: 0.7, ease: "power2.out" }, bloomTime);
 
       if (phraseLeftEl && phraseRightEl) {
-        heroTimeline.fromTo([phraseLeftEl, phraseRightEl], 
-          { opacity: 0 }, 
-          { opacity: 0.90, duration: 0.95, ease: "power2.out" }, 
-          bloomTime + 0.05
+        heroTimeline.fromTo(
+          [phraseLeftEl, phraseRightEl],
+          { opacity: 0 },
+          { opacity: 0.9, duration: 0.95, ease: "power2.out" },
+          bloomTime + 0.05,
         );
-        heroTimeline.fromTo(phraseLeftEl, 
-          { x: -36 }, 
-          { x: 0, duration: 0.95, ease: "power2.out" }, 
-          bloomTime + 0.05
+        heroTimeline.fromTo(
+          phraseLeftEl,
+          { x: -36 },
+          { x: 0, duration: 0.95, ease: "power2.out" },
+          bloomTime + 0.05,
         );
-        heroTimeline.fromTo(phraseRightEl, 
-          { x: 36 }, 
-          { x: 0, duration: 0.95, ease: "power2.out" }, 
-          bloomTime + 0.05
+        heroTimeline.fromTo(
+          phraseRightEl,
+          { x: 36 },
+          { x: 0, duration: 0.95, ease: "power2.out" },
+          bloomTime + 0.05,
         );
       }
     }
@@ -213,23 +232,27 @@ export function CascadeGallery({
           if (typeof cb === "function") {
             cb();
           }
-        }
+        },
       });
 
       if (phraseLeftEl && phraseRightEl) {
-        heroTimeline.to([phraseLeftEl, phraseRightEl], {
-          opacity: 0,
-          duration: 0.22,
-          ease: "power2.in"
-        }, 0);
+        heroTimeline.to(
+          [phraseLeftEl, phraseRightEl],
+          {
+            opacity: 0,
+            duration: 0.22,
+            ease: "power2.in",
+          },
+          0,
+        );
         heroTimeline.to(phraseLeftEl, { x: -20, duration: 0.22, ease: "power2.in" }, 0);
         heroTimeline.to(phraseRightEl, { x: 20, duration: 0.22, ease: "power2.in" }, 0);
       }
 
       heroTimeline.to(heroAnim, { expandScale: 0.0, duration: 0.38, ease: "power2.inOut" }, 0);
-      heroTimeline.to(heroAnim, { liftY: 2.5, duration: 0.30, ease: "power2.out" }, 0.20);
+      heroTimeline.to(heroAnim, { liftY: 2.5, duration: 0.3, ease: "power2.out" }, 0.2);
       heroTimeline.to(heroAnim, { flyProgress: 0.0, duration: 0.58, ease: "power2.inOut" }, 0.25);
-      heroTimeline.to(heroAnim, { liftY: 0.0, duration: 0.35, ease: "power2.in" }, 0.80);
+      heroTimeline.to(heroAnim, { liftY: 0.0, duration: 0.35, ease: "power2.in" }, 0.8);
       heroTimeline.to(heroAnim, { gapOpening: 0.0, duration: 0.45, ease: "power2.out" }, 1.05);
     }
 
@@ -304,14 +327,14 @@ export function CascadeGallery({
     // --- 4. Clock Updater ---
     const updateRealTime = () => {
       const now = new Date();
-      const monthStr = now.toLocaleDateString('en-US', { month: 'long' });
-      const dayYearStr = `${String(now.getDate()).padStart(2, '0')}, ${now.getFullYear()}`;
+      const monthStr = now.toLocaleDateString("en-US", { month: "long" });
+      const dayYearStr = `${String(now.getDate()).padStart(2, "0")}, ${now.getFullYear()}`;
       if (monthRef.current) monthRef.current.textContent = monthStr;
       if (dayYearRef.current) dayYearRef.current.textContent = dayYearStr;
-      
-      const hours = String(now.getHours()).padStart(2, '0');
-      const mins = String(now.getMinutes()).padStart(2, '0');
-      const secs = String(now.getSeconds()).padStart(2, '0');
+
+      const hours = String(now.getHours()).padStart(2, "0");
+      const mins = String(now.getMinutes()).padStart(2, "0");
+      const secs = String(now.getSeconds()).padStart(2, "0");
 
       if (hoursRef.current) hoursRef.current.textContent = hours;
       if (minsRef.current) minsRef.current.textContent = mins;
@@ -387,10 +410,10 @@ export function CascadeGallery({
         let offset = i - currentProgress - (card.introOffset || 0);
         offset = ((((offset + half) % totalCards) + totalCards) % totalCards) - half;
 
-        const isThisHero = (i === activeHeroIndex);
+        const isThisHero = i === activeHeroIndex;
         card.group.visible = true;
 
-        card.localPitch += (targetDominoBend - card.localPitch) * (1 - Math.pow(1 - 0.20, dt * 60));
+        card.localPitch += (targetDominoBend - card.localPitch) * (1 - Math.pow(1 - 0.2, dt * 60));
         card.mesh.rotation.x = card.localPitch + (card.introPitch || 0);
 
         if (isThisHero && activeHeroIndex !== null) {
@@ -413,29 +436,33 @@ export function CascadeGallery({
           card.group.rotation.set(
             THREE.MathUtils.lerp(0.14, 0, fp),
             THREE.MathUtils.lerp(-0.84, 0, fp),
-            THREE.MathUtils.lerp(-0.15, 0, fp)
+            THREE.MathUtils.lerp(-0.15, 0, fp),
           );
 
           card.mesh.scale.setScalar(curScale);
           card.mesh.position.set(0, 0, 0);
 
           if (card.mat && card.mat.uniforms) {
-            if (card.mat.uniforms.uBlur) card.mat.uniforms.uBlur.value = THREE.MathUtils.lerp(1.0, 0.0, fp);
+            if (card.mat.uniforms.uBlur)
+              card.mat.uniforms.uBlur.value = THREE.MathUtils.lerp(1.0, 0.0, fp);
             if (card.mat.uniforms.uIntroFade) card.mat.uniforms.uIntroFade.value = 1.0;
           }
 
           card.group.renderOrder = 10000;
-          const dtVal = (heroAnim.liftY < 0.05 && fp < 0.05);
+          const dtVal = heroAnim.liftY < 0.05 && fp < 0.05;
           card.mat.depthTest = dtVal;
-
         } else {
           if (card.mat && card.mat.uniforms) {
             if (card.mat.uniforms.uBlur) card.mat.uniforms.uBlur.value = introBloom.blur;
-            if (card.mat.uniforms.uIntroFade) card.mat.uniforms.uIntroFade.value = (card.introFade !== undefined ? card.introFade : 1.0);
-            if (card.mat.uniforms.uThermalNeg) card.mat.uniforms.uThermalNeg.value = (card.introThermal !== undefined ? card.introThermal : 0.0);
+            if (card.mat.uniforms.uIntroFade)
+              card.mat.uniforms.uIntroFade.value =
+                card.introFade !== undefined ? card.introFade : 1.0;
+            if (card.mat.uniforms.uThermalNeg)
+              card.mat.uniforms.uThermalNeg.value =
+                card.introThermal !== undefined ? card.introThermal : 0.0;
           }
 
-          const isThisHovered = (i === selectedHoverIndex && i !== activeHeroIndex);
+          const isThisHovered = i === selectedHoverIndex && i !== activeHeroIndex;
           const targetHover = isThisHovered ? 1.0 : 0.0;
           card.hoverLift += (targetHover - card.hoverLift) * (1 - Math.pow(1 - 0.08, dt * 60));
 
@@ -445,7 +472,7 @@ export function CascadeGallery({
             const centerOpening = 3.8;
             const compressedStep = 0.12;
             const absOffset = Math.abs(offset);
-            
+
             if (offset >= 0) {
               compressedD = centerOpening + absOffset * compressedStep;
             } else {
@@ -458,8 +485,8 @@ export function CascadeGallery({
           card.group.rotation.set(0.14, -0.84, -0.15);
 
           card.mesh.position.x = card.hoverLift * hoverLiftMultiplierRef.current;
-          card.mesh.position.y = card.hoverLift * 0.40;
-          card.mesh.position.z = card.hoverLift * 0.20;
+          card.mesh.position.y = card.hoverLift * 0.4;
+          card.mesh.position.z = card.hoverLift * 0.2;
           card.mesh.scale.setScalar(1.0);
 
           if (card.hoverLift > 0.02) {
@@ -485,9 +512,9 @@ export function CascadeGallery({
       cards,
       introBloom,
       () => {
-        if (canvas) canvas.style.opacity = '1';
+        if (canvas) canvas.style.opacity = "1";
         animate();
-      }
+      },
     );
 
     const handleResize = () => {
@@ -523,11 +550,7 @@ export function CascadeGallery({
   }, [images]);
 
   return (
-    <div
-      ref={containerRef}
-      className={`${styles.container} ${className}`}
-      style={style}
-    >
+    <div ref={containerRef} className={`${styles.container} ${className}`} style={style}>
       {/* Minimalist Precision Clock & Date HUD */}
       <div className={`cascade-hud ${styles.hud}`}>
         <div className={styles.dateRow}>

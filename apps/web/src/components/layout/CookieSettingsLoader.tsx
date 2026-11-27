@@ -6,7 +6,7 @@ import { OPEN_COOKIE_SETTINGS_EVENT } from "@/lib/cookie-preferences";
 
 const LazyCookieSettingsModal = dynamic(
   () => import("./CookieSettingsModal").then((mod) => mod.CookieSettingsModal),
-  { ssr: false }
+  { ssr: false },
 );
 
 export function CookieSettingsLoader() {
@@ -21,4 +21,3 @@ export function CookieSettingsLoader() {
 
   return activated ? <LazyCookieSettingsModal initialOpen /> : null;
 }
-

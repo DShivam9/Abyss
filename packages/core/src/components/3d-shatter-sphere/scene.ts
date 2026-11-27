@@ -17,7 +17,7 @@ export function createSphericalCurvedPlaneGeo(
   width: number,
   height: number,
   radius: number,
-  isLowTier: boolean
+  isLowTier: boolean,
 ): THREE.PlaneGeometry {
   const segs = isLowTier ? 6 : 16;
   const geo = new THREE.PlaneGeometry(width, height, segs, segs);
@@ -53,7 +53,7 @@ export interface CenterTextController {
  */
 export function createCenterText(
   structureGroup: THREE.Group,
-  showCenterText: boolean
+  showCenterText: boolean,
 ): CenterTextController {
   const textCanvas = document.createElement("canvas");
   textCanvas.width = 1024;

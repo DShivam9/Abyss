@@ -13,5 +13,8 @@
   },
   "dependencies": {
     "shiki": "^4.4.3"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
   }
 }

@@ -38,11 +38,10 @@ export class ComponentErrorBoundary extends Component<Props, State> {
           <div className="p-4 rounded-full bg-red-500/10 border border-red-500/20 mb-4 text-red-400">
             <AlertTriangle className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold text-neutral-200 mb-2">
-            Component Render Error
-          </h3>
+          <h3 className="text-lg font-bold text-neutral-200 mb-2">Component Render Error</h3>
           <p className="text-xs text-neutral-500 max-w-md mb-6 leading-relaxed">
-            The component canvas encountered an unexpected runtime error. This might be due to WebGL context loss or shader compilation.
+            The component canvas encountered an unexpected runtime error. This might be due to WebGL
+            context loss or shader compilation.
           </p>
           {process.env.NODE_ENV === "development" && this.state.error && (
             <pre className="text-[11px] text-red-400/90 bg-neutral-900/90 p-3 rounded-lg border border-neutral-800 max-w-lg overflow-x-auto mb-6 text-left">

@@ -63,11 +63,11 @@ export function ControlsDrawer({
     const handlePointerMove = (moveEvent: PointerEvent) => {
       const newLeft = Math.max(
         12,
-        Math.min(window.innerWidth - drawer.offsetWidth - 12, moveEvent.clientX - offsetX)
+        Math.min(window.innerWidth - drawer.offsetWidth - 12, moveEvent.clientX - offsetX),
       );
       const newTop = Math.max(
         12,
-        Math.min(window.innerHeight - drawer.offsetHeight - 12, moveEvent.clientY - offsetY)
+        Math.min(window.innerHeight - drawer.offsetHeight - 12, moveEvent.clientY - offsetY),
       );
       setPosition({ x: newLeft, y: newTop });
     };
@@ -129,7 +129,17 @@ export function ControlsDrawer({
       {/* Scrubber and Switch Controls Body */}
       <div ref={bodyRef} className="controls-body">
         {controls.length === 0 ? (
-          <div style={{ padding: "24px 16px", textAlign: "center", color: "rgba(240, 238, 233, 0.45)", fontSize: "11px", letterSpacing: "0.06em", lineHeight: "1.6", textTransform: "uppercase" }}>
+          <div
+            style={{
+              padding: "24px 16px",
+              textAlign: "center",
+              color: "rgba(240, 238, 233, 0.45)",
+              fontSize: "11px",
+              letterSpacing: "0.06em",
+              lineHeight: "1.6",
+              textTransform: "uppercase",
+            }}
+          >
             Tactile HUD controls integrated directly on canvas
           </div>
         ) : (
@@ -147,10 +157,7 @@ export function ControlsDrawer({
 
               return (
                 <div key={uniqueKey} className="scrubber-row">
-                  <div
-                    className="scrubber-fill"
-                    style={{ width: `${percentage}%` }}
-                  />
+                  <div className="scrubber-fill" style={{ width: `${percentage}%` }} />
                   <span className="scrubber-label">{ctrl.label}</span>
                   <span className="scrubber-val">
                     {numVal.toFixed(step < 1 ? 2 : 0)}
@@ -223,11 +230,7 @@ export function ControlsDrawer({
 
         {/* Reset Defaults Button */}
         {controls.length > 0 && onReset && (
-          <button
-            type="button"
-            className="controls-action-btn"
-            onClick={onReset}
-          >
+          <button type="button" className="controls-action-btn" onClick={onReset}>
             Reset defaults
           </button>
         )}

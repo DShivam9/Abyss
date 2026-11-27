@@ -5,10 +5,6 @@ export const metadata: Metadata = {
   description: "Release history, new component drops, and fixes across Abyss.",
 };
 
-export default function ReleasesLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function ReleasesLayout({ children }: { children: React.ReactNode }) {
   return children;
 }

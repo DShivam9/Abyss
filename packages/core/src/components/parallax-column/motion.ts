@@ -151,8 +151,7 @@ export function useColumnScroll({
     const handleWheel = (event: WheelEvent) => {
       if (isPausedRef.current) return;
       event.preventDefault();
-      const normalizedDelta =
-        event.deltaMode === 1 ? event.deltaY * 26 : event.deltaY * 0.9;
+      const normalizedDelta = event.deltaMode === 1 ? event.deltaY * 26 : event.deltaY * 0.9;
       targetOffsetRef.current += normalizedDelta;
 
       isUserScrollingRef.current = true;
@@ -202,7 +201,7 @@ export function useColumnScroll({
                 colSprings[col].vx = clamp(
                   colSprings[col].vx + pushSignX * speed * 0.95 * colProximity,
                   -180,
-                  180
+                  180,
                 );
               }
             }
@@ -219,10 +218,9 @@ export function useColumnScroll({
 
               const cardCenterY = m.top + trackY + m.height * 0.5;
               const t = clamp(
-                ((centers[col] - lastHoverX) * segX + (cardCenterY - lastHoverY) * segY) /
-                segLenSq,
+                ((centers[col] - lastHoverX) * segX + (cardCenterY - lastHoverY) * segY) / segLenSq,
                 0,
-                1
+                1,
               );
               const closestX = lastHoverX + segX * t;
               const closestY = lastHoverY + segY * t;
@@ -311,7 +309,7 @@ export function useColumnScroll({
 
         const prevSprings = cardSpringsRef.current[col];
         cardSpringsRef.current[col] = cards.map(
-          (_, idx) => prevSprings[idx] ?? { x: 0, y: 0, vx: 0, vy: 0 }
+          (_, idx) => prevSprings[idx] ?? { x: 0, y: 0, vx: 0, vy: 0 },
         );
       }
     };
@@ -451,8 +449,8 @@ export function useColumnScroll({
         const velBoost = prefersReducedMotion
           ? 0
           : clamp(smoothVelocitiesRef.current[col], -1.25, 1.25) *
-          VIEWFINDER_VEL_BOOST_PX *
-          cfg.direction;
+            VIEWFINDER_VEL_BOOST_PX *
+            cfg.direction;
 
         for (let i = 0; i < cards.length; i++) {
           const entry = cards[i];
@@ -512,7 +510,7 @@ export function useColumnScroll({
           const rawEdge = clamp(
             (absNorm - DRUM_EDGE_START) / (DRUM_EDGE_END - DRUM_EDGE_START),
             0,
-            1
+            1,
           );
           const edgeEase = rawEdge * rawEdge * (3 - 2 * rawEdge);
 
@@ -540,8 +538,7 @@ export function useColumnScroll({
           const sCurve = Math.sin(normY * Math.PI * 0.5);
           const rawParallaxY =
             (sCurve * VIEWFINDER_PARALLAX_Y_PX * cfg.direction + velBoost) * pStrength;
-          const diagonalPanX =
-            sCurve * VIEWFINDER_PARALLAX_X_PX * (col === 0 ? 1 : -1) * pStrength;
+          const diagonalPanX = sCurve * VIEWFINDER_PARALLAX_X_PX * (col === 0 ? 1 : -1) * pStrength;
 
           const cursorImgX = -(renderCardX / CARD_PUSH_MAX_X) * CARD_IMAGE_CURSOR_SHIFT_PX;
           const cursorImgY = -(renderCardY / CARD_PUSH_MAX_Y) * (CARD_IMAGE_CURSOR_SHIFT_PX * 0.6);
@@ -577,7 +574,7 @@ export function useColumnScroll({
             else stopLoop();
           }
         },
-        { threshold: 0 }
+        { threshold: 0 },
       );
       observer.observe(stage);
     }

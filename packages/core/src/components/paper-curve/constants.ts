@@ -2,11 +2,11 @@ import { SpreadGroup } from "./types";
 
 export const DEFAULT_CURVATURE = 0.65;
 export const DEFAULT_MOMENTUM_FLEX = 0.12;
-export const DEFAULT_DEPTH_PARALLAX = 0.50;
+export const DEFAULT_DEPTH_PARALLAX = 0.5;
 export const DEFAULT_EXIT_CURL = 0.35;
 
 export const BAKED_CURVE_DEPTH = 22.0;
-export const BAKED_SPAN_CAMBER = 0.40;
+export const BAKED_SPAN_CAMBER = 0.4;
 
 // Backwards-compatible aliases
 export const DEFAULT_BASE_CURVE = DEFAULT_CURVATURE;
@@ -48,7 +48,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/image-02.webp`,
         type: "image",
         alt: "Monochrome Column Form",
-        aspectRatio: 0.450,
+        aspectRatio: 0.45,
         parallax: -0.5,
       },
       {
@@ -56,7 +56,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/image-12.webp`,
         type: "image",
         alt: "Sculptural Marble Form",
-        aspectRatio: 0.750,
+        aspectRatio: 0.75,
         parallax: 0.5,
         offsetClass: "offset-down-md",
       },
@@ -91,7 +91,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/image-04.webp`,
         type: "image",
         alt: "Brutalist Silhouette Vertical",
-        aspectRatio: 0.560,
+        aspectRatio: 0.56,
         parallax: -0.5,
       },
       {
@@ -133,7 +133,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/image-11.webp`,
         type: "image",
         alt: "Ascending Sculpted Hand Form",
-        aspectRatio: 0.640,
+        aspectRatio: 0.64,
         parallax: -0.5,
       },
       {
@@ -158,7 +158,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/video-03.mp4`,
         type: "video",
         alt: "Continuous Ambient Reel",
-        aspectRatio: 1.500,
+        aspectRatio: 1.5,
         parallax: -0.5,
         offsetClass: "offset-down-sm",
       },
@@ -184,7 +184,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/image-18.webp`,
         type: "image",
         alt: "Vertical Kinetic Form",
-        aspectRatio: 0.500,
+        aspectRatio: 0.5,
         offsetClass: "offset-down-sm",
         parallax: -0.5,
       },
@@ -219,7 +219,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/image-14.webp`,
         type: "image",
         alt: "Sartorial Contrast Study",
-        aspectRatio: 0.800,
+        aspectRatio: 0.8,
         parallax: -0.5,
       },
       {
@@ -227,7 +227,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/image-16.webp`,
         type: "image",
         alt: "Minimalist Organic Glass Form",
-        aspectRatio: 0.720,
+        aspectRatio: 0.72,
         parallax: 0.5,
         offsetClass: "offset-down-md",
       },
@@ -304,7 +304,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/image-09.webp`,
         type: "image",
         alt: "Warm Desert Horizon Plate",
-        aspectRatio: 1.600,
+        aspectRatio: 1.6,
         parallax: 0.5,
         offsetClass: "offset-down-sm",
       },
@@ -339,7 +339,7 @@ export const DEFAULT_SPREADS: SpreadGroup[] = [
         src: `${BASE_PATH}/image-15.webp`,
         type: "image",
         alt: "Sculptural Tension Plate",
-        aspectRatio: 0.800,
+        aspectRatio: 0.8,
         parallax: -0.5,
         offsetClass: "offset-down-sm",
       },

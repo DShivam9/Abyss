@@ -11,12 +11,7 @@ import {
 } from "./constants";
 import { ShowcaseDrawer } from "./ShowcaseDrawer";
 import { ShowcaseItemCard } from "./ShowcaseItemCard";
-import {
-  playCloseSound,
-  playSelectSound,
-  playStepSound,
-  playUnfurlSound,
-} from "./deck-sound";
+import { playCloseSound, playSelectSound, playStepSound, playUnfurlSound } from "./deck-sound";
 import styles from "./styles.module.css";
 
 // Wide outward spread in focused mode so ±1 neighbors frame the active mark symmetrically
@@ -83,7 +78,7 @@ export function LogoFolio({
         const entry = entries[0];
         if (entry) setIsStageInView(entry.isIntersecting);
       },
-      { threshold: 0.01 }
+      { threshold: 0.01 },
     );
     observer.observe(stageEl);
     return () => observer.disconnect();
@@ -118,7 +113,7 @@ export function LogoFolio({
       setLastActiveIndex(nextIndex);
       onSelectItem?.(items[nextIndex]);
     },
-    [items, sound, onSelectItem]
+    [items, sound, onSelectItem],
   );
 
   const handleSelectIndex = useCallback(
@@ -128,7 +123,7 @@ export function LogoFolio({
       setLastActiveIndex(idx);
       onSelectItem?.(items[idx]);
     },
-    [items, sound, onSelectItem]
+    [items, sound, onSelectItem],
   );
 
   useEffect(() => {
@@ -157,14 +152,14 @@ export function LogoFolio({
       setDraggingIndex(index);
       onLifecycleChange?.("buildUp");
     },
-    [onLifecycleChange]
+    [onLifecycleChange],
   );
 
   const handleDragEnd = useCallback(
     (
       item: ShowcaseItem,
       event: PointerEvent | MouseEvent | TouchEvent,
-      info: { offset: { x: number; y: number } }
+      info: { offset: { x: number; y: number } },
     ) => {
       setDraggingIndex(null);
       setSettlingId(item.id);
@@ -187,7 +182,7 @@ export function LogoFolio({
         wasDraggedRef.current = false;
       }, 0);
     },
-    [onLifecycleChange]
+    [onLifecycleChange],
   );
 
   const handleItemClick = useCallback(
@@ -211,13 +206,11 @@ export function LogoFolio({
       onLifecycleChange?.("peak");
       onSelectItem?.(item);
     },
-    [sound, onLifecycleChange, onSelectItem]
+    [sound, onLifecycleChange, onSelectItem],
   );
 
   const rowShiftX =
-    isFocused && activeIndex !== null
-      ? -(itemCentersRef.current[activeIndex] ?? 0)
-      : 0;
+    isFocused && activeIndex !== null ? -(itemCentersRef.current[activeIndex] ?? 0) : 0;
 
   return (
     <section
@@ -239,13 +232,10 @@ export function LogoFolio({
           ref={rowRef}
           className={styles["showcase-row"]}
           animate={{ x: rowShiftX }}
-          transition={
-            prefersReducedMotion ? { duration: 0.15 } : FOCUS_SPRING_TRANSITION
-          }
+          transition={prefersReducedMotion ? { duration: 0.15 } : FOCUS_SPRING_TRANSITION}
         >
           {items.map((item, index) => {
-            const offsetFromActive =
-              isFocused && activeIndex !== null ? index - activeIndex : 0;
+            const offsetFromActive = isFocused && activeIndex !== null ? index - activeIndex : 0;
             const focusOffsetX = isFocused ? offsetFromActive * FOCUS_SPREAD_PX : 0;
 
             return (

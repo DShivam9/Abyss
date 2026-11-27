@@ -16,7 +16,7 @@ export interface AnimationLoopOptions {
  */
 export function useAnimationLoop(
   callback: (state: AnimationFrameState) => void,
-  options: AnimationLoopOptions = {}
+  options: AnimationLoopOptions = {},
 ) {
   const { enabled = true } = options;
   const callbackRef = useLatestRef(callback);

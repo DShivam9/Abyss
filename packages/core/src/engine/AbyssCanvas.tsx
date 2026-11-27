@@ -12,7 +12,12 @@ export interface AbyssCanvasProps extends AbyssComponentProps {
   subdivisions?: { x: number; y: number };
   customGeometry?: THREE.BufferGeometry;
   onClickCanvas?: (uv: THREE.Vector2, clock: THREE.Clock) => void;
-  onAnimate?: (material: THREE.ShaderMaterial, clock: THREE.Clock, delta: number, perf?: PerformanceProfile) => void;
+  onAnimate?: (
+    material: THREE.ShaderMaterial,
+    clock: THREE.Clock,
+    delta: number,
+    perf?: PerformanceProfile,
+  ) => void;
   ariaLabel?: string;
   fit?: "contain" | "cover";
 }
@@ -71,7 +76,7 @@ export const AbyssCanvas: React.FC<AbyssCanvasProps> = ({
       const rect = container.getBoundingClientRect();
       const uv = new THREE.Vector2(
         (e.clientX - rect.left) / rect.width,
-        1.0 - (e.clientY - rect.top) / rect.height
+        1.0 - (e.clientY - rect.top) / rect.height,
       );
       // We pass a dummy or clock reference if accessible, or instanced clock
       onClickCanvas(uv, new THREE.Clock());
@@ -117,7 +122,8 @@ export const AbyssCanvas: React.FC<AbyssCanvasProps> = ({
     rendererRef.current = renderer;
 
     // 2. Geometry & Material
-    const geometry = customGeometry || new THREE.PlaneGeometry(1, 1, subdivisions.x, subdivisions.y);
+    const geometry =
+      customGeometry || new THREE.PlaneGeometry(1, 1, subdivisions.x, subdivisions.y);
 
     const baseUniforms = {
       uTexture: { value: null },
@@ -147,7 +153,9 @@ export const AbyssCanvas: React.FC<AbyssCanvasProps> = ({
     const textureLoader = new THREE.TextureLoader();
     let isDisposed = false;
 
-    const activeImage = imageSrc || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200";
+    const activeImage =
+      imageSrc ||
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200";
 
     textureLoader.load(
       activeImage,
@@ -178,7 +186,7 @@ export const AbyssCanvas: React.FC<AbyssCanvasProps> = ({
       undefined,
       (err) => {
         console.error("AbyssCanvas: Failed to load texture", imageSrc, err);
-      }
+      },
     );
 
     const adjustMeshScale = (w: number, h: number, imgW: number, imgH: number) => {
@@ -228,7 +236,7 @@ export const AbyssCanvas: React.FC<AbyssCanvasProps> = ({
       ([entry]) => {
         isIntersecting.current = entry.isIntersecting;
       },
-      { threshold: 0.05 }
+      { threshold: 0.05 },
     );
     intersectionObserver.observe(container);
 
@@ -306,7 +314,9 @@ export const AbyssCanvas: React.FC<AbyssCanvasProps> = ({
       role="img"
       aria-label={ariaLabel || "Interactive Abyss visual canvas"}
       style={{
-        ...(fit !== "cover" ? { aspectRatio: `${imgDimensions.width} / ${imgDimensions.height}` } : {}),
+        ...(fit !== "cover"
+          ? { aspectRatio: `${imgDimensions.width} / ${imgDimensions.height}` }
+          : {}),
         ...style,
       }}
       className={`${fit === "cover" ? "w-full h-full max-w-none max-h-none" : "max-h-[68vh] max-w-[440px] w-full"} relative overflow-visible select-none pointer-events-auto group cursor-pointer ${className}`}

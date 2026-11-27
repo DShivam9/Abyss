@@ -33,7 +33,9 @@ export function TransitionShowcaseLayout({
 
   const childrenWithProps = React.Children.map(children, (child) => {
     if (React.isValidElement(child)) {
-      return React.cloneElement(child, { scrollProgress } as React.Attributes & { scrollProgress?: number });
+      return React.cloneElement(child, { scrollProgress } as React.Attributes & {
+        scrollProgress?: number;
+      });
     }
     return child;
   });

@@ -82,11 +82,7 @@ function DraggableCodeArea({
   );
 }
 
-export function SpecimenCodeLedger({
-  component,
-  isOpen,
-  onClose,
-}: SpecimenCodeLedgerProps) {
+export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeLedgerProps) {
   const [pkgManager, setPkgManager] = useState<PackageManager>("npm");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [source, setSource] = useState<string | null>(null);
@@ -249,10 +245,7 @@ export function SpecimenCodeLedger({
             {loading ? (
               <p className="ledger-desc">Loading source...</p>
             ) : html ? (
-              <div
-                className="code-shiki-block"
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
+              <div className="code-shiki-block" dangerouslySetInnerHTML={{ __html: html }} />
             ) : (
               <pre className="code-pre">
                 <code>{source || ""}</code>
@@ -282,10 +275,7 @@ export function SpecimenCodeLedger({
             </div>
             <DraggableCodeArea className="code-container">
               {glslHtml ? (
-                <div
-                  className="code-shiki-block"
-                  dangerouslySetInnerHTML={{ __html: glslHtml }}
-                />
+                <div className="code-shiki-block" dangerouslySetInnerHTML={{ __html: glslHtml }} />
               ) : (
                 <pre className="code-pre">
                   <code>{glslSource}</code>
@@ -315,5 +305,3 @@ export function SpecimenCodeLedger({
     </aside>
   );
 }
-
-

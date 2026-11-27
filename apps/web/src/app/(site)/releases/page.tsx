@@ -7,7 +7,11 @@ import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
 import { DockNavbar } from "@/components/layout/DockNavbar";
 import { ReleaseMajorDrop } from "@/components/releases/ReleaseMajorDrop";
 import { ReleaseLogItem } from "@/components/releases/ReleaseLogItem";
-import { ReleaseSortPopover, type MonthOption, type SortOrder } from "@/components/releases/ReleaseSortPopover";
+import {
+  ReleaseSortPopover,
+  type MonthOption,
+  type SortOrder,
+} from "@/components/releases/ReleaseSortPopover";
 import { ReleaseSearchInput } from "@/components/releases/ReleaseSearchInput";
 import "@/components/releases/releases.css";
 
@@ -51,7 +55,7 @@ function isMajorDrop(entry: ReleaseEntry): boolean {
     entry.affectedSlugs &&
     entry.affectedSlugs.length >= 1 &&
     entry.affectedSlugs.length <= 3 &&
-    entry.affectedSlugs.some((slug) => slug in COMPONENT_DETAILS)
+    entry.affectedSlugs.some((slug) => slug in COMPONENT_DETAILS),
   );
 
   return Boolean(hasTag(entry, "COMPONENT") && hasShowcaseSlug);
@@ -65,10 +69,17 @@ export default function ReleasesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
   const [selectedMonth, setSelectedMonth] = useState<string>("all");
-  const [expandCommand, setExpandCommand] = useState<{ open: boolean; version: number } | null>(null);
+  const [expandCommand, setExpandCommand] = useState<{ open: boolean; version: number } | null>(
+    null,
+  );
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
   const pillRefs = useRef<Partial<Record<FilterType, HTMLButtonElement | null>>>({});
-  const [pillBounds, setPillBounds] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
+  const [pillBounds, setPillBounds] = useState<{
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+  } | null>(null);
 
   const monthOptions = useMemo<MonthOption[]>(() => {
     const seen = new Set<string>();
@@ -157,7 +168,10 @@ export default function ReleasesPage() {
     <div className="releases-page">
       <DockNavbar />
 
-      <main id="main-content" className="w-full max-w-[1560px] mx-auto px-6 md:px-12 lg:px-20 pt-32 md:pt-40 lg:pt-44 pb-12 md:pb-16">
+      <main
+        id="main-content"
+        className="w-full max-w-[1560px] mx-auto px-6 md:px-12 lg:px-20 pt-32 md:pt-40 lg:pt-44 pb-12 md:pb-16"
+      >
         {/* Page Header: Ultra-widescreen span with left-anchored titles & pills, right-anchored search */}
         <header className="mb-12 md:mb-16">
           {/* Top: Title & Subtitle */}
@@ -175,7 +189,8 @@ export default function ReleasesPage() {
               className="text-base md:text-lg text-[var(--rel-subtitle)] font-normal mt-4 max-w-2xl leading-relaxed"
               style={{ fontFamily: "var(--font-soehne, sans-serif)" }}
             >
-              A continuous record of every new component drop, visual tweak, and stability fix across the library.
+              A continuous record of every new component drop, visual tweak, and stability fix
+              across the library.
             </p>
           </div>
 
@@ -278,12 +293,8 @@ export default function ReleasesPage() {
                   isMajorDrop(entry) ? (
                     <ReleaseMajorDrop key={entry.id} entry={entry} priority={idx === 0} />
                   ) : (
-                    <ReleaseLogItem
-                      key={entry.id}
-                      entry={entry}
-                      expandCommand={expandCommand}
-                    />
-                  )
+                    <ReleaseLogItem key={entry.id} entry={entry} expandCommand={expandCommand} />
+                  ),
                 )}
               </section>
             ) : (
@@ -320,11 +331,7 @@ export default function ReleasesPage() {
             {/* Show More Button */}
             {hasMore && (
               <div className="max-w-4xl mx-auto pt-8 md:pt-10 flex justify-start">
-                <button
-                  type="button"
-                  onClick={handleShowMore}
-                  className="releases-show-more-btn"
-                >
+                <button type="button" onClick={handleShowMore} className="releases-show-more-btn">
                   Show more
                 </button>
               </div>

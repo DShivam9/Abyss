@@ -41,7 +41,7 @@ export function easeInOutCubic(t: number): number {
 
 export function setupVideoStreams(
   sources: string[],
-  renderer: THREE.WebGLRenderer
+  renderer: THREE.WebGLRenderer,
 ): { videoElements: HTMLVideoElement[]; videoTextures: THREE.VideoTexture[] } {
   const videoElements: HTMLVideoElement[] = [];
   const videoTextures: THREE.VideoTexture[] = [];
@@ -88,7 +88,7 @@ export function pickDistinctVideo(
   isLeft: boolean,
   items: CorridorItem[],
   totalColumns: number,
-  totalVideos: number
+  totalVideos: number,
 ): number {
   const forbidden = new Set<number>();
   for (let offset = -3; offset <= 3; offset++) {
@@ -116,7 +116,7 @@ export function buildCorridor(
   scene: THREE.Scene,
   videoTextures: THREE.VideoTexture[],
   initialFlare: number,
-  initialSheen: number
+  initialSheen: number,
 ): {
   items: CorridorItem[];
   primaryPickMeshes: THREE.Mesh[];
@@ -125,21 +125,18 @@ export function buildCorridor(
   const items: CorridorItem[] = [];
   const primaryPickMeshes: THREE.Mesh[] = [];
 
-  const {
-    BASE_WALL_X,
-    TOTAL_COLUMNS,
-    Z_STEP,
-    FRONT_WRAP,
-    FLOOR_Y,
-    FOG_DENSITY,
-    SURGE_START_Z,
-  } = CORRIDOR_CONFIG;
+  const { BASE_WALL_X, TOTAL_COLUMNS, Z_STEP, FRONT_WRAP, FLOOR_Y, FOG_DENSITY, SURGE_START_Z } =
+    CORRIDOR_CONFIG;
 
   const TOTAL_DEPTH = TOTAL_COLUMNS * Z_STEP;
   const BACK_WRAP = FRONT_WRAP - TOTAL_DEPTH;
   const WRAP_RANGE = FRONT_WRAP - BACK_WRAP;
 
-  const hitMaterial = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+  const hitMaterial = new THREE.MeshBasicMaterial({
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+  });
   const totalVideos = videoTextures.length;
 
   for (let i = 0; i < TOTAL_COLUMNS; i++) {
@@ -165,7 +162,13 @@ export function buildCorridor(
     primaryPickMeshes.push(meshL_hit);
 
     // Left Inverted Real-Time Floor Mirror
-    const matL_refl = createReflectedVideoMaterial(videoTextures[idxL], true, initialFlare, initialSheen, FOG_DENSITY);
+    const matL_refl = createReflectedVideoMaterial(
+      videoTextures[idxL],
+      true,
+      initialFlare,
+      initialSheen,
+      FOG_DENSITY,
+    );
     const meshL_refl = new THREE.Mesh(geomL, matL_refl);
     meshL_refl.rotation.y = Math.PI / 2;
     meshL_refl.position.set(-BASE_WALL_X, FLOOR_Y - 0.8, initialZ);
@@ -187,7 +190,13 @@ export function buildCorridor(
     primaryPickMeshes.push(meshR_hit);
 
     // Right Inverted Real-Time Floor Mirror
-    const matR_refl = createReflectedVideoMaterial(videoTextures[idxR], false, initialFlare, initialSheen, FOG_DENSITY);
+    const matR_refl = createReflectedVideoMaterial(
+      videoTextures[idxR],
+      false,
+      initialFlare,
+      initialSheen,
+      FOG_DENSITY,
+    );
     const meshR_refl = new THREE.Mesh(geomR, matR_refl);
     meshR_refl.rotation.y = -Math.PI / 2;
     meshR_refl.position.set(+BASE_WALL_X, FLOOR_Y - 0.8, initialZ);
@@ -250,7 +259,7 @@ export function disposeCorridor(
   renderer: THREE.WebGLRenderer,
   videoElements: HTMLVideoElement[],
   videoTextures: THREE.VideoTexture[],
-  container: HTMLDivElement
+  container: HTMLDivElement,
 ): void {
   videoElements.forEach((vid) => {
     vid.pause();

@@ -19,7 +19,7 @@ interface PlateShaderCanvasProps {
 function compileShader(
   gl: WebGLRenderingContext,
   type: number,
-  source: string
+  source: string,
 ): WebGLShader | null {
   const shader = gl.createShader(type);
   if (!shader) return null;
@@ -35,7 +35,7 @@ function compileShader(
 function lerpVec3(
   current: [number, number, number],
   target: [number, number, number],
-  alpha: number
+  alpha: number,
 ) {
   current[0] += (target[0] - current[0]) * alpha;
   current[1] += (target[1] - current[1]) * alpha;
@@ -49,9 +49,7 @@ export function PlateShaderCanvas({
   prefersReducedMotion,
 }: PlateShaderCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const targetPaletteRef = useRef<PlateShaderPalette>(
-    resolvePlatePalette(itemId, accentColor)
-  );
+  const targetPaletteRef = useRef<PlateShaderPalette>(resolvePlatePalette(itemId, accentColor));
   const isVisibleRef = useRef(isVisible);
   const reducedMotionRef = useRef(prefersReducedMotion);
   const snapNextFrameRef = useRef(false);
@@ -112,11 +110,7 @@ export function PlateShaderCanvas({
 
     const quadBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-      gl.STATIC_DRAW
-    );
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
     const posLoc = gl.getAttribLocation(program, "aPosition");
     const timeLoc = gl.getUniformLocation(program, "uTime");
@@ -129,9 +123,7 @@ export function PlateShaderCanvas({
     const curBase: [number, number, number] = [...targetPaletteRef.current.base];
     const curMid: [number, number, number] = [...targetPaletteRef.current.mid];
     const curLight: [number, number, number] = [...targetPaletteRef.current.light];
-    const curWeights: [number, number, number, number] = [
-      ...targetPaletteRef.current.weights,
-    ];
+    const curWeights: [number, number, number, number] = [...targetPaletteRef.current.weights];
 
     const resize = () => {
       // Soft matte-grain shader renders at 1x CSS pixels (4x fewer GPU fragments, crisp 35mm grain)
@@ -165,9 +157,7 @@ export function PlateShaderCanvas({
 
       const target = targetPaletteRef.current;
       const blend =
-        reducedMotionRef.current || snapNextFrameRef.current
-          ? 1
-          : 1 - Math.exp(-5.5 * dt);
+        reducedMotionRef.current || snapNextFrameRef.current ? 1 : 1 - Math.exp(-5.5 * dt);
       snapNextFrameRef.current = false;
 
       lerpVec3(curBase, target.base, blend);
@@ -187,13 +177,7 @@ export function PlateShaderCanvas({
       gl.uniform3f(baseLoc, curBase[0], curBase[1], curBase[2]);
       gl.uniform3f(midLoc, curMid[0], curMid[1], curMid[2]);
       gl.uniform3f(lightLoc, curLight[0], curLight[1], curLight[2]);
-      gl.uniform4f(
-        weightsLoc,
-        curWeights[0],
-        curWeights[1],
-        curWeights[2],
-        curWeights[3]
-      );
+      gl.uniform4f(weightsLoc, curWeights[0], curWeights[1], curWeights[2], curWeights[3]);
 
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
@@ -223,11 +207,5 @@ export function PlateShaderCanvas({
     };
   }, []);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className={styles["showcase-plate-shader"]}
-      aria-hidden="true"
-    />
-  );
+  return <canvas ref={canvasRef} className={styles["showcase-plate-shader"]} aria-hidden="true" />;
 }

@@ -17,7 +17,9 @@ const base64ToArrayBuffer = (base64: string): ArrayBuffer => {
 
 export const initAudio = async (): Promise<AudioContext | null> => {
   if (typeof window === "undefined") return null;
-  const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  const AudioCtx =
+    window.AudioContext ||
+    (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
   if (!AudioCtx) return null;
   if (!sharedAudioCtx) {
     sharedAudioCtx = new AudioCtx();
@@ -30,7 +32,7 @@ export const initAudio = async (): Promise<AudioContext | null> => {
     try {
       const [eBuf, rBuf] = await Promise.all([
         sharedAudioCtx.decodeAudioData(base64ToArrayBuffer(SOUND_ENGAGE)),
-        sharedAudioCtx.decodeAudioData(base64ToArrayBuffer(SOUND_RELEASE))
+        sharedAudioCtx.decodeAudioData(base64ToArrayBuffer(SOUND_RELEASE)),
       ]);
       engageBuffer = eBuf;
       releaseBuffer = rBuf;
@@ -48,7 +50,8 @@ export function playToggleSfx(type: "engage" | "release", enableAudio = true): v
   try {
     const AudioCtx =
       typeof window !== "undefined"
-        ? window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+        ? window.AudioContext ||
+          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
         : null;
 
     if (AudioCtx) {
@@ -91,7 +94,7 @@ export function playToggleSfx(type: "engage" | "release", enableAudio = true): v
     const audio = new Audio(
       type === "engage"
         ? "/components/theme-toggle-redesign/lamp_engage.wav"
-        : "/components/theme-toggle-redesign/lamp_release.wav"
+        : "/components/theme-toggle-redesign/lamp_release.wav",
     );
     audio.volume = type === "engage" ? 0.65 : 0.85;
     audio.play().catch(() => {});

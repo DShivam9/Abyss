@@ -6,7 +6,7 @@
 .menu-backdrop-scrim {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.50);
+  background: rgba(0, 0, 0, 0.5);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1);
@@ -54,7 +54,9 @@ body.menu-open .menu-backdrop-scrim {
   box-shadow: none !important;
   pointer-events: auto;
   user-select: none;
-  transition: background 0.25s ease, opacity 0.25s ease;
+  transition:
+    background 0.25s ease,
+    opacity 0.25s ease;
 }
 
 /* ── TOP NAV BAR ── */
@@ -86,7 +88,10 @@ body.menu-open .menu-backdrop-scrim {
   color: #ffffff;
   text-decoration: none;
   cursor: pointer;
-  transition: opacity 0.16s ease, color 0.38s cubic-bezier(0.23, 1, 0.32, 1), transform 0.16s ease;
+  transition:
+    opacity 0.16s ease,
+    color 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.16s ease;
   flex-shrink: 0;
 }
 
@@ -127,7 +132,10 @@ body.menu-open .menu-backdrop-scrim {
   justify-content: center;
   padding: 0;
   border-radius: 10px;
-  transition: opacity 0.2s ease, color 0.38s cubic-bezier(0.23, 1, 0.32, 1), transform 0.16s ease;
+  transition:
+    opacity 0.2s ease,
+    color 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+    transform 0.16s ease;
   flex-shrink: 0;
 }
 
@@ -156,7 +164,9 @@ body.menu-open .menu-backdrop-scrim {
   width: 20px;
   height: 13.5px;
   display: block;
-  transition: transform 0.28s cubic-bezier(0.25, 1, 0.35, 1), opacity 0.20s ease;
+  transition:
+    transform 0.28s cubic-bezier(0.25, 1, 0.35, 1),
+    opacity 0.2s ease;
   shape-rendering: geometricPrecision;
 }
 
@@ -196,7 +206,8 @@ body.mode-menu .hamburger-toggle-btn .icon-menu-open {
   clip-path: inset(50% 0 50% 0 round 18px);
   transform: none !important;
   pointer-events: none;
-  transition: clip-path 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+  transition:
+    clip-path 0.48s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.15s 0.38s ease,
     visibility 0.48s ease,
     background 0.38s cubic-bezier(0.23, 1, 0.32, 1);
@@ -216,7 +227,8 @@ body.menu-open .skiper-main-card {
   clip-path: inset(0% 0 0% 0 round 18px);
   transform: none !important;
   pointer-events: auto;
-  transition: clip-path 0.50s cubic-bezier(0.16, 1, 0.3, 1),
+  transition:
+    clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.15s ease,
     background 0.38s cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -232,7 +244,8 @@ body.menu-open .skiper-main-card {
   visibility: hidden;
   pointer-events: none;
   filter: none !important;
-  transition: opacity 0.32s cubic-bezier(0.25, 1, 0.35, 1),
+  transition:
+    opacity 0.32s cubic-bezier(0.25, 1, 0.35, 1),
     transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
     visibility 0.42s;
   will-change: opacity, transform;
@@ -298,7 +311,8 @@ body.mode-search .search-trigger-btn {
   flex-shrink: 0;
   opacity: 0;
   transform: translate3d(0, -12px, 0);
-  transition: transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+  transition:
+    transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.34s ease,
     border-color 0.22s ease,
     background 0.22s ease;
@@ -320,7 +334,7 @@ body.mode-search .search-input-box {
   width: 16px;
   height: 16px;
   color: inherit;
-  opacity: 0.30;
+  opacity: 0.3;
   flex-shrink: 0;
 }
 
@@ -337,7 +351,7 @@ body.mode-search .search-input-box {
 }
 
 .dock-search-input::placeholder {
-  color: rgba(255, 255, 255, 0.30);
+  color: rgba(255, 255, 255, 0.3);
 }
 
 .search-esc-badge {
@@ -348,10 +362,13 @@ body.mode-search .search-input-box {
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  color: rgba(255, 255, 255, 0.40);
+  color: rgba(255, 255, 255, 0.4);
   cursor: pointer;
   user-select: none;
-  transition: opacity 0.16s ease, background 0.16s ease, color 0.16s ease;
+  transition:
+    opacity 0.16s ease,
+    background 0.16s ease,
+    color 0.16s ease;
   flex-shrink: 0;
 }
 
@@ -379,7 +396,8 @@ body.mode-search .search-input-box {
   scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
   opacity: 0;
   transform: translate3d(0, 14px, 0);
-  transition: transform 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+  transition:
+    transform 0.46s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.36s ease;
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
@@ -512,7 +530,9 @@ body.mode-search .search-results-viewport {
   justify-content: center;
   flex-shrink: 0;
   color: rgba(255, 255, 255, 0.35);
-  transition: color 0.16s ease, opacity 0.16s ease;
+  transition:
+    color 0.16s ease,
+    opacity 0.16s ease;
 }
 
 .setting-category-icon-slot svg,
@@ -544,7 +564,9 @@ body.mode-search .search-results-viewport {
   color: rgba(255, 255, 255, 0.28);
   font-family: var(--font-soehne, sans-serif);
   letter-spacing: 0.01em;
-  transition: color 0.12s ease, background 0.12s ease;
+  transition:
+    color 0.12s ease,
+    background 0.12s ease;
 }
 
 .search-result-row.is-selected .result-tag {
@@ -560,7 +582,9 @@ body.mode-search .search-results-viewport {
   color: rgba(255, 255, 255, 0.48);
   opacity: 0;
   transform: translateX(-3px);
-  transition: opacity 0.14s ease, transform 0.14s ease;
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
 }
 
 .search-result-row.is-selected .result-action-hint {
@@ -575,7 +599,7 @@ body.mode-search .search-results-viewport {
   justify-content: center;
   text-align: center;
   padding: 56px 20px;
-  color: rgba(255, 255, 255, 0.90);
+  color: rgba(255, 255, 255, 0.9);
   font-size: 14.5px;
   font-weight: 500;
   gap: 8px;
@@ -595,7 +619,7 @@ body.mode-search .search-results-viewport {
   font-weight: 400;
   line-height: 1.55;
   max-width: 380px;
-  color: rgba(255, 255, 255, 0.50);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .search-command-footer {
@@ -613,7 +637,8 @@ body.mode-search .search-results-viewport {
   flex-shrink: 0;
   opacity: 0;
   transform: translate3d(0, 8px, 0);
-  transition: transform 0.40s cubic-bezier(0.16, 1, 0.3, 1),
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     opacity 0.32s ease;
 }
 
@@ -662,7 +687,8 @@ body.mode-search .search-command-footer {
   mask-image: radial-gradient(white, black);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+  transition:
+    opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.2s ease,
     background 0.2s ease;
 }
@@ -708,7 +734,11 @@ body.mode-search .search-command-footer {
 
 .menu-item-link {
   position: relative;
-  font-family: var(--font-newblack), 'NewBlack', -apple-system, sans-serif;
+  font-family:
+    var(--font-newblack),
+    "NewBlack",
+    -apple-system,
+    sans-serif;
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
   text-rendering: optimizeLegibility;
@@ -729,7 +759,8 @@ body.mode-search .search-command-footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.36s ease,
+  transition:
+    opacity 0.36s ease,
     transform 0.46s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.16s ease;
   text-align: center;
@@ -737,7 +768,7 @@ body.mode-search .search-command-footer {
 }
 
 body.mode-menu .menu-item-link {
-  color: rgba(255, 255, 255, 0.60);
+  color: rgba(255, 255, 255, 0.6);
   opacity: 1;
   transform: none;
 }
@@ -770,7 +801,10 @@ body.mode-menu .menu-item-link:nth-child(6) {
   opacity: 1 !important;
   color: #ffffff;
   transform: translate3d(0, 0, 0) !important;
-  transition: opacity 0.16s ease, color 0.16s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  transition:
+    opacity 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
   transition-delay: 0s !important;
 }
 
@@ -790,7 +824,8 @@ body.mode-menu .menu-item-link:nth-child(6) {
   opacity: 0;
   pointer-events: none;
   transform: translateY(-50%) translate(-8px, 8px);
-  transition: opacity 0.22s ease,
+  transition:
+    opacity 0.22s ease,
     transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.16s ease;
   shape-rendering: geometricPrecision;
@@ -801,7 +836,8 @@ body.mode-menu .menu-item-link:nth-child(6) {
 .menu-item-link:hover .link-diagonal-arrow {
   opacity: 1;
   transform: translateY(-50%) translate(0, 0);
-  transition: opacity 0.20s ease,
+  transition:
+    opacity 0.2s ease,
     transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -821,11 +857,13 @@ body.mode-menu .menu-item-link:nth-child(6) {
   background: none !important;
   border: none !important;
   padding: 0 !important;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .menu-item-link:hover .menu-item-tag {
-  color: rgba(255, 255, 255, 0.80);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .menu-item-upcoming {
@@ -865,7 +903,9 @@ body.mode-menu .menu-item-upcoming {
   user-select: none;
   opacity: 0;
   transform: translate3d(0, 8px, 0);
-  transition: opacity 0.38s ease, transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.38s ease,
+    transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body.mode-menu .card-corner-footer {
@@ -876,7 +916,11 @@ body.mode-menu .card-corner-footer {
 
 .card-corner-link {
   position: relative;
-  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
+  font-family:
+    var(--font-soehne),
+    "Soehne",
+    -apple-system,
+    sans-serif;
   color: rgba(255, 255, 255, 0.55);
   text-decoration: none;
   font-size: 13.5px;
@@ -891,11 +935,13 @@ body.mode-menu .card-corner-footer {
   display: inline-block;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .card-corner-link::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 0;
@@ -933,7 +979,7 @@ body.light-theme .search-input-box {
 
 body.light-theme .search-input-box:focus-within {
   background: rgba(0, 0, 0, 0.036);
-  border-color: rgba(0, 0, 0, 0.10);
+  border-color: rgba(0, 0, 0, 0.1);
   box-shadow: none !important;
 }
 
@@ -975,7 +1021,7 @@ body.light-theme .search-result-row.is-selected {
 
 body.light-theme .result-tag {
   background: rgba(0, 0, 0, 0.035);
-  color: rgba(0, 0, 0, 0.30);
+  color: rgba(0, 0, 0, 0.3);
 }
 
 body.light-theme .search-result-row.is-selected .result-tag {

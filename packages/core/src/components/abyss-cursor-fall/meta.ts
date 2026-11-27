@@ -10,17 +10,18 @@ export const meta: ComponentDetail = {
   subtype: "3d-spawner",
   tags: ["Gallery", "Cursor Spawner", "3D", "Three.js", "WebGL", "Physics"],
   previewType: "gallery",
-  overview: "Three.js WebGL cursor spawner that casts textured media cards into a deep three-dimensional void. Cursor velocity drives card ejection angle and rotational tumble before gravity pulls them downward through atmospheric fog and perspective camera parallax.",
+  overview:
+    "Three.js WebGL cursor spawner that casts textured media cards into a deep three-dimensional void. Cursor velocity drives card ejection angle and rotational tumble before gravity pulls them downward through atmospheric fog and perspective camera parallax.",
   techStack: ["React", "Three.js", "WebGL", "GSAP", "TypeScript"],
   useCases: [
     "Creative developer portfolio heroes where cursor motion scatters floating project cards across the screen.",
     "Architectural studio portfolios that showcase project snapshots tumbling through a cinematic 3D perspective.",
-    "Music artist and entertainment landing screens that generate an endless stream of album artwork on pointer flick."
+    "Music artist and entertainment landing screens that generate an endless stream of album artwork on pointer flick.",
   ],
   engineeringNotes: [
     "Reuses a shared Three.js plane geometry and caches loaded textures in memory to maintain a constant 60fps draw call profile.",
     "Computes pointer velocity vectors to impart perpendicular ejection speed and multi-axis tumble on newly spawned cards.",
-    "Integrates smooth GSAP camera orbit damping that tracks mouse position to create responsive scene depth."
+    "Integrates smooth GSAP camera orbit damping that tracks mouse position to create responsive scene depth.",
   ],
   controls: [
     {
@@ -31,8 +32,8 @@ export const meta: ComponentDetail = {
       description: "Filters spawned cards between photographic imagery and vector geometric marks.",
       options: [
         { label: "Images", value: "images-only" },
-        { label: "Shapes", value: "shapes-only" }
-      ]
+        { label: "Shapes", value: "shapes-only" },
+      ],
     },
     {
       type: "slider",
@@ -43,7 +44,7 @@ export const meta: ComponentDetail = {
       max: 180,
       step: 5,
       unit: "px",
-      description: "Minimum cursor displacement in pixels required to trigger a card spawn."
+      description: "Minimum cursor displacement in pixels required to trigger a card spawn.",
     },
     {
       type: "slider",
@@ -54,7 +55,8 @@ export const meta: ComponentDetail = {
       max: 400,
       step: 10,
       unit: "ms",
-      description: "Enforces cooldown timing between spawns to prevent buffer flooding during rapid gestures."
+      description:
+        "Enforces cooldown timing between spawns to prevent buffer flooding during rapid gestures.",
     },
     {
       type: "slider",
@@ -64,7 +66,7 @@ export const meta: ComponentDetail = {
       min: 0.5,
       max: 4.5,
       step: 0.1,
-      description: "Scales the world-space dimensions of spawned 3D cards."
+      description: "Scales the world-space dimensions of spawned 3D cards.",
     },
     {
       type: "slider",
@@ -75,7 +77,7 @@ export const meta: ComponentDetail = {
       max: 6.0,
       step: 0.2,
       unit: "s",
-      description: "Duration in seconds before cards fade out and dissolve into the void."
+      description: "Duration in seconds before cards fade out and dissolve into the void.",
     },
     {
       type: "slider",
@@ -85,7 +87,8 @@ export const meta: ComponentDetail = {
       min: 0.5,
       max: 8.0,
       step: 0.5,
-      description: "Sets downward acceleration speed dragging cards through the atmospheric depth plane."
+      description:
+        "Sets downward acceleration speed dragging cards through the atmospheric depth plane.",
     },
     {
       type: "slider",
@@ -95,7 +98,7 @@ export const meta: ComponentDetail = {
       min: 0.5,
       max: 6.0,
       step: 0.2,
-      description: "Multiplies subtle camera tilt and position shifts following pointer movement."
-    }
-  ]
+      description: "Multiplies subtle camera tilt and position shifts following pointer movement.",
+    },
+  ],
 };

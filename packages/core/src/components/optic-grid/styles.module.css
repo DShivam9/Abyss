@@ -1,16 +1,16 @@
 /* Optic Grid Component CSS Module */
 
 @font-face {
-  font-family: 'Syncopate';
-  src: url('/fonts/syncopate/Syncopate-Regular.ttf') format('truetype');
+  font-family: "Syncopate";
+  src: url("/fonts/syncopate/Syncopate-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Syncopate';
-  src: url('/fonts/syncopate/Syncopate-Bold.ttf') format('truetype');
+  font-family: "Syncopate";
+  src: url("/fonts/syncopate/Syncopate-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -22,10 +22,10 @@
   --border-btn: rgba(255, 255, 255, 0.16);
   --text-muted: rgba(240, 238, 233, 0.45);
   --text-active: #f4f3ef;
-  
+
   background-color: var(--bg);
   color: var(--text-active);
-  font-family: 'Syncopate', sans-serif;
+  font-family: "Syncopate", sans-serif;
   min-height: 100vh;
   width: 100%;
   overflow-x: hidden;
@@ -60,10 +60,10 @@
 
 /* Center: Component Brand Title */
 .brandTitle {
-  font-family: 'Syncopate', sans-serif;
+  font-family: "Syncopate", sans-serif;
   font-size: 24px;
   font-weight: 400;
-  letter-spacing: 0.20em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(244, 243, 239, 0.94);
   text-align: center;
@@ -92,14 +92,14 @@
 }
 
 .dropdownLabel {
-  font-family: 'Syncopate', sans-serif;
+  font-family: "Syncopate", sans-serif;
   font-size: 8.5px;
   color: rgba(240, 238, 233, 0.45);
   letter-spacing: 0.12em;
 }
 
 .dropdownSelected {
-  font-family: 'Syncopate', sans-serif;
+  font-family: "Syncopate", sans-serif;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -116,8 +116,10 @@
 }
 
 .fxDropdownOpen .dropdownTrigger {
-  border-color: rgba(255, 255, 255, 0.30);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
 .dropdownMenu {
@@ -129,7 +131,7 @@
   backdrop-filter: blur(32px) saturate(190%) contrast(105%);
   -webkit-backdrop-filter: blur(32px) saturate(190%) contrast(105%);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 
+  box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
     inset 0 -1px 0 0 rgba(0, 0, 0, 0.4),
     0 16px 36px rgba(0, 0, 0, 0.65);
@@ -141,7 +143,9 @@
   opacity: 0;
   pointer-events: none;
   transform: translateY(-4px);
-  transition: opacity 0.16s ease, transform 0.16s ease;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
   z-index: 50;
 }
 
@@ -160,17 +164,19 @@
   appearance: none;
   background: transparent;
   border: none;
-  font-family: 'Syncopate', sans-serif;
-  color: rgba(240, 238, 233, 0.60);
+  font-family: "Syncopate", sans-serif;
+  color: rgba(240, 238, 233, 0.6);
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.10em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: left;
   padding: 6px 12px;
   border-radius: 6px;
   cursor: pointer;
-  transition: color 0.14s ease, background 0.14s ease;
+  transition:
+    color 0.14s ease,
+    background 0.14s ease;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -184,7 +190,9 @@
 .dropdownItemActive {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15);
   font-weight: 700;
 }
 
@@ -195,18 +203,25 @@
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 2px 4px rgba(0, 0, 0, 0.4);
-  font-family: 'Syncopate', sans-serif;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+  font-family: "Syncopate", sans-serif;
   color: rgba(240, 238, 233, 0.48);
   font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.10em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 6px 14px;
   border-radius: 999px;
   cursor: pointer;
   text-shadow: none;
-  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease, transform 0.1s ease-out;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.1s ease-out;
   white-space: nowrap;
 }
 
@@ -214,7 +229,9 @@
   color: rgba(255, 255, 255, 0.88);
   background: rgba(255, 255, 255, 0.035);
   border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.32), 0 2px 6px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
 .pillBtn:active {
@@ -223,8 +240,10 @@
 
 .pillBtnActive {
   background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.30);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.5);
   color: #ffffff;
   font-weight: 600;
   text-shadow: none;
@@ -238,7 +257,9 @@
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), 0 2px 4px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 2px 4px rgba(0, 0, 0, 0.4);
   border-radius: 999px;
   padding: 3px 5px;
   gap: 2px;
@@ -257,7 +278,11 @@
   justify-content: center;
   color: rgba(240, 238, 233, 0.55);
   cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease, opacity 0.14s ease, transform 0.1s ease-out;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease,
+    opacity 0.14s ease,
+    transform 0.1s ease-out;
 }
 
 .stepperBtn:hover:not(:disabled) {
@@ -284,7 +309,7 @@
 }
 
 .stepperValue {
-  font-family: 'Syncopate', sans-serif;
+  font-family: "Syncopate", sans-serif;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -304,7 +329,9 @@
   height: 3.5px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.25);
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
   cursor: pointer;
 }
 
@@ -374,26 +401,36 @@
 }
 
 /* Layout Modes */
-.latticeGrid[data-mode="cadence"] .latticeImg:nth-child(5n+1),
-.latticeGrid[data-mode="panorama"] .latticeImg:nth-child(6n+1),
-.latticeGrid[data-mode="drift"] .latticeImg:nth-child(3n+1),
-.latticeGrid[data-mode="drift"] .latticeImg:nth-child(5n+3) { grid-row: span 2; }
+.latticeGrid[data-mode="cadence"] .latticeImg:nth-child(5n + 1),
+.latticeGrid[data-mode="panorama"] .latticeImg:nth-child(6n + 1),
+.latticeGrid[data-mode="drift"] .latticeImg:nth-child(3n + 1),
+.latticeGrid[data-mode="drift"] .latticeImg:nth-child(5n + 3) {
+  grid-row: span 2;
+}
 
-.latticeGrid[data-mode="cadence"] .latticeImg:nth-child(7n+2),
+.latticeGrid[data-mode="cadence"] .latticeImg:nth-child(7n + 2),
 .latticeGrid[data-mode="editorial"] .latticeImg:nth-child(6),
 .latticeGrid[data-mode="editorial"] .latticeImg:nth-child(20),
-.latticeGrid[data-mode="panorama"] .latticeImg:nth-child(4n+3),
-.latticeGrid[data-mode="panorama"] .latticeImg:nth-child(8n+4),
-.latticeGrid[data-mode="drift"] .latticeImg:nth-child(4n+2),
-.latticeGrid[data-mode="drift"] .latticeImg:nth-child(5n+3),
+.latticeGrid[data-mode="panorama"] .latticeImg:nth-child(4n + 3),
+.latticeGrid[data-mode="panorama"] .latticeImg:nth-child(8n + 4),
+.latticeGrid[data-mode="drift"] .latticeImg:nth-child(4n + 2),
+.latticeGrid[data-mode="drift"] .latticeImg:nth-child(5n + 3),
 .latticeGrid[data-mode="keystone"] .latticeImg:nth-child(4),
-.latticeGrid[data-mode="keystone"] .latticeImg:nth-child(26) { grid-column: span 2; }
+.latticeGrid[data-mode="keystone"] .latticeImg:nth-child(26) {
+  grid-column: span 2;
+}
 
 .latticeGrid[data-mode="editorial"] .latticeImg:nth-child(1),
 .latticeGrid[data-mode="editorial"] .latticeImg:nth-child(14),
-.latticeGrid[data-mode="editorial"] .latticeImg:nth-child(27) { grid-column: span 2; grid-row: span 2; }
+.latticeGrid[data-mode="editorial"] .latticeImg:nth-child(27) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
 
-.latticeGrid[data-mode="keystone"] .latticeImg:nth-child(15) { grid-column: span 3; grid-row: span 3; }
+.latticeGrid[data-mode="keystone"] .latticeImg:nth-child(15) {
+  grid-column: span 3;
+  grid-row: span 3;
+}
 
 .latticeGrid[data-intro="active"] .latticeImg {
   opacity: 0;
@@ -425,9 +462,19 @@
   .rightControls {
     align-items: center;
   }
-  .latticeGrid[data-scale="50"] { grid-template-columns: repeat(8, 1fr); }
-  .latticeGrid[data-scale="75"] { grid-template-columns: repeat(5, 1fr); }
-  .latticeGrid[data-scale="100"] { grid-template-columns: repeat(4, 1fr); }
-  .latticeGrid[data-scale="125"] { grid-template-columns: repeat(3, 1fr); }
-  .latticeGrid[data-scale="150"] { grid-template-columns: repeat(2, 1fr); }
+  .latticeGrid[data-scale="50"] {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .latticeGrid[data-scale="75"] {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .latticeGrid[data-scale="100"] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .latticeGrid[data-scale="125"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .latticeGrid[data-scale="150"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

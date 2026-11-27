@@ -47,9 +47,12 @@ export function useSmoothScroll<T extends HTMLElement>() {
       // Normalize wheel delta for high-precision trackpads and notched wheels
       const delta = Math.abs(e.deltaY) < 40 ? e.deltaY * 1.8 : e.deltaY * 0.85;
       const maxScroll = el.scrollHeight - el.clientHeight;
-      
+
       // Update target relative to where current visual scroll is
-      targetScroll = Math.max(0, Math.min(maxScroll, (rafId ? targetScroll : currentScroll) + delta));
+      targetScroll = Math.max(
+        0,
+        Math.min(maxScroll, (rafId ? targetScroll : currentScroll) + delta),
+      );
       lastTime = performance.now();
 
       if (rafId === null) {
@@ -69,4 +72,3 @@ export function useSmoothScroll<T extends HTMLElement>() {
 
   return ref;
 }
-

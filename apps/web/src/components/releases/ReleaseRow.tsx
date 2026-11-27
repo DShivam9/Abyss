@@ -11,13 +11,7 @@ export function splitReleaseDate(dateStr: string): { monthDay: string; year: str
   };
 }
 
-export function ReleaseDate({
-  date,
-  className = "",
-}: {
-  date: string;
-  className?: string;
-}) {
+export function ReleaseDate({ date, className = "" }: { date: string; className?: string }) {
   const { monthDay, year } = splitReleaseDate(date);
   return (
     <time
@@ -26,7 +20,8 @@ export function ReleaseDate({
       style={{ fontFamily: "var(--font-soehne, sans-serif)" }}
     >
       <span className="text-[18px] md:text-[20px] font-medium text-[var(--rel-date)] leading-none">
-        {monthDay}{year ? "," : ""}
+        {monthDay}
+        {year ? "," : ""}
       </span>
       {year && (
         <span className="text-[14px] md:text-[15px] font-normal text-[var(--rel-year)] leading-none">

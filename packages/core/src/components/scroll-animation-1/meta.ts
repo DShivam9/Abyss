@@ -11,15 +11,13 @@ export const meta: ComponentDetail = {
   bgColor: "#ffffff",
   tags: ["GSAP", "ScrollTrigger", "Accordion", "Kinetic Ribbon", "Lenis"],
   previewType: "gallery",
-  overview: "Scroll-driven accordion gallery with anchored kinetic cylinder and expanding project rows.",
+  overview:
+    "Scroll-driven accordion gallery with anchored kinetic cylinder and expanding project rows.",
   techStack: ["React", "TypeScript", "GSAP", "CSS Modules"],
   useCases: [
     "Design studio portfolios presenting client work in expanding horizontal rows.",
-    "Creative agencies showcasing projects with kinetic typographic hero."
+    "Creative agencies showcasing projects with kinetic typographic hero.",
   ],
-  engineeringNotes: [
-    "Scaffold stage — built piece by piece."
-  ],
+  engineeringNotes: ["Scaffold stage — built piece by piece."],
   controls: [],
 };
-

@@ -59,7 +59,7 @@ export function generateNoiseMap(
   windAngle: number,
   windStretch: number,
   grainScale: number,
-  octaves: number
+  octaves: number,
 ): Float32Array {
   const noiseData = new Float32Array(256 * 256);
 
@@ -89,7 +89,7 @@ export function generateNoiseMap(
         const shearX = Math.sin(ry * 0.05) * 30.0 + Math.cos(rx * 0.03) * 20.0;
         const shearY = Math.cos(rx * 0.05) * 30.0 + Math.sin(ry * 0.03) * 20.0;
         nx = (rx + shearX) * (1.0 / (1.0 + windStretch)) + 128;
-        ny = (ry + shearY) + 128;
+        ny = ry + shearY + 128;
       } else {
         const rad = (windAngle * Math.PI) / 180;
         const cos = Math.cos(rad);
@@ -131,7 +131,7 @@ export function generateDitherMask(
   localProg: number,
   edgeWidth: number,
   edgeColor: { r: number; g: number; b: number },
-  maskData32: Uint32Array
+  maskData32: Uint32Array,
 ): void {
   if (localProg >= 0.98) {
     maskData32.fill(0);
@@ -146,7 +146,9 @@ export function generateDitherMask(
       if (noiseVal < localProg) {
         maskData32[i] = 0;
       } else if (edgeWidth > 0 && noiseVal < localProg + edgeWidth) {
-        const edgeAlpha = Math.floor(255 * (1.0 - (noiseVal - localProg) / edgeWidth) * dissolveFactor);
+        const edgeAlpha = Math.floor(
+          255 * (1.0 - (noiseVal - localProg) / edgeWidth) * dissolveFactor,
+        );
         maskData32[i] = (edgeAlpha << 24) | edgeColorVal;
       } else {
         maskData32[i] = 0xff000000;
@@ -181,7 +183,7 @@ export function createErosionScene(
   visibleCanvas: HTMLCanvasElement,
   container: HTMLElement,
   initialConfig: ErosionSceneConfig,
-  initialImages: HTMLImageElement[]
+  initialImages: HTMLImageElement[],
 ): ErosionSceneHandle {
   const ctx = visibleCanvas.getContext("2d");
   if (!ctx) {
@@ -189,7 +191,7 @@ export function createErosionScene(
       updateConfig: () => {},
       setImages: () => {},
       wakeUp: () => {},
-      dispose: () => {}
+      dispose: () => {},
     };
   }
 
@@ -211,7 +213,7 @@ export function createErosionScene(
     config.windAngle,
     config.windStretch,
     config.grainScale,
-    config.octaves
+    config.octaves,
   );
 
   const maskImgData = maskCtx ? maskCtx.createImageData(256, 256) : null;
@@ -230,7 +232,7 @@ export function createErosionScene(
     dx: number,
     dy: number,
     drawW: number,
-    drawH: number
+    drawH: number,
   ) => {
     const imgW = img.naturalWidth || img.width || 800;
     const imgH = img.naturalHeight || img.height || 600;
@@ -271,7 +273,9 @@ export function createErosionScene(
       isAnimating = false;
     } else {
       const isMotionReduced = config.reducedMotion;
-      const baseFactor = isMotionReduced ? 0.95 : Math.min(0.35, 0.095 * (config.erosionDamper || 1.0));
+      const baseFactor = isMotionReduced
+        ? 0.95
+        : Math.min(0.35, 0.095 * (config.erosionDamper || 1.0));
       const step = diff * (1 - Math.pow(1 - baseFactor, delta * 60));
       lerpedProgress += step;
     }
@@ -329,7 +333,10 @@ export function createErosionScene(
       generateDitherMask(noiseData, localProg, config.edgeWidth, config.edgeColor, maskData32);
       maskCtx.putImageData(maskImgData, 0, 0);
 
-      if (bufferCanvas.width !== visibleCanvas.width || bufferCanvas.height !== visibleCanvas.height) {
+      if (
+        bufferCanvas.width !== visibleCanvas.width ||
+        bufferCanvas.height !== visibleCanvas.height
+      ) {
         bufferCanvas.width = visibleCanvas.width;
         bufferCanvas.height = visibleCanvas.height;
       }
@@ -368,7 +375,10 @@ export function createErosionScene(
     } else {
       const pRemaining = (progress - 0.15) / 0.85;
       const totalTransitions = totalImages - 1;
-      const floatIdx = Math.max(0, Math.min(totalTransitions - 0.0001, pRemaining * totalTransitions));
+      const floatIdx = Math.max(
+        0,
+        Math.min(totalTransitions - 0.0001, pRemaining * totalTransitions),
+      );
       const activeIdx = Math.min(totalImages - 2, Math.floor(floatIdx));
       const nextIdx = activeIdx + 1;
 
@@ -398,7 +408,10 @@ export function createErosionScene(
       generateDitherMask(noiseData, localProg, config.edgeWidth, config.edgeColor, maskData32);
       maskCtx.putImageData(maskImgData, 0, 0);
 
-      if (bufferCanvas.width !== visibleCanvas.width || bufferCanvas.height !== visibleCanvas.height) {
+      if (
+        bufferCanvas.width !== visibleCanvas.width ||
+        bufferCanvas.height !== visibleCanvas.height
+      ) {
         bufferCanvas.width = visibleCanvas.width;
         bufferCanvas.height = visibleCanvas.height;
       }
@@ -456,7 +469,7 @@ export function createErosionScene(
           }
         }
       },
-      { threshold: 0 }
+      { threshold: 0 },
     );
     observer.observe(container);
   }
@@ -476,7 +489,7 @@ export function createErosionScene(
           config.windAngle,
           config.windStretch,
           config.grainScale,
-          config.octaves
+          config.octaves,
         );
       }
       wakeUp();
@@ -497,6 +510,6 @@ export function createErosionScene(
         animFrameId = null;
       }
       isAnimating = false;
-    }
+    },
   };
 }

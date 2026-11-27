@@ -10,22 +10,10 @@ export type ComponentFamily =
   | "analog-tech"
   | "naturalist";
 
-export type ComponentEnergy =
-  | "silent"
-  | "calm"
-  | "responsive"
-  | "dynamic"
-  | "cinematic";
+export type ComponentEnergy = "silent" | "calm" | "responsive" | "dynamic" | "cinematic";
 
 export type ComponentTrigger =
-  | "hover"
-  | "click"
-  | "drag"
-  | "scroll"
-  | "idle"
-  | "key"
-  | "proximity"
-  | "velocity";
+  "hover" | "click" | "drag" | "scroll" | "idle" | "key" | "proximity" | "velocity";
 
 export interface ComponentMeta {
   name: string;
@@ -63,18 +51,17 @@ export interface PerformanceProfile {
   tier: QualityTier;
 
   // Rendering parameters (components read these directly)
-  dpr: number;                   // device pixel ratio: high=native(max 2), medium=1.5, low=1
-  reducedMotion: boolean;        // OS prefers-reduced-motion
+  dpr: number; // device pixel ratio: high=native(max 2), medium=1.5, low=1
+  reducedMotion: boolean; // OS prefers-reduced-motion
 
   // Budget hints (components use these to scale complexity)
   shaderComplexity: "full" | "simplified";
-  maxParticleCount: number;      // high=1000+, medium=500, low=200
+  maxParticleCount: number; // high=1000+, medium=500, low=200
   enablePostProcessing: boolean; // bloom, DOF, etc.
   enableShadows: boolean;
   enableReflections: boolean;
 
   // Frame rate info (for components that want fine-grained control)
-  currentFps: number;            // rolling average
-  isUnderPerforming: boolean;    // true if FPS consistently below target
+  currentFps: number; // rolling average
+  isUnderPerforming: boolean; // true if FPS consistently below target
 }
-

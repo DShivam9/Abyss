@@ -1,9 +1,7 @@
 export function cleanLabel(label: string) {
   let clean = label.replace(/^APPARATUS\s+/i, "");
   if (clean === clean.toUpperCase()) {
-    clean = clean
-      .toLowerCase()
-      .replace(/(?:^|\s|-)\S/g, (m) => m.toUpperCase());
+    clean = clean.toLowerCase().replace(/(?:^|\s|-)\S/g, (m) => m.toUpperCase());
   }
   return clean;
 }
@@ -14,7 +12,7 @@ export function scrambleWordLastCharFirst(
   text: string,
   waveCenter: number,
   waveWidth: number = 2,
-  frame: number = 0
+  frame: number = 0,
 ): string {
   const len = text.length;
   let out = "";

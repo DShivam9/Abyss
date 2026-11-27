@@ -10,8 +10,11 @@ export function AmbientFluidCanvas() {
     if (!canvas) return;
 
     const gl =
-      canvas.getContext("webgl", { powerPreference: "low-power", antialias: false, depth: false }) ||
-      (canvas.getContext("experimental-webgl") as WebGLRenderingContext | null);
+      canvas.getContext("webgl", {
+        powerPreference: "low-power",
+        antialias: false,
+        depth: false,
+      }) || (canvas.getContext("experimental-webgl") as WebGLRenderingContext | null);
     if (!gl) return;
 
     const vsSource = `
@@ -138,7 +141,7 @@ export function AmbientFluidCanvas() {
     gl.bufferData(
       gl.ARRAY_BUFFER,
       new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
-      gl.STATIC_DRAW
+      gl.STATIC_DRAW,
     );
 
     const aPos = gl.getAttribLocation(program, "a_position");
@@ -307,4 +310,3 @@ export function AmbientFluidCanvas() {
 
   return <canvas ref={canvasRef} id="ambientCanvas" aria-hidden="true" />;
 }
-

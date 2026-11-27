@@ -1,21 +1,13 @@
 import * as THREE from "three";
 import { TierConfig } from "./types";
-import {
-  IMAGE_LIST,
-  TIER_CONFIGS,
-  TIER_IMAGE_INDICES,
-  GIMBAL_LAYOUT,
-} from "./constants";
+import { IMAGE_LIST, TIER_CONFIGS, TIER_IMAGE_INDICES, GIMBAL_LAYOUT } from "./constants";
 import {
   CHAMBER_VERTEX_SHADER,
   CHAMBER_FRAGMENT_SHADER,
   injectCurvatureShader,
   injectMercuryShader,
 } from "./shaders";
-import {
-  createCleanAbyssLogoShape,
-  createLiquidMercuryStudioEnvironment,
-} from "./geometries";
+import { createCleanAbyssLogoShape, createLiquidMercuryStudioEnvironment } from "./geometries";
 
 export interface TierData {
   config: TierConfig;
@@ -44,7 +36,7 @@ export function setupGimbalScene(
   height: number,
   tier: "low" | "medium" | "high",
   dpr: number,
-  onLoaded: () => void
+  onLoaded: () => void,
 ): GimbalSceneContext {
   const isLow = tier === "low";
   const scene = new THREE.Scene();
@@ -124,7 +116,7 @@ export function setupGimbalScene(
     GIMBAL_LAYOUT.cylinderHeight,
     96,
     64,
-    true
+    true,
   );
   const chamberMat = new THREE.ShaderMaterial({
     side: THREE.BackSide,
@@ -133,7 +125,7 @@ export function setupGimbalScene(
       uTime: { value: 0 },
       uScrollY: { value: 0 },
       uScrollEnergy: { value: 0 },
-      uChamberAwake: { value: 0.20 },
+      uChamberAwake: { value: 0.2 },
       uMorphWeights: { value: new THREE.Vector3(1.0, 0.0, 0.0) },
       uWaveBrightness: { value: 1.0 },
       uCellSize: { value: 68.0 },
@@ -179,7 +171,12 @@ export function setupGimbalScene(
   voyageRoot.position.set(0, 0, -180);
   scene.add(voyageRoot);
 
-  const cardGeo = new THREE.PlaneGeometry(GIMBAL_LAYOUT.cardWidth, GIMBAL_LAYOUT.cardHeight, 18, 18);
+  const cardGeo = new THREE.PlaneGeometry(
+    GIMBAL_LAYOUT.cardWidth,
+    GIMBAL_LAYOUT.cardHeight,
+    18,
+    18,
+  );
   const allCardMeshes: THREE.Mesh[] = [];
 
   const tiers: TierData[] = TIER_CONFIGS.map((cfg, tierIdx) => {
@@ -225,7 +222,7 @@ export function setupGimbalScene(
 export function disposeGimbalScene(
   scene: THREE.Scene,
   renderer: THREE.WebGLRenderer,
-  sharedMaterials: THREE.MeshBasicMaterial[]
+  sharedMaterials: THREE.MeshBasicMaterial[],
 ): void {
   scene.traverse((obj) => {
     if ((obj as THREE.Mesh).isMesh) {

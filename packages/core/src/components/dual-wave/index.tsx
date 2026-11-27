@@ -61,8 +61,14 @@ export const DualWave: React.FC<DualWaveProps> = ({
     return list;
   }, [items]);
 
-  const leftColumnItems = useMemo(() => displayItems.filter((_, idx) => idx % 2 === 0), [displayItems]);
-  const rightColumnItems = useMemo(() => displayItems.filter((_, idx) => idx % 2 !== 0), [displayItems]);
+  const leftColumnItems = useMemo(
+    () => displayItems.filter((_, idx) => idx % 2 === 0),
+    [displayItems],
+  );
+  const rightColumnItems = useMemo(
+    () => displayItems.filter((_, idx) => idx % 2 !== 0),
+    [displayItems],
+  );
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const activeImageIdxRef = useRef(0);
@@ -299,18 +305,23 @@ export const DualWave: React.FC<DualWaveProps> = ({
       const rightProg = Math.min(1.0, rightElapsed / entranceDuration);
       const rightRollIn = 1.0 - (1 - Math.pow(1 - rightProg, 3.4));
 
-      const instantSpinSpeed = rollIn > 0.001 ? (2400 * 3.4 * Math.pow(rollIn, 2.4 / 3.4)) / 2.8 : 0;
+      const instantSpinSpeed =
+        rollIn > 0.001 ? (2400 * 3.4 * Math.pow(rollIn, 2.4 / 3.4)) / 2.8 : 0;
 
       const shutterInsetY = (rollIn * 40).toFixed(1);
       const cardOpacity = Math.min(1.0, entranceProg * 2.2).toFixed(3);
       const entranceScale = 0.93 + 0.07 * spinEase;
       const entranceFade = Math.min(1.0, entranceProg * 2.8);
 
-      const velMag = Math.min(1.0, (Math.abs(scrollVelocityRef.current) + instantSpinSpeed * 0.45) / 2500);
+      const velMag = Math.min(
+        1.0,
+        (Math.abs(scrollVelocityRef.current) + instantSpinSpeed * 0.45) / 2500,
+      );
       const velScale = (1.0 - velMag * 0.035 * BAKED_VELOCITY_SQUEEZE) * entranceScale;
       if (centerImageFrameRef.current) {
         centerImageFrameRef.current.style.opacity = cardOpacity;
-        centerImageFrameRef.current.style.clipPath = entranceProg < 1.0 ? `inset(${shutterInsetY}% 0% ${shutterInsetY}% 0%)` : "none";
+        centerImageFrameRef.current.style.clipPath =
+          entranceProg < 1.0 ? `inset(${shutterInsetY}% 0% ${shutterInsetY}% 0%)` : "none";
         centerImageFrameRef.current.style.transform = `translate3d(calc(-50% + ${mouseXPx.toFixed(1)}px), calc(-50% + ${mouseYPx.toFixed(1)}px), 0) scale(${velScale.toFixed(4)})`;
       }
 
@@ -322,7 +333,9 @@ export const DualWave: React.FC<DualWaveProps> = ({
         : Math.min(330, Math.max(240, Math.round(W * 0.24)));
       const gapFromImage = isFs ? 56 : 52;
       const pinchX = curImageWidth / 2 + gapFromImage;
-      const computedWaveRange = (170 + (Math.max(170, W / 2 - pinchX - 120) - 170) * BAKED_CORNER_ALIGNMENT) * (waveRangeRef.current / 100);
+      const computedWaveRange =
+        (170 + (Math.max(170, W / 2 - pinchX - 120) - 170) * BAKED_CORNER_ALIGNMENT) *
+        (waveRangeRef.current / 100);
 
       let closestIdx = activeIdxRef.current;
       let minCenterDist = Infinity;
@@ -334,18 +347,21 @@ export const DualWave: React.FC<DualWaveProps> = ({
         const isLeft = originalIdx % 2 === 0;
         const k = Math.floor(originalIdx / 2);
 
-        const totalSpan = (isLeft ? leftColumnItems.length : rightColumnItems.length) * spacingRef.current;
+        const totalSpan =
+          (isLeft ? leftColumnItems.length : rightColumnItems.length) * spacingRef.current;
 
         const baseOffset = isLeft
-          ? (k * spacingRef.current - smoothOffsetRef.current)
-          : (k * spacingRef.current + smoothOffsetRightRef.current);
+          ? k * spacingRef.current - smoothOffsetRef.current
+          : k * spacingRef.current + smoothOffsetRightRef.current;
 
         const spinDistance = 2400;
         const activeRollIn = isLeft ? rollIn : rightRollIn;
-        const entranceTravel = isLeft ? (activeRollIn * spinDistance) : (-activeRollIn * spinDistance);
+        const entranceTravel = isLeft ? activeRollIn * spinDistance : -activeRollIn * spinDistance;
 
         const offsetWithSpin = baseOffset + entranceTravel;
-        const wrappedOffset = (((offsetWithSpin + totalSpan / 2) % totalSpan + totalSpan) % totalSpan) - totalSpan / 2;
+        const wrappedOffset =
+          ((((offsetWithSpin + totalSpan / 2) % totalSpan) + totalSpan) % totalSpan) -
+          totalSpan / 2;
 
         let y = H / 2 - itemHeight / 2 + wrappedOffset;
 
@@ -375,7 +391,8 @@ export const DualWave: React.FC<DualWaveProps> = ({
         if (wavePatternRef.current === "horizon") {
           const leftSlope = (1.0 - normY) * BAKED_HORIZON_CURVATURE * 0.5;
           const rightSlope = (1.0 + normY) * BAKED_HORIZON_CURVATURE * 0.5;
-          baseHorizontalOffset = pinchX + (isLeft ? leftSlope : rightSlope) * computedWaveRange * 0.9;
+          baseHorizontalOffset =
+            pinchX + (isLeft ? leftSlope : rightSlope) * computedWaveRange * 0.9;
           baseAngle = (isLeft ? -1 : 1) * normY * maxRotationRef.current * 0.8;
         } else {
           const cylinderRadius = Math.max(480, H * 0.72);
@@ -383,7 +400,7 @@ export const DualWave: React.FC<DualWaveProps> = ({
 
           y = H / 2 - itemHeight / 2 + Math.sin(theta) * cylinderRadius;
           zPos = (Math.cos(theta) - 1.0) * cylinderRadius * 0.75;
-          pitchX = (-theta * 180 / Math.PI) * (maxRotationRef.current / 8.5);
+          pitchX = ((-theta * 180) / Math.PI) * (maxRotationRef.current / 8.5);
 
           const barrelFlare = (1.0 - Math.cos(theta)) * (waveRangeRef.current * 0.55);
           baseHorizontalOffset = pinchX + barrelFlare;
@@ -393,8 +410,8 @@ export const DualWave: React.FC<DualWaveProps> = ({
         const isMotionReduced = perfRef.current.reducedMotion;
         const nowMs = performance.now();
         const ambientDrift = isMotionReduced ? 0 : Math.sin(nowMs * 0.0018) * 1.8;
-        const mouseContainerX = (smoothMouseRef.current.x * W / 2) + W / 2;
-        const mouseContainerY = (smoothMouseRef.current.y * H / 2) + H / 2;
+        const mouseContainerX = (smoothMouseRef.current.x * W) / 2 + W / 2;
+        const mouseContainerY = (smoothMouseRef.current.y * H) / 2 + H / 2;
 
         const centerFocus = Math.exp(-Math.pow(distToCenter / 45, 2));
         const edgeFade = normalizedDist > 0.95 ? Math.max(0, (1.0 - normalizedDist) / 0.05) : 1.0;
@@ -403,18 +420,21 @@ export const DualWave: React.FC<DualWaveProps> = ({
         const blurFactor = Math.min(1.0, Math.pow(normalizedDist, 1.35));
         const blurAmount = blurFactor * maxBlurRef.current;
 
-        const effectiveVelocity = scrollVelocityRef.current + (isLeft ? instantSpinSpeed * 0.4 : -instantSpinSpeed * 0.4);
+        const effectiveVelocity =
+          scrollVelocityRef.current + (isLeft ? instantSpinSpeed * 0.4 : -instantSpinSpeed * 0.4);
         const velShear = isMotionReduced ? 0 : (effectiveVelocity / 2000) * (isLeft ? -1 : 1);
         const cappedSkew = Math.max(-5, Math.min(5, velShear * 6));
         const finalPitchX = isMotionReduced ? 0 : pitchX;
         const finalBaseAngle = isMotionReduced ? 0 : baseAngle;
 
-        const itemX = isLeft ? (W / 2 - baseHorizontalOffset) : (W / 2 + baseHorizontalOffset);
+        const itemX = isLeft ? W / 2 - baseHorizontalOffset : W / 2 + baseHorizontalOffset;
         const itemY = y + itemHeight / 2;
         const dx = mouseContainerX - itemX;
         const dy = mouseContainerY - itemY;
         const distToMouse = Math.sqrt(dx * dx + dy * dy);
-        const hoverProximity = isMotionReduced ? 0 : Math.exp(-(distToMouse * distToMouse) / (2 * 120 * 120));
+        const hoverProximity = isMotionReduced
+          ? 0
+          : Math.exp(-(distToMouse * distToMouse) / (2 * 120 * 120));
         const hoverZ = hoverProximity * 16;
         const effectiveZ = zPos + hoverZ;
 
@@ -423,7 +443,9 @@ export const DualWave: React.FC<DualWaveProps> = ({
           ? `translate3d(calc(-100% - ${baseHorizontalOffset.toFixed(1)}px), ${renderedY.toFixed(1)}px, ${effectiveZ.toFixed(1)}px) rotateX(${finalPitchX.toFixed(2)}deg) rotate(${finalBaseAngle.toFixed(1)}deg) skewY(${cappedSkew.toFixed(2)}deg)`
           : `translate3d(${baseHorizontalOffset.toFixed(1)}px, ${renderedY.toFixed(1)}px, ${effectiveZ.toFixed(1)}px) rotateX(${finalPitchX.toFixed(2)}deg) rotate(${finalBaseAngle.toFixed(1)}deg) skewY(${cappedSkew.toFixed(2)}deg)`;
 
-        el.style.opacity = Math.min(1.0, (opacity + hoverProximity * 0.25) * entranceFade).toFixed(3);
+        el.style.opacity = Math.min(1.0, (opacity + hoverProximity * 0.25) * entranceFade).toFixed(
+          3,
+        );
         el.style.filter = blurAmount > 0.2 ? `blur(${blurAmount.toFixed(1)}px)` : "none";
 
         const textSpan = el.firstElementChild as HTMLElement;
@@ -435,7 +457,11 @@ export const DualWave: React.FC<DualWaveProps> = ({
 
       if (closestIdx >= 0 && closestIdx < displayItems.length) {
         const canUpdate = entranceProg > 0.65 || minCenterDist < 35;
-        if (canUpdate && closestIdx !== activeImageIdxRef.current && (minCenterDist < 55 || Math.abs(scrollVelocityRef.current) > 80)) {
+        if (
+          canUpdate &&
+          closestIdx !== activeImageIdxRef.current &&
+          (minCenterDist < 55 || Math.abs(scrollVelocityRef.current) > 80)
+        ) {
           activeImageIdxRef.current = closestIdx;
           setActiveImageIdx(closestIdx);
         }
@@ -461,7 +487,7 @@ export const DualWave: React.FC<DualWaveProps> = ({
     const totalSpan = colCount * spacingRef.current;
     if (totalSpan <= 0) return;
 
-    const rawTarget = isLeft ? (k * spacingRef.current) : (-k * spacingRef.current);
+    const rawTarget = isLeft ? k * spacingRef.current : -k * spacingRef.current;
 
     let diff = (rawTarget - scrollOffsetRef.current) % totalSpan;
     if (diff > totalSpan / 2) diff -= totalSpan;
@@ -505,11 +531,7 @@ export const DualWave: React.FC<DualWaveProps> = ({
   };
 
   return (
-    <div
-      ref={containerRef}
-      className={`${styles.container} ${className}`}
-      style={style}
-    >
+    <div ref={containerRef} className={`${styles.container} ${className}`} style={style}>
       <div className={styles.viewport}>
         {/* LEFT COLUMN */}
         {leftColumnItems.map((item, k) => {
@@ -518,7 +540,9 @@ export const DualWave: React.FC<DualWaveProps> = ({
           return (
             <div
               key={`${item.id}-${originalIdx}`}
-              ref={(el) => { itemRefs.current[originalIdx] = el; }}
+              ref={(el) => {
+                itemRefs.current[originalIdx] = el;
+              }}
               className={`${styles.columnItem} ${styles.columnItemLeft}`}
               onClick={() => jumpToItem(originalIdx, true, k)}
             >
@@ -527,7 +551,9 @@ export const DualWave: React.FC<DualWaveProps> = ({
                 style={{
                   fontFamily: resolvedFontFamily,
                   fontWeight: 200,
-                  fontSize: isFullscreen ? "clamp(1.2rem, 2.8vw, 2.2rem)" : "clamp(1.0rem, 2.0vw, 1.6rem)",
+                  fontSize: isFullscreen
+                    ? "clamp(1.2rem, 2.8vw, 2.2rem)"
+                    : "clamp(1.0rem, 2.0vw, 1.6rem)",
                 }}
               >
                 {item.name}
@@ -570,7 +596,9 @@ export const DualWave: React.FC<DualWaveProps> = ({
           return (
             <div
               key={`${item.id}-${originalIdx}`}
-              ref={(el) => { itemRefs.current[originalIdx] = el; }}
+              ref={(el) => {
+                itemRefs.current[originalIdx] = el;
+              }}
               className={`${styles.columnItem} ${styles.columnItemRight}`}
               onClick={() => jumpToItem(originalIdx, false, k)}
             >
@@ -579,7 +607,9 @@ export const DualWave: React.FC<DualWaveProps> = ({
                 style={{
                   fontFamily: resolvedFontFamily,
                   fontWeight: 200,
-                  fontSize: isFullscreen ? "clamp(1.2rem, 2.8vw, 2.2rem)" : "clamp(1.0rem, 2.0vw, 1.6rem)",
+                  fontSize: isFullscreen
+                    ? "clamp(1.2rem, 2.8vw, 2.2rem)"
+                    : "clamp(1.0rem, 2.0vw, 1.6rem)",
                 }}
               >
                 {item.name}

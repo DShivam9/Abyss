@@ -47,7 +47,7 @@ export function useParallaxBleed({
   }, [parallaxIntensity, indicatorStyle]);
 
   const parallaxOffsetRatio = useMemo(() => {
-    return (parallaxIntensity / 100) * 0.20;
+    return (parallaxIntensity / 100) * 0.2;
   }, [parallaxIntensity]);
 
   // Sync external scroll progress when provided
@@ -106,7 +106,8 @@ export function useParallaxBleed({
 
         const { indicatorStyle: indStyle } = propsRef.current;
         const lerpSpeed = BAKED_INERTIAL_DAMPING;
-        smoothProgressRef.current += (targetProgressRef.current - smoothProgressRef.current) * (1 - Math.exp(-lerpSpeed * dt));
+        smoothProgressRef.current +=
+          (targetProgressRef.current - smoothProgressRef.current) * (1 - Math.exp(-lerpSpeed * dt));
 
         const p = smoothProgressRef.current;
 
@@ -119,7 +120,7 @@ export function useParallaxBleed({
 
         // Update indicators
         if (indStyle !== "hidden") {
-          const activeIndex = (((Math.round(p) % totalCount) + totalCount) % totalCount);
+          const activeIndex = ((Math.round(p) % totalCount) + totalCount) % totalCount;
           dashRefs.current.forEach((dash, idx) => {
             if (!dash || !document.body.contains(dash)) return;
             const isActive = idx === activeIndex;
@@ -158,7 +159,8 @@ export function useParallaxBleed({
           if (!secEl || !imgEl || !document.body.contains(secEl)) return;
 
           const rawPos = idx - p;
-          const wrappedPos = (((rawPos + totalCount / 2) % totalCount) + totalCount) % totalCount - totalCount / 2;
+          const wrappedPos =
+            ((((rawPos + totalCount / 2) % totalCount) + totalCount) % totalCount) - totalCount / 2;
 
           const sectionY = wrappedPos * 100;
           const zIndex = Math.round(10 - Math.abs(wrappedPos) * 2);
@@ -206,7 +208,7 @@ export function useParallaxBleed({
             }
           }
         },
-        { threshold: 0 }
+        { threshold: 0 },
       );
       observer.observe(container);
     }
@@ -224,5 +226,14 @@ export function useParallaxBleed({
         animationFrameRef.current = null;
       }
     };
-  }, [sections, parallaxOffsetRatio, onLifecycleChange, sectionRefs, imageRefs, textRefs, dashRefs, containerRef]);
+  }, [
+    sections,
+    parallaxOffsetRatio,
+    onLifecycleChange,
+    sectionRefs,
+    imageRefs,
+    textRefs,
+    dashRefs,
+    containerRef,
+  ]);
 }

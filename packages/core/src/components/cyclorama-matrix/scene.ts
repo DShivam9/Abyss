@@ -10,7 +10,7 @@ import {
   TOTAL_H,
   SPRING_K,
   SPRING_D,
-  SEED_ORDER
+  SEED_ORDER,
 } from "./constants";
 import { cardVert, bgVert, labelVert, cardFrag, bgFrag, labelFrag } from "./shaders";
 
@@ -47,7 +47,7 @@ export interface CycloramaMatrixSceneHandle {
 }
 
 export function createCycloramaMatrixScene(
-  options: CycloramaMatrixSceneOptions
+  options: CycloramaMatrixSceneOptions,
 ): CycloramaMatrixSceneHandle {
   const { canvas, container, fogVeil, media, metadata } = options;
 
@@ -70,7 +70,7 @@ export function createCycloramaMatrixScene(
     canvas,
     antialias: !isLow,
     powerPreference: "high-performance",
-    precision: isLow ? "mediump" : "highp"
+    precision: isLow ? "mediump" : "highp",
   });
   renderer.setPixelRatio(options.dpr ?? window.devicePixelRatio ?? 1);
   renderer.setSize(cachedW, cachedH);
@@ -203,11 +203,11 @@ export function createCycloramaMatrixScene(
           uHover: { value: 0.0 },
           uAspect: { value: mediaItem.aspect },
           uCamZ: camZUniform,
-          uIntro: introUniform
+          uIntro: introUniform,
         },
         transparent: true,
         depthWrite: false,
-        side: THREE.FrontSide
+        side: THREE.FrontSide,
       });
       const bgMesh = new THREE.Mesh(bgGeom, bgMat);
       bgMesh.renderOrder = 1;
@@ -223,11 +223,11 @@ export function createCycloramaMatrixScene(
           uRadiusY: { value: radiusY },
           uHover: { value: 0.0 },
           uCamZ: camZUniform,
-          uIntro: introUniform
+          uIntro: introUniform,
         },
         transparent: true,
         depthWrite: false,
-        side: THREE.FrontSide
+        side: THREE.FrontSide,
       });
       const mesh = new THREE.Mesh(mediaItem.geom, mat);
       mesh.renderOrder = 2;
@@ -243,11 +243,11 @@ export function createCycloramaMatrixScene(
           uRadiusY: { value: radiusY },
           uHover: { value: 0.0 },
           uCamZ: camZUniform,
-          uIntro: introUniform
+          uIntro: introUniform,
         },
         transparent: true,
         depthWrite: false,
-        side: THREE.FrontSide
+        side: THREE.FrontSide,
       });
       const labelMesh = new THREE.Mesh(bgGeom, labelMat);
       labelMesh.renderOrder = 4;
@@ -263,7 +263,7 @@ export function createCycloramaMatrixScene(
         mediaIndex,
         baseX: (c - COLS / 2) * CELL_SIZE,
         baseY: (r - ROWS / 2) * CELL_SIZE,
-        currentHover: 0.0
+        currentHover: 0.0,
       });
     }
   }
@@ -375,7 +375,7 @@ export function createCycloramaMatrixScene(
     return [
       Math.sin(theta) * rx,
       Math.sin(phi) * ry,
-      rx * (1.0 - Math.cos(theta)) + ry * (1.0 - Math.cos(phi)) + (theta * theta + phi * phi) * 1.1
+      rx * (1.0 - Math.cos(theta)) + ry * (1.0 - Math.cos(phi)) + (theta * theta + phi * phi) * 1.1,
     ];
   }
 
@@ -509,8 +509,8 @@ export function createCycloramaMatrixScene(
 
       for (let i = 0; i < cards.length; i++) {
         const card = cards[i];
-        const x = ((card.baseX + panX) % TOTAL_W + TOTAL_W) % TOTAL_W - TOTAL_W / 2;
-        const y = ((card.baseY + panY) % TOTAL_H + TOTAL_H) % TOTAL_H - TOTAL_H / 2;
+        const x = ((((card.baseX + panX) % TOTAL_W) + TOTAL_W) % TOTAL_W) - TOTAL_W / 2;
+        const y = ((((card.baseY + panY) % TOTAL_H) + TOTAL_H) % TOTAL_H) - TOTAL_H / 2;
 
         if (Math.abs(x) > 13.0 || Math.abs(y) > 9.0) continue;
 
@@ -542,8 +542,8 @@ export function createCycloramaMatrixScene(
     const limitY = 12.5 * zoomScale;
 
     cards.forEach((card) => {
-      const x = ((card.baseX + panX) % TOTAL_W + TOTAL_W) % TOTAL_W - TOTAL_W / 2;
-      const y = ((card.baseY + panY) % TOTAL_H + TOTAL_H) % TOTAL_H - TOTAL_H / 2;
+      const x = ((((card.baseX + panX) % TOTAL_W) + TOTAL_W) % TOTAL_W) - TOTAL_W / 2;
+      const y = ((((card.baseY + panY) % TOTAL_H) + TOTAL_H) % TOTAL_H) - TOTAL_H / 2;
 
       const isVisible = Math.abs(x) <= limitX && Math.abs(y) <= limitY;
       card.mesh.visible = isVisible;
@@ -647,6 +647,6 @@ export function createCycloramaMatrixScene(
 
       renderer.dispose();
       renderer.forceContextLoss();
-    }
+    },
   };
 }

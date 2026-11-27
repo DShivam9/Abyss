@@ -79,7 +79,8 @@ function CollectionContent() {
               </div>
               <p className="gate-intro" id="gateIntro">
                 <span className="gate-phrase gate-phrase-lead">
-                  Dive into our growing collection of {ALL_COMPONENTS.length} components and resources, with new pieces added as we build them.{" "}
+                  Dive into our growing collection of {ALL_COMPONENTS.length} components and
+                  resources, with new pieces added as we build them.{" "}
                 </span>
                 <span className="gate-phrase gate-phrase-tail">
                   Feel free to explore, copy the source, and make it your own.

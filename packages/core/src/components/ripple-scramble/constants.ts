@@ -21,4 +21,6 @@ export const BAKED_RIPPLE_POWER = 4; // px vertical displacement
 export const BAKED_WAKE_RADIUS = 40; // px cursor wake interaction radius
 
 // Pre-computed Alpha Lookup Table (0 to 100) to eliminate GC string allocations in 120FPS render loop
-export const ALPHA_STR_TABLE: string[] = Array.from({ length: 101 }, (_, i) => (i / 100).toFixed(2));
+export const ALPHA_STR_TABLE: string[] = Array.from({ length: 101 }, (_, i) =>
+  (i / 100).toFixed(2),
+);

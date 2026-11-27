@@ -10,13 +10,7 @@
  */
 
 export type ReleaseTag =
-  | "COMPONENT"
-  | "IMPROVEMENT"
-  | "FIX"
-  | "MAJOR"
-  | "ADDITION"
-  | "REMOVAL"
-  | "MINOR";
+  "COMPONENT" | "IMPROVEMENT" | "FIX" | "MAJOR" | "ADDITION" | "REMOVAL" | "MINOR";
 
 export interface ReleaseEntry {
   id: string;
@@ -41,7 +35,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Oct 9, 2026 • 21:15 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Gooey Loop",
-    summary: "Added Gooey Loop, a horizontal card carousel where photos peek through letter cutouts that liquefy on hover.",
+    summary:
+      "Added Gooey Loop, a horizontal card carousel where photos peek through letter cutouts that liquefy on hover.",
     affectedSlugs: ["gooey-loop"],
     items: [
       "Continuous card loop with smooth wheel and drag interaction",
@@ -56,7 +51,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Oct 9, 2026 • 20:30 IST",
     tags: ["IMPROVEMENT", "MINOR"],
     title: "Refined Navigation and Page Layouts",
-    summary: "Streamlined the main landing page, updated top navigation, and removed edge blur across all pages.",
+    summary:
+      "Streamlined the main landing page, updated top navigation, and removed edge blur across all pages.",
     items: [
       "Removed top blur vignette for crisper contrast across every page",
       "Main landing page now features a centered title and search dock",
@@ -70,7 +66,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Oct 5, 2026 • 21:15 IST",
     tags: ["IMPROVEMENT", "FIX", "MINOR"],
     title: "Off-Screen Animation Sleep",
-    summary: "Components now pause animations when scrolled out of view and release graphics memory cleanly during page transitions.",
+    summary:
+      "Components now pause animations when scrolled out of view and release graphics memory cleanly during page transitions.",
     affectedSlugs: [
       "3d-shatter-sphere",
       "cascade-gallery",
@@ -86,7 +83,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "parallax-column",
       "ripple-scramble",
       "theme-toggle-redesign",
-      "tracklist-gallery"
+      "tracklist-gallery",
     ],
     items: [
       "Animations sleep off-screen to save battery and GPU power",
@@ -101,7 +98,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Oct 1, 2026 • 15:30 IST",
     tags: ["IMPROVEMENT", "MAJOR"],
     title: "Polished Paper Curve Component",
-    summary: "Refined scroll fluidity, added smooth entry and exit fades, and balanced depth motion across media.",
+    summary:
+      "Refined scroll fluidity, added smooth entry and exit fades, and balanced depth motion across media.",
     affectedSlugs: ["paper-curve"],
     items: [
       "Smooth fade transitions as media enters and exits the viewport",
@@ -116,7 +114,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Sep 30, 2026 • 20:30 IST",
     tags: ["COMPONENT", "ADDITION"],
     title: "New in the collection: Paper Curve",
-    summary: "Added Paper Curve, a vertical media runway that curves and unbends like paper off a press as you scroll.",
+    summary:
+      "Added Paper Curve, a vertical media runway that curves and unbends like paper off a press as you scroll.",
     affectedSlugs: ["paper-curve"],
     items: [
       "Interactive 3D paper scroll runway for mixed-media collections",
@@ -131,7 +130,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Sep 28, 2026 • 18:30 IST",
     tags: ["IMPROVEMENT", "MAJOR"],
     title: "Component Polish & Motion Stability II",
-    summary: "Finalized kinetic feedback, physical shutter dynamics, and calibrated interaction precision across library components.",
+    summary:
+      "Finalized kinetic feedback, physical shutter dynamics, and calibrated interaction precision across library components.",
     affectedSlugs: [
       "gravity-cursor",
       "ripple-scramble",
@@ -154,7 +154,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Sep 26, 2026 • 21:30 IST",
     tags: ["IMPROVEMENT", "FIX", "MAJOR"],
     title: "Component Polish & Motion Stability",
-    summary: "Refined motion smoothness, physics feedback, and visual presentation across library components.",
+    summary:
+      "Refined motion smoothness, physics feedback, and visual presentation across library components.",
     affectedSlugs: [
       "tracklist-gallery",
       "theme-toggle-redesign",
@@ -192,8 +193,15 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT", "MAJOR"],
     commitHash: "17ff1e3",
     title: "Showcase Documentation & Component Polish",
-    summary: "Synchronized interactive source maps, refined Cascade Gallery controls, and expanded component documentation.",
-    affectedSlugs: ["cascade-gallery", "tracklist-gallery", "cinema-aisle", "mosaic-loader", "theme-toggle-redesign"],
+    summary:
+      "Synchronized interactive source maps, refined Cascade Gallery controls, and expanded component documentation.",
+    affectedSlugs: [
+      "cascade-gallery",
+      "tracklist-gallery",
+      "cinema-aisle",
+      "mosaic-loader",
+      "theme-toggle-redesign",
+    ],
     items: [
       "Synchronized interactive source code explorer across all library component showcases",
       "Polished Cascade Gallery clock typography with discrete number updates and custom layout",
@@ -208,7 +216,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT", "MAJOR"],
     commitHash: "7f54ad6",
     title: "Adaptive Performance & Hardware Scaling",
-    summary: "Introduced dynamic GPU tier detection, refresh-rate normalization, and automatic canvas fidelity scaling across all showcases.",
+    summary:
+      "Introduced dynamic GPU tier detection, refresh-rate normalization, and automatic canvas fidelity scaling across all showcases.",
     affectedSlugs: ["gimbal-stream", "cyclorama-matrix", "cinema-aisle", "dual-wave"],
     items: [
       "Dynamic GPU hardware profiling with automatic DPR and fidelity scaling",
@@ -224,7 +233,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT", "MAJOR"],
     commitHash: "7ae71ae",
     title: "Refined Quick Search & Edge Delivery",
-    summary: "Refined universal command palette glass aesthetics, synchronized navigation kinetics, and boosted static edge delivery across showcases.",
+    summary:
+      "Refined universal command palette glass aesthetics, synchronized navigation kinetics, and boosted static edge delivery across showcases.",
     items: [
       "Tuned Command Palette search capsule with crystal glass clarity and calibrated geometry",
       "Integrated continuous celestial kinetic rotation within quick navigation modal",
@@ -239,7 +249,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT"],
     commitHash: "221e1af",
     title: "Added Cookie Consent & Preferences",
-    summary: "Introduced a site-wide cookie consent card with local storage preference management and footer settings trigger.",
+    summary:
+      "Introduced a site-wide cookie consent card with local storage preference management and footer settings trigger.",
     items: [
       "Added obsidian glass cookie consent card with smooth spring physics",
       "Granular preference controls for necessary storage, speed insights, and analytics",
@@ -253,7 +264,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Sep 18, 2026 • 18:05 IST",
     tags: ["IMPROVEMENT", "MAJOR", "REMOVAL"],
     title: "Polished Dual Wave & Asset Cleanup",
-    summary: "Synchronized Dual Wave reel physics, updated gallery assets, and purged obsolete legacy components.",
+    summary:
+      "Synchronized Dual Wave reel physics, updated gallery assets, and purged obsolete legacy components.",
     affectedSlugs: ["dual-wave", "3d-shatter-sphere"],
     items: [
       "Synchronized Dual Wave column alignment for simultaneous center-focus illumination",
@@ -268,7 +280,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Sep 16, 2026 • 00:40 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Cyclorama Matrix",
-    summary: "Introduced Cyclorama Matrix, a curved 3D gallery matrix with liquid momentum drag and perimeter depth blur.",
+    summary:
+      "Introduced Cyclorama Matrix, a curved 3D gallery matrix with liquid momentum drag and perimeter depth blur.",
     affectedSlugs: ["cyclorama-matrix"],
     items: [
       "Added curved 3D gallery matrix with continuous canvas navigation",
@@ -283,7 +296,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Sep 03, 2026 • 18:15 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Cinema Aisle",
-    summary: "Introduced Cinema Aisle, an infinite 3D video corridor with real-time floor reflections and interactive controls.",
+    summary:
+      "Introduced Cinema Aisle, an infinite 3D video corridor with real-time floor reflections and interactive controls.",
     affectedSlugs: ["cinema-aisle"],
     items: [
       "Added 3D video corridor with curved gallery walls and continuous scrolling",
@@ -298,7 +312,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Sep 01, 2026 • 23:10 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Mosaic Loader",
-    summary: "Introduced the Mosaic Loader preloader component, refined curtain parallax transitions, and improved asset delivery pipelines.",
+    summary:
+      "Introduced the Mosaic Loader preloader component, refined curtain parallax transitions, and improved asset delivery pipelines.",
     affectedSlugs: ["mosaic-loader"],
     items: [
       "Added Mosaic Loader with 18-card quantum cycling and inline image previews",
@@ -313,7 +328,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 31, 2026 • 19:15 IST",
     tags: ["IMPROVEMENT", "MAJOR"],
     title: "Open Source Release & Documentation",
-    summary: "Updated documentation, component guides, and added official Apache 2.0 licensing for the open-source release.",
+    summary:
+      "Updated documentation, component guides, and added official Apache 2.0 licensing for the open-source release.",
     items: [
       "Updated project README with complete architecture overview and installation guides",
       "Added official Apache 2.0 license for open-source distribution",
@@ -326,7 +342,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 28, 2026 • 15:35 IST",
     tags: ["IMPROVEMENT", "MAJOR"],
     title: "Website Refresh & Legal Pages",
-    summary: "Refreshed docs and changelog layouts, and added a custom 404 page alongside dedicated legal pages.",
+    summary:
+      "Refreshed docs and changelog layouts, and added a custom 404 page alongside dedicated legal pages.",
     items: [
       "Added a custom 404 page",
       "Redesigned docs layout for cleaner reading and navigation",
@@ -340,7 +357,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 27, 2026 • 22:30 IST",
     tags: ["IMPROVEMENT", "MAJOR"],
     title: "Major Frontend Architecture & Collection Overhaul",
-    summary: "Comprehensive site-wide polish across typography, search performance, showcase drawers, and added 3D collection finale.",
+    summary:
+      "Comprehensive site-wide polish across typography, search performance, showcase drawers, and added 3D collection finale.",
     items: [
       "Streamlined global typography with consolidated font loading for faster page rendering",
       "Added 3D celestial star finale with unrolling kinetic typography to the Collection page",
@@ -355,7 +373,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 26, 2026 • 20:45 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Theme Toggle Redesign",
-    summary: "Introduced an architectural redesign for light and dark mode toggles with physical 3D dial and lamp cord variants.",
+    summary:
+      "Introduced an architectural redesign for light and dark mode toggles with physical 3D dial and lamp cord variants.",
     affectedSlugs: ["theme-toggle-redesign"],
     items: [
       "Tactile 3D Push Dial with mechanical plunge and circular expanding wave transition",
@@ -370,7 +389,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 26, 2026 • 14:55 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Cascade Gallery",
-    summary: "Added Cascade Gallery, an editorial diagonal stream showcase with continuous conveyor motion and interactive photo inspection.",
+    summary:
+      "Added Cascade Gallery, an editorial diagonal stream showcase with continuous conveyor motion and interactive photo inspection.",
     affectedSlugs: ["cascade-gallery"],
     items: [
       "Diagonal conveyor stream with continuous scrolling and momentum physics",
@@ -400,7 +420,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 22, 2026 • 22:30 IST",
     tags: ["IMPROVEMENT", "MAJOR"],
     title: "Docs, Changelog & Collection Overhaul",
-    summary: "Comprehensive redesign across Docs, Changelog, and Collection with new navigation systems, smooth animations, and 3D finales.",
+    summary:
+      "Comprehensive redesign across Docs, Changelog, and Collection with new navigation systems, smooth animations, and 3D finales.",
     items: [
       "Redesigned Docs portal with package manager installation guides and tech stack overview",
       "Sticky reveal curtain footer on solid ice-blue background with rotating 3D star centerpiece",
@@ -434,7 +455,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 20, 2026 • 20:15 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION", "REMOVAL"],
     title: "New in the collection: Hover Media Stream",
-    summary: "New full-width video and image stream with horizon reveal lines and ambient backdrops.",
+    summary:
+      "New full-width video and image stream with horizon reveal lines and ambient backdrops.",
     affectedSlugs: ["hover-media-stream"],
     items: [
       "Full-width media lines that expand on hover with ambient video backdrops",
@@ -541,7 +563,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 10, 2026 • 21:37 IST",
     tags: ["FIX"],
     title: "Fixed Production Scroll Alignment",
-    summary: "Resolved full-screen container height alignment and asset loading on live deployments.",
+    summary:
+      "Resolved full-screen container height alignment and asset loading on live deployments.",
     items: [
       "Fixed full-screen container height alignment across browsers",
       "Reliable asset and image loading on production CDN",

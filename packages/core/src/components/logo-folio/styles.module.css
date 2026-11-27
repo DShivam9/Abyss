@@ -150,7 +150,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .showcase-item-button[data-focused="false"][data-dragging="false"][data-hover-suppressed="false"]:hover .showcase-item-hover-wrap {
+  .showcase-item-button[data-focused="false"][data-dragging="false"][data-hover-suppressed="false"]:hover
+    .showcase-item-hover-wrap {
     transform: translate3d(0, -10px, 0) scale(1.08) rotate(2.5deg);
   }
 }
@@ -350,18 +351,22 @@
 
 .showcase-photo-reveal,
 .showcase-photo-reveal-delayed {
-  -webkit-mask-image: linear-gradient(100deg,
-      #000000 0%,
-      #000000 32%,
-      rgba(0, 0, 0, 0.55) 48%,
-      transparent 66%,
-      transparent 100%);
-  mask-image: linear-gradient(100deg,
-      #000000 0%,
-      #000000 32%,
-      rgba(0, 0, 0, 0.55) 48%,
-      transparent 66%,
-      transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    100deg,
+    #000000 0%,
+    #000000 32%,
+    rgba(0, 0, 0, 0.55) 48%,
+    transparent 66%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    100deg,
+    #000000 0%,
+    #000000 32%,
+    rgba(0, 0, 0, 0.55) 48%,
+    transparent 66%,
+    transparent 100%
+  );
   -webkit-mask-size: 300% 100%;
   mask-size: 300% 100%;
 }
@@ -445,7 +450,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .showcase-item-label,
   .showcase-control-button,
   .showcase-control-dot,

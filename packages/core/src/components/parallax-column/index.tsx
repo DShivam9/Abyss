@@ -1,9 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  ParallaxColumnItem,
-  ParallaxColumnProps,
-  SelectedPrintState,
-} from "./types";
+import { ParallaxColumnItem, ParallaxColumnProps, SelectedPrintState } from "./types";
 import {
   COLUMN_CONFIGS,
   DEFAULT_LEFT_IMAGES,
@@ -24,7 +20,7 @@ type InspectPhase = "idle" | "clearing" | "open" | "restoring";
 
 function normalizeItems(
   items: ParallaxColumnItem[] | undefined,
-  fallback: string[]
+  fallback: string[],
 ): NormalizedPrintItem[] {
   const source = items && items.length > 0 ? items : fallback;
   return source.map((entry, idx) => {
@@ -89,7 +85,7 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
       normalizeItems(leftImages, DEFAULT_LEFT_IMAGES),
       normalizeItems(rightImages, DEFAULT_RIGHT_IMAGES),
     ],
-    [leftImages, rightImages]
+    [leftImages, rightImages],
   );
 
   // Completely pause background rAF & repulsion physics during clearing, open, and restoring
@@ -112,8 +108,7 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
       const stageRect = stageRef.current.getBoundingClientRect();
       const cardRect = cardEl.getBoundingClientRect();
       const imgEl = cardEl.querySelector("img");
-      const originImgTransform =
-        imgEl?.style.transform || "translate3d(0, 0, 0) scale(1.32)";
+      const originImgTransform = imgEl?.style.transform || "translate3d(0, 0, 0) scale(1.32)";
 
       const clickedCenterX = cardRect.left + cardRect.width * 0.5;
       const clickedCenterY = cardRect.top + cardRect.height * 0.5;
@@ -130,7 +125,7 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
           if (r.bottom < stageRect.top - 40 || r.top > stageRect.bottom + 40) continue;
           const dist = Math.hypot(
             r.left + r.width * 0.5 - clickedCenterX,
-            r.top + r.height * 0.5 - clickedCenterY
+            r.top + r.height * 0.5 - clickedCenterY,
           );
           visibleOthers.push({ key: `${c}-${i}`, dist });
         }
@@ -174,17 +169,14 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
       }
 
       // Beat 1: Fade visible non-selected cards out one by one before hero begins its glide
-      const clearDurationMs = Math.min(
-        Math.max(visibleOthers.length * 110 + 340, 620),
-        960
-      );
+      const clearDurationMs = Math.min(Math.max(visibleOthers.length * 110 + 340, 620), 960);
       setPhase("clearing");
       if (phaseTimerRef.current) clearTimeout(phaseTimerRef.current);
       phaseTimerRef.current = setTimeout(() => {
         setPhase("open");
       }, clearDurationMs);
     },
-    [phase]
+    [phase],
   );
 
   // Close Beat 3: Keep selectedPrint & stagger map alive during "restoring" so cards fade back in smoothly (zero flash)
@@ -198,10 +190,7 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
     }
 
     setPhase("restoring");
-    const restoreDurationMs = Math.min(
-      Math.max(visibleOtherCount * 90 + 380, 560),
-      860
-    );
+    const restoreDurationMs = Math.min(Math.max(visibleOtherCount * 90 + 380, 560), 860);
     if (phaseTimerRef.current) clearTimeout(phaseTimerRef.current);
     phaseTimerRef.current = setTimeout(() => {
       setPhase("idle");
@@ -226,10 +215,7 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
       className={`${styles.stage} ${className}`}
       style={stageStyle}
     >
-      <div
-        className={styles.columns}
-        data-clearing={isHidingOthers ? "true" : "false"}
-      >
+      <div className={styles.columns} data-clearing={isHidingOthers ? "true" : "false"}>
         {COLUMN_CONFIGS.map((_, colIndex) => {
           const items = columnItemSets[colIndex];
           const loopedItems = [...items, ...items];
@@ -251,8 +237,7 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
                 {loopedItems.map((item, imgIndex) => {
                   const key = `${colIndex}-${imgIndex}`;
                   const isSelectedCard =
-                    selectedPrint?.colIndex === colIndex &&
-                    selectedPrint?.imgIndex === imgIndex;
+                    selectedPrint?.colIndex === colIndex && selectedPrint?.imgIndex === imgIndex;
 
                   const seqOrder = dismissOrderMap[key];
                   let delayMs = 0;

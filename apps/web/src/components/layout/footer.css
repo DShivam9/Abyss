@@ -192,11 +192,13 @@ body.light-theme .abyss-footer {
 .abyss-footer-glyph {
   display: inline-block;
   transform-origin: 50% 88%;
-  background: linear-gradient(168deg,
-      var(--ft-mark-lit) 0%,
-      var(--ft-mark-mid) 44%,
-      var(--ft-mark-shade) 76%,
-      var(--ft-mark-ground) 100%);
+  background: linear-gradient(
+    168deg,
+    var(--ft-mark-lit) 0%,
+    var(--ft-mark-mid) 44%,
+    var(--ft-mark-shade) 76%,
+    var(--ft-mark-ground) 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

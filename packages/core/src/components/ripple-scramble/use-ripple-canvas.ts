@@ -145,9 +145,15 @@ export function useRippleCanvas({
         const t = elapsedTransition / transitionDuration;
         const easeOutQuint = 1.0 - Math.pow(1.0 - t, 5);
 
-        const r = Math.round(prevSpecs.rgbBg[0] + (specs.rgbBg[0] - prevSpecs.rgbBg[0]) * easeOutQuint);
-        const g = Math.round(prevSpecs.rgbBg[1] + (specs.rgbBg[1] - prevSpecs.rgbBg[1]) * easeOutQuint);
-        const b = Math.round(prevSpecs.rgbBg[2] + (specs.rgbBg[2] - prevSpecs.rgbBg[2]) * easeOutQuint);
+        const r = Math.round(
+          prevSpecs.rgbBg[0] + (specs.rgbBg[0] - prevSpecs.rgbBg[0]) * easeOutQuint,
+        );
+        const g = Math.round(
+          prevSpecs.rgbBg[1] + (specs.rgbBg[1] - prevSpecs.rgbBg[1]) * easeOutQuint,
+        );
+        const b = Math.round(
+          prevSpecs.rgbBg[2] + (specs.rgbBg[2] - prevSpecs.rgbBg[2]) * easeOutQuint,
+        );
         bgStyle = `rgb(${r}, ${g}, ${b})`;
       }
 
@@ -171,7 +177,8 @@ export function useRippleCanvas({
           w.radius = ((now - w.startTime) / 1000) * waveSpeed;
         });
         wavesRef.current = wavesRef.current.filter((w) => w.radius < maxRadius);
-        const maxWaves = perfRef.current.tier === "low" ? 3 : perfRef.current.tier === "medium" ? 5 : 8;
+        const maxWaves =
+          perfRef.current.tier === "low" ? 3 : perfRef.current.tier === "medium" ? 5 : 8;
         if (wavesRef.current.length > maxWaves) {
           wavesRef.current = wavesRef.current.slice(-maxWaves);
         }
@@ -264,20 +271,18 @@ export function useRippleCanvas({
         }
       }
     },
-    [canvasRef, variant, scrambleDuration, waveSpeed, fontSize, staticOpacity]
+    [canvasRef, variant, scrambleDuration, waveSpeed, fontSize, staticOpacity],
   );
 
   // Continuous rAF animation ticker with Automatic 5.5s - 7.5s Idle Pulse Engine
   const tick = useCallback(
     (now: number) => {
       if (!isVisibleRef.current) return;
-      const isIdle = !perfRef.current.reducedMotion && (now - lastInteractionRef.current > 3500);
+      const isIdle = !perfRef.current.reducedMotion && now - lastInteractionRef.current > 3500;
       const activeWaveCount = wavesRef.current.length;
 
       if (isIdle && activeWaveCount < 2) {
-        const interval =
-          variant === "matrix" ? 5500 :
-          variant === "editorial" ? 7200 : 6500;
+        const interval = variant === "matrix" ? 5500 : variant === "editorial" ? 7200 : 6500;
 
         if (now - lastAmbientPulseRef.current > interval) {
           lastAmbientPulseRef.current = now;
@@ -334,7 +339,7 @@ export function useRippleCanvas({
       renderCanvas(now);
       animFrameRef.current = requestAnimationFrame(tick);
     },
-    [canvasRef, variant, renderCanvas]
+    [canvasRef, variant, renderCanvas],
   );
 
   // Continuous rAF loop mount & variant transition handler
@@ -373,7 +378,7 @@ export function useRippleCanvas({
             }
           }
         },
-        { threshold: 0 }
+        { threshold: 0 },
       );
       observer.observe(container);
     }
@@ -410,81 +415,90 @@ export function useRippleCanvas({
   }, [perf.dpr, layoutTextOnCanvas, renderCanvas]);
 
   // Click handler to launch fluid wave
-  const handleClick = useCallback((e: React.MouseEvent<HTMLCanvasElement>) => {
-    lastInteractionRef.current = performance.now();
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
+  const handleClick = useCallback(
+    (e: React.MouseEvent<HTMLCanvasElement>) => {
+      lastInteractionRef.current = performance.now();
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
 
-    wavesRef.current.push({
-      cx: e.clientX - rect.left,
-      cy: e.clientY - rect.top,
-      radius: 0,
-      startTime: performance.now(),
-    });
-  }, [canvasRef]);
+      wavesRef.current.push({
+        cx: e.clientX - rect.left,
+        cy: e.clientY - rect.top,
+        radius: 0,
+        startTime: performance.now(),
+      });
+    },
+    [canvasRef],
+  );
 
   // Acoustic cursor scramble wake
-  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLCanvasElement>) => {
-    lastInteractionRef.current = performance.now();
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const cx = e.clientX - rect.left;
-    const cy = e.clientY - rect.top;
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLCanvasElement>) => {
+      lastInteractionRef.current = performance.now();
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
 
-    const now = performance.now();
-    const nodes = nodesRef.current;
-    const activeWakeRadius = BAKED_WAKE_RADIUS;
+      const now = performance.now();
+      const nodes = nodesRef.current;
+      const activeWakeRadius = BAKED_WAKE_RADIUS;
 
-    if (variant === "matrix") {
-      for (let i = 0; i < nodes.length; i++) {
-        const node = nodes[i];
-        const dx = node.x - cx;
-        const dy = node.y - cy;
+      if (variant === "matrix") {
+        for (let i = 0; i < nodes.length; i++) {
+          const node = nodes[i];
+          const dx = node.x - cx;
+          const dy = node.y - cy;
 
-        if (dy >= -16 && dy < 220) {
-          const taperFactor = 1.0 + (dy / 220) * 0.8;
-          const dist = Math.hypot(dx * (1.6 / taperFactor), dy < 0 ? Math.abs(dy) * 2.0 : dy * 0.55);
+          if (dy >= -16 && dy < 220) {
+            const taperFactor = 1.0 + (dy / 220) * 0.8;
+            const dist = Math.hypot(
+              dx * (1.6 / taperFactor),
+              dy < 0 ? Math.abs(dy) * 2.0 : dy * 0.55,
+            );
 
-          if (dist < 64) {
-            const intensity = 1.0 - dist / 64;
-            node.scrambleUntil = now + scrambleDuration + intensity * 240;
+            if (dist < 64) {
+              const intensity = 1.0 - dist / 64;
+              node.scrambleUntil = now + scrambleDuration + intensity * 240;
+            }
+          }
+        }
+      } else if (variant === "editorial") {
+        for (let i = 0; i < nodes.length; i++) {
+          const node = nodes[i];
+          const dx = node.x - cx;
+          const dy = node.y - cy;
+
+          if (Math.abs(dy) < 24 && Math.abs(dx) < 220) {
+            const intensity = 1.0 - Math.abs(dx) / 220;
+            node.scrambleUntil = now + scrambleDuration + intensity * 180;
+          }
+        }
+      } else {
+        const minX = cx - activeWakeRadius;
+        const maxX = cx + activeWakeRadius;
+        const minY = cy - activeWakeRadius;
+        const maxY = cy + activeWakeRadius;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const node = nodes[i];
+
+          if (node.x < minX || node.x > maxX || node.y < minY || node.y > maxY) continue;
+
+          const dx = node.x - cx;
+          const dy = node.y - cy;
+
+          const dist = getWaveDistance(dx, dy, variant);
+          if (dist < activeWakeRadius) {
+            node.scrambleUntil = now + scrambleDuration;
           }
         }
       }
-    } else if (variant === "editorial") {
-      for (let i = 0; i < nodes.length; i++) {
-        const node = nodes[i];
-        const dx = node.x - cx;
-        const dy = node.y - cy;
-
-        if (Math.abs(dy) < 24 && Math.abs(dx) < 220) {
-          const intensity = 1.0 - Math.abs(dx) / 220;
-          node.scrambleUntil = now + scrambleDuration + intensity * 180;
-        }
-      }
-    } else {
-      const minX = cx - activeWakeRadius;
-      const maxX = cx + activeWakeRadius;
-      const minY = cy - activeWakeRadius;
-      const maxY = cy + activeWakeRadius;
-
-      for (let i = 0; i < nodes.length; i++) {
-        const node = nodes[i];
-
-        if (node.x < minX || node.x > maxX || node.y < minY || node.y > maxY) continue;
-
-        const dx = node.x - cx;
-        const dy = node.y - cy;
-
-        const dist = getWaveDistance(dx, dy, variant);
-        if (dist < activeWakeRadius) {
-          node.scrambleUntil = now + scrambleDuration;
-        }
-      }
-    }
-  }, [canvasRef, variant, scrambleDuration]);
+    },
+    [canvasRef, variant, scrambleDuration],
+  );
 
   return {
     handleClick,

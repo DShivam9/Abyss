@@ -130,7 +130,7 @@ export function PaperCurve({
         format: THREE.RGBAFormat,
         wrapS: THREE.ClampToEdgeWrapping,
         wrapT: THREE.ClampToEdgeWrapping,
-      }
+      },
     );
 
     const postScene = new THREE.Scene();
@@ -210,7 +210,7 @@ export function PaperCurve({
       if (rawParallax !== null && rawParallax !== "") {
         parallaxFactor = parseFloat(rawParallax) || 0;
       } else {
-        const alternation = (index % 3 === 0 ? 0.28 : index % 2 === 0 ? -0.28 : 0.15);
+        const alternation = index % 3 === 0 ? 0.28 : index % 2 === 0 ? -0.28 : 0.15;
         parallaxFactor = alternation;
       }
 
@@ -354,14 +354,18 @@ export function PaperCurve({
         }
 
         // Viewport-relative progress (-1 at top, 0 at center, +1 at bottom)
-        const viewportCenterProgress = ((currentTop + item.height / 2) - vh / 2) / (vh / 2);
-        
+        const viewportCenterProgress = (currentTop + item.height / 2 - vh / 2) / (vh / 2);
+
         // Dynamic multi-layer parallax offset (harmonized cohesive travel across all assets)
         const BASE_PARALLAX_TRAVEL = 110;
-        const parallaxOffsetY = viewportCenterProgress * item.parallaxFactor * BASE_PARALLAX_TRAVEL * parallaxScaleRef.current;
+        const parallaxOffsetY =
+          viewportCenterProgress *
+          item.parallaxFactor *
+          BASE_PARALLAX_TRAVEL *
+          parallaxScaleRef.current;
 
         item.mesh.position.x = item.left + item.width / 2 - vw / 2;
-        item.mesh.position.y = -((currentTop + parallaxOffsetY) + item.height / 2 - vh / 2);
+        item.mesh.position.y = -(currentTop + parallaxOffsetY + item.height / 2 - vh / 2);
         item.mesh.position.z = item.parallaxFactor * 40;
         item.mesh.scale.x = renderWidth;
         item.mesh.scale.y = renderHeight;
@@ -403,7 +407,7 @@ export function PaperCurve({
             }
           }
         },
-        { threshold: 0 }
+        { threshold: 0 },
       );
       observer.observe(root);
     }
@@ -519,12 +523,7 @@ export function PaperCurve({
   };
 
   return (
-    <div
-      ref={rootRef}
-      data-lenis-prevent
-      className={`${styles.root} ${className}`}
-      style={style}
-    >
+    <div ref={rootRef} data-lenis-prevent className={`${styles.root} ${className}`} style={style}>
       {/* Editorial Content Runway */}
       <main ref={contentRef} className={styles.streamContainer}>
         {/* Entrance Stage (Editorial Landing Section) */}
@@ -545,8 +544,8 @@ export function PaperCurve({
                 spread.type === "single"
                   ? styles.spreadSingle
                   : spread.type === "triptych"
-                  ? styles.spreadTriptych
-                  : styles.spreadDuo
+                    ? styles.spreadTriptych
+                    : styles.spreadDuo
               } ${getSpreadClass(spread.variant)}`}
             >
               {spread.items.map((item) => (

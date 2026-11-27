@@ -3,11 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import gsap from "gsap";
-import {
-  FLUID_FRAGMENT_SHADER,
-  FLUID_VERTEX_SHADER,
-  FluidUniforms,
-} from "./shaders/fluidShader";
+import { FLUID_FRAGMENT_SHADER, FLUID_VERTEX_SHADER, FluidUniforms } from "./shaders/fluidShader";
 import styles from "./not-found.module.css";
 
 interface NotFoundCanvasProps {
@@ -16,11 +12,7 @@ interface NotFoundCanvasProps {
   actionsRef: React.RefObject<HTMLElement | null>;
 }
 
-export function NotFoundCanvas({
-  titleRef,
-  descRef,
-  actionsRef,
-}: NotFoundCanvasProps) {
+export function NotFoundCanvas({ titleRef, descRef, actionsRef }: NotFoundCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -166,7 +158,7 @@ export function NotFoundCanvas({
           duration: 2.2,
           ease: "power2.inOut",
         },
-        0.05
+        0.05,
       );
 
       // Step 2: 404 Monolith Lands & Stepped Layers Smoothly Unfurl
@@ -180,7 +172,7 @@ export function NotFoundCanvas({
             duration: 1.0,
             ease: "power3.out",
           },
-          0.25
+          0.25,
         );
       }
 
@@ -192,7 +184,7 @@ export function NotFoundCanvas({
           ease: "elastic.out(1, 0.85)",
           onUpdate: () => updateSteppedShadow(shadowAnim.progress),
         },
-        0.45
+        0.45,
       );
 
       // Step 3: Editorial Copy & Links Unfold
@@ -206,7 +198,7 @@ export function NotFoundCanvas({
             duration: 1.0,
             ease: "power3.out",
           },
-          0.7
+          0.7,
         );
       }
 
@@ -220,7 +212,7 @@ export function NotFoundCanvas({
             stagger: 0.12,
             ease: "power2.out",
           },
-          0.85
+          0.85,
         );
       }
     }
@@ -235,15 +227,11 @@ export function NotFoundCanvas({
       const elapsed = clock.getElapsedTime();
 
       // Smooth cursor interpolation
-      fluidUniforms.uMouse.value.x +=
-        (mouseTarget.x - fluidUniforms.uMouse.value.x) * 0.04;
-      fluidUniforms.uMouse.value.y +=
-        (mouseTarget.y - fluidUniforms.uMouse.value.y) * 0.04;
+      fluidUniforms.uMouse.value.x += (mouseTarget.x - fluidUniforms.uMouse.value.x) * 0.04;
+      fluidUniforms.uMouse.value.y += (mouseTarget.y - fluidUniforms.uMouse.value.y) * 0.04;
 
-      mouseSmooth.x +=
-        ((mouseTarget.x - 0.5) * 2.0 - mouseSmooth.x) * 0.04;
-      mouseSmooth.y +=
-        ((mouseTarget.y - 0.5) * 2.0 - mouseSmooth.y) * 0.04;
+      mouseSmooth.x += ((mouseTarget.x - 0.5) * 2.0 - mouseSmooth.x) * 0.04;
+      mouseSmooth.y += ((mouseTarget.y - 0.5) * 2.0 - mouseSmooth.y) * 0.04;
 
       // Dynamic reactive 404 extrusion plates (dirty-checked inside updateSteppedShadow)
       updateSteppedShadow(shadowAnim.progress, mouseSmooth.x, mouseSmooth.y);

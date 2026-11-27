@@ -14,14 +14,14 @@ export type { GimbalStreamProps };
 
 export function GimbalStream({
   gridVariant = "plus",
-  autoRotateSpeed = 0.10,
+  autoRotateSpeed = 0.1,
   scrollSpeed = 0.0045,
   cardBendMultiplier: _cardBendMultiplier = 6.5,
   glowIntensity: _glowIntensity = 3.2,
   waveBrightness = 1.0,
   waveSpeed = 1.0,
   className = "",
-  style
+  style,
 }: GimbalStreamProps) {
   const perf = usePerformance();
   const perfRef = useLatestRef(perf);
@@ -97,7 +97,7 @@ export function GimbalStream({
       height,
       perfRef.current.tier,
       perfRef.current.dpr,
-      setLoaded
+      setLoaded,
     );
     rendererRef.current = renderer;
 
@@ -118,7 +118,7 @@ export function GimbalStream({
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       lastUserScrollTime = performance.now();
-      const normalizedDelta = THREE.MathUtils.clamp(e.deltaY, -80, 80) * 0.12 + (e.deltaY * 0.018);
+      const normalizedDelta = THREE.MathUtils.clamp(e.deltaY, -80, 80) * 0.12 + e.deltaY * 0.018;
       if (!hasFullyUnlocked) targetScrollY = Math.max(0.0, targetScrollY + normalizedDelta);
       else targetScrollY += normalizedDelta;
     };
@@ -188,9 +188,14 @@ export function GimbalStream({
       const t = now * 0.001;
 
       // Ambient forward drift: disengages during user scroll and reduced motion
-      const isUserActive = (now - lastUserScrollTime) < 1200;
-      const targetAutoDrift = (!isUserActive && hasFullyUnlocked && !perfRef.current.reducedMotion) ? 1.0 : 0.0;
-      autoDriftWeight = THREE.MathUtils.lerp(autoDriftWeight, targetAutoDrift, 1.0 - Math.exp(-2.5 * delta));
+      const isUserActive = now - lastUserScrollTime < 1200;
+      const targetAutoDrift =
+        !isUserActive && hasFullyUnlocked && !perfRef.current.reducedMotion ? 1.0 : 0.0;
+      autoDriftWeight = THREE.MathUtils.lerp(
+        autoDriftWeight,
+        targetAutoDrift,
+        1.0 - Math.exp(-2.5 * delta),
+      );
       if (autoDriftWeight > 0.001) {
         targetScrollY += 14.0 * delta * autoDriftWeight;
       }
@@ -213,7 +218,11 @@ export function GimbalStream({
       if (hasFullyUnlocked) {
         currentExplodeProg = 1.0;
       } else {
-        const rawP = THREE.MathUtils.clamp(currentScrollY / GIMBAL_LAYOUT.explodeThreshold, 0.0, 1.0);
+        const rawP = THREE.MathUtils.clamp(
+          currentScrollY / GIMBAL_LAYOUT.explodeThreshold,
+          0.0,
+          1.0,
+        );
         currentExplodeProg = THREE.MathUtils.smoothstep(rawP, 0.0, 1.0);
       }
 
@@ -238,26 +247,46 @@ export function GimbalStream({
       camera.rotation.z = 0.0;
 
       voyageRoot.rotation.x = currentMouseY * 0.025;
-      voyageRoot.rotation.y = currentMouseX * 0.030;
+      voyageRoot.rotation.y = currentMouseX * 0.03;
 
       // Multi-Harmonic Zero-G Gyroscopic Tumbling + Mouse Reaction + Scroll Momentum
       const energyPitch = Math.sin(t * 2.4) * 0.12 * scrollEnergy;
       const energyRoll = Math.cos(t * 2.1) * 0.14 * scrollEnergy;
 
-      const autoPitch = 0.22 + Math.sin(t * 0.58) * 0.28 + Math.cos(t * 0.31) * 0.18 + Math.sin(currentScrollY * 0.005) * 0.15;
-      const autoRoll = 0.38 + Math.cos(t * 0.47) * 0.24 + Math.sin(t * 0.23) * 0.15 + Math.sin(currentScrollY * 0.003) * 0.10;
-      logoMount.rotation.set(autoPitch + currentMouseY * 0.05 + energyPitch, currentMouseX * 0.05, autoRoll + energyRoll);
+      const autoPitch =
+        0.22 +
+        Math.sin(t * 0.58) * 0.28 +
+        Math.cos(t * 0.31) * 0.18 +
+        Math.sin(currentScrollY * 0.005) * 0.15;
+      const autoRoll =
+        0.38 +
+        Math.cos(t * 0.47) * 0.24 +
+        Math.sin(t * 0.23) * 0.15 +
+        Math.sin(currentScrollY * 0.003) * 0.1;
+      logoMount.rotation.set(
+        autoPitch + currentMouseY * 0.05 + energyPitch,
+        currentMouseX * 0.05,
+        autoRoll + energyRoll,
+      );
       logoSpinner.rotation.y = -(t * 0.32) + Math.sin(t * 0.42) * 0.35 - currentScrollY * 0.007;
 
       // Pristine Ring Radius
-      const baseRadius = THREE.MathUtils.lerp(GIMBAL_LAYOUT.closedRadius, GIMBAL_LAYOUT.openRadius, currentExplodeProg);
-      const corridorScroll = hasFullyUnlocked ? (currentScrollY - GIMBAL_LAYOUT.explodeThreshold) : 0.0;
+      const baseRadius = THREE.MathUtils.lerp(
+        GIMBAL_LAYOUT.closedRadius,
+        GIMBAL_LAYOUT.openRadius,
+        currentExplodeProg,
+      );
+      const corridorScroll = hasFullyUnlocked
+        ? currentScrollY - GIMBAL_LAYOUT.explodeThreshold
+        : 0.0;
 
       for (let i = 0; i < tiers.length; i++) {
         const { config, axis, cards } = tiers[i];
         const unboxedBaseY = THREE.MathUtils.lerp(config.startY, config.baseY, currentExplodeProg);
         const rawY = unboxedBaseY + corridorScroll;
-        const wrappedY = (((rawY + halfHeight) % totalVoyageHeight) + totalVoyageHeight) % totalVoyageHeight - halfHeight;
+        const wrappedY =
+          ((((rawY + halfHeight) % totalVoyageHeight) + totalVoyageHeight) % totalVoyageHeight) -
+          halfHeight;
         axis.position.y = wrappedY;
 
         // Continuous tidal breathing
@@ -267,14 +296,16 @@ export function GimbalStream({
 
         // Floating zero-G current wobble
         const tidalTiltX = Math.sin(t * 0.55 + i * 1.1) * 0.035;
-        const tidalTiltZ = Math.cos(t * 0.48 + i * 0.95) * 0.030;
-        const tiltProgress = Math.max(0.0, (currentExplodeProg - 0.10) / 0.90);
+        const tidalTiltZ = Math.cos(t * 0.48 + i * 0.95) * 0.03;
+        const tiltProgress = Math.max(0.0, (currentExplodeProg - 0.1) / 0.9);
         axis.rotation.x = config.tiltX * tiltProgress + currentMouseY * 0.02 + tidalTiltX;
         axis.rotation.z = config.tiltZ * tiltProgress + currentMouseX * 0.02 + tidalTiltZ;
 
         // Subtle organic phase drift
         const driftFactor = 1.0 + Math.sin(i * 1.6 + t * 0.07) * 0.035;
-        const orbitAngle = accumulatedAutoTime * config.direction * driftFactor + currentScrollY * config.speedMultiplier * scrollSpeedRef.current;
+        const orbitAngle =
+          accumulatedAutoTime * config.direction * driftFactor +
+          currentScrollY * config.speedMultiplier * scrollSpeedRef.current;
 
         for (let j = 0; j < cards.length; j++) {
           const card = cards[j];
@@ -295,15 +326,17 @@ export function GimbalStream({
       chamberMat.uniforms.uMorphWeights.value.copy(currentWeights);
 
       // Scroll-driven caustic brightness flare & dynamic back glow
-      const reactiveWaveBoost = 1.0 + scrollEnergy * 0.70;
+      const reactiveWaveBoost = 1.0 + scrollEnergy * 0.7;
       chamberMat.uniforms.uWaveBrightness.value = waveBrightnessRef.current * reactiveWaveBoost;
-      backGlow.intensity = (THREE.MathUtils.lerp(0.6, 2.2, currentExplodeProg) + scrollEnergy * 1.4) * waveBrightnessRef.current;
+      backGlow.intensity =
+        (THREE.MathUtils.lerp(0.6, 2.2, currentExplodeProg) + scrollEnergy * 1.4) *
+        waveBrightnessRef.current;
 
       // 4-Tier Cinematic Slide-Off Physics + Parallax
       const easedProg = Math.pow(currentExplodeProg, 1.6);
       const maxSlide = (container?.clientWidth || window.innerWidth) * 0.75 + 300;
       const textSlide = easedProg * maxSlide;
-      
+
       const dynamicYaw = 36.0 + currentExplodeProg * 22.0;
       const dynamicZ = -currentExplodeProg * 140.0;
       const dynamicPitch = 6.0 - currentExplodeProg * 4.0;
@@ -394,7 +427,7 @@ export function GimbalStream({
             }
           }
         },
-        { threshold: 0 }
+        { threshold: 0 },
       );
       observer.observe(container);
     }
@@ -439,35 +472,28 @@ export function GimbalStream({
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      className={`${styles.container} ${className}`}
-      style={style}
-    >
-
-      <div
-        ref={textContainerRef}
-        className={styles.textContainer}
-        style={{ opacity: 0 }}
-      >
+    <div ref={containerRef} className={`${styles.container} ${className}`} style={style}>
+      <div ref={textContainerRef} className={styles.textContainer} style={{ opacity: 0 }}>
         <div
           ref={leftTextRef}
           className={styles.leftText}
-          style={{ transform: "perspective(1000px) rotateY(36deg) rotateX(6deg) rotateZ(-3deg) translate3d(0, -50%, 0)" }}
+          style={{
+            transform:
+              "perspective(1000px) rotateY(36deg) rotateX(6deg) rotateZ(-3deg) translate3d(0, -50%, 0)",
+          }}
         >
-          <span className={styles.textSpan}>
-            GIMBAL
-          </span>
+          <span className={styles.textSpan}>GIMBAL</span>
         </div>
 
         <div
           ref={rightTextRef}
           className={styles.rightText}
-          style={{ transform: "perspective(1000px) rotateY(-36deg) rotateX(6deg) rotateZ(3deg) translate3d(0, -50%, 0)" }}
+          style={{
+            transform:
+              "perspective(1000px) rotateY(-36deg) rotateX(6deg) rotateZ(3deg) translate3d(0, -50%, 0)",
+          }}
         >
-          <span className={styles.textSpan}>
-            STREAM
-          </span>
+          <span className={styles.textSpan}>STREAM</span>
         </div>
       </div>
 
@@ -476,7 +502,9 @@ export function GimbalStream({
         className={styles.pill}
         style={{ opacity: 0, transform: "translate3d(-100px, -100px, 0)" }}
       >
-        <span ref={pillTextRef} className={styles.pillText}>POSTAL IMPRINT</span>
+        <span ref={pillTextRef} className={styles.pillText}>
+          POSTAL IMPRINT
+        </span>
       </div>
     </div>
   );

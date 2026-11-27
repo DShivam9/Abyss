@@ -236,9 +236,7 @@
 .crown-iris-fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0.34) 100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.34) 100%);
   transform-origin: left center;
   transition: transform 80ms linear;
 }
@@ -246,10 +244,12 @@
 .crown-iris-grid {
   position: absolute;
   inset: 0;
-  background-image: repeating-linear-gradient(90deg,
-      transparent 0px,
-      transparent 11px,
-      rgba(255, 255, 255, 0.08) 12px);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 11px,
+    rgba(255, 255, 255, 0.08) 12px
+  );
   pointer-events: none;
 }
 
@@ -562,9 +562,7 @@
   align-items: flex-end;
   justify-content: space-between;
   padding: 0.5rem 0.65rem;
-  background: linear-gradient(180deg,
-      rgba(8, 8, 8, 0) 30%,
-      rgba(8, 8, 8, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(8, 8, 8, 0) 30%, rgba(8, 8, 8, 0.82) 100%);
   opacity: 0;
   transition: opacity 200ms ease;
   pointer-events: none;

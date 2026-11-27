@@ -9,7 +9,7 @@
   justify-content: center;
   align-items: center;
   user-select: none;
-  font-family: 'Syne', sans-serif;
+  font-family: "Syne", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -70,7 +70,7 @@
   filter: blur(0px);
   will-change: opacity, filter, transform;
   backface-visibility: hidden;
-  transition: 
+  transition:
     opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
     filter 0.7s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -99,7 +99,7 @@
 }
 
 .titleText {
-  font-family: 'Syne', sans-serif;
+  font-family: "Syne", sans-serif;
   font-size: 1em;
   font-weight: 600;
   line-height: 1.18;
@@ -126,17 +126,27 @@
 }
 
 @keyframes charColorWave {
-  0% { color: var(--c1, #ffffff); }
-  25% { color: var(--c2, #ffffff); }
-  50% { color: var(--c3, #ffffff); }
-  75% { color: var(--c4, #ffffff); }
-  100% { color: var(--c1, #ffffff); }
+  0% {
+    color: var(--c1, #ffffff);
+  }
+  25% {
+    color: var(--c2, #ffffff);
+  }
+  50% {
+    color: var(--c3, #ffffff);
+  }
+  75% {
+    color: var(--c4, #ffffff);
+  }
+  100% {
+    color: var(--c1, #ffffff);
+  }
 }
 
 .titleIndexBadge {
   position: absolute;
   top: 50%;
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: 0.26em;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -183,12 +193,22 @@
 
 .lineHalfLeft {
   transform-origin: left center;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.35) 25%, rgba(255, 255, 255, 0.95) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.35) 25%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
 }
 
 .lineHalfRight {
   transform-origin: right center;
-  background: linear-gradient(270deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.35) 25%, rgba(255, 255, 255, 0.95) 100%);
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.35) 25%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
 }
 
 .moireStrand {
@@ -214,12 +234,24 @@
 
 .moireHalfLeft {
   transform-origin: left center;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 30%, rgba(255, 255, 255, 0.6) 85%, transparent 100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 30%,
+    rgba(255, 255, 255, 0.6) 85%,
+    transparent 100%
+  );
 }
 
 .moireHalfRight {
   transform-origin: right center;
-  background: linear-gradient(270deg, transparent 0%, rgba(255, 255, 255, 0.2) 30%, rgba(255, 255, 255, 0.6) 85%, transparent 100%);
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 30%,
+    rgba(255, 255, 255, 0.6) 85%,
+    transparent 100%
+  );
 }
 
 .flankWeave {

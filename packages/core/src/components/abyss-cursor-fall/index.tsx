@@ -73,7 +73,7 @@ export const AbyssCursorFall: React.FC<AbyssCursorFallProps> = ({
         rawPool,
         propsRef,
         activePoolRef,
-        onLifecycleChange
+        onLifecycleChange,
       );
 
       return () => {
@@ -83,16 +83,10 @@ export const AbyssCursorFall: React.FC<AbyssCursorFallProps> = ({
         }
       };
     },
-    { scope: containerRef, dependencies: [rawPool] }
+    { scope: containerRef, dependencies: [rawPool] },
   );
 
-  return (
-    <div
-      ref={containerRef}
-      className={`${styles.container} ${className}`}
-      style={style}
-    />
-  );
+  return <div ref={containerRef} className={`${styles.container} ${className}`} style={style} />;
 };
 
 export type { AbyssCursorFallProps };

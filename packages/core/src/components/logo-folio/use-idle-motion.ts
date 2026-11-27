@@ -15,7 +15,7 @@ export function useIdleMotion(
   index: number,
   isPaused: boolean,
   prefersReducedMotion: boolean,
-  isStageVisible = true
+  isStageVisible = true,
 ) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -84,8 +84,7 @@ export function useIdleMotion(
       }
       // Asymmetric thermal breath: quicker buoyant lift, slower gravity settle
       const theta = (sim.focalClock / 2.8) * TWO_PI;
-      const thermalLift =
-        0.5 - 0.5 * Math.cos(theta) + 0.16 * Math.sin(2 * theta);
+      const thermalLift = 0.5 - 0.5 * Math.cos(theta) + 0.16 * Math.sin(2 * theta);
       targetY = -thermalLift * 7;
       targetRotate = Math.sin(theta * 0.5) * 1.5;
     } else if (mode === "frost") {

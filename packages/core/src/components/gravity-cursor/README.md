@@ -13,17 +13,17 @@ import { GravityCursor } from "@abyss-ui/core";
   imageSize={140}
   gravity={0.55}
   bounceDamping={0.62}
-/>
+/>;
 ```
 
 ## Props
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `gravityMode` | `"normal" \| "zero-gravity"` | `"normal"` | Physics mode governing movement and forces |
-| `interactionMode` | `"hold-drag" \| "cursor-trail"` | `"hold-drag"` | Continuous drag or velocity-based spawn triggering |
-| `imageSize` | `number` | `140` | Dimension of spawned visual bodies in pixels |
-| `gravity` | `number` | `0.28` | Downward gravitational acceleration per frame |
-| `bounceDamping` | `number` | `0.62` | Restitution elasticity coefficient upon floor impact |
-| `zeroGravity` | `boolean` | `false` | Quick toggle for weightless inertial drift |
-| `images` | `string[]` | `undefined` | Optional array of image URLs to render instead of vector shapes |
+| Prop              | Type                            | Default       | Description                                                     |
+| ----------------- | ------------------------------- | ------------- | --------------------------------------------------------------- |
+| `gravityMode`     | `"normal" \| "zero-gravity"`    | `"normal"`    | Physics mode governing movement and forces                      |
+| `interactionMode` | `"hold-drag" \| "cursor-trail"` | `"hold-drag"` | Continuous drag or velocity-based spawn triggering              |
+| `imageSize`       | `number`                        | `140`         | Dimension of spawned visual bodies in pixels                    |
+| `gravity`         | `number`                        | `0.28`        | Downward gravitational acceleration per frame                   |
+| `bounceDamping`   | `number`                        | `0.62`        | Restitution elasticity coefficient upon floor impact            |
+| `zeroGravity`     | `boolean`                       | `false`       | Quick toggle for weightless inertial drift                      |
+| `images`          | `string[]`                      | `undefined`   | Optional array of image URLs to render instead of vector shapes |

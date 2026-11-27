@@ -28,7 +28,7 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
   className = "",
   style,
   onLifecycleChange,
-  scrollProgress: propScrollProgress
+  scrollProgress: propScrollProgress,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const visibleCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -46,7 +46,8 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
   const curvePower = propCurvePower;
 
   const [localScrollProgress, setLocalScrollProgress] = useState(0);
-  const scrollProgress = propScrollProgress !== undefined ? propScrollProgress : localScrollProgress;
+  const scrollProgress =
+    propScrollProgress !== undefined ? propScrollProgress : localScrollProgress;
   const scrollProgressRef = useLatestRef(scrollProgress);
 
   const displayImages = useMemo(() => {
@@ -82,7 +83,7 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
       onUpdate: (self) => {
         setLocalScrollProgress(self.progress);
         onLifecycleChange?.(self.progress > 0 && self.progress < 1 ? "buildUp" : "idle");
-      }
+      },
     });
 
     return () => {
@@ -139,9 +140,9 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
         erosionDamper,
         scrollProgress: scrollProgressRef.current,
         dpr: perf.dpr,
-        reducedMotion: perf.reducedMotion
+        reducedMotion: perf.reducedMotion,
       },
-      loadedImages
+      loadedImages,
     );
     sceneHandleRef.current = handle;
 
@@ -165,7 +166,7 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
       erosionDamper,
       scrollProgress,
       dpr: perf.dpr,
-      reducedMotion: perf.reducedMotion
+      reducedMotion: perf.reducedMotion,
     });
   }, [
     grainScale,
@@ -179,7 +180,7 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
     erosionDamper,
     scrollProgress,
     perf.dpr,
-    perf.reducedMotion
+    perf.reducedMotion,
   ]);
 
   return (

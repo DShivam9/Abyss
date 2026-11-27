@@ -16,12 +16,7 @@ interface WedgeItemProps {
   onDeactivate: () => void;
 }
 
-function InteractiveLineWedge({
-  spec,
-  isExpanded,
-  onActivate,
-  onDeactivate,
-}: WedgeItemProps) {
+function InteractiveLineWedge({ spec, isExpanded, onActivate, onDeactivate }: WedgeItemProps) {
   const mediaWrapRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const [scrubPercentage, setScrubPercentage] = useState(50);
@@ -125,7 +120,7 @@ export function KineticWedgeStage() {
               end: "bottom top",
               scrub: 0.6,
             },
-          }
+          },
         );
 
         const words = row.querySelectorAll<HTMLElement>(".kinetic-word");
@@ -142,19 +137,15 @@ export function KineticWedgeStage() {
               start: "top 88%",
               toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       });
     },
-    { scope: sectionRef }
+    { scope: sectionRef },
   );
 
   return (
-    <section
-      ref={sectionRef}
-      className="kinetic-wedge-section"
-      aria-label="Abyss Craft Statement"
-    >
+    <section ref={sectionRef} className="kinetic-wedge-section" aria-label="Abyss Craft Statement">
       <div className="kinetic-wedge-container">
         <div className="kinetic-wedge-stack">
           {KINETIC_WEDGES.map((spec, idx) => (
@@ -163,16 +154,16 @@ export function KineticWedgeStage() {
               spec={spec}
               isExpanded={expandedIndex === idx}
               onActivate={() => setExpandedIndex(idx)}
-              onDeactivate={() =>
-                setExpandedIndex((current) => (current === idx ? null : current))
-              }
+              onDeactivate={() => setExpandedIndex((current) => (current === idx ? null : current))}
             />
           ))}
         </div>
 
         <div className="kinetic-manifesto-foot">
           <p className="kinetic-manifesto-copy">
-            We find interactions across the web, strip them down to what makes them feel good, and rebuild a version that moves better. Every piece works standalone. Copy the source, change the numbers, and ship it.
+            We find interactions across the web, strip them down to what makes them feel good, and
+            rebuild a version that moves better. Every piece works standalone. Copy the source,
+            change the numbers, and ship it.
           </p>
         </div>
       </div>

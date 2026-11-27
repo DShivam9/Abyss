@@ -4,11 +4,11 @@ A split-screen vertical scroll component where the left and right columns scroll
 
 ## Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `leftImages` | `string[]` | (Cosmos defaults) | Array of images to display on the left column |
-| `rightImages` | `string[]` | (Cosmos defaults) | Array of images to display on the right column |
-| `scrollProgress` | `number` | `0` | Normalized scroll progress (0 to 1) |
+| Prop             | Type       | Default           | Description                                    |
+| ---------------- | ---------- | ----------------- | ---------------------------------------------- |
+| `leftImages`     | `string[]` | (Cosmos defaults) | Array of images to display on the left column  |
+| `rightImages`    | `string[]` | (Cosmos defaults) | Array of images to display on the right column |
+| `scrollProgress` | `number`   | `0`               | Normalized scroll progress (0 to 1)            |
 
 ## Features
 

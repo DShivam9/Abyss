@@ -38,7 +38,7 @@
 
 /* Initial zero-FOUC state (GSAP handles 100% of the cinematic entrance) */
 .heroTitle {
-  font-family: 'Saint Regus', 'Saint Regus Expanded', serif;
+  font-family: "Saint Regus", "Saint Regus Expanded", serif;
   font-size: clamp(130px, 24vw, 240px);
   font-weight: 600;
   line-height: 0.88;
@@ -57,7 +57,7 @@
 }
 
 .heroDesc {
-  font-family: var(--font-body, 'Switzer', sans-serif);
+  font-family: var(--font-body, "Switzer", sans-serif);
   font-size: 19px;
   line-height: 1.55;
   color: var(--text-muted, #8e8e93);
@@ -79,7 +79,7 @@
   -webkit-user-select: none;
 }
 
-.heroActions>* {
+.heroActions > * {
   opacity: 0;
   transform: translateY(14px);
 }
@@ -88,7 +88,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: 13px;
   font-weight: 450;
   color: #9be5fb;
@@ -136,7 +136,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: 13px;
   font-weight: 450;
   color: var(--text-muted, #8e8e93);
@@ -230,7 +230,7 @@
   .navWrapper,
   .heroTitle,
   .heroDesc,
-  .heroActions>* {
+  .heroActions > * {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;

@@ -31,7 +31,7 @@ export function createCleanAbyssLogoShape(): THREE.Shape {
     [28.945, 17.656],
     [-11.887, -17.145],
     [19.934, 22.055],
-    [0.097656, 0.066406]
+    [0.097656, 0.066406],
   ];
 
   const scale = 0.046;
@@ -53,14 +53,14 @@ export function createCleanAbyssLogoShape(): THREE.Shape {
 
 export function createLiquidMercuryStudioEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   const envScene = new THREE.Scene();
-  
+
   const envGeo = new THREE.SphereGeometry(90, 32, 16);
   const envMat = new THREE.MeshBasicMaterial({ color: 0x050508, side: THREE.BackSide });
   envScene.add(new THREE.Mesh(envGeo, envMat));
 
   const topSoftbox = new THREE.Mesh(
     new THREE.CircleGeometry(50, 24),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }),
   );
   topSoftbox.position.set(0, 60, 0);
   topSoftbox.rotation.x = Math.PI / 2;
@@ -68,7 +68,7 @@ export function createLiquidMercuryStudioEnvironment(renderer: THREE.WebGLRender
 
   const frontSoftbox = new THREE.Mesh(
     new THREE.PlaneGeometry(60, 60),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }),
   );
   frontSoftbox.position.set(0, 0, 55);
   frontSoftbox.lookAt(0, 0, 0);
@@ -78,16 +78,16 @@ export function createLiquidMercuryStudioEnvironment(renderer: THREE.WebGLRender
     const angle = (i / 6) * Math.PI * 2;
     const bar = new THREE.Mesh(
       new THREE.PlaneGeometry(28, 95),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }),
     );
-    bar.position.set(Math.cos(angle) * 55, (i % 2 === 0 ? 15 : -15), Math.sin(angle) * 55);
+    bar.position.set(Math.cos(angle) * 55, i % 2 === 0 ? 15 : -15, Math.sin(angle) * 55);
     bar.lookAt(0, 0, 0);
     envScene.add(bar);
   }
 
   const horizStrip = new THREE.Mesh(
     new THREE.RingGeometry(45, 52, 32),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }),
   );
   horizStrip.position.set(0, 0, 0);
   horizStrip.rotation.x = Math.PI / 2;

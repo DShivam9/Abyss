@@ -10,17 +10,18 @@ export const meta: ComponentDetail = {
   subtype: "transition",
   tags: ["Split Scroll", "Dual Runway", "Window Parallax", "Infinite Loop"],
   previewType: "scroll",
-  overview: "Two opposing columns glide in reverse at different speeds on pure black. Prints roll into depth at the top and bottom edges, push away from the cursor, and expand to a half-screen spread when clicked.",
+  overview:
+    "Two opposing columns glide in reverse at different speeds on pure black. Prints roll into depth at the top and bottom edges, push away from the cursor, and expand to a half-screen spread when clicked.",
   techStack: ["React", "TypeScript", "CSS Modules"],
   useCases: [
     "Editorial portfolios showcasing poster series across two counter-scrolling columns.",
     "Visual archives where visitors browse rapidly and open any print into a full-height view.",
-    "Case studies pairing contrasting visual studies in motion."
+    "Case studies pairing contrasting visual studies in motion.",
   ],
   engineeringNotes: [
     "All card motion runs through GPU-composited transforms and cached layout metrics with zero DOM reads inside the animation loop.",
     "Swept-segment pointer collision pushes columns and cards away from fast mouse flicks without tunneling or following.",
-    "Clicking a print pauses the runway loop completely, fades surrounding cards out sequentially, glides the print across at exact pixel scale, and expands it via clip-path."
+    "Clicking a print pauses the runway loop completely, fades surrounding cards out sequentially, glides the print across at exact pixel scale, and expands it via clip-path.",
   ],
   controls: [
     {
@@ -32,7 +33,7 @@ export const meta: ComponentDetail = {
       max: 40,
       step: 2,
       unit: "px",
-      description: "Horizontal space between the two columns."
+      description: "Horizontal space between the two columns.",
     },
     {
       type: "slider",
@@ -43,7 +44,7 @@ export const meta: ComponentDetail = {
       max: 40,
       step: 2,
       unit: "px",
-      description: "Vertical space between prints."
+      description: "Vertical space between prints.",
     },
     {
       type: "slider",
@@ -54,7 +55,7 @@ export const meta: ComponentDetail = {
       max: 1.6,
       step: 0.1,
       unit: "x",
-      description: "Strength of inner image parallax."
+      description: "Strength of inner image parallax.",
     },
     {
       type: "slider",
@@ -65,7 +66,7 @@ export const meta: ComponentDetail = {
       max: 1.5,
       step: 0.1,
       unit: "x",
-      description: "Depth of the top and bottom paper-roll curl."
-    }
-  ]
+      description: "Depth of the top and bottom paper-roll curl.",
+    },
+  ],
 };

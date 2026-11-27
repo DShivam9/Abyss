@@ -11,10 +11,7 @@ export interface UseInViewOptions {
  * Tracks element visibility in the viewport using IntersectionObserver.
  * Provides both state `inView` for React renders and `inViewRef` for synchronous RAF loops.
  */
-export function useInView(
-  ref: RefObject<Element | null>,
-  options: UseInViewOptions = {}
-): boolean {
+export function useInView(ref: RefObject<Element | null>, options: UseInViewOptions = {}): boolean {
   const { root = null, rootMargin = "0px", threshold = 0, initialInView = true } = options;
   const [inView, setInView] = useState<boolean>(initialInView);
 
@@ -32,7 +29,7 @@ export function useInView(
           setInView(entry.isIntersecting);
         }
       },
-      { root, rootMargin, threshold }
+      { root, rootMargin, threshold },
     );
 
     observer.observe(target);
@@ -51,7 +48,7 @@ export function useInView(
  */
 export function useInViewRef(
   ref: RefObject<Element | null>,
-  options: UseInViewOptions = {}
+  options: UseInViewOptions = {},
 ): RefObject<boolean> {
   const { root = null, rootMargin = "0px", threshold = 0, initialInView = true } = options;
   const inViewRef = useRef<boolean>(initialInView);
@@ -70,7 +67,7 @@ export function useInViewRef(
           inViewRef.current = entry.isIntersecting;
         }
       },
-      { root, rootMargin, threshold }
+      { root, rootMargin, threshold },
     );
 
     observer.observe(target);

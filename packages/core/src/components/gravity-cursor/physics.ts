@@ -43,7 +43,7 @@ export function spawnBody(
   src: string,
   zIndex: number,
   mouseVel: { vx: number; vy: number },
-  isMotionReduced: boolean
+  isMotionReduced: boolean,
 ): void {
   if (!body) return;
   const imageHeight = Math.round(imageSize * 1.25);
@@ -86,7 +86,7 @@ export function spawnBody(
  */
 export function releaseTrailBodies(
   pool: PhysicsBody[],
-  flickVel: { vx: number; vy: number }
+  flickVel: { vx: number; vy: number },
 ): void {
   const candidates: PhysicsBody[] = [];
   for (let i = 0; i < pool.length; i++) {
@@ -172,7 +172,8 @@ export function updatePhysicsStep({
           body.vx *= Math.pow(0.96, dtRatio);
           body.x += body.vx * dtRatio;
           body.y += body.vy * dtRatio;
-          body.rotation += (body.targetRotation - body.rotation) * (1 - Math.pow(1 - 0.03, dtRatio));
+          body.rotation +=
+            (body.targetRotation - body.rotation) * (1 - Math.pow(1 - 0.03, dtRatio));
           body.scale = Math.max(0.96, body.scale - 0.0004 * dtRatio);
         } else {
           // Normal: crisp, weighted downward descent with satisfying terminal velocity
@@ -180,7 +181,8 @@ export function updatePhysicsStep({
           body.vx *= Math.pow(0.96, dtRatio);
           body.x += body.vx * dtRatio;
           body.y += body.vy * dtRatio;
-          body.rotation += (body.targetRotation - body.rotation) * (1 - Math.pow(1 - 0.03, dtRatio));
+          body.rotation +=
+            (body.targetRotation - body.rotation) * (1 - Math.pow(1 - 0.03, dtRatio));
           body.scale = Math.max(0.96, body.scale - 0.0004 * dtRatio);
         }
       }
@@ -190,9 +192,7 @@ export function updatePhysicsStep({
     if (domNode) {
       // Cleanly recycle when completely past the viewport
       const isOffscreen =
-        currentMode === "zero-gravity"
-          ? body.y < -350
-          : body.y > viewportHeight + 100;
+        currentMode === "zero-gravity" ? body.y < -350 : body.y > viewportHeight + 100;
 
       if (isOffscreen) {
         body.active = false;

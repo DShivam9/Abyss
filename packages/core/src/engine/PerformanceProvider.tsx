@@ -33,7 +33,7 @@ function computeProfile(
   qualityTier: QualityTier,
   reducedMotion: boolean,
   currentFps: number,
-  isUnderPerforming: boolean
+  isUnderPerforming: boolean,
 ): PerformanceProfile {
   const isHigh = qualityTier === "high";
   const isMed = qualityTier === "medium";
@@ -280,9 +280,5 @@ export const PerformanceProvider: React.FC<PerformanceProviderProps> = ({
     return computeProfile(gpuTier, qualityTier, reducedMotion, 60, isUnderPerforming);
   }, [gpuTier, qualityTier, reducedMotion, isUnderPerforming]);
 
-  return (
-    <PerformanceContext.Provider value={profile}>
-      {children}
-    </PerformanceContext.Provider>
-  );
+  return <PerformanceContext.Provider value={profile}>{children}</PerformanceContext.Provider>;
 };

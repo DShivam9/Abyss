@@ -142,7 +142,7 @@ export const CHAMBER_FRAGMENT_SHADER = `
 
 export function injectCurvatureShader(
   shader: { uniforms: Record<string, THREE.IUniform>; vertexShader: string },
-  cardBendUniform: { uCardBend: { value: number } }
+  cardBendUniform: { uCardBend: { value: number } },
 ) {
   shader.uniforms.uCardBend = cardBendUniform.uCardBend;
   shader.vertexShader = `
@@ -157,13 +157,17 @@ export function injectCurvatureShader(
     float normX = position.x / 12.32;
     float curveFactor = (1.0 - (normY * normY * 1.6 + normX * normX * 2.8));
     transformed.z += curveFactor * uCardBend * 6.5;
-    `
+    `,
   );
 }
 
 export function injectMercuryShader(
-  shader: { uniforms: Record<string, THREE.IUniform>; vertexShader: string; fragmentShader: string },
-  customUniforms: { uTime: { value: number } }
+  shader: {
+    uniforms: Record<string, THREE.IUniform>;
+    vertexShader: string;
+    fragmentShader: string;
+  },
+  customUniforms: { uTime: { value: number } },
 ) {
   shader.uniforms.uTime = customUniforms.uTime;
 
@@ -178,7 +182,7 @@ export function injectMercuryShader(
     #include <worldpos_vertex>
     vWorldNormal = normalize((modelMatrix * vec4(normal, 0.0)).xyz);
     vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
-    `
+    `,
   );
 
   shader.fragmentShader = `
@@ -207,6 +211,6 @@ export function injectMercuryShader(
 
     float iridBlend = (smoothstep(-0.2, 0.7, fluidField) * 0.16 + pow(fresnel, 1.6) * 0.24) * 0.55;
     gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * iridColor * 1.5, iridBlend);
-    `
+    `,
   );
 }

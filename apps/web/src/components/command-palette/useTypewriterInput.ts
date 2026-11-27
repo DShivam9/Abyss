@@ -16,7 +16,7 @@ export function useTypewriterInput(isOpen: boolean) {
     caretX,
     prefersReducedMotion
       ? { stiffness: 10000, damping: 100, mass: 0.1 }
-      : { stiffness: 500, damping: 30, mass: 0.5 }
+      : { stiffness: 500, damping: 30, mass: 0.5 },
   );
 
   const syncMeasureSpan = useCallback(() => {
@@ -40,14 +40,11 @@ export function useTypewriterInput(isOpen: boolean) {
       syncMeasureSpan();
       measureSpan.textContent = text;
 
-      const paddingLeft =
-        parseFloat(window.getComputedStyle(input).paddingLeft) || 0;
+      const paddingLeft = parseFloat(window.getComputedStyle(input).paddingLeft) || 0;
 
-      return text.length > 0
-        ? measureSpan.offsetWidth + paddingLeft
-        : paddingLeft;
+      return text.length > 0 ? measureSpan.offsetWidth + paddingLeft : paddingLeft;
     },
-    [syncMeasureSpan]
+    [syncMeasureSpan],
   );
 
   const updateCaret = useCallback(
@@ -76,7 +73,7 @@ export function useTypewriterInput(isOpen: boolean) {
         caretOpacity.set(1);
       }
     },
-    [measurePrefixWidth, caretX, caretOpacity]
+    [measurePrefixWidth, caretX, caretOpacity],
   );
 
   // Dynamic Typewriter Effect directly on input placeholder (0 React re-renders)

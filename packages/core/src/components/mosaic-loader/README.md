@@ -28,17 +28,17 @@ export default function Example() {
 
 ## Props
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `images` | `string[]` | `DEFAULT_IMAGES` | Array of image URLs to cycle through during the constellation card preloader phase. |
-| `duration` | `number` | `6200` | Run time in milliseconds before the gravitational card implosion sequence triggers. |
-| `startDelay` | `number` | `800` | Milliseconds to wait before initiating the constellation card and odometer sequence. |
-| `lines` | `string[]` | `DEFAULT_EDITORIAL_LINES` | Manifesto text lines revealed sequentially upon preloader curtain lift. |
-| `editorialImages` | `string[]` | `DEFAULT_EDITORIAL_IMAGES` | Thumbnail imagery displayed inline as each manifesto row is hovered. |
-| `title` | `string` | `undefined` | Optional single title string fallback if custom manifesto lines are omitted. |
-| `onComplete` | `() => void` | `undefined` | Callback fired once the preloader transitions completely into the manifesto stage. |
-| `className` | `string` | `""` | Optional CSS class name applied to the outermost container element. |
-| `style` | `React.CSSProperties` | `{}` | Optional inline styles applied to the outermost container element. |
+| Prop              | Type                  | Default                    | Description                                                                          |
+| :---------------- | :-------------------- | :------------------------- | :----------------------------------------------------------------------------------- |
+| `images`          | `string[]`            | `DEFAULT_IMAGES`           | Array of image URLs to cycle through during the constellation card preloader phase.  |
+| `duration`        | `number`              | `6200`                     | Run time in milliseconds before the gravitational card implosion sequence triggers.  |
+| `startDelay`      | `number`              | `800`                      | Milliseconds to wait before initiating the constellation card and odometer sequence. |
+| `lines`           | `string[]`            | `DEFAULT_EDITORIAL_LINES`  | Manifesto text lines revealed sequentially upon preloader curtain lift.              |
+| `editorialImages` | `string[]`            | `DEFAULT_EDITORIAL_IMAGES` | Thumbnail imagery displayed inline as each manifesto row is hovered.                 |
+| `title`           | `string`              | `undefined`                | Optional single title string fallback if custom manifesto lines are omitted.         |
+| `onComplete`      | `() => void`          | `undefined`                | Callback fired once the preloader transitions completely into the manifesto stage.   |
+| `className`       | `string`              | `""`                       | Optional CSS class name applied to the outermost container element.                  |
+| `style`           | `React.CSSProperties` | `{}`                       | Optional inline styles applied to the outermost container element.                   |
 
 ## Features
 

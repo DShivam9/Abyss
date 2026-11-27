@@ -19,7 +19,7 @@ export const CASCADE_CONSTANTS = {
   cardWidth: 3.0,
   cardHeight: 1.6875,
   dirX: 1.62,
-  dirY: 0.90,
+  dirY: 0.9,
   dirZ: -0.05,
   totalCards: 120,
 };
@@ -27,7 +27,7 @@ export const CASCADE_CONSTANTS = {
 export function createCard(
   tex: THREE.Texture,
   cardGeo: THREE.PlaneGeometry,
-  scene: THREE.Scene
+  scene: THREE.Scene,
 ): { group: THREE.Group; mesh: THREE.Mesh; mat: THREE.ShaderMaterial } {
   const { cardWidth, cardHeight } = CASCADE_CONSTANTS;
   const mat = new THREE.ShaderMaterial({
@@ -64,7 +64,7 @@ export function loadCardsAndTextures(
   hitProxies: THREE.Mesh[],
   cards: CardObject[],
   introBloom: { fade: number; blur: number },
-  onReady: () => void
+  onReady: () => void,
 ): () => void {
   let isDisposed = false;
   const textureLoader = new THREE.TextureLoader();
@@ -128,13 +128,13 @@ export function loadCardsAndTextures(
     gsap.fromTo(
       camera.position,
       { z: 47, y: -0.8 },
-      { z: 42, y: 0.0, duration: 2.4, ease: "power3.out" }
+      { z: 42, y: 0.0, duration: 2.4, ease: "power3.out" },
     );
 
     gsap.fromTo(
       ".cascade-hud",
       { opacity: 0, y: -12 },
-      { opacity: 1, y: 0, duration: 1.4, delay: 0.6, ease: "power2.out" }
+      { opacity: 1, y: 0, duration: 1.4, delay: 0.6, ease: "power2.out" },
     );
 
     onReady();
@@ -149,7 +149,7 @@ export function disposeCascadeScene(
   cardGeo: THREE.PlaneGeometry,
   proxyGeo: THREE.PlaneGeometry,
   cards: CardObject[],
-  renderer: THREE.WebGLRenderer
+  renderer: THREE.WebGLRenderer,
 ): void {
   cardGeo.dispose();
   proxyGeo.dispose();

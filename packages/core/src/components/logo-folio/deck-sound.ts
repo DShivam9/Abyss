@@ -6,8 +6,7 @@ function getAudioContext(resumeOnGesture = true): AudioContext | null {
   if (typeof window === "undefined") return null;
   const Ctor =
     window.AudioContext ||
-    (window as unknown as { webkitAudioContext?: typeof AudioContext })
-      .webkitAudioContext;
+    (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor) return null;
 
   if (!audioCtx) {
@@ -30,7 +29,7 @@ function playSoftTone(
   attackSec: number,
   decaySec: number,
   peakGain: number,
-  cutoffHz = 1200
+  cutoffHz = 1200,
 ) {
   const osc = ctx.createOscillator();
   osc.type = "sine";
@@ -104,8 +103,8 @@ export function playUnfurlSound(): void {
   const hasActivated =
     typeof navigator !== "undefined" &&
     "userActivation" in navigator &&
-    (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } })
-      .userActivation?.hasBeenActive;
+    (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation
+      ?.hasBeenActive;
 
   if (!hasActivated) return;
 

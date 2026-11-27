@@ -76,17 +76,18 @@ export function SpecimenInfoLedger({
   if (!component) return null;
 
   // Resolve tech stack items with logos
-  const techItems = (component.techStack && component.techStack.length > 0)
-    ? component.techStack.map((tech) => {
-        const lower = tech.toLowerCase().trim();
-        const found = TECH_LOGO_MAP[lower];
-        return found || { label: tech, iconSrc: "/icons/tech/html5.svg" };
-      })
-    : [
-        { label: "React / Next.js", iconSrc: "/icons/tech/react.svg" },
-        { label: "Three.js / WebGL", iconSrc: "/icons/tech/threejs.svg" },
-        { label: "GSAP", iconSrc: "/icons/tech/gsap.svg" },
-      ];
+  const techItems =
+    component.techStack && component.techStack.length > 0
+      ? component.techStack.map((tech) => {
+          const lower = tech.toLowerCase().trim();
+          const found = TECH_LOGO_MAP[lower];
+          return found || { label: tech, iconSrc: "/icons/tech/html5.svg" };
+        })
+      : [
+          { label: "React / Next.js", iconSrc: "/icons/tech/react.svg" },
+          { label: "Three.js / WebGL", iconSrc: "/icons/tech/threejs.svg" },
+          { label: "GSAP", iconSrc: "/icons/tech/gsap.svg" },
+        ];
 
   return (
     <aside
@@ -150,7 +151,8 @@ export function SpecimenInfoLedger({
                 let text = "";
                 if (typeof useCase === "object" && useCase !== null) {
                   const uc = useCase as { title?: string; desc?: string };
-                  text = uc.title && uc.desc ? `${uc.title}: ${uc.desc}` : uc.desc || uc.title || "";
+                  text =
+                    uc.title && uc.desc ? `${uc.title}: ${uc.desc}` : uc.desc || uc.title || "";
                 } else if (typeof useCase === "string") {
                   text = useCase;
                 }
@@ -187,7 +189,9 @@ export function SpecimenInfoLedger({
                   </div>
                   <div className="ledger-prop-desc-col">
                     <p className="ledger-prop-text">
-                      {ctrl.description || ctrl.desc || `Controls the ${ctrl.label.toLowerCase()} parameter.`}
+                      {ctrl.description ||
+                        ctrl.desc ||
+                        `Controls the ${ctrl.label.toLowerCase()} parameter.`}
                     </p>
                   </div>
                 </div>
@@ -232,7 +236,8 @@ export function SpecimenInfoLedger({
             </ul>
           ) : (
             <p className="ledger-desc">
-              Frame-rate independent animation loop with delta-time correction. Verified 60fps performance profile and automatic memory disposal on unmount.
+              Frame-rate independent animation loop with delta-time correction. Verified 60fps
+              performance profile and automatic memory disposal on unmount.
             </p>
           )}
         </div>
@@ -241,7 +246,9 @@ export function SpecimenInfoLedger({
         <div className="ledger-section">
           <span className="section-tag">OUR APPROACH</span>
           <p className="ledger-desc">
-            We take creative interactions we spot across the web, break them down, and rebuild them with our own spin. The goal is to experiment with different ways of building things and make components that feel great to use.
+            We take creative interactions we spot across the web, break them down, and rebuild them
+            with our own spin. The goal is to experiment with different ways of building things and
+            make components that feel great to use.
           </p>
         </div>
 
@@ -249,7 +256,8 @@ export function SpecimenInfoLedger({
         <div className="ledger-section">
           <span className="section-tag">LET US KNOW</span>
           <p className="ledger-desc">
-            Spotted a bug, have an idea, or want to contribute? Open an issue or start a discussion on our GitHub repository. We&apos;d love to hear from you.
+            Spotted a bug, have an idea, or want to contribute? Open an issue or start a discussion
+            on our GitHub repository. We&apos;d love to hear from you.
           </p>
         </div>
 
@@ -257,7 +265,9 @@ export function SpecimenInfoLedger({
         <div className="ledger-section">
           <span className="section-tag">USAGE & ATTRIBUTION</span>
           <p className="ledger-desc">
-            Everything here is free to customize and ship in your commercial work or personal projects. You never have to credit us, but if you build something you&apos;re proud of, a shout-out or link back to Abyss goes a long way.
+            Everything here is free to customize and ship in your commercial work or personal
+            projects. You never have to credit us, but if you build something you&apos;re proud of,
+            a shout-out or link back to Abyss goes a long way.
           </p>
         </div>
       </div>

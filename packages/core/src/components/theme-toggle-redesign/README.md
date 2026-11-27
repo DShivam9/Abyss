@@ -16,10 +16,7 @@ import { ThemeToggleRedesign } from "@abyss-ui/core";
 export default function Example() {
   return (
     <div className="relative w-full h-[540px] flex items-center justify-center bg-black">
-      <ThemeToggleRedesign
-        variant="dial"
-        enableAudio={true}
-      />
+      <ThemeToggleRedesign variant="dial" enableAudio={true} />
     </div>
   );
 }
@@ -27,12 +24,12 @@ export default function Example() {
 
 ## Props
 
-| Prop | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `variant` | `"dial"` \| `"lamp"` | `"dial"` | Visual toggle variant: machined 3D plunge dial or physical hanging lamp cord. |
-| `enableAudio` | `boolean` | `true` | Whether acoustic sound effects play on toggle engage and release. |
-| `className` | `string` | `""` | Optional CSS class name passed to the container element. |
-| `style` | `React.CSSProperties` | `{}` | Optional inline styles passed to the container element. |
+| Prop          | Type                  | Default  | Description                                                                   |
+| :------------ | :-------------------- | :------- | :---------------------------------------------------------------------------- |
+| `variant`     | `"dial"` \| `"lamp"`  | `"dial"` | Visual toggle variant: machined 3D plunge dial or physical hanging lamp cord. |
+| `enableAudio` | `boolean`             | `true`   | Whether acoustic sound effects play on toggle engage and release.             |
+| `className`   | `string`              | `""`     | Optional CSS class name passed to the container element.                      |
+| `style`       | `React.CSSProperties` | `{}`     | Optional inline styles passed to the container element.                       |
 
 ## Features
 

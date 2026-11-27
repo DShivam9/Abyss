@@ -9,19 +9,29 @@ export const meta: ComponentDetail = {
   category: "3d",
   subtype: "gallery",
   bgColor: "#f4f1ea",
-  tags: ["Three.js", "Cascade Gallery", "Thermal Emulsion", "Optical Glass", "Editorial Conveyor", "Mechanical Clock", "3D WebGL", "GSAP 3D Choreography"],
+  tags: [
+    "Three.js",
+    "Cascade Gallery",
+    "Thermal Emulsion",
+    "Optical Glass",
+    "Editorial Conveyor",
+    "Mechanical Clock",
+    "3D WebGL",
+    "GSAP 3D Choreography",
+  ],
   previewType: "gallery",
-  overview: "Diagonal 3D conveyor gallery streaming editorial image cards along a continuous spatial rack. Cards tilt with domino inertia during scroll, lift vertically like tactile index tabs on hover, and transition into staged hero inspection with refractive glass shaders.",
+  overview:
+    "Diagonal 3D conveyor gallery streaming editorial image cards along a continuous spatial rack. Cards tilt with domino inertia during scroll, lift vertically like tactile index tabs on hover, and transition into staged hero inspection with refractive glass shaders.",
   techStack: ["React", "Three.js", "WebGL", "GSAP", "TypeScript"],
   useCases: [
     "Industrial design archives and physical product launches showcasing concept renders along a tactile conveyor.",
     "Design studio project showcases featuring progressive hero card expansion and detailed project metadata.",
-    "Digital art exhibitions and photography archives displaying high-resolution works on a continuous spatial runway."
+    "Digital art exhibitions and photography archives displaying high-resolution works on a continuous spatial runway.",
   ],
   engineeringNotes: [
     "Employs custom Three.js GLSL shaders with chromatic dispersion and depth-based fresnel falloff on card surfaces.",
     "Choreographs multi-stage hero expansion and resting card domino lean using synced GSAP timelines.",
-    "Implements continuous circular conveyor math with modulo positioning to render infinite card streams efficiently."
+    "Implements continuous circular conveyor math with modulo positioning to render infinite card streams efficiently.",
   ],
   controls: [
     {
@@ -29,10 +39,11 @@ export const meta: ComponentDetail = {
       key: "stepDist",
       label: "Rack Card Density",
       default: 0.22,
-      min: 0.20,
+      min: 0.2,
       max: 0.28,
       step: 0.01,
-      description: "Controls the spatial packing density and spacing between consecutive cards on the conveyor rack."
+      description:
+        "Controls the spatial packing density and spacing between consecutive cards on the conveyor rack.",
     },
     {
       type: "slider",
@@ -42,7 +53,7 @@ export const meta: ComponentDetail = {
       min: 0.8,
       max: 3.0,
       step: 0.1,
-      description: "Adjusts the vertical tab pull distance when hovering individual cards."
+      description: "Adjusts the vertical tab pull distance when hovering individual cards.",
     },
     {
       type: "slider",
@@ -52,7 +63,8 @@ export const meta: ComponentDetail = {
       min: 0.5,
       max: 2.5,
       step: 0.1,
-      description: "Sets the inertial pitch angle cards tilt into during fast drag or wheel acceleration."
+      description:
+        "Sets the inertial pitch angle cards tilt into during fast drag or wheel acceleration.",
     },
     {
       type: "slider",
@@ -62,7 +74,7 @@ export const meta: ComponentDetail = {
       min: 0.0,
       max: 0.05,
       step: 0.002,
-      description: "Sets the autonomous cruising velocity of the conveyor when idle."
+      description: "Sets the autonomous cruising velocity of the conveyor when idle.",
     },
     {
       type: "slider",
@@ -73,7 +85,7 @@ export const meta: ComponentDetail = {
       max: 0.015,
       step: 0.0005,
       unit: "x",
-      description: "Multiplies wheel and drag input responsiveness across the diagonal rail."
-    }
-  ]
+      description: "Multiplies wheel and drag input responsiveness across the diagonal rail.",
+    },
+  ],
 };

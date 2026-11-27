@@ -28,7 +28,8 @@ export default function PreviewPageClient({ slug }: PreviewPageClientProps) {
     return init;
   }, [meta]);
 
-  const [controlValues, setControlValues] = useState<Record<string, string | number | boolean>>(initialValues);
+  const [controlValues, setControlValues] =
+    useState<Record<string, string | number | boolean>>(initialValues);
 
   const handleControlChange = (key: string, value: string | number | boolean) => {
     setControlValues((prev) => ({ ...prev, [key]: value }));
@@ -48,20 +49,26 @@ export default function PreviewPageClient({ slug }: PreviewPageClientProps) {
       : `/${meta.filename}`
     : "";
 
-  const { isSelfContainedScroll, isText, isScroll, isGallery, isTransition } = getLayoutType(meta, slug);
+  const { isSelfContainedScroll, isText, isScroll, isGallery, isTransition } = getLayoutType(
+    meta,
+    slug,
+  );
   const bgColor = getComponentBg(slug, meta);
 
   const renderComponent = () => {
-    return <Component imageSrc={defaultImageSrc} {...controlValues} onControlChange={handleControlChange} />;
+    return (
+      <Component
+        imageSrc={defaultImageSrc}
+        {...controlValues}
+        onControlChange={handleControlChange}
+      />
+    );
   };
 
   const renderLayout = () => {
     if (slug === "polyptych-formation" || slug === "scroll-animation-1") {
       return (
-        <div
-          className="relative w-full h-full min-h-screen"
-          style={{ backgroundColor: bgColor }}
-        >
+        <div className="relative w-full h-full min-h-screen" style={{ backgroundColor: bgColor }}>
           {renderComponent()}
         </div>
       );
@@ -80,44 +87,25 @@ export default function PreviewPageClient({ slug }: PreviewPageClientProps) {
 
     if (isText) {
       return (
-        <div
-          className="relative w-full min-h-screen"
-          style={{ backgroundColor: bgColor }}
-        >
+        <div className="relative w-full min-h-screen" style={{ backgroundColor: bgColor }}>
           {renderComponent()}
         </div>
       );
     }
 
     if (isScroll) {
-      return (
-        <ScrollShowcaseLayout accentColor="#dfb15b">
-          {renderComponent()}
-        </ScrollShowcaseLayout>
-      );
+      return <ScrollShowcaseLayout accentColor="#dfb15b">{renderComponent()}</ScrollShowcaseLayout>;
     }
 
     if (isGallery) {
-      return (
-        <GalleryShowcaseLayout>
-          {renderComponent()}
-        </GalleryShowcaseLayout>
-      );
+      return <GalleryShowcaseLayout>{renderComponent()}</GalleryShowcaseLayout>;
     }
 
     if (isTransition) {
-      return (
-        <TransitionShowcaseLayout>
-          {renderComponent()}
-        </TransitionShowcaseLayout>
-      );
+      return <TransitionShowcaseLayout>{renderComponent()}</TransitionShowcaseLayout>;
     }
 
-    return (
-      <ShaderShowcaseLayout>
-        {renderComponent()}
-      </ShaderShowcaseLayout>
-    );
+    return <ShaderShowcaseLayout>{renderComponent()}</ShaderShowcaseLayout>;
   };
 
   return (
@@ -126,9 +114,7 @@ export default function PreviewPageClient({ slug }: PreviewPageClientProps) {
         className={`w-full min-h-screen ${isScroll ? "" : "h-screen overflow-hidden"}`}
         style={{ backgroundColor: bgColor }}
       >
-        <ComponentErrorBoundary fallbackSlug={slug}>
-          {renderLayout()}
-        </ComponentErrorBoundary>
+        <ComponentErrorBoundary fallbackSlug={slug}>{renderLayout()}</ComponentErrorBoundary>
       </main>
     </PerformanceProvider>
   );

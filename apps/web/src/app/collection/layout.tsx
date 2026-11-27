@@ -5,10 +5,6 @@ export const metadata: Metadata = {
   description: "Curated archive of web experiments, creative code, and visual artifacts.",
 };
 
-export default function CollectionLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function CollectionLayout({ children }: { children: React.ReactNode }) {
   return children;
 }

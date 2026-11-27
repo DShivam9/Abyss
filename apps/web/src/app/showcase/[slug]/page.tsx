@@ -37,7 +37,11 @@ export default async function ShowcasePage({ params }: PageProps) {
   }
 
   return (
-    <Suspense fallback={<div className="min-h-screen" style={{ backgroundColor: getComponentBg(slug, comp) }} />}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen" style={{ backgroundColor: getComponentBg(slug, comp) }} />
+      }
+    >
       <ShowcasePageClient slug={slug} />
     </Suspense>
   );

@@ -31,7 +31,11 @@ export default async function PreviewPage({ params }: PageProps) {
     notFound();
   }
   return (
-    <Suspense fallback={<div className="min-h-screen" style={{ backgroundColor: getComponentBg(slug, comp) }} />}>
+    <Suspense
+      fallback={
+        <div className="min-h-screen" style={{ backgroundColor: getComponentBg(slug, comp) }} />
+      }
+    >
       <PreviewPageClient slug={slug} />
     </Suspense>
   );

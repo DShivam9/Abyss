@@ -12,7 +12,9 @@ let sharedAudioCtx: AudioContext | null = null;
 export const playHapticTick = () => {
   try {
     if (typeof window === "undefined") return;
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
     if (!sharedAudioCtx) {
       sharedAudioCtx = new AudioCtx();
@@ -91,14 +93,17 @@ export function unlockAndPlayAudio(audio: HTMLAudioElement, targetVol: number): 
     });
   }
   if (audio.paused) {
-    audio.play().then(() => {
-      audio.muted = false;
-      gsap.to(audio, {
-        volume: targetVol,
-        duration: 0.3,
-        ease: "power1.out",
-      });
-    }).catch(() => {});
+    audio
+      .play()
+      .then(() => {
+        audio.muted = false;
+        gsap.to(audio, {
+          volume: targetVol,
+          duration: 0.3,
+          ease: "power1.out",
+        });
+      })
+      .catch(() => {});
   }
 }
 
@@ -106,7 +111,7 @@ export function crossFadeTrackAudio(
   audio: HTMLAudioElement,
   track: ExtendedTrackItem,
   targetVol: number,
-  isCancelled: () => boolean
+  isCancelled: () => boolean,
 ): void {
   const currentVol = audio.volume;
   const fadeObj = { vol: currentVol };
@@ -128,14 +133,17 @@ export function crossFadeTrackAudio(
       setTimeout(() => {
         if (isCancelled()) return;
         if (!document.hidden) {
-          audio.play().then(() => {
-            if (isCancelled()) return;
-            gsap.to(audio, {
-              volume: targetVol,
-              duration: 0.4,
-              ease: "power1.out",
-            });
-          }).catch(() => {});
+          audio
+            .play()
+            .then(() => {
+              if (isCancelled()) return;
+              gsap.to(audio, {
+                volume: targetVol,
+                duration: 0.4,
+                ease: "power1.out",
+              });
+            })
+            .catch(() => {});
         }
       }, 100);
     },

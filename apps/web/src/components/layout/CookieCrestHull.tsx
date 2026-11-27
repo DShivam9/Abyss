@@ -14,10 +14,7 @@ export function buildCrestSheetPath(width: number, height: number): string {
   const rightX = Math.max(leftX + 2 * r + 40, width - pad);
   const bottomY = Math.max(topY + 2 * r + 40, height - pad);
   const cx = width / 2;
-  const skirt = Math.min(
-    SKIRT_HALF,
-    Math.max(32, (rightX - leftX - 2 * r) / 2 - 4)
-  );
+  const skirt = Math.min(SKIRT_HALF, Math.max(32, (rightX - leftX - 2 * r) / 2 - 4));
   const leftShoulder = cx - skirt;
   const rightShoulder = cx + skirt;
 
@@ -41,7 +38,7 @@ export function applySheetHullGeometry(
   svgEl: SVGSVGElement | null,
   pathEl: SVGPathElement | null,
   width: number,
-  height: number
+  height: number,
 ): void {
   if (!svgEl || !pathEl || width <= 0 || height <= 0) {
     return;
@@ -64,4 +61,3 @@ export function AbyssCrestStar() {
     </div>
   );
 }
-

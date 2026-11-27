@@ -44,9 +44,7 @@ export const FOCAL_SCALE_TRANSITION: Transition = {
 };
 
 // Smooth exponential ease-out for dimming neighbors as they yield the stage
-export const YIELD_OPACITY_EASE: [number, number, number, number] = [
-  0.22, 1, 0.36, 1,
-];
+export const YIELD_OPACITY_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const DEFAULT_SHOWCASE_ITEMS: ShowcaseItem[] = [
   {
@@ -57,8 +55,7 @@ export const DEFAULT_SHOWCASE_ITEMS: ShowcaseItem[] = [
     accentColor: "#b873ff",
     summary:
       "A four-point star with rounded lavender edges and a tight inner cut. It holds steady in focus with a slow, quiet pulse.",
-    note:
-      "Placeholder mark for anything that needs a crisp focal point. Swap in your own SVG or PNG and the stage centers it automatically.",
+    note: "Placeholder mark for anything that needs a crisp focal point. Swap in your own SVG or PNG and the stage centers it automatically.",
   },
   {
     id: "antler",
@@ -68,8 +65,7 @@ export const DEFAULT_SHOWCASE_ITEMS: ShowcaseItem[] = [
     accentColor: "#2f7d44",
     summary:
       "Twin forest-green antlers carved around a clean white crest. Broad outer curves give it a grounded silhouette along the arch.",
-    note:
-      "Every mark keeps its own natural aspect ratio while the deck aligns its real visual center over the detail plate.",
+    note: "Every mark keeps its own natural aspect ratio while the deck aligns its real visual center over the detail plate.",
   },
   {
     id: "flame",
@@ -79,8 +75,7 @@ export const DEFAULT_SHOWCASE_ITEMS: ShowcaseItem[] = [
     accentColor: "#ff5c63",
     summary:
       "A twin-crest flame outlined in warm coral. It rises gently on a slow thermal breath instead of sitting flat on the canvas.",
-    note:
-      "Each item carries its own accent color for text selection and its own matte shader palette inside the card below.",
+    note: "Each item carries its own accent color for text selection and its own matte shader palette inside the card below.",
   },
   {
     id: "column",
@@ -90,8 +85,7 @@ export const DEFAULT_SHOWCASE_ITEMS: ShowcaseItem[] = [
     accentColor: "#f2b705",
     summary:
       "A golden Ionic capital framed by twin scrolls and fluted lines. It sits anchored at the center of the deck with quiet architectural weight.",
-    note:
-      "Click any recessed mark along the curved wings to swing it directly into focus without closing the panel.",
+    note: "Click any recessed mark along the curved wings to swing it directly into focus without closing the panel.",
   },
   {
     id: "frost",
@@ -101,8 +95,7 @@ export const DEFAULT_SHOWCASE_ITEMS: ShowcaseItem[] = [
     accentColor: "#53c8ff",
     summary:
       "A six-arm snowflake wrapped in pale ice blue. It hangs light in place with a slow glacial tilt and soft drift.",
-    note:
-      "Grab the mark and drag in any direction to spin it in 3D. Release with momentum and it coasts back upright on its own.",
+    note: "Grab the mark and drag in any direction to spin it in 3D. Release with momentum and it coasts back upright on its own.",
   },
   {
     id: "helmet",
@@ -112,8 +105,7 @@ export const DEFAULT_SHOWCASE_ITEMS: ShowcaseItem[] = [
     accentColor: "#a6633c",
     summary:
       "A crested Spartan helm outlined in warm bronze. Bold dark contours cut cleanly against the black stage at any scale.",
-    note:
-      "Press Escape or click anywhere on the dark backdrop to tuck the plate away and return to the full seven-mark fan.",
+    note: "Press Escape or click anywhere on the dark backdrop to tuck the plate away and return to the full seven-mark fan.",
   },
   {
     id: "orbit",
@@ -123,7 +115,6 @@ export const DEFAULT_SHOWCASE_ITEMS: ShowcaseItem[] = [
     accentColor: "#f9ae62",
     summary:
       "A ringed planet tilted inside a warm peach outline. It drifts along a slow oval path, banking slightly into each turn.",
-    note:
-      "Use the left and right arrow keys to step across the deck, or drag any mark at rest to toss it and watch it spring home.",
+    note: "Use the left and right arrow keys to step across the deck, or drag any mark at rest to toss it and watch it spring home.",
   },
 ];
