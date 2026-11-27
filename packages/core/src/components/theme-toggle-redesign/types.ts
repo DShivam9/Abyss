@@ -1,7 +1,6 @@
-import React from "react";
-import { AbyssComponentProps } from "../../engine/types";
+import type { CSSProperties } from "react";
 
-export interface ThemeToggleRedesignProps extends AbyssComponentProps {
+export interface ThemeToggleRedesignProps {
   /**
    * Visual toggle variant: machined 3D plunge dial or physical hanging lamp cord.
    * @default "dial"
@@ -15,6 +14,12 @@ export interface ThemeToggleRedesignProps extends AbyssComponentProps {
   enableAudio?: boolean;
 
   /**
+   * Optional device pixel ratio cap override for the lamp cord canvas.
+   * Defaults to Math.min(window.devicePixelRatio || 1, 2).
+   */
+  dpr?: number;
+
+  /**
    * Optional CSS class name applied to the container element.
    */
   className?: string;
@@ -22,5 +27,5 @@ export interface ThemeToggleRedesignProps extends AbyssComponentProps {
   /**
    * Optional inline styles applied to the container element.
    */
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }

@@ -1,13 +1,30 @@
-import { ComponentDetail } from "../../types/meta";
-
-export const meta: ComponentDetail = {
-  id: "77",
-  label: "Theme Toggle Redesign",
-  filename: "components/theme-toggle-redesign/hero.webp",
-  desc: "An architectural redesign of light and dark mode toggling featuring a 3D tactile dial plunge button with circular expanding wave immersion and a physical lamp pull cord with 28-bead Verlet physics.",
+export const meta = {
+  // Standardized registry metadata (Section 4.1)
+  name: "ThemeToggleRedesign",
   slug: "theme-toggle-redesign",
-  category: "interaction",
-  subtype: "toggles",
+  description:
+    "A tactile light and dark mode switch with a circular wave plunge dial and a hanging lamp pull cord.",
+  type: "control" as const,
+  sizing: "any" as const,
+  peerDependencies: {},
+  files: [
+    "index.tsx",
+    "types.ts",
+    "constants.ts",
+    "use-lamp-cord.ts",
+    "lamp-cord-renderer.ts",
+    "CelestialIcon.tsx",
+    "audio.ts",
+    "sounds.ts",
+    "styles.module.css",
+  ],
+  added: "2025-06-15",
+  updates: [
+    {
+      date: "2026-11-27",
+      note: "Made standalone with wake/sleep cord loop, container ResizeObserver, and scoped pointer listeners.",
+    },
+  ],
   tags: [
     "Light Dark Mode",
     "Redesign",
@@ -17,7 +34,15 @@ export const meta: ComponentDetail = {
     "Acoustic Audio",
     "Haptic Touch",
   ],
-  previewType: "transition",
+
+  // Existing site fields kept until Phase 2 deletes component-details.ts
+  id: "77",
+  label: "Theme Toggle Redesign",
+  filename: "components/theme-toggle-redesign/hero.webp",
+  desc: "An architectural redesign of light and dark mode toggling featuring a 3D tactile dial plunge button with circular expanding wave immersion and a physical lamp pull cord with 28-bead Verlet physics.",
+  category: "interaction",
+  subtype: "toggles",
+  previewType: "transition" as const,
   overview:
     "Architectural reconsideration of light and dark mode switching through physical tactile metaphors. Offers two interchangeable variants: a precision-machined 3D plunge dial driving a 1400ms circular expanding screen wave immersion, and an interactive hanging lamp pull cord governed by 28-bead Verlet constraint physics, realistic chain sag, acoustic micro-clicks, and volumetric overhead ambient illumination.",
   techStack: ["React", "TypeScript", "Canvas 2D", "HTML5 (DOM / CSS)"],
@@ -33,7 +58,7 @@ export const meta: ComponentDetail = {
   ],
   controls: [
     {
-      type: "select",
+      type: "select" as const,
       key: "variant",
       label: "Variant",
       default: "dial",
@@ -45,7 +70,7 @@ export const meta: ComponentDetail = {
         "Switches between the machined 3D circular plunge dial and the hanging Verlet lamp cord.",
     },
     {
-      type: "toggle",
+      type: "toggle" as const,
       key: "enableAudio",
       label: "Acoustic SFX",
       default: true,
