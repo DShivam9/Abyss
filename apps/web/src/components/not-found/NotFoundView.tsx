@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { CommandPalette } from "@/components/command-palette/CommandPalette";
-import { SEARCH_INDEX } from "@/lib/registry";
+import { SEARCH_INDEX } from "@/lib/registry/search-index";
 import { NotFoundCanvas } from "./NotFoundCanvas";
 import styles from "./not-found.module.css";
 

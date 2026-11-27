@@ -3,6 +3,9 @@ import { COMPONENT_IMPORTS } from "./component-imports";
 import { ComponentDetail } from "./types";
 
 export function getComponent(slug: string) {
+  if (!Object.hasOwn(COMPONENT_DETAILS, slug) || !Object.hasOwn(COMPONENT_IMPORTS, slug)) {
+    return { Component: null, meta: null };
+  }
   const meta = COMPONENT_DETAILS[slug];
   if (!meta) return { Component: null, meta: null };
 

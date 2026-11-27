@@ -44,7 +44,7 @@ export class ComponentErrorBoundary extends Component<Props, State> {
           <p className="text-xs text-neutral-500 max-w-md mb-6 leading-relaxed">
             The component canvas encountered an unexpected runtime error. This might be due to WebGL context loss or shader compilation.
           </p>
-          {this.state.error && (
+          {process.env.NODE_ENV === "development" && this.state.error && (
             <pre className="text-[11px] text-red-400/90 bg-neutral-900/90 p-3 rounded-lg border border-neutral-800 max-w-lg overflow-x-auto mb-6 text-left">
               {this.state.error.message}
             </pre>

@@ -62,7 +62,11 @@ export function SpecimenRail({
 
   const handleToggleFullscreen = () => {
     if (currentSlug) {
-      window.open(`/preview/${currentSlug}`, "_blank");
+      window.open(
+        `/preview/${encodeURIComponent(currentSlug)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
     } else if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(() => {});
     } else {

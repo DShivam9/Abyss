@@ -87,7 +87,7 @@ export function createCycloramaMatrixScene(
     const cardW = item.aspect >= 1.0 ? CARD_SIZE : CARD_SIZE * item.aspect;
     const cardH = item.aspect >= 1.0 ? CARD_SIZE / item.aspect : CARD_SIZE;
     const geom = new THREE.PlaneGeometry(cardW, cardH, isLow ? 16 : 32, isLow ? 16 : 32);
-    const path = `/images/components/cyclorama-matrix/${item.file}`;
+    const path = `/components/cyclorama-matrix/${item.file}`;
 
     let texture: THREE.Texture;
     let vid: HTMLVideoElement | null = null;

@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const comp = COMPONENT_DETAILS[slug];
+  const comp = Object.hasOwn(COMPONENT_DETAILS, slug) ? COMPONENT_DETAILS[slug] : undefined;
   if (!comp) {
     return {
       title: "404 — Component Not Found",
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ShowcasePage({ params }: PageProps) {
   const { slug } = await params;
-  const comp = COMPONENT_DETAILS[slug];
+  const comp = Object.hasOwn(COMPONENT_DETAILS, slug) ? COMPONENT_DETAILS[slug] : undefined;
   if (!comp) {
     notFound();
   }

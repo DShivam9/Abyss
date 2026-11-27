@@ -1,15 +1,43 @@
 import { AbyssComponentProps } from "../../engine/types";
 
+export interface ParallaxColumnRichItem {
+  src: string;
+  title?: string;
+  description?: string;
+}
+
+export type ParallaxColumnItem = string | ParallaxColumnRichItem;
+
+export interface RelativeRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface SelectedPrintState {
+  colIndex: number;
+  imgIndex: number;
+  src: string;
+  title: string;
+  description: string;
+  originRect: RelativeRect;
+  originImgTransform: string;
+  stageWidth: number;
+  stageHeight: number;
+  targetSide: "left" | "right";
+}
+
 export interface ParallaxColumnProps extends AbyssComponentProps {
   /**
-   * List of images for Left Column.
+   * List of images (or rich items with title/description) for Left Column.
    */
-  leftImages?: string[];
+  leftImages?: ParallaxColumnItem[];
 
   /**
-   * List of images for Right Column.
+   * List of images (or rich items with title/description) for Right Column.
    */
-  rightImages?: string[];
+  rightImages?: ParallaxColumnItem[];
 
   /**
    * Normalized scroll progress (0 to 1).
@@ -18,32 +46,32 @@ export interface ParallaxColumnProps extends AbyssComponentProps {
   scrollProgress?: number;
 
   /**
-   * Motion interaction variant ("classic" window parallax, 3d "cylinder" concave, or 3d "convex" bulge).
-   * @default "classic"
-   */
-  motionVariant?: "classic" | "cylinder" | "convex";
-
-  /**
-   * Inner image window parallax movement intensity (0 to 100).
-   * @default 60
-   */
-  parallaxIntensity?: number;
-
-  /**
    * Corner border radius in pixels.
-   * @default 8
+   * @default 0
    */
   borderRadius?: number;
 
   /**
    * Column Gap Spacing in pixels.
-   * @default 4
+   * @default 16
    */
   columnGap?: number;
 
   /**
    * Vertical Image Gap in pixels.
-   * @default 4
+   * @default 20
    */
   imageGap?: number;
+
+  /**
+   * Inner viewfinder parallax strength (0 to 1.6).
+   * @default 1
+   */
+  parallaxIntensity?: number;
+
+  /**
+   * Top and bottom paper-roll curl strength (0 to 1.5).
+   * @default 1
+   */
+  rollIntensity?: number;
 }

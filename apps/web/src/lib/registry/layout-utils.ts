@@ -9,6 +9,8 @@ export const SELF_CONTAINED_SCROLL = new Set([
   "cyclorama-matrix",
   "paper-curve",
   "gooey-loop",
+  "scroll-animation-1",
+  "logo-folio",
 ]);
 
 export const FULL_BLEED_SHADERS = new Set<string>();

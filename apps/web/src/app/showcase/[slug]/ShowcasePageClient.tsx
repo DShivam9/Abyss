@@ -2,7 +2,8 @@
 
 import React, { useState, useMemo } from "react";
 import { notFound } from "next/navigation";
-import { getComponent, getLayoutType, getComponentBg } from "@/lib/registry";
+import { getComponent } from "@/lib/registry/get-component";
+import { getLayoutType, getComponentBg } from "@/lib/registry/layout-utils";
 import { ShowcaseChrome } from "@/components/showcase/ShowcaseChrome";
 import { ControlsDrawer } from "@/components/showcase/ControlsDrawer";
 import { ShaderShowcaseLayout } from "@/components/showcase/layouts/ShaderShowcaseLayout";
@@ -45,7 +46,7 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
   const defaultImageSrc = meta.filename
     ? meta.filename.startsWith("http") || meta.filename.startsWith("/")
       ? meta.filename
-      : `/images/${meta.filename}`
+      : `/${meta.filename}`
     : "";
 
   const { isSelfContainedScroll, isFullBleed, isText, isScroll, isGallery, isTransition } = getLayoutType(meta, slug);
@@ -56,7 +57,7 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
   };
 
   const renderLayout = () => {
-    if (slug === "polyptych-formation") {
+    if (slug === "polyptych-formation" || slug === "scroll-animation-1") {
       return (
         <div className="relative w-full h-full" style={{ backgroundColor: bgColor }}>
           {renderComponent()}

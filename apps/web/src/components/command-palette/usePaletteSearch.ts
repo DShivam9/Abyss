@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { STATIC_PAGES } from "./constants";
-import { ComponentDetail, SearchIndexItem } from "@/lib/registry";
+import type { ComponentDetail } from "@/lib/registry/types";
+import type { SearchIndexItem } from "@/lib/registry/search-index";
 
 export function usePaletteSearch(
   deferredQuery: string,

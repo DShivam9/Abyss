@@ -17,7 +17,7 @@ export const DEFAULT_EXIT_ARC = DEFAULT_EXIT_CURL;
 export const DEFAULT_BLUR_INTENSITY = 0.0;
 export const DEFAULT_PARALLAX_SCALE = DEFAULT_DEPTH_PARALLAX;
 
-const BASE_PATH = "/images/components/paper-curve";
+const BASE_PATH = "/components/paper-curve";
 
 export const DEFAULT_SPREADS: SpreadGroup[] = [
   // 01. The Opening Horizon — Wide Architectural Landscape (Anchored)

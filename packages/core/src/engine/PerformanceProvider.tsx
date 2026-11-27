@@ -82,7 +82,6 @@ export const PerformanceProvider: React.FC<PerformanceProviderProps> = ({
   });
 
   const [qualityTier, setQualityTier] = useState<QualityTier>(() => mapTierToQuality(gpuTier));
-  const [currentFps, setCurrentFps] = useState<number>(60);
   const [isUnderPerforming, setIsUnderPerforming] = useState<boolean>(false);
 
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
@@ -163,16 +162,19 @@ export const PerformanceProvider: React.FC<PerformanceProviderProps> = ({
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    let rafId: number;
+    let rafId: number | null = null;
     let lastTimestamp = performance.now();
     lastCheckTimeRef.current = performance.now();
 
     const loop = (now: number) => {
+      rafId = null;
+      if (document.hidden) return;
+
       const delta = now - lastTimestamp;
       lastTimestamp = now;
 
-      // Discard anomalies from background tab throttle or thread locks
-      if (!document.hidden && delta < 500) {
+      // Discard anomalies from thread locks
+      if (delta < 500) {
         const timestamps = frameTimestampsRef.current;
         timestamps.push(now);
         if (timestamps.length > 120) {
@@ -198,8 +200,6 @@ export const PerformanceProvider: React.FC<PerformanceProviderProps> = ({
           const targetHz = targetHzRef.current;
           const downgradeThreshold = targetHz * 0.8;
           const upgradeThreshold = targetHz * 0.9;
-
-          setCurrentFps(measuredFps);
 
           const maxQuality = mapTierToQuality(gpuTier);
 
@@ -248,19 +248,37 @@ export const PerformanceProvider: React.FC<PerformanceProviderProps> = ({
         lastCheckTimeRef.current = now;
       }
 
-      rafId = requestAnimationFrame(loop);
+      if (!document.hidden) {
+        rafId = requestAnimationFrame(loop);
+      }
     };
 
-    rafId = requestAnimationFrame(loop);
+    const syncVisibility = () => {
+      if (document.hidden) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        frameTimestampsRef.current = [];
+      } else if (rafId === null) {
+        lastTimestamp = performance.now();
+        lastCheckTimeRef.current = lastTimestamp;
+        rafId = requestAnimationFrame(loop);
+      }
+    };
+
+    document.addEventListener("visibilitychange", syncVisibility);
+    syncVisibility();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      document.removeEventListener("visibilitychange", syncVisibility);
+      if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, [gpuTier]);
 
   const profile = useMemo(() => {
-    return computeProfile(gpuTier, qualityTier, reducedMotion, currentFps, isUnderPerforming);
-  }, [gpuTier, qualityTier, reducedMotion, currentFps, isUnderPerforming]);
+    return computeProfile(gpuTier, qualityTier, reducedMotion, 60, isUnderPerforming);
+  }, [gpuTier, qualityTier, reducedMotion, isUnderPerforming]);
 
   return (
     <PerformanceContext.Provider value={profile}>

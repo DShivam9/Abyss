@@ -1,5 +1,5 @@
 export const DEFAULT_VIDEOS: string[] = Array.from({ length: 16 }, (_, i) =>
-  `/videos/components/runway-corridor/clip-${String(i + 1).padStart(2, '0')}.mp4`
+  `/components/cinema-aisle/clip-${String(i + 1).padStart(2, '0')}.mp4`
 );
 
 export const BASE_PROPORTIONS = [

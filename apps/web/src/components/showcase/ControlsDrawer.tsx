@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
-import { ControlConfig } from "@/lib/registry";
+import type { ControlConfig } from "@/lib/registry/types";
 import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
 
 interface ControlsDrawerProps {

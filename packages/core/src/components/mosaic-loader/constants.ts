@@ -1,7 +1,7 @@
 import { MosaicSlotPosition } from "./types";
 
 export const DEFAULT_IMAGES: string[] = Array.from({ length: 24 }, (_, i) =>
-  `/images/components/mosaic-loader/photo-${String(i + 1).padStart(2, "0")}.webp`
+  `/components/mosaic-loader/photo-${String(i + 1).padStart(2, "0")}.webp`
 );
 
 export const DEFAULT_EDITORIAL_LINES: string[] = [
@@ -14,12 +14,12 @@ export const DEFAULT_EDITORIAL_LINES: string[] = [
 ];
 
 export const DEFAULT_EDITORIAL_IMAGES: string[] = [
-  "/images/components/mosaic-loader/editorial-01.webp",
-  "/images/components/mosaic-loader/editorial-02.webp",
-  "/images/components/mosaic-loader/editorial-03.webp",
-  "/images/components/mosaic-loader/editorial-04.webp",
-  "/images/components/mosaic-loader/editorial-05.webp",
-  "/images/components/mosaic-loader/editorial-06.webp"
+  "/components/mosaic-loader/editorial-01.webp",
+  "/components/mosaic-loader/editorial-02.webp",
+  "/components/mosaic-loader/editorial-03.webp",
+  "/components/mosaic-loader/editorial-04.webp",
+  "/components/mosaic-loader/editorial-05.webp",
+  "/components/mosaic-loader/editorial-06.webp"
 ];
 
 export const POSITIONS: MosaicSlotPosition[] = [

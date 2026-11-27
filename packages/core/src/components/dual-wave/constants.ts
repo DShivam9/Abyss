@@ -10,7 +10,7 @@ const TITLES = [
 export const DEFAULT_ITEMS: DualWaveItem[] = TITLES.map((name, idx) => ({
   id: String(idx + 1).padStart(2, "0"),
   name,
-  imageSrc: `/images/components/dual-wave/image-${String((idx % 21) + 1).padStart(2, "0")}.webp`,
+  imageSrc: `/components/dual-wave/image-${String((idx % 21) + 1).padStart(2, "0")}.webp`,
 }));
 
 // Baked defaults for refined wave path optics

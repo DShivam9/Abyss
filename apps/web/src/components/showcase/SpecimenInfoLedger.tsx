@@ -2,7 +2,7 @@
 
 import React from "react";
 import { X, Code2 } from "lucide-react";
-import { ComponentDetail } from "@/lib/registry";
+import type { ComponentDetail } from "@/lib/registry/types";
 import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
 
 interface SpecimenInfoLedgerProps {

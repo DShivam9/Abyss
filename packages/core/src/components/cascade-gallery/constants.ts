@@ -1,7 +1,7 @@
 import { PhotoCaption } from "./types";
 
 export const DEFAULT_IMAGES = Array.from({ length: 24 }, (_, i) => 
-  `/images/components/cascade-gallery/photo-${String(i + 1).padStart(2, '0')}.webp`
+  `/components/cascade-gallery/photo-${String(i + 1).padStart(2, '0')}.webp`
 );
 
 export const PHOTO_CAPTIONS: PhotoCaption[] = [

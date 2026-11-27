@@ -13,7 +13,7 @@ export * from "./engine/motion";
 export * from "./engine/utils";
 export * from "./hooks";
 
-export * from "./components/static-image";
+export * from "./components/logo-folio";
 export * from "./components/accordion-wall";
 export * from "./components/parallax-column";
 export * from "./components/erosion-map";
@@ -35,3 +35,4 @@ export * from "./components/optic-grid";
 export * from "./components/polyptych-formation";
 export * from "./components/paper-curve";
 export * from "./components/gooey-loop";
+export * from "./components/scroll-animation-1";

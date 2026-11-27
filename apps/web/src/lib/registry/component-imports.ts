@@ -25,4 +25,6 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<AbyssComponen
   "polyptych-formation": dynamic(() => import("../../../../../packages/core/src/components/polyptych-formation"), { ssr: false }),
   "paper-curve": dynamic(() => import("../../../../../packages/core/src/components/paper-curve"), { ssr: false }),
   "gooey-loop": dynamic(() => import("../../../../../packages/core/src/components/gooey-loop"), { ssr: false }),
+  "scroll-animation-1": dynamic(() => import("../../../../../packages/core/src/components/scroll-animation-1"), { ssr: false }),
+  "logo-folio": dynamic(() => import("../../../../../packages/core/src/components/logo-folio"), { ssr: false }),
 };

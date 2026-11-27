@@ -1,59 +1,287 @@
-.container {
+.stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  position: relative;
   overflow: hidden;
-  background-color: #070709;
+  background-color: #000000;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   user-select: none;
-  perspective: 1000px;
-  transform-style: preserve-3d;
+  cursor: default;
 }
 
-.columnsWrapper {
+.columns {
+  width: min(82vw, 400px);
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--column-gap, 16px);
 }
 
-.columnRunner {
+.column {
   height: 100%;
+  min-width: 0;
+  overflow: visible;
+  will-change: transform;
+}
+
+.columnTrack {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: var(--image-gap, 20px);
   will-change: transform;
-  transform-style: preserve-3d;
 }
 
-.cardSlot {
+.card {
+  position: relative;
   width: 100%;
+  aspect-ratio: 4 / 5;
   flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  transform-style: preserve-3d;
+  overflow: hidden;
+  border-radius: var(--card-radius, 0px);
+  background-color: #0a0a0a;
+  cursor: pointer;
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--dismiss-delay, 0ms);
 }
 
-.cardWindow {
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-  will-change: transform, opacity;
-  transform-style: preserve-3d;
+/* Beat 1: Fade out non-selected cards one by one while clicked card stays alone on IMAX black */
+.columns[data-clearing="true"] .card[data-selected="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Beat 2: Hide original clicked card invisibly under exact pixel-matched floating hero */
+.card[data-handed-off="true"] {
+  opacity: 0;
+  transition-duration: 0ms;
+  transition-delay: 0ms;
+  pointer-events: none;
 }
 
 .cardImage {
-  position: absolute;
-  top: -35%;
-  left: 0;
   width: 100%;
-  height: 170%;
-  background-size: cover;
-  background-position: center;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
   will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1.32);
+  backface-visibility: hidden;
+}
+
+/* Directional paper-roll shadow shading the curling edge smoothly into IMAX black */
+.cardRollShadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.cardRollShadow[data-edge="top"] {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.42) 44%,
+    transparent 84%
+  );
+}
+
+.cardRollShadow[data-edge="bottom"] {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.42) 44%,
+    transparent 84%
+  );
+}
+
+/* Full-bleed IMAX inspect overlay: 48% half-screen full-height print + editorial text half */
+/* Full-bleed IMAX inspect overlay: pre-mounted during Beat 1 so GPU texture is warm before Beat 2 */
+.inspectOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.inspectOverlay[data-ready="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.inspectHeroFrame {
+  position: absolute;
+  overflow: hidden;
+  border-radius: var(--card-radius, 0px);
+  background-color: #0a0a0a;
+  contain: layout style;
+  will-change: transform, clip-path;
+  backface-visibility: hidden;
+}
+
+.inspectImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Editorial typography centered inside the open 52% half */
+.inspectTextPanel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(32px, 5vw, 84px);
+}
+
+.inspectTextPanel[data-side="left"] {
+  left: 48%;
+  right: 0;
+}
+
+.inspectTextPanel[data-side="right"] {
+  left: 0;
+  right: 48%;
+}
+
+.inspectTextInner {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 20px;
+}
+
+.inspectHeading {
+  margin: 0;
+  font-size: clamp(3rem, 5.4vw, 5.4rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.042em;
+  color: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: 0.22em;
+  row-gap: 0.04em;
+}
+
+.inspectBody {
+  margin: 0;
+  max-width: 36ch;
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.54;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.68);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: 0.26em;
+  row-gap: 0.08em;
+}
+
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.wordInner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* High-contrast minimal inverted Close trigger */
+.inspectCloseButton {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: 1px solid #ffffff;
+  border-radius: 0px;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition:
+    background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.inspectCloseButton:active {
+  transform: scale(0.96);
+}
+
+.inspectCloseIcon {
+  display: block;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inspectCloseButton:hover {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  .inspectCloseButton:hover .inspectCloseIcon {
+    transform: rotate(90deg);
+  }
+}
+
+.inspectCloseButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+
+  .inspectTextPanel[data-side="left"],
+  .inspectTextPanel[data-side="right"] {
+    left: 0;
+    right: 0;
+    top: 48%;
+    bottom: 0;
+    padding: 24px;
+  }
+
+  .inspectTextInner {
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .inspectHeading,
+  .inspectBody {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .columns {
+    width: 92vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition-duration: 160ms;
+    transition-delay: 0ms;
+  }
 }

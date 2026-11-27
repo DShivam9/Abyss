@@ -3,30 +3,72 @@
    ========================================= */
 
 :root {
+  /* Obsidian Design Tokens (Source of Truth) */
+  --bg-canvas: #080808;
+  --bg-stage: #050505;
+  --bg-card: #141414;
+  --bg-card-hover: #191919;
+  --text-main: #ffffff;
+  --text-body: #eceae5;
+  --text-muted: #86857f;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
   /* Smoked Onyx Deep Matte Palette */
-  --bg: #0d0d0f;
-  --card-slab: #121215;
-  --preview-bg: #070709;
-  --dock-surface: #1a1a1c;
-  --surface-elevated: #16161a;
-  --border-subtle: #1f1f28;
-  --border-hairline: rgba(255, 255, 255, 0.06);
+  --bg: #080808;
+  --card-slab: #141414;
+  --preview-bg: #050505;
+  --dock-surface: #141414;
+  --surface-elevated: #191919;
+  --border-hairline: rgba(255, 255, 255, 0.08);
   --text-primary: #ffffff;
-  --text-muted: #8e8e93;
-  --text-title-muted: #a1a1aa;
-  --card-text: #d4d4d8;
+  --text-title-muted: #86857f;
+  --card-text: #eceae5;
   --card-text-hover: #ffffff;
   --accent: #9be5fb;
 
-  /* Typography */
-  --font-display: 'Ranade', -apple-system, sans-serif;
-  --font-body: 'Switzer', -apple-system, sans-serif;
-  --font-section: var(--font-saint-regus), 'Saint Regus', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Typography: The 3 Site Fonts */
+  --font-display: var(--font-newblack), 'NewBlack', sans-serif;
+  --font-headline: var(--font-newblack), 'NewBlack', sans-serif;
+  --font-body: var(--font-soehne), 'Soehne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-soehne), 'Soehne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: var(--font-soehne), 'Soehne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-section: var(--font-newblack), 'NewBlack', sans-serif;
+  --font-mono: var(--font-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Easing curves */
   --ease-emil: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-heavy: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+html[data-theme="light"],
+html[data-mode="light"],
+body.light-theme {
+  /* LIGHT MODE (Vice Versa: Studio Gallery Daylight - from collection-01.html) */
+  --bg-canvas: #f4f4f3;
+  --bg-stage: #eaeaea;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fafafa;
+  --bg-media: #eaeaea;
+
+  --text-main: #080808;
+  --text-body: #1a1a1a;
+  --text-muted: #6e6e6a;
+
+  --card-border: 1px solid rgba(0, 0, 0, 0.05);
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+
+  --bg: #f4f4f3;
+  --card-slab: #ffffff;
+  --preview-bg: #eaeaea;
+  --dock-surface: rgba(255, 255, 255, 0.84);
+  --surface-elevated: #ffffff;
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --text-primary: #111111;
+  --text-title-muted: #6e6e6a;
+  --card-text: #1a1a1a;
+  --card-text-hover: #000000;
 }
 
 /* Floating Dock Material Base */

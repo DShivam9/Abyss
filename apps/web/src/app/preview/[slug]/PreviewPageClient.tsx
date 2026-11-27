@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { getComponent, getLayoutType, getComponentBg } from "@/lib/registry";
+import { getComponent } from "@/lib/registry/get-component";
+import { getLayoutType, getComponentBg } from "@/lib/registry/layout-utils";
 import { ShaderShowcaseLayout } from "@/components/showcase/layouts/ShaderShowcaseLayout";
 import { ScrollShowcaseLayout } from "@/components/showcase/layouts/ScrollShowcaseLayout";
 import { GalleryShowcaseLayout } from "@/components/showcase/layouts/GalleryShowcaseLayout";
@@ -41,9 +42,11 @@ export default function PreviewPageClient({ slug }: PreviewPageClientProps) {
     );
   }
 
-  const defaultImageSrc = meta.filename.startsWith("/")
-    ? meta.filename
-    : `/images/${meta.filename}`;
+  const defaultImageSrc = meta.filename
+    ? meta.filename.startsWith("http") || meta.filename.startsWith("/")
+      ? meta.filename
+      : `/${meta.filename}`
+    : "";
 
   const { isSelfContainedScroll, isText, isScroll, isGallery, isTransition } = getLayoutType(meta, slug);
   const bgColor = getComponentBg(slug, meta);
@@ -53,6 +56,17 @@ export default function PreviewPageClient({ slug }: PreviewPageClientProps) {
   };
 
   const renderLayout = () => {
+    if (slug === "polyptych-formation" || slug === "scroll-animation-1") {
+      return (
+        <div
+          className="relative w-full h-full min-h-screen"
+          style={{ backgroundColor: bgColor }}
+        >
+          {renderComponent()}
+        </div>
+      );
+    }
+
     if (isSelfContainedScroll) {
       return (
         <div

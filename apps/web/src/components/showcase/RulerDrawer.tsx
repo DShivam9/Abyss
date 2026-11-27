@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { COMPONENT_DETAILS } from "@/lib/registry";
+import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
 import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
 
 interface RulerDrawerProps {
@@ -62,9 +62,9 @@ export function RulerDrawer({ currentSlug, onClose }: RulerDrawerProps) {
     router.push("/docs");
   };
 
-  const handleGoChangelog = () => {
+  const handleGoReleases = () => {
     onClose();
-    router.push("/changelog");
+    router.push("/releases");
   };
 
   return (
@@ -127,7 +127,7 @@ export function RulerDrawer({ currentSlug, onClose }: RulerDrawerProps) {
           <button
             type="button"
             className="top-nav-link"
-            onClick={handleGoChangelog}
+            onClick={handleGoReleases}
           >
             <span className="arrow-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
@@ -135,7 +135,7 @@ export function RulerDrawer({ currentSlug, onClose }: RulerDrawerProps) {
                 <polyline points="7 7 17 7 17 17" />
               </svg>
             </span>
-            <span className="label">Changelog</span>
+            <span className="label">Releases</span>
           </button>
         </div>
 

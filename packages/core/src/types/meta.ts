@@ -30,6 +30,7 @@ export interface ComponentDetail {
   engineeringNotes?: string[];
   codeUsage?: string;
   bgColor?: string;
+  isNew?: boolean;
 }
 
 

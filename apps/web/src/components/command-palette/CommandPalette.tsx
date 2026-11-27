@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { Compass, CornerDownLeft, Cuboid } from "lucide-react";
 import { useScrollLock } from "@/lib/hooks/useScrollLock";
 import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
-import { ComponentDetail, SearchIndexItem } from "@/lib/registry";
+import type { ComponentDetail } from "@/lib/registry/types";
+import type { SearchIndexItem } from "@/lib/registry/search-index";
 import { STATIC_PAGES } from "./constants";
 import { PaletteItemRow } from "./PaletteItemRow";
 

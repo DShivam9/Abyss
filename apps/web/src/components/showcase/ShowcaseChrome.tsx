@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Menu } from "lucide-react";
-import { ComponentDetail } from "@/lib/registry";
+import type { ComponentDetail } from "@/lib/registry/types";
 import { RulerDrawer } from "./RulerDrawer";
 import { SpecimenRail } from "./SpecimenRail";
 import { SpecimenInfoLedger } from "./SpecimenInfoLedger";

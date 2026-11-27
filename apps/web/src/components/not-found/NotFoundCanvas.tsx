@@ -90,7 +90,22 @@ export function NotFoundCanvas({
     const clock = new THREE.Clock();
 
     // Stepped Trailing Depth Shadow Function for "404"
+    let lastShadowP = -1;
+    let lastShadowMx = -999;
+    let lastShadowMy = -999;
+
     const updateSteppedShadow = (p: number, mx = 0.0, my = 0.0) => {
+      if (
+        Math.abs(p - lastShadowP) <= 0.0005 &&
+        Math.abs(mx - lastShadowMx) <= 0.0005 &&
+        Math.abs(my - lastShadowMy) <= 0.0005
+      ) {
+        return;
+      }
+      lastShadowP = p;
+      lastShadowMx = mx;
+      lastShadowMy = my;
+
       const titleEl = titleRef.current;
       if (!titleEl) return;
       const dx = mx * 1.6;
@@ -210,11 +225,13 @@ export function NotFoundCanvas({
       }
     }
 
-    // 3. Render Loop
-    let animationFrameId: number;
+    // 3. Render Loop (pauses cleanly when tab hidden; renders single static frame under reduced motion)
+    let animationFrameId: number | null = null;
 
     const renderLoop = () => {
-      animationFrameId = requestAnimationFrame(renderLoop);
+      animationFrameId = null;
+      if (document.hidden) return;
+
       const elapsed = clock.getElapsedTime();
 
       // Smooth cursor interpolation
@@ -228,7 +245,7 @@ export function NotFoundCanvas({
       mouseSmooth.y +=
         ((mouseTarget.y - 0.5) * 2.0 - mouseSmooth.y) * 0.04;
 
-      // Dynamic reactive 404 extrusion plates
+      // Dynamic reactive 404 extrusion plates (dirty-checked inside updateSteppedShadow)
       updateSteppedShadow(shadowAnim.progress, mouseSmooth.x, mouseSmooth.y);
 
       // Background Fluid Shader
@@ -236,22 +253,47 @@ export function NotFoundCanvas({
 
       // Render ambient fluid directly to screen
       renderer.render(bgScene, bgCamera);
+
+      if (!prefersReducedMotion && !document.hidden) {
+        animationFrameId = requestAnimationFrame(renderLoop);
+      }
     };
 
-    renderLoop();
+    const syncVisibility = () => {
+      if (prefersReducedMotion) return;
+      if (document.hidden) {
+        if (animationFrameId !== null) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
+      } else if (animationFrameId === null) {
+        renderLoop();
+      }
+    };
+
+    if (prefersReducedMotion) {
+      renderer.render(bgScene, bgCamera);
+    } else {
+      syncVisibility();
+      document.addEventListener("visibilitychange", syncVisibility);
+    }
 
     const handleResize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
       renderer.setSize(w, h);
       fluidUniforms.uResolution.value.set(w, h);
+      if (prefersReducedMotion) {
+        renderer.render(bgScene, bgCamera);
+      }
     };
 
     window.addEventListener("resize", handleResize);
 
     // 4. Complete Cleanup
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
+      document.removeEventListener("visibilitychange", syncVisibility);
       if (tl) tl.kill();
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);

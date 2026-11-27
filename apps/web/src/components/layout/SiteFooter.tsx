@@ -1,244 +1,287 @@
 "use client";
 
-import React, { useState } from "react";
-import { usePathname } from "next/navigation";
-import { openCookieSettings } from "./CookieConsentCard";
+import React, { useRef } from "react";
+import Link from "next/link";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { openCookieSettings } from "@/lib/cookie-preferences";
 import { GITHUB_REPO_URL } from "@/lib/constants";
+import {
+  SOFT_LEFT_IN_FRAMES,
+  SOFT_LEFT_OUT_FRAMES,
+  SOFT_RIGHT_IN_FRAMES,
+  SOFT_RIGHT_OUT_FRAMES,
+  SOFT_SINGLE_IN_FRAMES,
+  SOFT_SINGLE_OUT_FRAMES,
+  type ArcTiming,
+  hasInteractedWithPointer,
+  runOneShotArc,
+  useTrackPointerMovement,
+} from "@/lib/arc-hover";
+import "./footer.css";
 
-// Editorial Typographic Bloom & Corner Star Accents (Matches Hand-Drawn Sketch)
-export function RollingLink({
+interface FooterArcLinkProps {
+  href?: string;
+  external?: boolean;
+  onClick?: () => void;
+  left?: string;
+  right?: string;
+  label?: string;
+}
+
+const SOFT_ARC_TIMING: ArcTiming = {
+  outDuration: 240,
+  inDuration: 280,
+  inDelay: 15,
+  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+};
+
+const WORDMARK_GLYPHS = [
+  { char: "A", delay: 0.28, depth: 84, scale: 0.92, tilt: 12 },
+  { char: "B", delay: 0.14, depth: 110, scale: 0.89, tilt: 15 },
+  { char: "Y", delay: 0, depth: 136, scale: 0.86, tilt: 18 },
+  { char: "S", delay: 0.14, depth: 110, scale: 0.89, tilt: 15 },
+  { char: "S", delay: 0.28, depth: 84, scale: 0.92, tilt: 12 },
+] as const;
+
+function FooterArcLink({
   href,
-  label,
-  isExternal = false,
-  isSelected = false,
+  external = false,
   onClick,
-}: {
-  href: string;
-  label: string;
-  isExternal?: boolean;
-  isSelected?: boolean;
-  onClick?: (e: React.MouseEvent) => void;
-}) {
-  const [hovered, setHovered] = useState(false);
-  const active = hovered || isSelected;
+  left,
+  right,
+  label,
+}: FooterArcLinkProps) {
+  const leftBaseRef = useRef<HTMLSpanElement>(null);
+  const leftHoverRef = useRef<HTMLSpanElement>(null);
+  const rightBaseRef = useRef<HTMLSpanElement>(null);
+  const rightHoverRef = useRef<HTMLSpanElement>(null);
+  const singleBaseRef = useRef<HTMLSpanElement>(null);
+  const singleHoverRef = useRef<HTMLSpanElement>(null);
+  const inFlightRef = useRef(false);
 
-  return (
-    <div style={{ display: "inline-flex", alignItems: "center" }}>
+  const isSplit = Boolean(left && right);
+
+  const handleMouseEnter = () => {
+    if (!hasInteractedWithPointer()) return;
+
+    if (isSplit) {
+      runOneShotArc(
+        inFlightRef,
+        [
+          { el: leftBaseRef.current, frames: SOFT_LEFT_OUT_FRAMES, role: "out" },
+          { el: rightBaseRef.current, frames: SOFT_RIGHT_OUT_FRAMES, role: "out" },
+          { el: leftHoverRef.current, frames: SOFT_LEFT_IN_FRAMES, role: "in" },
+          { el: rightHoverRef.current, frames: SOFT_RIGHT_IN_FRAMES, role: "in" },
+        ],
+        SOFT_ARC_TIMING,
+      );
+      return;
+    }
+
+    runOneShotArc(
+      inFlightRef,
+      [
+        { el: singleBaseRef.current, frames: SOFT_SINGLE_OUT_FRAMES, role: "out" },
+        { el: singleHoverRef.current, frames: SOFT_SINGLE_IN_FRAMES, role: "in" },
+      ],
+      SOFT_ARC_TIMING,
+    );
+  };
+
+  const content = (
+    <span className="abyss-footer-stage">
+      {isSplit ? (
+        <>
+          <span className="abyss-footer-arc-word is-left">
+            <span ref={leftBaseRef} className="abyss-footer-arc-layer is-base">
+              {left}
+            </span>
+            <span
+              ref={leftHoverRef}
+              className="abyss-footer-arc-layer is-hover"
+              aria-hidden="true"
+            >
+              {left}
+            </span>
+          </span>
+          <span className="abyss-footer-arc-space" aria-hidden="true" />
+          <span className="abyss-footer-arc-word is-right">
+            <span ref={rightBaseRef} className="abyss-footer-arc-layer is-base">
+              {right}
+            </span>
+            <span
+              ref={rightHoverRef}
+              className="abyss-footer-arc-layer is-hover"
+              aria-hidden="true"
+            >
+              {right}
+            </span>
+          </span>
+        </>
+      ) : (
+        <span className="abyss-footer-arc-word is-single">
+          <span ref={singleBaseRef} className="abyss-footer-arc-layer is-base">
+            {label}
+          </span>
+          <span
+            ref={singleHoverRef}
+            className="abyss-footer-arc-layer is-hover"
+            aria-hidden="true"
+          >
+            {label}
+          </span>
+        </span>
+      )}
+    </span>
+  );
+
+  if (href && external) {
+    return (
       <a
         href={href}
-        target={isExternal ? "_blank" : undefined}
-        rel={isExternal ? "noreferrer" : undefined}
-        onClick={(e) => {
-          if (onClick) {
-            e.preventDefault();
-            onClick(e);
-          }
-        }}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        style={{
-          fontFamily: "Switzer, -apple-system, sans-serif",
-          fontSize: "14.5px",
-          color: isSelected ? "#08080a" : hovered ? "#08080a" : "#1e293b",
-          fontWeight: isSelected ? 700 : hovered ? 600 : 500,
-          letterSpacing: hovered ? "0.03em" : "-0.01em",
-          textDecoration: "none",
-          display: "inline-block",
-          position: "relative",
-          cursor: "pointer",
-          padding: "1px 0",
-          transition: "all 500ms cubic-bezier(0.16, 1, 0.3, 1)",
-        }}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="abyss-footer-link"
+        onMouseEnter={handleMouseEnter}
       >
-        {/* Top-Left Corner Star */}
-        <span
-          style={{
-            position: "absolute",
-            left: "-13px",
-            top: "-4px",
-            display: "inline-flex",
-            alignItems: "center",
-            opacity: active ? 1 : 0,
-            transform: active ? "scale(1) rotate(0deg)" : "scale(0.3) rotate(-90deg)",
-            transition: "all 500ms cubic-bezier(0.16, 1, 0.3, 1)",
-            color: "#08080a",
-            fontSize: "14px",
-            fontWeight: 600,
-            lineHeight: 1,
-            pointerEvents: "none",
-            userSelect: "none",
-          }}
-        >
-          ✶
-        </span>
-
-        <span>{label}</span>
-
-        {/* Top-Right Corner Star */}
-        <span
-          style={{
-            position: "absolute",
-            right: "-13px",
-            top: "-4px",
-            display: "inline-flex",
-            alignItems: "center",
-            opacity: active ? 1 : 0,
-            transform: active ? "scale(1) rotate(0deg)" : "scale(0.3) rotate(90deg)",
-            transition: "all 500ms cubic-bezier(0.16, 1, 0.3, 1)",
-            color: "#08080a",
-            fontSize: "14px",
-            fontWeight: 600,
-            lineHeight: 1,
-            pointerEvents: "none",
-            userSelect: "none",
-          }}
-        >
-          ✶
-        </span>
+        {content}
       </a>
-    </div>
+    );
+  }
+
+  if (href) {
+    return (
+      <Link href={href} className="abyss-footer-link" onMouseEnter={handleMouseEnter}>
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className="abyss-footer-link"
+      onClick={onClick}
+      onMouseEnter={handleMouseEnter}
+    >
+      {content}
+    </button>
   );
 }
 
-export function SiteFooter({ activePage }: { activePage?: string }) {
-  const pathname = usePathname();
-  const current = activePage || pathname;
+export function SiteFooter() {
+  useTrackPointerMovement();
+  const footerRef = useRef<HTMLElement>(null);
+  const wordmarkWrapRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const footerEl = footerRef.current;
+      const triggerEl = wordmarkWrapRef.current;
+      if (!footerEl || !triggerEl) return;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
+      const glyphEls = triggerEl.querySelectorAll<HTMLElement>(".abyss-footer-glyph");
+      if (glyphEls.length !== WORDMARK_GLYPHS.length) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: triggerEl,
+          start: "top+=40px bottom",
+          end: "bottom-=36px bottom",
+          scrub: 0.4,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      WORDMARK_GLYPHS.forEach(({ delay, depth, scale, tilt }, idx) => {
+        tl.fromTo(
+          glyphEls[idx],
+          { y: depth, scale, rotationX: tilt, opacity: 0.24 },
+          {
+            y: 0,
+            scale: 1,
+            rotationX: 0,
+            opacity: 1,
+            duration: 0.68,
+            ease: "power1.out",
+          },
+          delay,
+        );
+      });
+
+      let cancelled = false;
+      document.fonts?.ready.then(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      });
+
+      return () => {
+        cancelled = true;
+      };
+    },
+    { scope: footerRef },
+  );
 
   return (
     <footer
-      style={{
-        position: "sticky",
-        bottom: 0,
-        zIndex: 1,
-        width: "100%",
-        background: "#9be5fb",
-        paddingLeft: "32px",
-        paddingRight: "32px",
-        paddingTop: "100px",
-        paddingBottom: "160px",
-        boxSizing: "border-box",
-      }}
+      ref={footerRef}
+      id="site-stage-footer"
+      className="abyss-footer"
+      aria-label="Site footer"
     >
-      {/* Main Columns Matrix */}
-      <div
-        style={{
-          maxWidth: "920px",
-          marginLeft: "auto",
-          marginRight: "auto",
-          display: "grid",
-          gridTemplateColumns: "1.4fr 1fr 1fr 1fr",
-          gap: "36px",
-          alignItems: "start",
-        }}
-      >
-        {/* Brand Col */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div
-            style={{
-              fontFamily: "Ranade, -apple-system, sans-serif",
-              fontSize: "18px",
-              fontWeight: 900,
-              color: "#08080a",
-              letterSpacing: "-0.01em",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "9px",
-            }}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 100 100"
-              fill="#08080a"
-              style={{ display: "block" }}
-            >
-              <path
-                d="m50 7.5234 2.2461 29.645 5.9648-15.68-5.2891 24.566 0.089844 1.0898 37.09-22.633-27.855 22.355 20.266-5.3906-24.645 10.09 42.133 11.113-39.566-5.5469 21.109 12.812-25.188-11.445 15.898 34.777-19.363-30.055 3.1523 22.242-7.2656-24.844-21.031 32.656 14.41-31.531-16.945 14.586 17.043-19.578-42.254 5.9141 36.457-9.6016-24.191-3.6328 29.801 0.89844-32.168-25.82 28.945 17.656-11.887-17.145 19.934 22.055 0.097656 0.066406z"
-                fillRule="evenodd"
-              />
-            </svg>
-            <span>ABYSS</span>
+      <div className="abyss-footer-inner">
+        <nav className="abyss-footer-grid" aria-label="Footer navigation">
+          <div className="abyss-footer-group">
+            <FooterArcLink href="/" label="Home" />
+            <FooterArcLink href="/collection" label="Collection" />
+            <FooterArcLink href="/docs" label="Docs" />
+            <FooterArcLink href="/releases" label="Releases" />
           </div>
 
-          <span
-            style={{
-              fontFamily: "Switzer, -apple-system, sans-serif",
-              fontSize: "13px",
-              color: "#1e293b",
-              letterSpacing: "-0.01em",
-              fontWeight: 500,
-            }}
-          >
-            &copy; 2026 Abyss
-          </span>
-        </div>
+          <div className="abyss-footer-group">
+            <span className="abyss-footer-upcoming">
+              <span>Drops</span>
+              <span className="abyss-footer-soon">Soon</span>
+            </span>
+            <span className="abyss-footer-upcoming">
+              <span>Contribute</span>
+              <span className="abyss-footer-soon">Soon</span>
+            </span>
+            <span className="abyss-footer-upcoming">
+              <span>Join Abyss</span>
+              <span className="abyss-footer-soon">Soon</span>
+            </span>
+            <FooterArcLink href={GITHUB_REPO_URL} external label="GitHub" />
+          </div>
 
-        {/* Col 1: WEBSITE */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <div
-            style={{
-              fontFamily: "var(--font-mono, monospace)",
-              fontSize: "13px",
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#08080a",
-            }}
-          >
-            WEBSITE
+          <div className="abyss-footer-group">
+            <FooterArcLink href="/privacy-policy" left="Privacy" right="Policy" />
+            <FooterArcLink href="/terms-and-conditions" left="Terms &" right="Conditions" />
+            <FooterArcLink href="/cookie-policy" left="Cookie" right="Policy" />
+            <FooterArcLink
+              onClick={openCookieSettings}
+              left="Cookie"
+              right="Settings"
+            />
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
-            <RollingLink href="/" label="Home" isSelected={current === "/"} />
-            <RollingLink href="/collection" label="Collection" isSelected={current === "/collection" || current === "/components"} />
-            <RollingLink href="/docs" label="Docs" isSelected={current === "/docs"} />
-            <RollingLink href="/changelog" label="Changelog" isSelected={current === "/changelog"} />
-          </div>
-        </div>
+        </nav>
+      </div>
 
-        {/* Col 2: COMMUNITY */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <div
-            style={{
-              fontFamily: "var(--font-mono, monospace)",
-              fontSize: "13px",
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#08080a",
-            }}
-          >
-            COMMUNITY
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
-            <RollingLink href={GITHUB_REPO_URL} label="GitHub" isExternal />
-            <RollingLink href={GITHUB_REPO_URL} label="Contribute" isExternal />
-          </div>
-        </div>
-
-        {/* Col 3: LEGAL & PRIVACY */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-          <div
-            style={{
-              fontFamily: "var(--font-mono, monospace)",
-              fontSize: "13px",
-              fontWeight: 700,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#08080a",
-            }}
-          >
-            LEGAL &amp; PRIVACY
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "9px" }}>
-            <RollingLink href="/privacy" label="Privacy Policy" isSelected={current === "/privacy"} />
-            <RollingLink href="/terms" label="Terms of Service" isSelected={current === "/terms"} />
-            <RollingLink href="#cookies" label="Cookie Preferences" onClick={() => openCookieSettings()} />
-          </div>
-        </div>
+      <div ref={wordmarkWrapRef} className="abyss-footer-wordmark-wrap" aria-hidden="true">
+        <span className="abyss-footer-wordmark">
+          {WORDMARK_GLYPHS.map((glyph, idx) => (
+            <span key={idx} className="abyss-footer-glyph">
+              {glyph.char}
+            </span>
+          ))}
+        </span>
       </div>
     </footer>
   );
 }
-
-// Backward-compatible alias
-export { SiteFooter as DocsFooter };

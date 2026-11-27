@@ -2,83 +2,70 @@ import { ComponentDetail } from "../../types/meta";
 
 export const meta: ComponentDetail = {
   id: "39",
-  label: "Parallax Column",
+  label: "Counter Reel",
   filename: "components/parallax-column/hero.webp",
-  desc: "Split-screen runway where opposing columns glide in reverse, revealing images through clipped window parallax.",
+  desc: "Two opposing image columns glide at split speeds with paper-roll edges, cursor repulsion, and full-height click inspection.",
   slug: "parallax-column",
   category: "scroll",
   subtype: "transition",
   tags: ["Split Scroll", "Dual Runway", "Window Parallax", "Infinite Loop"],
   previewType: "scroll",
-  overview: "Two split columns scroll in opposite directions at matching speeds. Inside each card, the photo floats in counter-parallax so images feel like looking through moving window apertures.",
-  techStack: ["React", "GSAP", "Lenis"],
+  overview: "Two opposing columns glide in reverse at different speeds on pure black. Prints roll into depth at the top and bottom edges, push away from the cursor, and expand to a half-screen spread when clicked.",
+  techStack: ["React", "TypeScript", "CSS Modules"],
   useCases: [
-    "Portfolios comparing project imagery across two offset columns.",
-    "Dual image streams scrolling in opposite directions for photo galleries.",
-    "Case studies pairing design explorations and final results side by side."
+    "Editorial portfolios showcasing poster series across two counter-scrolling columns.",
+    "Visual archives where visitors browse rapidly and open any print into a full-height view.",
+    "Case studies pairing contrasting visual studies in motion."
   ],
   engineeringNotes: [
-    "Inner photos are sized to 170% height with a -35% top offset, so photos have plenty of travel room without showing empty gaps.",
-    "When you stop scrolling, a subtle auto-drift smoothly takes over so the screen never sits completely frozen.",
-    "Duplicates the image list once and uses modulo arithmetic so the runways loop infinitely in both directions with zero DOM churn.",
-    "Cards automatically fade out as they reach the viewport edges to keep paint performance lightweight."
+    "All card motion runs through GPU-composited transforms and cached layout metrics with zero DOM reads inside the animation loop.",
+    "Swept-segment pointer collision pushes columns and cards away from fast mouse flicks without tunneling or following.",
+    "Clicking a print pauses the runway loop completely, fades surrounding cards out sequentially, glides the print across at exact pixel scale, and expands it via clip-path."
   ],
   controls: [
     {
-      type: "select",
-      key: "motionVariant",
-      label: "Motion Variant",
-      default: "classic",
-      description: "Switches between flat 2D parallax, concave cylindrical curve, and convex outward bulge.",
-      options: [
-        { label: "Classic (Flat)", value: "classic" },
-        { label: "Concave Cylinder", value: "cylinder" },
-        { label: "Convex Bulge", value: "convex" }
-      ]
-    },
-    {
-      type: "slider",
-      key: "parallaxIntensity",
-      label: "Parallax Intensity",
-      default: 60,
-      min: 0,
-      max: 100,
-      step: 5,
-      unit: "%",
-      description: "Controls the travel distance and speed of inner photos counter-scrolling within card apertures."
-    },
-    {
-      type: "slider",
-      key: "borderRadius",
-      label: "Corner Radius",
-      default: 8,
-      min: 0,
-      max: 32,
-      step: 1,
-      unit: "px",
-      description: "Corner curvature applied to outer card frames and masked image boundaries."
-    },
-    {
       type: "slider",
       key: "columnGap",
-      label: "Column Gap Spacing",
-      default: 4,
-      min: 0,
-      max: 48,
+      label: "Column Gap",
+      default: 16,
+      min: 8,
+      max: 40,
       step: 2,
       unit: "px",
-      description: "Horizontal gutter spacing between the counter-scrolling left and right columns."
+      description: "Horizontal space between the two columns."
     },
     {
       type: "slider",
       key: "imageGap",
-      label: "Vertical Image Gap",
-      default: 4,
-      min: 0,
-      max: 48,
+      label: "Row Gap",
+      default: 20,
+      min: 12,
+      max: 40,
       step: 2,
       unit: "px",
-      description: "Vertical spacing between consecutive cards inside each scrolling runway."
+      description: "Vertical space between prints."
+    },
+    {
+      type: "slider",
+      key: "parallaxIntensity",
+      label: "Parallax",
+      default: 1,
+      min: 0,
+      max: 1.6,
+      step: 0.1,
+      unit: "x",
+      description: "Strength of inner image parallax."
+    },
+    {
+      type: "slider",
+      key: "rollIntensity",
+      label: "Edge Roll",
+      default: 1,
+      min: 0,
+      max: 1.5,
+      step: 0.1,
+      unit: "x",
+      description: "Depth of the top and bottom paper-roll curl."
     }
   ]
 };

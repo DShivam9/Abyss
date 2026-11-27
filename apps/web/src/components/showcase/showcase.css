@@ -148,7 +148,7 @@ body.ruler-drawer-open .ruler-drawer {
   cursor: pointer;
   text-align: left;
   border-radius: 4px;
-  font-family: 'Switzer', -apple-system, sans-serif;
+  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
   transition: transform 140ms ease;
 }
 
@@ -174,7 +174,7 @@ body.ruler-drawer-open .ruler-drawer {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: #a1a1aa;
-  font-family: 'Switzer', -apple-system, sans-serif;
+  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
   transition: color 140ms ease, transform 140ms ease;
 }
 
@@ -199,7 +199,7 @@ body.ruler-drawer-open .ruler-drawer {
   gap: 8px;
   padding: 0 4px;
   margin-bottom: 12px;
-  font-family: 'Switzer', -apple-system, sans-serif;
+  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
 }
 
 .ruler-drawer .section-divider .divider-line {
@@ -274,7 +274,7 @@ body.ruler-drawer-open .ruler-drawer {
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: #71717a;
-  font-family: 'Switzer', -apple-system, sans-serif;
+  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
 }
 
 .ruler-drawer .section-divider .divider-count {
@@ -297,7 +297,7 @@ body.ruler-drawer-open .ruler-drawer {
   text-align: left;
   gap: 10px;
   flex-shrink: 0;
-  font-family: 'Switzer', -apple-system, sans-serif;
+  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -312,7 +312,7 @@ body.ruler-drawer-open .ruler-drawer {
   color: rgba(255, 255, 255, 0.28);
   letter-spacing: -0.02em;
   flex-shrink: 0;
-  font-family: 'Switzer', -apple-system, sans-serif;
+  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
   transition: color 100ms ease;
 }
 
@@ -322,7 +322,7 @@ body.ruler-drawer-open .ruler-drawer {
   letter-spacing: -0.01em;
   font-weight: 500;
   white-space: nowrap;
-  font-family: 'Switzer', -apple-system, sans-serif;
+  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
   transition: color 100ms ease, transform 140ms ease;
 }
 
@@ -538,7 +538,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .section-tag {
-  font-family: 'Switzer', -apple-system, sans-serif;
+  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -548,7 +548,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-title {
-  font-family: 'Ranade', -apple-system, sans-serif;
+  font-family: var(--font-headline), 'NewBlack', sans-serif;
   font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -557,7 +557,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-desc {
-  font-family: var(--font-body, 'Switzer', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
   font-size: 17px;
   line-height: 1.65;
   letter-spacing: -0.005em;
@@ -608,7 +608,7 @@ body.ruler-drawer-open .ruler-drawer {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-family: var(--font-body, 'Switzer', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
   font-size: 17px;
   line-height: 1.65;
   letter-spacing: -0.005em;
@@ -646,7 +646,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-use-title {
-  font-family: var(--font-body, 'Switzer', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
   font-size: 16.5px;
   font-weight: 600;
   color: #f4f4f5;
@@ -654,7 +654,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-use-desc {
-  font-family: var(--font-body, 'Switzer', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
   font-size: 15.5px;
   line-height: 1.6;
   letter-spacing: -0.005em;
@@ -689,7 +689,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .props-col-header {
-  font-family: 'Switzer', -apple-system, sans-serif;
+  font-family: var(--font-soehne), 'Soehne', -apple-system, sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -734,7 +734,7 @@ body.ruler-drawer-open .ruler-drawer {
 }
 
 .ledger-prop-meta {
-  font-family: var(--font-body, 'Switzer', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
   font-size: 12.5px;
   color: #71717a;
   letter-spacing: 0.02em;
@@ -748,7 +748,7 @@ body.ruler-drawer-open .ruler-drawer {
 
 .ledger-prop-text {
   margin: 0;
-  font-family: var(--font-body, 'Switzer', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
   font-size: 14.5px;
   line-height: 1.65;
   letter-spacing: -0.005em;
@@ -807,7 +807,7 @@ body.ruler-drawer-open .ruler-drawer {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-body, 'Switzer', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
   font-size: 13.5px;
   font-weight: 500;
   color: #e4e4e7;
@@ -1028,7 +1028,9 @@ body.ruler-drawer-open .ruler-drawer {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 180ms var(--ease-out);
+  transition:
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 
 .code-copy-btn:hover {
@@ -1100,7 +1102,7 @@ body.ruler-drawer-open .ruler-drawer {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 14px rgba(0, 0, 0, 0.4);
   border-radius: 999px;
   padding: 6px 14px;
-  font-family: var(--font-body, 'Switzer', -apple-system, sans-serif);
+  font-family: var(--font-body, var(--font-soehne), 'Soehne', -apple-system, sans-serif);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1246,7 +1248,9 @@ body.controls-drawer-open .controls-drawer {
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 6px;
-  transition: all 150ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 .drawer-close-btn:hover {
@@ -1341,7 +1345,9 @@ body.controls-drawer-open .controls-drawer {
   padding: 6px 0;
   border-radius: 7px;
   cursor: pointer;
-  transition: all 150ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 .segment-btn.active {
@@ -1390,6 +1396,18 @@ body.controls-drawer-open .controls-drawer {
 @media (max-width: 1024px) {
   .specimen-ledger {
     max-width: calc(100vw - 40px);
+  }
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

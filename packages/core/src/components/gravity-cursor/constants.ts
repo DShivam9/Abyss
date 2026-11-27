@@ -1,15 +1,15 @@
 // 10 Chromatic Panther Specimen Cards
 export const GRAVITY_IMAGES: string[] = [
-  "/images/components/gravity-cursor/card-1.webp",
-  "/images/components/gravity-cursor/card-2.webp",
-  "/images/components/gravity-cursor/card-3.webp",
-  "/images/components/gravity-cursor/card-4.webp",
-  "/images/components/gravity-cursor/card-5.webp",
-  "/images/components/gravity-cursor/card-6.webp",
-  "/images/components/gravity-cursor/card-7.webp",
-  "/images/components/gravity-cursor/card-8.webp",
-  "/images/components/gravity-cursor/card-9.webp",
-  "/images/components/gravity-cursor/card-10.webp",
+  "/components/gravity-cursor/card-1.webp",
+  "/components/gravity-cursor/card-2.webp",
+  "/components/gravity-cursor/card-3.webp",
+  "/components/gravity-cursor/card-4.webp",
+  "/components/gravity-cursor/card-5.webp",
+  "/components/gravity-cursor/card-6.webp",
+  "/components/gravity-cursor/card-7.webp",
+  "/components/gravity-cursor/card-8.webp",
+  "/components/gravity-cursor/card-9.webp",
+  "/components/gravity-cursor/card-10.webp",
 ];
 
 export const SHAPE_SVGS = GRAVITY_IMAGES;

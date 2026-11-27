@@ -18,16 +18,14 @@ graphify-out/
 MEMORY.md
 skills-lock.json
 
-# Local audio and thumbnail assets ignored for apparatus-tracklist-gallery
-apps/web/public/audio/apparatus-tracklist-gallery/*.mp3
-apps/web/public/images/apparatus-tracklist-gallery/*
-!apps/web/public/images/apparatus-tracklist-gallery/.gitkeep
+# Local audio assets ignored for tracklist-gallery
+apps/web/public/components/tracklist-gallery/*.mp3
 
 # Ignore prototype HTML pages
 apps/web/public/*.html
 
 # Ignored converted video webp files
-apps/web/public/images/components/cyclorama-matrix/video-*.webp
+apps/web/public/components/cyclorama-matrix/video-*.webp
 
 # Auto-generated source maps for code panel
 apps/web/src/lib/registry/sources/*.ts

@@ -1,0 +1,51 @@
+/* =========================================================================
+   Abyss Soft Focus Dissolve (View Transition)
+   Fast, organic blur-bridged crossfade with zero mechanical clipping.
+   ========================================================================= */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation-name: abyssThemeOut;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation-name: abyssThemeIn;
+  z-index: 2;
+}
+
+@keyframes abyssThemeOut {
+  from {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  to {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes abyssThemeIn {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+/* Reduced motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
