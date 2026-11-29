@@ -8,9 +8,14 @@ import React, {
 } from "react";
 import gsap from "gsap";
 import { AccordionWallItem } from "./types";
+import { ACCORDION_MOTION, DEFAULT_SPEED } from "./constants";
+
+type LifecycleState = "idle" | "discovery" | "buildUp" | "peak" | "recovery";
 
 export interface UseAccordionMotionParams {
   activeItems: AccordionWallItem[];
+  speed: number;
+  containerRef: RefObject<HTMLDivElement | null>;
   ambientEchoRef: RefObject<HTMLDivElement | null>;
   centerCueRef: RefObject<HTMLDivElement | null>;
   pillarWrapsRef: MutableRefObject<(HTMLDivElement | null)[]>;
@@ -18,11 +23,32 @@ export interface UseAccordionMotionParams {
   imgsRef: MutableRefObject<(HTMLImageElement | null)[]>;
   titlesRef: MutableRefObject<(HTMLHeadingElement | null)[]>;
   onExpand?: (index: number | null) => void;
-  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  onLifecycleChange?: (state: LifecycleState) => void;
+}
+
+interface PillarVisualTarget {
+  flexGrow: number;
+  opacity: number;
+  height: string;
+  boxShadow: string;
+  imageScale: number;
+  titleOpacity: number;
+  titleY: number;
+  titleDelay?: number;
+  duration: number;
+  titleDuration: number;
+  ease: string;
+}
+
+function prefersReducedMotion(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 }
 
 export function useAccordionMotion({
   activeItems,
+  speed,
+  containerRef,
   ambientEchoRef,
   centerCueRef,
   pillarWrapsRef,
@@ -36,120 +62,167 @@ export function useAccordionMotion({
   const selectedIndexRef = useRef<number | null>(null);
   selectedIndexRef.current = selectedIndex;
 
+  const speedScaleRef = useRef(speed / DEFAULT_SPEED);
+  speedScaleRef.current = Math.max(speed, 0.1) / DEFAULT_SPEED;
+
+  const gsapContextRef = useRef<gsap.Context | null>(null);
+
   const triggerLifecycle = useCallback(
-    (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => {
+    (state: LifecycleState) => {
       onLifecycleChange?.(state);
     },
     [onLifecycleChange],
   );
 
-  // Entrance animation
-  useEffect(() => {
-    triggerLifecycle("discovery");
-    const validWraps = imgWrapsRef.current.filter(Boolean);
+  const scaleDuration = useCallback((baseSeconds: number) => {
+    if (prefersReducedMotion()) return 0.01;
+    return baseSeconds * speedScaleRef.current;
+  }, []);
 
-    const tl = gsap.timeline({
-      delay: 0.15,
-      onComplete: () => triggerLifecycle("idle"),
-    });
+  const runInContext = useCallback((callback: () => void) => {
+    if (gsapContextRef.current) {
+      gsapContextRef.current.add(callback);
+    } else {
+      callback();
+    }
+  }, []);
 
-    tl.to(
-      validWraps,
-      {
-        clipPath: "inset(0% 0 0 0)",
-        duration: 1.2,
-        stagger: 0.08,
-        ease: "expo.out",
-      },
-      0,
-    );
+  const tweenPillar = useCallback(
+    (index: number, target: PillarVisualTarget) => {
+      const pillarEl = pillarWrapsRef.current[index];
+      if (!pillarEl) return;
 
-    return () => {
-      tl.kill();
-    };
-  }, [triggerLifecycle]);
+      const cardWrapEl = imgWrapsRef.current[index];
+      const imageEl = imgsRef.current[index];
+      const titleEl = titlesRef.current[index];
+      const duration = scaleDuration(target.duration);
 
-  // Apply visual state transitions (towering selected vs gentle hover vs baseline)
-  const applyVisualState = useCallback(
-    (targetIdx: number | null, _isHoverOnly = false) => {
-      const selected = selectedIndexRef.current;
+      gsap.to(pillarEl, {
+        flexGrow: target.flexGrow,
+        opacity: target.opacity,
+        duration,
+        ease: target.ease,
+        overwrite: "auto",
+      });
 
-      // If nothing selected and no hover: return everything to baseline
-      if (targetIdx === null && selected === null) {
-        if (ambientEchoRef.current) {
-          gsap.to(ambientEchoRef.current, {
-            opacity: 0,
-            duration: 0.8,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        }
-        if (centerCueRef.current) {
-          gsap.to(centerCueRef.current, {
-            opacity: 1,
-            duration: 0.5,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        }
-
-        pillarWrapsRef.current.forEach((p, i) => {
-          if (!p) return;
-          p.classList.remove("is-active", "is-hovered");
-          const pWrap = imgWrapsRef.current[i];
-          const pImg = imgsRef.current[i];
-          const pTitle = titlesRef.current[i];
-
-          gsap.to(p, {
-            flexGrow: 1,
-            opacity: 1,
-            duration: 0.6,
-            ease: "cubic-bezier(0.25, 1, 0.5, 1)",
-            overwrite: "auto",
-          });
-          if (pWrap) {
-            gsap.to(pWrap, {
-              height: "220px",
-              boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
-              duration: 0.6,
-              ease: "cubic-bezier(0.25, 1, 0.5, 1)",
-              overwrite: "auto",
-            });
-          }
-          if (pImg) {
-            gsap.to(pImg, {
-              scale: 1.04,
-              duration: 0.6,
-              ease: "cubic-bezier(0.25, 1, 0.5, 1)",
-              overwrite: "auto",
-            });
-          }
-          if (pTitle) {
-            gsap.to(pTitle, {
-              opacity: 0,
-              y: 4,
-              duration: 0.35,
-              ease: "power2.out",
-              overwrite: "auto",
-            });
-          }
+      if (cardWrapEl) {
+        gsap.to(cardWrapEl, {
+          height: target.height,
+          boxShadow: target.boxShadow,
+          duration,
+          ease: target.ease,
+          overwrite: "auto",
         });
+      }
+
+      if (imageEl) {
+        gsap.to(imageEl, {
+          scale: target.imageScale,
+          duration,
+          ease: target.ease,
+          overwrite: "auto",
+        });
+      }
+
+      if (titleEl) {
+        gsap.to(titleEl, {
+          opacity: target.titleOpacity,
+          y: target.titleY,
+          duration: scaleDuration(target.titleDuration),
+          delay: prefersReducedMotion() ? 0 : (target.titleDelay ?? 0),
+          ease: ACCORDION_MOTION.EASE_SECONDARY,
+          overwrite: "auto",
+        });
+      }
+    },
+    [pillarWrapsRef, imgWrapsRef, imgsRef, titlesRef, scaleDuration],
+  );
+
+  // Scoped GSAP context + entrance reveal
+  useEffect(() => {
+    const context = gsap.context(() => {
+      triggerLifecycle("discovery");
+      const validWraps = imgWrapsRef.current.filter(Boolean);
+      if (validWraps.length === 0) return;
+
+      if (prefersReducedMotion()) {
+        gsap.set(validWraps, { clipPath: "inset(0% 0 0 0)" });
+        triggerLifecycle("idle");
         return;
       }
 
-      // Determine hero index
-      const heroIdx = selected !== null ? selected : targetIdx;
-      const isHeroPermanent = selected !== null;
+      gsap.to(validWraps, {
+        clipPath: "inset(0% 0 0 0)",
+        delay: ACCORDION_MOTION.ENTRANCE_DELAY,
+        duration: scaleDuration(ACCORDION_MOTION.ENTRANCE_DURATION),
+        stagger: ACCORDION_MOTION.ENTRANCE_STAGGER,
+        ease: ACCORDION_MOTION.EASE_ENTRANCE,
+        onComplete: () => triggerLifecycle("idle"),
+      });
+    }, containerRef);
 
-      if (heroIdx !== null && activeItems[heroIdx]) {
-        const heroItem = activeItems[heroIdx];
+    gsapContextRef.current = context;
+    return () => {
+      context.revert();
+      gsapContextRef.current = null;
+    };
+  }, [containerRef, imgWrapsRef, triggerLifecycle, scaleDuration]);
+
+  // Apply visual state transitions (selected vs hover vs baseline)
+  const applyVisualState = useCallback(
+    (targetIndex: number | null) => {
+      runInContext(() => {
+        const selected = selectedIndexRef.current;
+
+        if (targetIndex === null && selected === null) {
+          if (ambientEchoRef.current) {
+            gsap.to(ambientEchoRef.current, {
+              opacity: 0,
+              duration: scaleDuration(0.8),
+              ease: ACCORDION_MOTION.EASE_SECONDARY,
+              overwrite: "auto",
+            });
+          }
+          if (centerCueRef.current) {
+            gsap.to(centerCueRef.current, {
+              opacity: 1,
+              duration: scaleDuration(0.5),
+              ease: ACCORDION_MOTION.EASE_SECONDARY,
+              overwrite: "auto",
+            });
+          }
+
+          pillarWrapsRef.current.forEach((pillarEl, idx) => {
+            if (!pillarEl) return;
+            pillarEl.classList.remove("is-active", "is-hovered");
+            tweenPillar(idx, {
+              flexGrow: ACCORDION_MOTION.IDLE_FLEX,
+              opacity: 1,
+              height: ACCORDION_MOTION.IDLE_HEIGHT,
+              boxShadow: ACCORDION_MOTION.SHADOW_IDLE,
+              imageScale: ACCORDION_MOTION.IDLE_SCALE,
+              titleOpacity: 0,
+              titleY: 4,
+              duration: 0.6,
+              titleDuration: 0.35,
+              ease: ACCORDION_MOTION.EASE_PRIMARY,
+            });
+          });
+          return;
+        }
+
+        const heroIndex = selected !== null ? selected : targetIndex;
+        const isHeroPermanent = selected !== null;
+        if (heroIndex === null || !activeItems[heroIndex]) return;
+
+        const heroItem = activeItems[heroIndex];
 
         if (ambientEchoRef.current && heroItem.moodColor) {
           gsap.to(ambientEchoRef.current, {
             backgroundColor: heroItem.moodColor,
             opacity: isHeroPermanent ? 0.92 : 0.45,
-            duration: 0.8,
-            ease: "power2.out",
+            duration: scaleDuration(0.8),
+            ease: ACCORDION_MOTION.EASE_SECONDARY,
             overwrite: "auto",
           });
         }
@@ -157,229 +230,183 @@ export function useAccordionMotion({
         if (centerCueRef.current) {
           gsap.to(centerCueRef.current, {
             opacity: isHeroPermanent ? 0 : 0.4,
-            duration: 0.4,
-            ease: "power2.out",
+            duration: scaleDuration(0.4),
+            ease: ACCORDION_MOTION.EASE_SECONDARY,
             overwrite: "auto",
           });
         }
 
-        pillarWrapsRef.current.forEach((p, i) => {
-          if (!p) return;
-          const pWrap = imgWrapsRef.current[i];
-          const pImg = imgsRef.current[i];
-          const pTitle = titlesRef.current[i];
+        pillarWrapsRef.current.forEach((pillarEl, idx) => {
+          if (!pillarEl) return;
 
-          if (i === heroIdx) {
-            p.classList.add("is-active");
-            p.classList.remove("is-hovered");
+          if (idx === heroIndex) {
+            pillarEl.classList.add("is-active");
+            pillarEl.classList.remove("is-hovered");
 
-            if (isHeroPermanent) {
-              gsap.to(p, {
-                flexGrow: 2.6,
-                opacity: 1,
-                duration: 0.85,
-                ease: "cubic-bezier(0.25, 1, 0.5, 1)",
-                overwrite: "auto",
-              });
-              if (pWrap) {
-                gsap.to(pWrap, {
-                  height: "82vh",
-                  boxShadow: "0 -28px 70px -10px rgba(0, 0, 0, 0.95)",
-                  duration: 0.85,
-                  ease: "cubic-bezier(0.25, 1, 0.5, 1)",
-                  overwrite: "auto",
-                });
-              }
-              if (pImg) {
-                gsap.to(pImg, {
-                  scale: 1.0,
-                  duration: 0.85,
-                  ease: "cubic-bezier(0.25, 1, 0.5, 1)",
-                  overwrite: "auto",
-                });
-              }
-              if (pTitle) {
-                gsap.to(pTitle, {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.5,
-                  delay: 0.1,
-                  ease: "power2.out",
-                  overwrite: "auto",
-                });
-              }
-            } else {
-              gsap.to(p, {
-                flexGrow: 1.15,
-                opacity: 1,
-                duration: 0.45,
-                ease: "power2.out",
-                overwrite: "auto",
-              });
-              if (pWrap) {
-                gsap.to(pWrap, {
-                  height: "280px",
-                  boxShadow: "0 -12px 40px -6px rgba(0, 0, 0, 0.85)",
-                  duration: 0.45,
-                  ease: "power2.out",
-                  overwrite: "auto",
-                });
-              }
-              if (pImg) {
-                gsap.to(pImg, {
-                  scale: 1.08,
-                  duration: 0.45,
-                  ease: "power2.out",
-                  overwrite: "auto",
-                });
-              }
-              if (pTitle) {
-                gsap.to(pTitle, {
-                  opacity: 0.85,
-                  y: 0,
-                  duration: 0.35,
-                  ease: "power2.out",
-                  overwrite: "auto",
-                });
-              }
-            }
+            tweenPillar(
+              idx,
+              isHeroPermanent
+                ? {
+                    flexGrow: ACCORDION_MOTION.EXPANDED_FLEX,
+                    opacity: 1,
+                    height: ACCORDION_MOTION.EXPANDED_HEIGHT,
+                    boxShadow: ACCORDION_MOTION.SHADOW_EXPANDED,
+                    imageScale: ACCORDION_MOTION.EXPANDED_SCALE,
+                    titleOpacity: 1,
+                    titleY: 0,
+                    titleDelay: 0.1,
+                    duration: 0.85,
+                    titleDuration: 0.5,
+                    ease: ACCORDION_MOTION.EASE_PRIMARY,
+                  }
+                : {
+                    flexGrow: ACCORDION_MOTION.HOVER_FLEX,
+                    opacity: 1,
+                    height: ACCORDION_MOTION.HOVER_HEIGHT,
+                    boxShadow: ACCORDION_MOTION.SHADOW_HOVER,
+                    imageScale: ACCORDION_MOTION.HOVER_SCALE,
+                    titleOpacity: 0.85,
+                    titleY: 0,
+                    duration: 0.45,
+                    titleDuration: 0.35,
+                    ease: ACCORDION_MOTION.EASE_SECONDARY,
+                  },
+            );
           } else {
-            p.classList.remove("is-active", "is-hovered");
-            const siblingFlex = isHeroPermanent ? 0.76 : 0.98;
-            const siblingOpacity = isHeroPermanent ? 0.45 : 0.9;
-            const siblingHeight = "220px";
-
-            gsap.to(p, {
-              flexGrow: siblingFlex,
-              opacity: siblingOpacity,
+            pillarEl.classList.remove("is-active", "is-hovered");
+            tweenPillar(idx, {
+              flexGrow: isHeroPermanent
+                ? ACCORDION_MOTION.SIBLING_EXPANDED_FLEX
+                : ACCORDION_MOTION.SIBLING_HOVER_FLEX,
+              opacity: isHeroPermanent ? 0.45 : 0.9,
+              height: ACCORDION_MOTION.IDLE_HEIGHT,
+              boxShadow: ACCORDION_MOTION.SHADOW_IDLE,
+              imageScale: ACCORDION_MOTION.IDLE_SCALE,
+              titleOpacity: 0,
+              titleY: 4,
               duration: 0.65,
-              ease: "power2.out",
-              overwrite: "auto",
+              titleDuration: 0.3,
+              ease: ACCORDION_MOTION.EASE_SECONDARY,
             });
-            if (pWrap) {
-              gsap.to(pWrap, {
-                height: siblingHeight,
-                boxShadow: "0 10px 30px rgba(0,0,0,0.5)",
-                duration: 0.65,
-                ease: "power2.out",
-                overwrite: "auto",
-              });
-            }
-            if (pImg) {
-              gsap.to(pImg, { scale: 1.04, duration: 0.65, ease: "power2.out", overwrite: "auto" });
-            }
-            if (pTitle) {
-              gsap.to(pTitle, {
-                opacity: 0,
-                y: 4,
-                duration: 0.3,
-                ease: "power2.out",
-                overwrite: "auto",
-              });
-            }
           }
         });
-      }
+      });
     },
-    [activeItems, ambientEchoRef, centerCueRef, pillarWrapsRef, imgWrapsRef, imgsRef, titlesRef],
+    [activeItems, ambientEchoRef, centerCueRef, pillarWrapsRef, runInContext, scaleDuration, tweenPillar],
   );
+
+  const dismissSelection = useCallback(() => {
+    if (selectedIndexRef.current === null) return;
+    setSelectedIndex(null);
+    selectedIndexRef.current = null;
+    onExpand?.(null);
+    triggerLifecycle("idle");
+    applyVisualState(null);
+  }, [onExpand, triggerLifecycle, applyVisualState]);
 
   const handlePillarMouseEnter = useCallback(
     (idx: number) => {
       if (selectedIndexRef.current !== null) {
         if (selectedIndexRef.current === idx) return;
-        const p = pillarWrapsRef.current[idx];
-        const pWrap = imgWrapsRef.current[idx];
-        const pTitle = titlesRef.current[idx];
-        if (p) gsap.to(p, { opacity: 0.75, duration: 0.3, overwrite: "auto" });
-        if (pWrap)
-          gsap.to(pWrap, {
-            height: "245px",
-            duration: 0.35,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        if (pTitle) gsap.to(pTitle, { opacity: 0.5, y: 0, duration: 0.25, overwrite: "auto" });
+        runInContext(() => {
+          const pillarEl = pillarWrapsRef.current[idx];
+          const cardWrapEl = imgWrapsRef.current[idx];
+          const titleEl = titlesRef.current[idx];
+          if (pillarEl) {
+            gsap.to(pillarEl, { opacity: 0.75, duration: scaleDuration(0.3), overwrite: "auto" });
+          }
+          if (cardWrapEl) {
+            gsap.to(cardWrapEl, {
+              height: ACCORDION_MOTION.SIBLING_PEEK_HEIGHT,
+              duration: scaleDuration(0.35),
+              ease: ACCORDION_MOTION.EASE_SECONDARY,
+              overwrite: "auto",
+            });
+          }
+          if (titleEl) {
+            gsap.to(titleEl, {
+              opacity: 0.5,
+              y: 0,
+              duration: scaleDuration(0.25),
+              overwrite: "auto",
+            });
+          }
+        });
         return;
       }
-      applyVisualState(idx, true);
+      applyVisualState(idx);
     },
-    [applyVisualState, pillarWrapsRef, imgWrapsRef, titlesRef],
+    [applyVisualState, pillarWrapsRef, imgWrapsRef, titlesRef, runInContext, scaleDuration],
   );
 
   const handlePillarMouseLeave = useCallback(
     (idx: number) => {
       if (selectedIndexRef.current !== null) {
         if (selectedIndexRef.current === idx) return;
-        const p = pillarWrapsRef.current[idx];
-        const pWrap = imgWrapsRef.current[idx];
-        const pTitle = titlesRef.current[idx];
-        if (p) gsap.to(p, { opacity: 0.45, duration: 0.3, overwrite: "auto" });
-        if (pWrap)
-          gsap.to(pWrap, {
-            height: "220px",
-            duration: 0.35,
-            ease: "power2.out",
-            overwrite: "auto",
-          });
-        if (pTitle) gsap.to(pTitle, { opacity: 0, y: 4, duration: 0.25, overwrite: "auto" });
+        runInContext(() => {
+          const pillarEl = pillarWrapsRef.current[idx];
+          const cardWrapEl = imgWrapsRef.current[idx];
+          const titleEl = titlesRef.current[idx];
+          if (pillarEl) {
+            gsap.to(pillarEl, { opacity: 0.45, duration: scaleDuration(0.3), overwrite: "auto" });
+          }
+          if (cardWrapEl) {
+            gsap.to(cardWrapEl, {
+              height: ACCORDION_MOTION.IDLE_HEIGHT,
+              duration: scaleDuration(0.35),
+              ease: ACCORDION_MOTION.EASE_SECONDARY,
+              overwrite: "auto",
+            });
+          }
+          if (titleEl) {
+            gsap.to(titleEl, {
+              opacity: 0,
+              y: 4,
+              duration: scaleDuration(0.25),
+              overwrite: "auto",
+            });
+          }
+        });
         return;
       }
-      applyVisualState(null, false);
+      applyVisualState(null);
     },
-    [applyVisualState, pillarWrapsRef, imgWrapsRef, titlesRef],
+    [applyVisualState, pillarWrapsRef, imgWrapsRef, titlesRef, runInContext, scaleDuration],
   );
 
   const handlePillarClick = useCallback(
     (idx: number, e: React.MouseEvent) => {
       e.stopPropagation();
       if (selectedIndexRef.current === idx) {
-        setSelectedIndex(null);
-        selectedIndexRef.current = null;
-        onExpand?.(null);
-        triggerLifecycle("idle");
-        applyVisualState(null, false);
+        dismissSelection();
       } else {
         setSelectedIndex(idx);
         selectedIndexRef.current = idx;
         onExpand?.(idx);
         triggerLifecycle("peak");
-        applyVisualState(idx, false);
+        applyVisualState(idx);
       }
     },
-    [onExpand, triggerLifecycle, applyVisualState],
+    [dismissSelection, onExpand, triggerLifecycle, applyVisualState],
   );
 
-  const handleContainerClick = useCallback(() => {
-    if (selectedIndexRef.current !== null) {
-      setSelectedIndex(null);
-      selectedIndexRef.current = null;
-      onExpand?.(null);
-      triggerLifecycle("idle");
-      applyVisualState(null, false);
-    }
-  }, [onExpand, triggerLifecycle, applyVisualState]);
-
-  // Keyboard dismiss on ESC
+  // Only listen for Escape while a pillar is expanded (zero idle global listener)
   useEffect(() => {
+    if (selectedIndex === null) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && selectedIndexRef.current !== null) {
-        setSelectedIndex(null);
-        selectedIndexRef.current = null;
-        onExpand?.(null);
-        triggerLifecycle("idle");
-        applyVisualState(null, false);
+      if (e.key === "Escape") {
+        dismissSelection();
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onExpand, triggerLifecycle, applyVisualState]);
+  }, [selectedIndex, dismissSelection]);
 
   return {
     selectedIndex,
     handlePillarMouseEnter,
     handlePillarMouseLeave,
     handlePillarClick,
-    handleContainerClick,
+    handleContainerClick: dismissSelection,
   };
 }

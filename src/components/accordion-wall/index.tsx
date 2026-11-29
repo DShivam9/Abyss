@@ -1,6 +1,8 @@
+"use client";
+
 import React, { useMemo, useRef, useEffect } from "react";
 import { AccordionWallProps, AccordionWallItem } from "./types";
-import { DEFAULT_ACCORDION_ITEMS } from "./constants";
+import { DEFAULT_ACCORDION_ITEMS, DEFAULT_SPEED } from "./constants";
 import { useAccordionMotion } from "./use-accordion-motion";
 import styles from "./styles.module.css";
 
@@ -10,7 +12,7 @@ export const AccordionWall: React.FC<AccordionWallProps> = ({
   titles,
   watermarkText = "Hover to Preview • Click to Select",
   panelCount = 8,
-  speed: _speed = 1.35,
+  speed = DEFAULT_SPEED,
   onExpand,
   className = "",
   style,
@@ -55,6 +57,8 @@ export const AccordionWall: React.FC<AccordionWallProps> = ({
     handleContainerClick,
   } = useAccordionMotion({
     activeItems,
+    speed,
+    containerRef,
     ambientEchoRef,
     centerCueRef,
     pillarWrapsRef,

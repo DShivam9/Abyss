@@ -52,3 +52,34 @@ export const DEFAULT_ACCORDION_ITEMS: AccordionWallItem[] = [
 ];
 
 export const DEFAULT_PANEL_IMAGES: string[] = DEFAULT_ACCORDION_ITEMS.map((item) => item.image);
+
+export const DEFAULT_SPEED = 1.35;
+
+export const ACCORDION_MOTION = {
+  EASE_PRIMARY: "power3.out",
+  EASE_SECONDARY: "power2.out",
+  EASE_ENTRANCE: "expo.out",
+
+  ENTRANCE_DELAY: 0.15,
+  ENTRANCE_DURATION: 1.2,
+  ENTRANCE_STAGGER: 0.08,
+
+  IDLE_HEIGHT: "220px",
+  HOVER_HEIGHT: "280px",
+  SIBLING_PEEK_HEIGHT: "245px",
+  EXPANDED_HEIGHT: "82%",
+
+  IDLE_SCALE: 1.04,
+  HOVER_SCALE: 1.08,
+  EXPANDED_SCALE: 1.0,
+
+  IDLE_FLEX: 1,
+  HOVER_FLEX: 1.15,
+  EXPANDED_FLEX: 2.6,
+  SIBLING_HOVER_FLEX: 0.98,
+  SIBLING_EXPANDED_FLEX: 0.76,
+
+  SHADOW_IDLE: "0 10px 30px rgba(0, 0, 0, 0.5)",
+  SHADOW_HOVER: "0 -12px 40px -6px rgba(0, 0, 0, 0.85)",
+  SHADOW_EXPANDED: "0 -28px 70px -10px rgba(0, 0, 0, 0.95)",
+} as const;

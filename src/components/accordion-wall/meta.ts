@@ -16,6 +16,10 @@ export const meta = {
       date: "2026-11-27",
       note: "Made standalone by removing shared engine/meta imports.",
     },
+    {
+      date: "2026-11-29",
+      note: "Added gsap.context cleanup, prefers-reduced-motion, container-relative sizing, wired speed prop, and fixed GSAP easing.",
+    },
   ],
   tags: ["GSAP", "Flexbox", "Crease Shadows"],
 
