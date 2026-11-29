@@ -42,6 +42,7 @@ export function easeInOutCubic(t: number): number {
 export function setupVideoStreams(
   sources: string[],
   renderer: THREE.WebGLRenderer,
+  container: HTMLElement,
 ): { videoElements: HTMLVideoElement[]; videoTextures: THREE.VideoTexture[] } {
   const videoElements: HTMLVideoElement[] = [];
   const videoTextures: THREE.VideoTexture[] = [];
@@ -61,12 +62,12 @@ export function setupVideoStreams(
     if (playPromise !== undefined) {
       playPromise.catch(() => {
         const resume = () => {
-          vid.play();
-          window.removeEventListener("pointerdown", resume);
-          window.removeEventListener("wheel", resume);
+          vid.play().catch(() => {});
+          container.removeEventListener("pointerdown", resume);
+          container.removeEventListener("wheel", resume);
         };
-        window.addEventListener("pointerdown", resume, { once: true });
-        window.addEventListener("wheel", resume, { once: true });
+        container.addEventListener("pointerdown", resume, { once: true, passive: true });
+        container.addEventListener("wheel", resume, { once: true, passive: true });
       });
     }
 
@@ -283,9 +284,13 @@ export function disposeCorridor(
     }
   });
 
+  const gl = renderer.getContext();
+  const canvas = renderer.domElement;
   renderer.dispose();
-  renderer.forceContextLoss();
-  if (renderer.domElement && container.contains(renderer.domElement)) {
-    container.removeChild(renderer.domElement);
+  if (canvas && container.contains(canvas)) {
+    container.removeChild(canvas);
+  }
+  if (canvas && !canvas.isConnected) {
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
   }
 }

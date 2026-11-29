@@ -5,10 +5,22 @@ export const meta = {
   type: "section" as const,
   sizing: "fullscreen" as const,
   peerDependencies: { three: "^0.168.0" },
-  files: ["index.tsx", "types.ts", "constants.ts", "scene.ts", "styles.module.css"],
+  files: [
+    "index.tsx",
+    "use-cinema-aisle.ts",
+    "types.ts",
+    "constants.ts",
+    "scene.ts",
+    "shaders.ts",
+    "styles.module.css",
+  ],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+    {
+      date: "2026-11-29",
+      note: "Extracted WebGL hook, added visibilitychange video/rAF pause, ResizeObserver, scoped container layout and input, guarded loseContext, and added shaders.ts to meta.files.",
+    },
   ],
   id: "79",
   label: "Cinema Aisle",
