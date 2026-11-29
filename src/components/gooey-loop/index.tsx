@@ -48,13 +48,14 @@ export const GooeyLoop: FC<GooeyLoopProps> = ({
       className={`${styles.wrapper} ${className}`}
       style={style}
       data-testid="gooey-loop"
+      data-lenis-prevent
     >
-      <header ref={uiTopRef} className={`${styles.uiChrome} ${styles.uiTop}`} id="uiTop">
+      <header ref={uiTopRef} className={`${styles.uiChrome} ${styles.uiTop}`}>
         <h1 className={styles.uiTitle}>{title}</h1>
       </header>
 
-      <div ref={containerRef} className={styles.carouselContainer} id="container">
-        <div ref={trackRef} className={styles.track} id="track">
+      <div ref={containerRef} className={styles.carouselContainer}>
+        <div ref={trackRef} className={styles.track}>
           {[0, 1, 2].flatMap((setIdx) =>
             plates.map((item) => (
               <CardPlate
@@ -68,7 +69,7 @@ export const GooeyLoop: FC<GooeyLoopProps> = ({
         </div>
       </div>
 
-      <footer ref={uiBottomRef} className={`${styles.uiChrome} ${styles.uiBottom}`} id="uiBottom">
+      <footer ref={uiBottomRef} className={`${styles.uiChrome} ${styles.uiBottom}`}>
         <p className={styles.uiCaption}>{caption}</p>
       </footer>
     </div>

@@ -27,7 +27,7 @@
   z-index: 10;
   width: 100%;
   max-width: 1200px;
-  margin: 0 auto clamp(190px, 22vh, 250px);
+  margin: 0 auto clamp(64px, 14vh, 220px);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;

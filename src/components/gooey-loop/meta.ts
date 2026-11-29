@@ -5,10 +5,21 @@ export const meta = {
   type: "effect" as const,
   sizing: "any" as const,
   peerDependencies: { lenis: "^1.1.13" },
-  files: ["index.tsx", "types.ts", "constants.ts", "use-gooey-loop-engine.ts", "styles.module.css"],
+  files: [
+    "index.tsx",
+    "card-plate.tsx",
+    "types.ts",
+    "constants.ts",
+    "use-gooey-loop-engine.ts",
+    "styles.module.css",
+  ],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+    {
+      date: "2026-11-29",
+      note: "Added responsive container-height card scaling, scoped Lenis and pointer input, ResizeObserver/IO/visibilitychange/reduced-motion gating, and added missing card-plate.tsx to meta.files.",
+    },
   ],
   id: "84",
   label: "Gooey Loop",

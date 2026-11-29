@@ -1,8 +1,8 @@
 .wrapper {
   position: relative;
   width: 100%;
-  height: 100vh;
-  min-height: 100vh;
+  height: 100%;
+  min-height: 480px;
   background-color: var(--bg-canvas, #faf9f7);
   display: flex;
   align-items: center;
@@ -12,6 +12,7 @@
   --bg-canvas: #faf9f7;
   --ink-swiss: #235840;
   --border-subtle: rgba(35, 88, 64, 0.18);
+  --gooey-scale: 1;
 }
 
 .carouselContainer {
@@ -29,16 +30,16 @@
 
 .track {
   display: flex;
-  gap: 32px;
-  padding-left: 32px;
+  gap: calc(32px * var(--gooey-scale, 1));
+  padding-left: calc(32px * var(--gooey-scale, 1));
   will-change: transform;
   backface-visibility: hidden;
 }
 
 .card {
   position: relative;
-  width: 440px;
-  height: 720px;
+  width: calc(440px * var(--gooey-scale, 1));
+  height: calc(720px * var(--gooey-scale, 1));
   flex-shrink: 0;
   overflow: hidden;
   background: var(--bg-canvas, #faf9f7);
