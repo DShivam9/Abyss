@@ -154,8 +154,14 @@ export function disposeCascadeScene(
   cardGeo.dispose();
   proxyGeo.dispose();
   cards.forEach((c) => {
+    const tex = c.mat?.uniforms?.uTex?.value as THREE.Texture | undefined;
+    if (tex && typeof tex.dispose === "function") tex.dispose();
     if (c.mat) c.mat.dispose();
   });
+  const gl = renderer.getContext();
+  const canvas = renderer.domElement;
   renderer.dispose();
-  renderer.forceContextLoss();
+  if (!canvas.isConnected) {
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  }
 }

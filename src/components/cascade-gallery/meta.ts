@@ -5,10 +5,22 @@ export const meta = {
   type: "section" as const,
   sizing: "fullscreen" as const,
   peerDependencies: { three: "^0.168.0", gsap: "^3.12.5" },
-  files: ["index.tsx", "types.ts", "constants.ts", "scene.ts", "shaders.ts", "styles.module.css"],
+  files: [
+    "index.tsx",
+    "use-cascade-gallery.ts",
+    "types.ts",
+    "constants.ts",
+    "scene.ts",
+    "shaders.ts",
+    "styles.module.css",
+  ],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+    {
+      date: "2026-11-29",
+      note: "Extracted WebGL hook, added visibilitychange pause, ResizeObserver, container-scoped input and HUD layout, texture disposal, and guarded loseContext.",
+    },
   ],
   id: "76",
   label: "Cascade Gallery",
