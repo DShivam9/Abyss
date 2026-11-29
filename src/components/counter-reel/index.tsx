@@ -1,5 +1,7 @@
+"use client";
+
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ParallaxColumnItem, ParallaxColumnProps, SelectedPrintState } from "./types";
+import { CounterReelItem, CounterReelProps, SelectedPrintState } from "./types";
 import {
   COLUMN_CONFIGS,
   DEFAULT_LEFT_IMAGES,
@@ -19,7 +21,7 @@ interface NormalizedPrintItem {
 type InspectPhase = "idle" | "clearing" | "open" | "restoring";
 
 function normalizeItems(
-  items: ParallaxColumnItem[] | undefined,
+  items: CounterReelItem[] | undefined,
   fallback: string[],
 ): NormalizedPrintItem[] {
   const source = items && items.length > 0 ? items : fallback;
@@ -42,7 +44,7 @@ function normalizeItems(
   });
 }
 
-export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
+export const CounterReel: React.FC<CounterReelProps> = ({
   leftImages,
   rightImages,
   className = "",
@@ -54,6 +56,7 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
   borderRadius = 0,
   parallaxIntensity = 1,
   rollIntensity = 1,
+  captureScroll = true,
 }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const columnRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -98,6 +101,7 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
     imageGap,
     parallaxIntensity,
     rollIntensity,
+    captureScroll,
     isPaused: phase !== "idle",
   });
 
@@ -325,4 +329,4 @@ export const ParallaxColumn: React.FC<ParallaxColumnProps> = ({
   );
 };
 
-export default ParallaxColumn;
+export default CounterReel;

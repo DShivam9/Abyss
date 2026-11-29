@@ -1,73 +1,72 @@
 export const DEFAULT_LEFT_IMAGES: string[] = [
-  "/components/parallax-column/left-01.webp",
-  "/components/parallax-column/left-01.webp",
-  "/components/parallax-column/left-02.webp",
-  "/components/parallax-column/left-03.webp",
-  "/components/parallax-column/left-04.webp",
-  "/components/parallax-column/left-05.webp",
-  "/components/parallax-column/left-06.webp",
-  "/components/parallax-column/left-07.webp",
+  "/components/counter-reel/left-01.webp",
+  "/components/counter-reel/left-02.webp",
+  "/components/counter-reel/left-03.webp",
+  "/components/counter-reel/left-04.webp",
+  "/components/counter-reel/left-05.webp",
+  "/components/counter-reel/left-06.webp",
+  "/components/counter-reel/left-07.webp",
 ];
 
 export const DEFAULT_RIGHT_IMAGES: string[] = [
-  "/components/parallax-column/right-01.webp",
-  "/components/parallax-column/right-02.webp",
-  "/components/parallax-column/right-03.webp",
-  "/components/parallax-column/right-04.webp",
-  "/components/parallax-column/right-05.webp",
-  "/components/parallax-column/right-06.webp",
+  "/components/counter-reel/right-01.webp",
+  "/components/counter-reel/right-02.webp",
+  "/components/counter-reel/right-03.webp",
+  "/components/counter-reel/right-04.webp",
+  "/components/counter-reel/right-05.webp",
+  "/components/counter-reel/right-06.webp",
 ];
 
 export const DEFAULT_PRINT_COPY: Record<string, { title: string; description: string }> = {
-  "/components/parallax-column/left-01.webp": {
+  "/components/counter-reel/left-01.webp": {
     title: "Solar Halftone",
     description: "Warm amber dot matrix dissolving a human profile into quiet light.",
   },
-  "/components/parallax-column/left-02.webp": {
+  "/components/counter-reel/left-02.webp": {
     title: "Marble Dither",
     description: "Classical stone form reduced to crisp monochrome grain and deep shadow.",
   },
-  "/components/parallax-column/left-03.webp": {
+  "/components/counter-reel/left-03.webp": {
     title: "Cobalt Craft",
     description: "Ink-blue print study pairing fine illustration with raw pixel texture.",
   },
-  "/components/parallax-column/left-04.webp": {
+  "/components/counter-reel/left-04.webp": {
     title: "Stippled Form",
     description: "Minimalist graphite stippling shaped with soft tonal falloff.",
   },
-  "/components/parallax-column/left-05.webp": {
+  "/components/counter-reel/left-05.webp": {
     title: "Night Drift",
     description: "Low-slung silhouette crossing a dark road beneath crimson motion.",
   },
-  "/components/parallax-column/left-06.webp": {
+  "/components/counter-reel/left-06.webp": {
     title: "Deep Current",
     description: "Submerged ocean study traced with fine luminous fragments.",
   },
-  "/components/parallax-column/left-07.webp": {
+  "/components/counter-reel/left-07.webp": {
     title: "Blue Horizon",
     description: "Saturated cobalt sky breaking across a quiet field of dithered foliage.",
   },
-  "/components/parallax-column/right-01.webp": {
+  "/components/counter-reel/right-01.webp": {
     title: "Kinetic Wave",
     description: "High-contrast parallel line study anchored by a single vivid accent.",
   },
-  "/components/parallax-column/right-02.webp": {
+  "/components/counter-reel/right-02.webp": {
     title: "Iron Sentinel",
     description: "Weathered metallic portrait lit by a lone red focal point.",
   },
-  "/components/parallax-column/right-03.webp": {
+  "/components/counter-reel/right-03.webp": {
     title: "Signal Flight",
     description: "Luminous bird mid-glide breaking apart into fine character lines.",
   },
-  "/components/parallax-column/right-04.webp": {
+  "/components/counter-reel/right-04.webp": {
     title: "Cobalt Echo",
     description: "Double-exposed monochrome figure set against a flat ultramarine field.",
   },
-  "/components/parallax-column/right-05.webp": {
+  "/components/counter-reel/right-05.webp": {
     title: "Acid Crown",
     description: "Sharp editorial inkwork layered over fractured lime geometry.",
   },
-  "/components/parallax-column/right-06.webp": {
+  "/components/counter-reel/right-06.webp": {
     title: "Abyssal Glow",
     description: "Bioluminescent silhouette emerging through coarse pixel water.",
   },

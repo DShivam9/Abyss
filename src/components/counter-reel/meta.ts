@@ -1,5 +1,5 @@
 export const meta = {
-  name: "ParallaxColumn",
+  name: "CounterReel",
   description:
     "Two opposing image columns glide at split speeds with paper-roll edges, cursor repulsion, and full-height click inspection.",
   type: "section" as const,
@@ -14,12 +14,18 @@ export const meta = {
     "styles.module.css",
   ],
   added: "2025-06-15",
-  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },
+    {
+      date: "2026-11-29",
+      note: "Fixed reduced-motion idle loop, removed duplicate default image, added captureScroll prop and container-relative column width.",
+    },
+  ],
   id: "39",
   label: "Counter Reel",
-  filename: "components/parallax-column/hero.webp",
+  filename: "components/counter-reel/hero.webp",
   desc: "Two opposing image columns glide at split speeds with paper-roll edges, cursor repulsion, and full-height click inspection.",
-  slug: "parallax-column",
+  slug: "counter-reel",
   category: "scroll",
   subtype: "transition",
   tags: ["Split Scroll", "Dual Runway", "Window Parallax", "Infinite Loop"],

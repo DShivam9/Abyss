@@ -46,6 +46,7 @@ export interface ColumnScrollParams {
   imageGap: number;
   parallaxIntensity: number;
   rollIntensity: number;
+  captureScroll: boolean;
   isPaused: boolean;
 }
 
@@ -70,12 +71,117 @@ function wrap(value: number, span: number): number {
   return ((value % span) + span) % span;
 }
 
+function stepPushSpring(
+  spring: PushSpring,
+  targetX: number,
+  targetY: number,
+  stiffness: number,
+  damping: number,
+  steps: number,
+  subDt: number,
+) {
+  for (let step = 0; step < steps; step++) {
+    const ax = (targetX - spring.x) * stiffness - spring.vx * damping;
+    const ay = (targetY - spring.y) * stiffness - spring.vy * damping;
+    spring.vx += ax * subDt;
+    spring.vy += ay * subDt;
+    spring.x += spring.vx * subDt;
+    spring.y += spring.vy * subDt;
+  }
+}
+
+// Swept-segment cursor collision so fast pointer flicks push columns and cards without tunneling
+function applyPointerRepulsion(
+  lastX: number,
+  lastY: number,
+  localX: number,
+  localY: number,
+  columnCentersX: [number, number],
+  columnSprings: [PushSpring, PushSpring],
+  cardMetrics: CardMetric[][],
+  cardSprings: PushSpring[][],
+  trackYList: [number, number],
+) {
+  const segX = localX - lastX;
+  const segY = localY - lastY;
+  const segLenSq = segX * segX + segY * segY;
+  const segLen = Math.sqrt(segLenSq);
+  if (segLen <= 0.5) return;
+
+  const speed = Math.min(segLen, 220);
+  const dirX = segX / segLen;
+  const dirY = segY / segLen;
+  const colRadiusSq = COLUMN_PROXIMITY_RADIUS_PX * COLUMN_PROXIMITY_RADIUS_PX;
+  const cardRadiusSq = CARD_PUSH_RADIUS_PX * CARD_PUSH_RADIUS_PX;
+
+  for (let col = 0; col < 2; col++) {
+    const minX = Math.min(lastX, localX);
+    const maxX = Math.max(lastX, localX);
+    const closestColX = clamp(columnCentersX[col], minX, maxX);
+    const distColX = columnCentersX[col] - closestColX;
+    const colProximity = Math.exp(-(distColX * distColX) / colRadiusSq);
+
+    if (colProximity > 0.04) {
+      const approachFromX = columnCentersX[col] - lastX;
+      const pushSignX = Math.abs(approachFromX) > 2 ? Math.sign(approachFromX) : Math.sign(dirX);
+      if (dirX * pushSignX > 0) {
+        columnSprings[col].vx = clamp(
+          columnSprings[col].vx + pushSignX * speed * 0.95 * colProximity,
+          -180,
+          180,
+        );
+      }
+    }
+
+    const metrics = cardMetrics[col];
+    const springs = cardSprings[col];
+    const trackY = trackYList[col];
+    if (!metrics || !springs) continue;
+
+    for (let i = 0; i < metrics.length; i++) {
+      const cardMetric = metrics[i];
+      const cardSpring = springs[i];
+      if (!cardMetric || !cardSpring) continue;
+
+      const cardCenterY = cardMetric.top + trackY + cardMetric.height * 0.5;
+      const projection = clamp(
+        ((columnCentersX[col] - lastX) * segX + (cardCenterY - lastY) * segY) / segLenSq,
+        0,
+        1,
+      );
+      const closestX = lastX + segX * projection;
+      const closestY = lastY + segY * projection;
+
+      const dxClosest = columnCentersX[col] - closestX;
+      const dyClosest = cardCenterY - closestY;
+      const distClosestSq = dxClosest * dxClosest + dyClosest * dyClosest;
+      if (distClosestSq > cardRadiusSq * 2.8) continue;
+
+      const fromStartX = columnCentersX[col] - lastX;
+      const fromStartY = cardCenterY - lastY;
+      const fromStartLen = Math.hypot(fromStartX, fromStartY);
+      if (fromStartLen < 1) continue;
+
+      const awayX = fromStartX / fromStartLen;
+      const awayY = fromStartY / fromStartLen;
+      const approachDot = dirX * awayX + dirY * awayY;
+
+      if (approachDot > 0.1) {
+        const cardProximity = Math.exp(-distClosestSq / cardRadiusSq);
+        const impulse = speed * approachDot * cardProximity;
+        cardSpring.vx = clamp(cardSpring.vx + awayX * impulse * 3.1, -340, 340);
+        cardSpring.vy = clamp(cardSpring.vy + awayY * impulse * 0.9, -110, 110);
+      }
+    }
+  }
+}
+
 /**
- * Pure Scroll Silk Runway engine:
- * - Opposing foreground/background column speeds + silky inertia (scroll only, no drag)
- * - Center-horizon linger + 2-axis diagonal viewfinder parallax + lagged optical zoom breath
- * - Swept-segment away-from-cursor repulsion push with asymptotic tanh rubber-band peaks
- * - Fully pauses rAF and input when inspecting a selected print (zero background CPU)
+ * Dual-column parallax scroll engine:
+ * - Opposing column speeds with frame-rate-independent damping
+ * - Center-horizon linger, diagonal inner image parallax, and edge roll perspective
+ * - Swept-segment away-from-cursor repulsion springs
+ * - Pauses rAF when offscreen, hidden, inspecting, or when reduced motion is idle
  */
 export function useColumnScroll({
   stageRef,
@@ -86,6 +192,7 @@ export function useColumnScroll({
   imageGap,
   parallaxIntensity,
   rollIntensity,
+  captureScroll,
   isPaused,
 }: ColumnScrollParams) {
   const targetOffsetRef = useRef(0);
@@ -98,6 +205,8 @@ export function useColumnScroll({
   parallaxIntensityRef.current = parallaxIntensity;
   const rollIntensityRef = useRef(rollIntensity);
   rollIntensityRef.current = rollIntensity;
+  const captureScrollRef = useRef(captureScroll);
+  captureScrollRef.current = captureScroll;
 
   const isPausedRef = useRef(isPaused);
   isPausedRef.current = isPaused;
@@ -137,6 +246,7 @@ export function useColumnScroll({
       idleTimerRef.current = setTimeout(() => {
         isUserScrollingRef.current = false;
       }, 420);
+      resumeLoopRef.current?.();
     }
   }, [scrollProgress]);
 
@@ -149,7 +259,7 @@ export function useColumnScroll({
     let hasLastHover = false;
 
     const handleWheel = (event: WheelEvent) => {
-      if (isPausedRef.current) return;
+      if (isPausedRef.current || !captureScrollRef.current) return;
       event.preventDefault();
       const normalizedDelta = event.deltaMode === 1 ? event.deltaY * 26 : event.deltaY * 0.9;
       targetOffsetRef.current += normalizedDelta;
@@ -159,6 +269,7 @@ export function useColumnScroll({
       idleTimerRef.current = setTimeout(() => {
         isUserScrollingRef.current = false;
       }, 380);
+      resumeLoopRef.current?.();
     };
 
     const handlePointerMove = (event: PointerEvent) => {
@@ -172,82 +283,17 @@ export function useColumnScroll({
       pointerStateRef.current.localY = localY;
 
       if (hasLastHover) {
-        const segX = localX - lastHoverX;
-        const segY = localY - lastHoverY;
-        const segLenSq = segX * segX + segY * segY;
-        const segLen = Math.sqrt(segLenSq);
-
-        if (segLen > 0.5) {
-          const speed = Math.min(segLen, 220);
-          const dirX = segX / segLen;
-          const dirY = segY / segLen;
-          const centers = columnCentersXRef.current;
-          const colSprings = columnSpringsRef.current;
-          const colRadiusSq = COLUMN_PROXIMITY_RADIUS_PX * COLUMN_PROXIMITY_RADIUS_PX;
-          const cardRadiusSq = CARD_PUSH_RADIUS_PX * CARD_PUSH_RADIUS_PX;
-
-          for (let col = 0; col < 2; col++) {
-            const minX = Math.min(lastHoverX, localX);
-            const maxX = Math.max(lastHoverX, localX);
-            const closestColX = clamp(centers[col], minX, maxX);
-            const distColX = centers[col] - closestColX;
-            const colProximity = Math.exp(-(distColX * distColX) / colRadiusSq);
-
-            if (colProximity > 0.04) {
-              const approachFromX = centers[col] - lastHoverX;
-              const pushSignX =
-                Math.abs(approachFromX) > 2 ? Math.sign(approachFromX) : Math.sign(dirX);
-              if (dirX * pushSignX > 0) {
-                colSprings[col].vx = clamp(
-                  colSprings[col].vx + pushSignX * speed * 0.95 * colProximity,
-                  -180,
-                  180,
-                );
-              }
-            }
-
-            const metrics = cardMetricsRef.current[col];
-            const cSprings = cardSpringsRef.current[col];
-            const trackY = trackYRef.current[col];
-            if (!metrics || !cSprings) continue;
-
-            for (let i = 0; i < metrics.length; i++) {
-              const m = metrics[i];
-              const cs = cSprings[i];
-              if (!m || !cs) continue;
-
-              const cardCenterY = m.top + trackY + m.height * 0.5;
-              const t = clamp(
-                ((centers[col] - lastHoverX) * segX + (cardCenterY - lastHoverY) * segY) / segLenSq,
-                0,
-                1,
-              );
-              const closestX = lastHoverX + segX * t;
-              const closestY = lastHoverY + segY * t;
-
-              const dxClosest = centers[col] - closestX;
-              const dyClosest = cardCenterY - closestY;
-              const distClosestSq = dxClosest * dxClosest + dyClosest * dyClosest;
-              if (distClosestSq > cardRadiusSq * 2.8) continue;
-
-              const fromStartX = centers[col] - lastHoverX;
-              const fromStartY = cardCenterY - lastHoverY;
-              const fromStartLen = Math.hypot(fromStartX, fromStartY);
-              if (fromStartLen < 1) continue;
-
-              const awayX = fromStartX / fromStartLen;
-              const awayY = fromStartY / fromStartLen;
-
-              const approachDot = dirX * awayX + dirY * awayY;
-              if (approachDot > 0.1) {
-                const cardProximity = Math.exp(-distClosestSq / cardRadiusSq);
-                const impulse = speed * approachDot * cardProximity;
-                cs.vx = clamp(cs.vx + awayX * impulse * 3.1, -340, 340);
-                cs.vy = clamp(cs.vy + awayY * impulse * 0.9, -110, 110);
-              }
-            }
-          }
-        }
+        applyPointerRepulsion(
+          lastHoverX,
+          lastHoverY,
+          localX,
+          localY,
+          columnCentersXRef.current,
+          columnSpringsRef.current,
+          cardMetricsRef.current,
+          cardSpringsRef.current,
+          trackYRef.current,
+        );
       }
 
       lastHoverX = localX;
@@ -261,8 +307,8 @@ export function useColumnScroll({
     };
 
     stage.addEventListener("wheel", handleWheel, { passive: false });
-    stage.addEventListener("pointermove", handlePointerMove);
-    stage.addEventListener("pointerleave", handlePointerLeave);
+    stage.addEventListener("pointermove", handlePointerMove, { passive: true });
+    stage.addEventListener("pointerleave", handlePointerLeave, { passive: true });
 
     return () => {
       stage.removeEventListener("wheel", handleWheel);
@@ -281,47 +327,6 @@ export function useColumnScroll({
 
     let stageHeight = Math.max(stage.clientHeight, 1);
     const trackSpans: number[] = [1, 1];
-
-    const measureLayout = () => {
-      stageHeight = Math.max(stage.clientHeight, 1);
-      const stageRect = stage.getBoundingClientRect();
-
-      for (let col = 0; col < COLUMN_CONFIGS.length; col++) {
-        const colEl = columnRefs.current[col];
-        if (colEl) {
-          const colRect = colEl.getBoundingClientRect();
-          const currentRenderX =
-            COLUMN_PUSH_MAX_X * Math.tanh(columnSpringsRef.current[col].x / COLUMN_PUSH_MAX_X);
-          columnCentersXRef.current[col] =
-            colRect.left - stageRect.left + colRect.width * 0.5 - currentRenderX;
-        }
-
-        const track = trackRefs.current[col];
-        if (!track) continue;
-        trackSpans[col] = Math.max((track.scrollHeight + imageGap) / 2, 1);
-
-        const cards = cardsRefs.current[col] ?? [];
-        cardMetricsRef.current[col] = cards.map((entry) => ({
-          top: entry.card ? entry.card.offsetTop : 0,
-          height: entry.card ? entry.card.offsetHeight : 0,
-          width: entry.card ? entry.card.offsetWidth : 0,
-        }));
-
-        const prevSprings = cardSpringsRef.current[col];
-        cardSpringsRef.current[col] = cards.map(
-          (_, idx) => prevSprings[idx] ?? { x: 0, y: 0, vx: 0, vy: 0 },
-        );
-      }
-    };
-
-    measureLayout();
-
-    const resizeObserver = new ResizeObserver(measureLayout);
-    resizeObserver.observe(stage);
-    trackRefs.current.forEach((track) => {
-      if (track) resizeObserver.observe(track);
-    });
-
     let frameId = 0;
     let lastTime = performance.now();
     let isVisible = true;
@@ -334,25 +339,7 @@ export function useColumnScroll({
       }
     };
 
-    const startLoop = () => {
-      if (isDisposed || !isVisible || document.hidden || isPausedRef.current) return;
-      lastTime = performance.now();
-      if (!frameId) frameId = requestAnimationFrame(tick);
-    };
-
-    pauseLoopRef.current = stopLoop;
-    resumeLoopRef.current = startLoop;
-
-    const tick = () => {
-      if (isDisposed || !isVisible || isPausedRef.current) {
-        frameId = 0;
-        return;
-      }
-      frameId = requestAnimationFrame(tick);
-
-      const now = performance.now();
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
+    const renderFrame = (dt: number) => {
       const dt60 = dt * 60;
 
       if (!prefersReducedMotion && !isUserScrollingRef.current) {
@@ -362,7 +349,6 @@ export function useColumnScroll({
       const halfStage = stageHeight * 0.5;
       const velDamp = 1 - Math.pow(1 - VELOCITY_SMOOTH_DAMPING, dt60);
       const zoomDamp = 1 - Math.pow(1 - ZOOM_BREATH_DAMPING, dt60);
-
       const springSteps = Math.max(1, Math.ceil(dt / (1 / 120)));
       const subDt = dt / springSteps;
       const pointer = pointerStateRef.current;
@@ -377,12 +363,12 @@ export function useColumnScroll({
         if (!track || span <= 1) continue;
 
         if (colEl) {
-          const s = columnSpringsRef.current[col];
+          const columnSpring = columnSpringsRef.current[col];
           if (prefersReducedMotion) {
-            s.x = 0;
-            s.y = 0;
-            s.vx = 0;
-            s.vy = 0;
+            columnSpring.x = 0;
+            columnSpring.y = 0;
+            columnSpring.vx = 0;
+            columnSpring.vy = 0;
             colEl.style.transform = "translate3d(0px, 0px, 0)";
           } else {
             let targetColX = 0;
@@ -394,17 +380,18 @@ export function useColumnScroll({
               }
             }
 
-            for (let step = 0; step < springSteps; step++) {
-              const ax = (targetColX - s.x) * COLUMN_PUSH_STIFFNESS - s.vx * COLUMN_PUSH_DAMPING;
-              const ay = -s.y * COLUMN_PUSH_STIFFNESS - s.vy * COLUMN_PUSH_DAMPING;
-              s.vx += ax * subDt;
-              s.vy += ay * subDt;
-              s.x += s.vx * subDt;
-              s.y += s.vy * subDt;
-            }
+            stepPushSpring(
+              columnSpring,
+              targetColX,
+              0,
+              COLUMN_PUSH_STIFFNESS,
+              COLUMN_PUSH_DAMPING,
+              springSteps,
+              subDt,
+            );
 
-            const renderColX = COLUMN_PUSH_MAX_X * Math.tanh(s.x / COLUMN_PUSH_MAX_X);
-            const renderColY = COLUMN_PUSH_MAX_Y * Math.tanh(s.y / COLUMN_PUSH_MAX_Y);
+            const renderColX = COLUMN_PUSH_MAX_X * Math.tanh(columnSpring.x / COLUMN_PUSH_MAX_X);
+            const renderColY = COLUMN_PUSH_MAX_Y * Math.tanh(columnSpring.y / COLUMN_PUSH_MAX_Y);
             colEl.style.transform = `translate3d(${renderColX.toFixed(2)}px, ${renderColY.toFixed(2)}px, 0)`;
           }
         }
@@ -442,7 +429,7 @@ export function useColumnScroll({
 
         const cards = cardsRefs.current[col] ?? [];
         const metrics = cardMetricsRef.current[col] ?? [];
-        const cSprings = cardSpringsRef.current[col] ?? [];
+        const springs = cardSpringsRef.current[col] ?? [];
         const innerScale = prefersReducedMotion
           ? 1.06
           : VIEWFINDER_BASE_SCALE + zoomBreathRef.current[col] * VIEWFINDER_ZOOM_BREATH;
@@ -454,17 +441,18 @@ export function useColumnScroll({
 
         for (let i = 0; i < cards.length; i++) {
           const entry = cards[i];
-          const metric = metrics[i];
-          const cs = cSprings[i];
-          if (!entry?.card || !entry?.image || !metric || metric.height <= 0 || !cs) continue;
+          const cardMetric = metrics[i];
+          const cardSpring = springs[i];
+          if (!entry?.card || !entry?.image || !cardMetric || cardMetric.height <= 0 || !cardSpring)
+            continue;
 
-          const cardTop = metric.top + trackY;
-          const cardBottom = cardTop + metric.height;
+          const cardTop = cardMetric.top + trackY;
+          const cardBottom = cardTop + cardMetric.height;
           if (cardBottom < -140 || cardTop > stageHeight + 140) {
-            cs.x *= 0.85;
-            cs.y *= 0.85;
-            cs.vx *= 0.85;
-            cs.vy *= 0.85;
+            cardSpring.x *= 0.85;
+            cardSpring.y *= 0.85;
+            cardSpring.vx *= 0.85;
+            cardSpring.vy *= 0.85;
             continue;
           }
 
@@ -475,7 +463,7 @@ export function useColumnScroll({
             continue;
           }
 
-          const cardCenterY = cardTop + metric.height * 0.5;
+          const cardCenterY = cardTop + cardMetric.height * 0.5;
           const normY = clamp((cardCenterY - halfStage) / halfStage, -1, 1);
           const lingerY = -Math.sin(normY * Math.PI) * HORIZON_LINGER_PX;
 
@@ -492,19 +480,19 @@ export function useColumnScroll({
             }
           }
 
-          for (let step = 0; step < springSteps; step++) {
-            const ax = (targetCardX - cs.x) * CARD_PUSH_STIFFNESS - cs.vx * CARD_PUSH_DAMPING;
-            const ay = (targetCardY - cs.y) * CARD_PUSH_STIFFNESS - cs.vy * CARD_PUSH_DAMPING;
-            cs.vx += ax * subDt;
-            cs.vy += ay * subDt;
-            cs.x += cs.vx * subDt;
-            cs.y += cs.vy * subDt;
-          }
+          stepPushSpring(
+            cardSpring,
+            targetCardX,
+            targetCardY,
+            CARD_PUSH_STIFFNESS,
+            CARD_PUSH_DAMPING,
+            springSteps,
+            subDt,
+          );
 
-          const renderCardX = CARD_PUSH_MAX_X * Math.tanh(cs.x / CARD_PUSH_MAX_X);
-          const renderCardY = CARD_PUSH_MAX_Y * Math.tanh(cs.y / CARD_PUSH_MAX_Y);
+          const renderCardX = CARD_PUSH_MAX_X * Math.tanh(cardSpring.x / CARD_PUSH_MAX_X);
+          const renderCardY = CARD_PUSH_MAX_Y * Math.tanh(cardSpring.y / CARD_PUSH_MAX_Y);
 
-          // IMAX Drum Fold: dead-flat in center zone, hinges backward into depth at top & bottom edges
           const rollStrength = rollIntensityRef.current;
           const absNorm = Math.abs(normY);
           const rawEdge = clamp(
@@ -543,8 +531,8 @@ export function useColumnScroll({
           const cursorImgX = -(renderCardX / CARD_PUSH_MAX_X) * CARD_IMAGE_CURSOR_SHIFT_PX;
           const cursorImgY = -(renderCardY / CARD_PUSH_MAX_Y) * (CARD_IMAGE_CURSOR_SHIFT_PX * 0.6);
 
-          const maxSafeX = metric.width * (innerScale - 1) * 0.45;
-          const maxSafeY = metric.height * (innerScale - 1) * 0.46;
+          const maxSafeX = cardMetric.width * (innerScale - 1) * 0.45;
+          const maxSafeY = cardMetric.height * (innerScale - 1) * 0.46;
           const parallaxX = clamp(diagonalPanX + cursorImgX, -maxSafeX, maxSafeX);
           const parallaxY = clamp(rawParallaxY + cursorImgY, -maxSafeY, maxSafeY);
 
@@ -552,6 +540,78 @@ export function useColumnScroll({
         }
       }
     };
+
+    const tick = () => {
+      if (isDisposed || !isVisible || isPausedRef.current) {
+        frameId = 0;
+        return;
+      }
+
+      const now = performance.now();
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      renderFrame(dt);
+
+      // Under reduced motion, render once per scroll/resize update instead of looping forever
+      if (prefersReducedMotion) {
+        frameId = 0;
+        return;
+      }
+
+      frameId = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (isDisposed || !isVisible || document.hidden || isPausedRef.current) return;
+      lastTime = performance.now();
+      if (!frameId) frameId = requestAnimationFrame(tick);
+    };
+
+    const measureLayout = () => {
+      stageHeight = Math.max(stage.clientHeight, 1);
+      const stageRect = stage.getBoundingClientRect();
+
+      for (let col = 0; col < COLUMN_CONFIGS.length; col++) {
+        const colEl = columnRefs.current[col];
+        if (colEl) {
+          const colRect = colEl.getBoundingClientRect();
+          const currentRenderX =
+            COLUMN_PUSH_MAX_X * Math.tanh(columnSpringsRef.current[col].x / COLUMN_PUSH_MAX_X);
+          columnCentersXRef.current[col] =
+            colRect.left - stageRect.left + colRect.width * 0.5 - currentRenderX;
+        }
+
+        const track = trackRefs.current[col];
+        if (!track) continue;
+        trackSpans[col] = Math.max((track.scrollHeight + imageGap) / 2, 1);
+
+        const cards = cardsRefs.current[col] ?? [];
+        cardMetricsRef.current[col] = cards.map((entry) => ({
+          top: entry.card ? entry.card.offsetTop : 0,
+          height: entry.card ? entry.card.offsetHeight : 0,
+          width: entry.card ? entry.card.offsetWidth : 0,
+        }));
+
+        const prevSprings = cardSpringsRef.current[col];
+        cardSpringsRef.current[col] = cards.map(
+          (_, idx) => prevSprings[idx] ?? { x: 0, y: 0, vx: 0, vy: 0 },
+        );
+      }
+
+      if (prefersReducedMotion) startLoop();
+    };
+
+    measureLayout();
+
+    const resizeObserver = new ResizeObserver(measureLayout);
+    resizeObserver.observe(stage);
+    trackRefs.current.forEach((track) => {
+      if (track) resizeObserver.observe(track);
+    });
+
+    pauseLoopRef.current = stopLoop;
+    resumeLoopRef.current = startLoop;
 
     const handleVisibilityChange = () => {
       if (document.hidden) {

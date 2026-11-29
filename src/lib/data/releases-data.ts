@@ -80,7 +80,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "mosaic-loader",
       "paper-curve",
       "parallax-bleed",
-      "parallax-column",
+      "counter-reel",
       "ripple-scramble",
       "theme-toggle-redesign",
       "tracklist-gallery",
@@ -135,7 +135,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     affectedSlugs: [
       "gravity-cursor",
       "ripple-scramble",
-      "parallax-column",
+      "counter-reel",
       "parallax-bleed",
       "mosaic-loader",
       "accordion-wall",
@@ -492,7 +492,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "dual-wave",
       "gravity-cursor",
       "ripple-scramble",
-      "parallax-column",
+      "counter-reel",
     ],
     items: [
       "Tactile ratchet audio feedback on track scrolling",
@@ -744,7 +744,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Parallax Column",
     summary: "Multi-column parallax scrolling with custom controls and backlight glow.",
-    affectedSlugs: ["parallax-column"],
+    affectedSlugs: ["counter-reel"],
     items: [
       "Parallax Column component with customizable scroll speeds",
       "Backlight flare and infinite scroll on Venetian Blinds",

@@ -1,12 +1,12 @@
 import type { CSSProperties } from "react";
 
-export interface ParallaxColumnRichItem {
+export interface CounterReelRichItem {
   src: string;
   title?: string;
   description?: string;
 }
 
-export type ParallaxColumnItem = string | ParallaxColumnRichItem;
+export type CounterReelItem = string | CounterReelRichItem;
 
 export interface RelativeRect {
   left: number;
@@ -28,7 +28,7 @@ export interface SelectedPrintState {
   targetSide: "left" | "right";
 }
 
-export interface ParallaxColumnProps {
+export interface CounterReelProps {
   className?: string;
   style?: CSSProperties;
   dpr?: number;
@@ -38,12 +38,12 @@ export interface ParallaxColumnProps {
   /**
    * List of images (or rich items with title/description) for Left Column.
    */
-  leftImages?: ParallaxColumnItem[];
+  leftImages?: CounterReelItem[];
 
   /**
    * List of images (or rich items with title/description) for Right Column.
    */
-  rightImages?: ParallaxColumnItem[];
+  rightImages?: CounterReelItem[];
 
   /**
    * Normalized scroll progress (0 to 1).
@@ -80,4 +80,11 @@ export interface ParallaxColumnProps {
    * @default 1
    */
   rollIntensity?: number;
+
+  /**
+   * Capture wheel events on the stage for internal runway scrolling.
+   * Set false when embedding inside a normally scrolling page.
+   * @default true
+   */
+  captureScroll?: boolean;
 }

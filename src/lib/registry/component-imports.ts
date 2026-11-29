@@ -8,8 +8,8 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<AbyssComponen
     () => import("@/components/accordion-wall"),
     { ssr: false },
   ),
-  "parallax-column": dynamic(
-    () => import("@/components/parallax-column"),
+  "counter-reel": dynamic(
+    () => import("@/components/counter-reel"),
     { ssr: false },
   ),
   "erosion-map": dynamic(() => import("@/components/erosion-map"), {

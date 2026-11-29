@@ -19,7 +19,7 @@ export const VIBE_SECTIONS: VibeSection[] = [
     title: "Scroll Into View",
     headlineClass: "headline-s2", // blue
     count: 5,
-    slugs: ["parallax-column", "erosion-map", "dual-wave", "parallax-bleed", "polyptych-formation"],
+    slugs: ["counter-reel", "erosion-map", "dual-wave", "parallax-bleed", "polyptych-formation"],
   },
   {
     id: "on-hover",

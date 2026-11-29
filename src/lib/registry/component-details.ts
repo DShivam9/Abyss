@@ -14,7 +14,7 @@ import { meta as gimbalStream } from "@/components/gimbal-stream/meta";
 import { meta as abyssCursorFall } from "@/components/abyss-cursor-fall/meta";
 import { meta as hoverMediaStream } from "@/components/hover-media-stream/meta";
 import { meta as tracklistGallery } from "@/components/tracklist-gallery/meta";
-import { meta as parallaxColumn } from "@/components/parallax-column/meta";
+import { meta as counterReel } from "@/components/counter-reel/meta";
 import { meta as _3dShatterSphere } from "@/components/3d-shatter-sphere/meta";
 import { meta as rippleScramble } from "@/components/ripple-scramble/meta";
 import { meta as dualWave } from "@/components/dual-wave/meta";
@@ -39,7 +39,7 @@ const ORDERED_DETAILS = [
   abyssCursorFall,
   hoverMediaStream,
   tracklistGallery,
-  parallaxColumn,
+  counterReel,
   _3dShatterSphere,
   rippleScramble,
   dualWave,

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { SelectedPrintState } from "./types";
 import styles from "./styles.module.css";
