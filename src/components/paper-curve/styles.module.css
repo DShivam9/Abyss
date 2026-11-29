@@ -2,29 +2,37 @@
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 100vh;
-  overflow-y: auto;
-  overflow-x: hidden;
+  min-height: 540px;
+  container-type: size;
+  overflow: hidden;
   background-color: #eae7e1;
   color: #121214;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
   user-select: none;
   -webkit-font-smoothing: antialiased;
 }
 
-.root::-webkit-scrollbar {
+.scrollViewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  z-index: 1;
+}
+
+.scrollViewport::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
 }
 
 .canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 10;
 }
@@ -33,7 +41,7 @@
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 48px 36vh 48px;
+  padding: 0 clamp(20px, 3.5cqw, 48px) 32cqh clamp(20px, 3.5cqw, 48px);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -43,12 +51,12 @@
 /* Entrance Stage (Editorial Landing Section) */
 .introStage {
   width: 100%;
-  min-height: 84vh;
+  min-height: 82cqh;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  padding: 38vh 0 0 0;
+  padding: 36cqh 0 0 0;
   user-select: none;
   pointer-events: none;
   position: relative;
@@ -94,7 +102,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 28vh;
+  gap: clamp(100px, 22cqh, 260px);
 }
 
 /* Spreads & Architectural Formations */
@@ -175,7 +183,6 @@
   align-items: flex-start;
   gap: 0;
   position: relative;
-  min-height: 1250px;
 }
 
 .cornerTouch > .card:first-child {
@@ -253,7 +260,7 @@
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 72vh;
+  max-height: 70cqh;
   object-fit: contain;
 }
 

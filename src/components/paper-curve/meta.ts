@@ -5,10 +5,14 @@ export const meta = {
   type: "effect" as const,
   sizing: "any" as const,
   peerDependencies: { three: "^0.168.0", lenis: "^1.1.13" },
-  files: ["index.tsx", "types.ts", "constants.ts", "shaders.ts", "styles.module.css"],
+  files: ["index.tsx", "use-paper-curve.ts", "types.ts", "constants.ts", "shaders.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+    {
+      date: "2026-11-29",
+      note: "Extracted WebGL/Lenis hook, scoped canvas to container bounds with ResizeObserver, added visibilitychange, reduced-motion flattening, dpr prop, and laptop-friendly spacing.",
+    },
   ],
   id: "83",
   label: "Paper Curve",
