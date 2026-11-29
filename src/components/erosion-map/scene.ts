@@ -257,10 +257,11 @@ export function createErosionScene(
   };
 
   const drawFrame = (timestamp?: number) => {
-    if (!isVisible || isDestroyed || !maskCtx || !maskImgData || !maskData32 || !bufferCtx) return;
+    if (!isVisible || isDestroyed || document.hidden || !maskCtx || !maskImgData || !maskData32 || !bufferCtx)
+      return;
 
     const now = timestamp || performance.now();
-    const delta = Math.min(0.1, (now - lastTime) / 1000);
+    const delta = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
     lastTime = now;
 
     const totalImages = images.length;
@@ -355,8 +356,9 @@ export function createErosionScene(
       bufferCtx.scale(textScale, textScale);
       bufferCtx.translate(-width / 2, -height / 2);
 
+      const heroFontSize = Math.round(Math.min(135, Math.max(48, width * 0.11)));
       bufferCtx.fillStyle = `rgba(255, 255, 255, ${0.95 * (1.0 - localProg)})`;
-      bufferCtx.font = "900 135px 'Geist', 'Inter', system-ui, -apple-system, sans-serif";
+      bufferCtx.font = `900 ${heroFontSize}px 'Geist', 'Inter', system-ui, -apple-system, sans-serif`;
       bufferCtx.textAlign = "center";
       bufferCtx.textBaseline = "middle";
       bufferCtx.fillText("EROSION", width / 2, height / 2);
@@ -441,13 +443,36 @@ export function createErosionScene(
   };
 
   const wakeUp = () => {
-    if (!isVisible || isDestroyed) return;
+    if (!isVisible || isDestroyed || document.hidden) return;
     if (!isAnimating) {
       isAnimating = true;
       lastTime = performance.now();
       animFrameId = requestAnimationFrame(drawFrame);
     }
   };
+
+  const stopLoop = () => {
+    isAnimating = false;
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+    }
+  };
+
+  const handleVisibilityChange = () => {
+    if (document.hidden) {
+      stopLoop();
+    } else {
+      lastTime = performance.now();
+      wakeUp();
+    }
+  };
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  const resizeObserver = new ResizeObserver(() => {
+    wakeUp();
+  });
+  resizeObserver.observe(container);
 
   let observer: IntersectionObserver | null = null;
   if (typeof IntersectionObserver !== "undefined") {
@@ -461,11 +486,7 @@ export function createErosionScene(
             lastTime = performance.now();
             wakeUp();
           } else {
-            isAnimating = false;
-            if (animFrameId) {
-              cancelAnimationFrame(animFrameId);
-              animFrameId = null;
-            }
+            stopLoop();
           }
         }
       },
@@ -501,15 +522,13 @@ export function createErosionScene(
     wakeUp,
     dispose: () => {
       isDestroyed = true;
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      resizeObserver.disconnect();
       if (observer) {
         observer.disconnect();
         observer = null;
       }
-      if (animFrameId) {
-        cancelAnimationFrame(animFrameId);
-        animFrameId = null;
-      }
-      isAnimating = false;
+      stopLoop();
     },
   };
 }

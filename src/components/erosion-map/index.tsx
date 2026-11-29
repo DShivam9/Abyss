@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useMemo } from "react";
+import React, { useEffect, useRef, useMemo } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,17 +12,20 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
+const EDGE_COLOR = { r: 223, g: 177, b: 91 };
+
 export const ErosionMap: React.FC<ErosionMapProps> = ({
   images: propImages,
   imageSrc,
   noiseScale,
   edgeGlow,
-  octaves: propOctaves = 3,
-  windPattern: propWindPattern = "linear",
-  windAngle: propWindAngle = 180,
-  windStretch: propWindStretch = 2.5,
-  curvePower: propCurvePower = 1.0,
+  octaves = 3,
+  windPattern = "linear",
+  windAngle = 180,
+  windStretch = 2.5,
+  curvePower = 1.0,
   erosionDamper = 1.0,
+  dpr,
   className = "",
   style,
   onLifecycleChange,
@@ -31,30 +34,19 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const visibleCanvasRef = useRef<HTMLCanvasElement>(null);
   const sceneHandleRef = useRef<ErosionSceneHandle | null>(null);
+  const localScrollProgressRef = useRef(0);
+  const onLifecycleChangeRef = useRef(onLifecycleChange);
+  onLifecycleChangeRef.current = onLifecycleChange;
 
-  const perf = {
-    dpr: typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1,
-    reducedMotion:
-      typeof window !== "undefined"
-        ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
-        : false,
-    tier: "high" as const,
-  };
+  const resolvedDpr =
+    typeof window !== "undefined" ? Math.min(dpr ?? window.devicePixelRatio ?? 1, 2) : 1;
+  const reducedMotion =
+    typeof window !== "undefined"
+      ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+      : false;
 
   const grainScale = noiseScale !== undefined ? noiseScale : 0.005;
-  const octaves = propOctaves;
-  const windPattern = propWindPattern;
-  const windAngle = propWindAngle;
-  const windStretch = propWindStretch;
   const edgeWidth = edgeGlow !== undefined ? edgeGlow * 0.03 : 0.04;
-  const edgeColor = useMemo(() => ({ r: 223, g: 177, b: 91 }), []);
-  const curvePower = propCurvePower;
-
-  const [localScrollProgress, setLocalScrollProgress] = useState(0);
-  const scrollProgress =
-    propScrollProgress !== undefined ? propScrollProgress : localScrollProgress;
-  const scrollProgressRef = useRef(scrollProgress);
-  scrollProgressRef.current = scrollProgress;
 
   const displayImages = useMemo(() => {
     if (propImages && propImages.length > 1) return propImages;
@@ -67,39 +59,42 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
     return combined;
   }, [propImages, imageSrc]);
 
-  // Lifecycle monitoring
   useEffect(() => {
-    onLifecycleChange?.("discovery");
-    const timer = setTimeout(() => onLifecycleChange?.("idle"), 1000);
+    onLifecycleChangeRef.current?.("discovery");
+    const timer = setTimeout(() => onLifecycleChangeRef.current?.("idle"), 1000);
     return () => clearTimeout(timer);
-  }, [onLifecycleChange]);
+  }, []);
 
-  // GSAP pinned timeline
-  useGSAP(() => {
-    if (propScrollProgress !== undefined) return;
-    const el = containerRef.current;
-    if (!el) return;
+  // GSAP pinned timeline (updates canvas ref directly, zero React re-renders)
+  useGSAP(
+    () => {
+      if (propScrollProgress !== undefined) return;
+      const el = containerRef.current;
+      if (!el) return;
 
-    ScrollTrigger.create({
-      trigger: el,
-      start: "top top",
-      end: "+=6000%",
-      pin: true,
-      scrub: 1.5,
-      onUpdate: (self) => {
-        setLocalScrollProgress(self.progress);
-        onLifecycleChange?.(self.progress > 0 && self.progress < 1 ? "buildUp" : "idle");
-      },
-    });
-
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => {
-        if (trigger.trigger === el) trigger.kill();
+      const trigger = ScrollTrigger.create({
+        trigger: el,
+        start: "top top",
+        end: "+=6000%",
+        pin: true,
+        scrub: 1.5,
+        onUpdate: (self) => {
+          localScrollProgressRef.current = self.progress;
+          sceneHandleRef.current?.updateConfig({ scrollProgress: self.progress });
+          onLifecycleChangeRef.current?.(
+            self.progress > 0 && self.progress < 1 ? "buildUp" : "idle",
+          );
+        },
       });
-    };
-  }, [propScrollProgress, onLifecycleChange]);
 
-  // Fallback wheel scroll listener if scroll height is limited
+      return () => {
+        trigger.kill();
+      };
+    },
+    { scope: containerRef, dependencies: [propScrollProgress] },
+  );
+
+  // Fallback wheel scroll listener (ref-driven, zero React re-renders)
   useEffect(() => {
     if (propScrollProgress !== undefined) return;
     const el = containerRef.current;
@@ -107,29 +102,21 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
 
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
-      setLocalScrollProgress((prev) => {
-        const delta = e.deltaY * 0.00015;
-        const next = Math.max(0, Math.min(1, prev + delta));
-        onLifecycleChange?.(next > 0 && next < 1 ? "buildUp" : "idle");
-        return next;
-      });
+      const next = Math.max(0, Math.min(1, localScrollProgressRef.current + e.deltaY * 0.00015));
+      localScrollProgressRef.current = next;
+      sceneHandleRef.current?.updateConfig({ scrollProgress: next });
+      onLifecycleChangeRef.current?.(next > 0 && next < 1 ? "buildUp" : "idle");
     };
 
     el.addEventListener("wheel", handleWheel, { passive: false });
     return () => el.removeEventListener("wheel", handleWheel);
-  }, [propScrollProgress, onLifecycleChange]);
+  }, [propScrollProgress]);
 
-  // Scene lifecycle
+  // Mount Canvas 2D erosion scene
   useEffect(() => {
     const canvas = visibleCanvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
-
-    const loadedImages = displayImages.map((src) => {
-      const img = new Image();
-      img.src = src;
-      return img;
-    });
 
     const handle = createErosionScene(
       canvas,
@@ -141,24 +128,37 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
         windAngle,
         windStretch,
         edgeWidth,
-        edgeColor,
+        edgeColor: EDGE_COLOR,
         curvePower,
         erosionDamper,
-        scrollProgress: scrollProgressRef.current,
-        dpr: perf.dpr,
-        reducedMotion: perf.reducedMotion,
+        scrollProgress:
+          propScrollProgress !== undefined ? propScrollProgress : localScrollProgressRef.current,
+        dpr: resolvedDpr,
+        reducedMotion,
       },
-      loadedImages,
+      [],
     );
     sceneHandleRef.current = handle;
 
+    const loadedImages = displayImages.map((src) => {
+      const img = new Image();
+      img.onload = () => handle.wakeUp();
+      img.src = src;
+      return img;
+    });
+    handle.setImages(loadedImages);
+
     return () => {
+      loadedImages.forEach((img) => {
+        img.onload = null;
+      });
       handle.dispose();
       sceneHandleRef.current = null;
     };
+    // Dynamic config updates are pushed by the effect below without rebuilding the scene
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [displayImages]);
 
-  // Update dynamic config on prop changes
   useEffect(() => {
     sceneHandleRef.current?.updateConfig({
       grainScale,
@@ -167,12 +167,13 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
       windAngle,
       windStretch,
       edgeWidth,
-      edgeColor,
+      edgeColor: EDGE_COLOR,
       curvePower,
       erosionDamper,
-      scrollProgress,
-      dpr: perf.dpr,
-      reducedMotion: perf.reducedMotion,
+      scrollProgress:
+        propScrollProgress !== undefined ? propScrollProgress : localScrollProgressRef.current,
+      dpr: resolvedDpr,
+      reducedMotion,
     });
   }, [
     grainScale,
@@ -181,18 +182,17 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
     windAngle,
     windStretch,
     edgeWidth,
-    edgeColor,
     curvePower,
     erosionDamper,
-    scrollProgress,
-    perf.dpr,
-    perf.reducedMotion,
+    propScrollProgress,
+    resolvedDpr,
+    reducedMotion,
   ]);
 
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-screen overflow-hidden bg-[#070708] ${className}`.trim()}
+      className={`relative w-full h-full min-h-[480px] overflow-hidden bg-[#070708] ${className}`.trim()}
       style={style}
     >
       <div className="absolute inset-0 bg-noise opacity-[0.03] pointer-events-none mix-blend-overlay z-10" />
