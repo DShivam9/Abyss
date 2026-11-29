@@ -1,27 +1,29 @@
-@font-face {
-  font-family: "PPEditorialNew";
-  src: url("/fonts/editorial-new/PPEditorialNew-Regular.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 .root {
   position: relative;
   width: 100%;
-  height: 100vh;
+  height: 100%;
+  min-height: 540px;
+  container-type: size;
   background-color: #060608;
   color: #ffffff;
   font-family: "PPEditorialNew", Georgia, serif;
   -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+.scrollViewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  user-select: none;
+  z-index: 2;
 }
 
-.root::-webkit-scrollbar {
+.scrollViewport::-webkit-scrollbar {
   display: none;
 }
 
@@ -30,9 +32,9 @@
   width: 100%;
 }
 
-/* Architectural Reticle Lines (z-index: 1, behind media) */
+/* Background reticle lines scoped to component bounds */
 .reticleGrid {
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
@@ -72,27 +74,27 @@
 }
 
 .reticleLine:nth-child(1) {
-  left: clamp(20px, 3.5vw, 48px);
+  left: clamp(20px, 3.5cqw, 48px);
 }
 .reticleLine:nth-child(2) {
-  left: calc(25vw - 7px);
+  left: calc(25cqw - 7px);
 }
 .reticleLine:nth-child(3) {
-  left: 50vw;
+  left: 50cqw;
 }
 .reticleLine:nth-child(4) {
-  left: calc(75vw + 7px);
+  left: calc(75cqw + 7px);
 }
 .reticleLine:nth-child(5) {
-  right: clamp(20px, 3.5vw, 48px);
+  right: clamp(20px, 3.5cqw, 48px);
   left: auto;
 }
 
 /* SECTION 1: Intro Dialogue Stage */
 .stageIntro {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100cqh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -168,8 +170,8 @@
 /* SECTION 2: Pinned Matrix Stage */
 .stageMosaic {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100cqh;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -178,14 +180,13 @@
   background: #060608;
 }
 
-/* Flex-Driven White Desert Stack */
 .scrubWrapLayout {
   display: flex;
   flex-direction: column;
   gap: 14px;
   align-items: center;
   justify-content: center;
-  width: 100vw;
+  width: 100%;
   will-change: transform;
 }
 
@@ -194,24 +195,24 @@
   gap: 14px;
   justify-content: center;
   align-items: stretch;
-  width: 100vw;
+  width: 100%;
 }
 
 .rowTop,
 .rowBot {
-  height: 42vh;
+  height: 42cqh;
 }
 
 .rowTop .scrubItem,
 .rowBot .scrubItem {
-  width: 54vw;
+  width: 54cqw;
   height: 100%;
   flex-shrink: 0;
 }
 
 .section2Outro {
   position: absolute;
-  bottom: clamp(75px, 11vh, 96px);
+  bottom: clamp(75px, 11cqh, 96px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 5;
@@ -235,7 +236,7 @@
 }
 
 .rowMid {
-  height: 100vh;
+  height: 100cqh;
   gap: 14px;
   will-change: height;
 }
@@ -269,7 +270,7 @@
 /* Middle Row Dynamic Members */
 .itemMidLeft,
 .itemMidRight {
-  width: 0vw;
+  width: 0cqw;
   height: 100%;
   overflow: hidden;
   will-change: width;
@@ -277,7 +278,7 @@
 }
 
 .itemHero {
-  width: 100vw;
+  width: 100cqw;
   height: 100%;
   z-index: 2;
   will-change: width;
