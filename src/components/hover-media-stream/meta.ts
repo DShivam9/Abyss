@@ -5,10 +5,21 @@ export const meta = {
   type: "section" as const,
   sizing: "any" as const,
   peerDependencies: { gsap: "^3.12.5" },
-  files: ["index.tsx", "types.ts", "constants.ts", "audio.ts", "styles.module.css"],
+  files: [
+    "index.tsx",
+    "use-hover-media-stream.ts",
+    "types.ts",
+    "constants.ts",
+    "audio.ts",
+    "styles.module.css",
+  ],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+    {
+      date: "2026-11-29",
+      note: "Extracted hover engine hook with gsap.context cleanup, fixed GSAP easing strings, added reduced-motion and visibility video pause, scoped backdrop to container.",
+    },
   ],
   id: "74",
   label: "Hover Media Stream",

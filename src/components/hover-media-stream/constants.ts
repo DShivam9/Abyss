@@ -44,3 +44,21 @@ export const DEFAULT_ITEMS: StreamMediaItem[] = [
     palette: ["#9333ea", "#ffffff", "#9333ea", "#ffffff"],
   },
 ];
+
+export const IDLE_TEXT_COLOR = "rgba(255, 255, 255, 0.35)";
+export const STAGE_CLIP_HIDDEN = "inset(100% 0% 0% 0%)";
+export const STAGE_CLIP_VISIBLE = "inset(0% 0% 0% 0%)";
+
+export const STREAM_MOTION = {
+  EASE_PRIMARY: "expo.out",
+  EASE_DISMISS: "power3.out",
+  EASE_SOFT: "power2.out",
+  EASE_WEAVE: "back.out(1.4)",
+  EXIT_DEBOUNCE_MS: 40,
+  IDLE_LETTER_SPACING: "-0.025em",
+  ACTIVE_LETTER_SPACING: "0.015em",
+  MEDIA_IDLE_SCALE: 1.12,
+  MEDIA_ENTER_SCALE: 1.14,
+  BACKDROP_IDLE_SCALE: 1.1,
+  BACKDROP_ACTIVE_SCALE: 1.18,
+} as const;
