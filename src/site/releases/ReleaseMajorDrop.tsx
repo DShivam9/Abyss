@@ -87,7 +87,11 @@ export function ReleaseMajorDrop({ entry, priority = false }: ReleaseMajorDropPr
   const compDetail = primarySlug ? COMPONENT_DETAILS[primarySlug] : null;
 
   const rawFilename = compDetail?.filename || (primarySlug ? `${primarySlug}.png` : "");
-  const imageSrc = rawFilename.startsWith("/") ? rawFilename : `/images/${rawFilename}`;
+  const imageSrc = rawFilename.startsWith("/")
+    ? rawFilename
+    : rawFilename.startsWith("components/")
+      ? `/${rawFilename}`
+      : `/images/${rawFilename}`;
   const compName =
     compDetail?.label ||
     entry.title.replace(/^(New in the collection:\s*|Added\s+)/i, "").replace(/\s+Component$/i, "");

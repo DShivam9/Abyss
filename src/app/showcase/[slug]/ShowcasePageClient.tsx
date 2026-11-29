@@ -65,7 +65,7 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
   };
 
   const renderLayout = () => {
-    if (slug === "polyptych-formation" || slug === "scroll-animation-1") {
+    if (slug === "polyptych-formation") {
       return (
         <div className="relative w-full h-full" style={{ backgroundColor: bgColor }}>
           {renderComponent()}

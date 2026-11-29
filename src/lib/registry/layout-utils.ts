@@ -9,7 +9,6 @@ export const SELF_CONTAINED_SCROLL = new Set([
   "cyclorama-matrix",
   "paper-curve",
   "gooey-loop",
-  "scroll-animation-1",
   "logo-folio",
 ]);
 

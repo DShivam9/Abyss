@@ -83,10 +83,6 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<AbyssComponen
   "gooey-loop": dynamic(() => import("@/components/gooey-loop"), {
     ssr: false,
   }),
-  "scroll-animation-1": dynamic(
-    () => import("@/components/scroll-animation-1"),
-    { ssr: false },
-  ),
   "logo-folio": dynamic(() => import("@/components/logo-folio"), {
     ssr: false,
   }),

@@ -66,7 +66,7 @@ export default function PreviewPageClient({ slug }: PreviewPageClientProps) {
   };
 
   const renderLayout = () => {
-    if (slug === "polyptych-formation" || slug === "scroll-animation-1") {
+    if (slug === "polyptych-formation") {
       return (
         <div className="relative w-full h-full min-h-screen" style={{ backgroundColor: bgColor }}>
           {renderComponent()}

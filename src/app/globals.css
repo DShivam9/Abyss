@@ -1,9 +1,6 @@
 @import "tailwindcss";
-@import "../components/layout/tokens.css";
-@import "../components/layout/layout.css";
-@source "../../../../packages/core/src/**/*.{ts,tsx}";
-@source "../../../packages/core/src/**/*.{ts,tsx}";
-@source "../../packages/core/src/**/*.{ts,tsx}";
+@import "../site/layout/tokens.css";
+@import "../site/layout/layout.css";
 
 @custom-variant dark (&:is(.dark *));
 

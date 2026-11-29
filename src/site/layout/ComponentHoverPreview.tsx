@@ -12,7 +12,7 @@ import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
 
 const PREVIEW_SRC_BY_SLUG = new Map<string, string>(
   Object.values(COMPONENT_DETAILS).map((detail) => {
-    const rawSrc = detail.filename.startsWith("/") ? detail.filename : `/images/${detail.filename}`;
+    const rawSrc = detail.filename.startsWith("/") ? detail.filename : `/${detail.filename}`;
     return [detail.slug, `/_next/image?url=${encodeURIComponent(rawSrc)}&w=384&q=75`];
   }),
 );

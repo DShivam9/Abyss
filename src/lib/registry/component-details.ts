@@ -1,7 +1,6 @@
 import { ComponentDetail } from "./types";
 
 import { meta as logoFolio } from "@/components/logo-folio/meta";
-import { meta as scrollAnimation1 } from "@/components/scroll-animation-1/meta";
 import { meta as gooeyLoop } from "@/components/gooey-loop/meta";
 import { meta as paperCurve } from "@/components/paper-curve/meta";
 import { meta as polyptychFormation } from "@/components/polyptych-formation/meta";
@@ -27,7 +26,6 @@ import { meta as gravityCursor } from "@/components/gravity-cursor/meta";
 // Ordered by release date descending (newest at top)
 const ORDERED_DETAILS = [
   logoFolio,
-  scrollAnimation1,
   gooeyLoop,
   paperCurve,
   polyptychFormation,
