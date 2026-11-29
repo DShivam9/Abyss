@@ -14,7 +14,13 @@ export const meta = {
     "styles.module.css",
   ],
   added: "2025-06-15",
-  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },
+    {
+      date: "2026-11-29",
+      note: "Converted canvas loop to wake/sleep with visibilitychange and ResizeObserver, wired dpr prop, and added reduced-motion sleep.",
+    },
+  ],
   id: "65",
   label: "Ripple Scramble",
   filename: "components/ripple-scramble/hero.webp",

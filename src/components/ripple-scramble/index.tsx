@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useRef } from "react";
 import { RippleScrambleProps, RippleScrambleVariant } from "./types";
 import { getVariantSpecs } from "./helpers";
@@ -11,6 +13,7 @@ export const RippleScramble: React.FC<RippleScrambleProps> = ({
   fontSize = 24,
   lineHeightScale = 1.65,
   staticOpacity = 0.32,
+  dpr,
   className = "",
   style,
 }) => {
@@ -26,6 +29,7 @@ export const RippleScramble: React.FC<RippleScrambleProps> = ({
     fontSize,
     lineHeightScale,
     staticOpacity,
+    dpr,
   });
 
   const specs = getVariantSpecs(variant, staticOpacity);
@@ -42,7 +46,7 @@ export const RippleScramble: React.FC<RippleScrambleProps> = ({
         onPointerMove={handlePointerMove}
         className={styles.canvas}
       />
-      {/* Soft Radial Vignette Mask for Eye-Comfort & Cinematic Depth */}
+      {/* Vignette overlay fading canvas edges into background color */}
       <div
         style={{
           background: `radial-gradient(ellipse at center, transparent 35%, ${specs.bg} 95%)`,

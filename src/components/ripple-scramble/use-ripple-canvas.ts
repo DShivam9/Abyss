@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useEffect, useCallback, RefObject } from "react";
 import { RippleScrambleVariant, WaveInstance, CharNode } from "./types";
 import {
@@ -9,6 +11,9 @@ import {
 } from "./constants";
 import { getVariantSpecs, getWaveDistance } from "./helpers";
 
+const VARIANT_TRANSITION_MS = 260;
+const MAX_ACTIVE_WAVES = 8;
+
 export interface UseRippleCanvasParams {
   containerRef: RefObject<HTMLDivElement | null>;
   canvasRef: RefObject<HTMLCanvasElement | null>;
@@ -18,6 +23,13 @@ export interface UseRippleCanvasParams {
   fontSize: number;
   lineHeightScale: number;
   staticOpacity: number;
+  dpr?: number;
+}
+
+function getAmbientPulseInterval(variant: RippleScrambleVariant): number {
+  if (variant === "matrix") return 5500;
+  if (variant === "editorial") return 7200;
+  return 6500;
 }
 
 export function useRippleCanvas({
@@ -29,51 +41,52 @@ export function useRippleCanvas({
   fontSize,
   lineHeightScale,
   staticOpacity,
+  dpr,
 }: UseRippleCanvasParams) {
   const nodesRef = useRef<CharNode[]>([]);
   const wavesRef = useRef<WaveInstance[]>([]);
   const animFrameRef = useRef<number | null>(null);
+  const pulseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isVisibleRef = useRef<boolean>(true);
 
-  const perfRef = useRef({
-    dpr: typeof window !== "undefined" ? Math.min(window.devicePixelRatio || 1, 2) : 1,
-    reducedMotion:
-      typeof window !== "undefined"
-        ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
-        : false,
-    tier: "high" as "high" | "medium" | "low",
-  });
+  const resolvedDpr =
+    typeof window !== "undefined" ? Math.min(dpr ?? window.devicePixelRatio ?? 1, 2) : 1;
+  const reducedMotion =
+    typeof window !== "undefined"
+      ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+      : false;
 
-  // Variant cross-fade transition refs
+  const dprRef = useRef(resolvedDpr);
+  dprRef.current = resolvedDpr;
+  const reducedMotionRef = useRef(reducedMotion);
+  reducedMotionRef.current = reducedMotion;
+
   const prevVariantRef = useRef<RippleScrambleVariant>(variant);
   const transitionStartRef = useRef<number>(0);
+  const wakeRef = useRef<(() => void) | null>(null);
 
-  // Idle state tracking refs
-  const lastInteractionRef = useRef<number>(performance.now() - 4000);
-  const lastAmbientPulseRef = useRef<number>(0);
-
-  // Full-screen layout engine filling 100% of viewport from top to bottom
+  // Fill container bounds with character coordinate nodes
   const layoutTextOnCanvas = useCallback(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
 
     const rect = container.getBoundingClientRect();
-    const dpr = perfRef.current.dpr;
+    const activeDpr = dprRef.current;
     const width = rect.width;
     const height = rect.height;
 
     if (width <= 0 || height <= 0) return;
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.width = Math.round(width * activeDpr);
+    canvas.height = Math.round(height * activeDpr);
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
 
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(activeDpr, 0, 0, activeDpr, 0, 0);
 
     const specs = getVariantSpecs(variant, staticOpacity);
     const activeFontSize = Math.max(10, fontSize);
@@ -123,31 +136,32 @@ export function useRippleCanvas({
     nodesRef.current = nodes;
   }, [containerRef, canvasRef, variant, fontSize, lineHeightScale, staticOpacity]);
 
-  // Zero-GC 120FPS GPU Canvas render ticker with Inlined O(1) Spatial Bounds Rejection
+  // Renders one frame and returns true while waves, scrambles, or variant fade still need rAF
   const renderCanvas = useCallback(
-    (now: number) => {
+    (now: number): boolean => {
       const canvas = canvasRef.current;
-      if (!canvas) return;
+      if (!canvas) return false;
       const ctx = canvas.getContext("2d", { alpha: false });
-      if (!ctx) return;
+      if (!ctx) return false;
 
-      const dpr = perfRef.current.dpr;
-      const width = canvas.width / dpr;
-      const height = canvas.height / dpr;
+      const activeDpr = dprRef.current;
+      const width = canvas.width / activeDpr;
+      const height = canvas.height / activeDpr;
+      if (width <= 0 || height <= 0) return false;
 
-      if (width <= 0 || height <= 0) return;
+      ctx.setTransform(activeDpr, 0, 0, activeDpr, 0, 0);
 
       const specs = getVariantSpecs(variant, staticOpacity);
       const prevSpecs = getVariantSpecs(prevVariantRef.current, staticOpacity);
 
-      // Compute smooth cross-fade transition factor
       let bgStyle = specs.bg;
-      const transitionDuration = 260;
+      let isTransitioning = false;
       const elapsedTransition = now - transitionStartRef.current;
 
-      if (elapsedTransition > 0 && elapsedTransition < transitionDuration) {
-        const t = elapsedTransition / transitionDuration;
-        const easeOutQuint = 1.0 - Math.pow(1.0 - t, 5);
+      if (elapsedTransition > 0 && elapsedTransition < VARIANT_TRANSITION_MS) {
+        isTransitioning = true;
+        const progress = elapsedTransition / VARIANT_TRANSITION_MS;
+        const easeOutQuint = 1.0 - Math.pow(1.0 - progress, 5);
 
         const r = Math.round(
           prevSpecs.rgbBg[0] + (specs.rgbBg[0] - prevSpecs.rgbBg[0]) * easeOutQuint,
@@ -161,7 +175,6 @@ export function useRippleCanvas({
         bgStyle = `rgb(${r}, ${g}, ${b})`;
       }
 
-      // Smooth backdrop clear
       ctx.fillStyle = bgStyle;
       ctx.fillRect(0, 0, width, height);
 
@@ -175,54 +188,47 @@ export function useRippleCanvas({
       const variantChars = specs.chars;
       const alphaLen = variantChars.length;
 
-      // Advance active waves
       if (now > 0) {
-        wavesRef.current.forEach((w) => {
-          w.radius = ((now - w.startTime) / 1000) * waveSpeed;
+        wavesRef.current.forEach((wave) => {
+          wave.radius = ((now - wave.startTime) / 1000) * waveSpeed;
         });
-        wavesRef.current = wavesRef.current.filter((w) => w.radius < maxRadius);
-        const maxWaves =
-          perfRef.current.tier === "low" ? 3 : perfRef.current.tier === "medium" ? 5 : 8;
-        if (wavesRef.current.length > maxWaves) {
-          wavesRef.current = wavesRef.current.slice(-maxWaves);
+        wavesRef.current = wavesRef.current.filter((wave) => wave.radius < maxRadius);
+        if (wavesRef.current.length > MAX_ACTIVE_WAVES) {
+          wavesRef.current = wavesRef.current.slice(-MAX_ACTIVE_WAVES);
         }
       }
 
       const activeWaves = wavesRef.current;
       const nodes = nodesRef.current;
-
       const staticColor = specs.staticColor;
-      let currentStyle = "";
-
+      let currentStyle = staticColor;
       ctx.fillStyle = staticColor;
-      currentStyle = staticColor;
 
       const safeRipplePower = Math.min(BAKED_RIPPLE_POWER, 20);
       const nowInt = Math.floor(now);
+      let hasScramblingNode = false;
 
       for (let i = 0; i < nodes.length; i++) {
         const node = nodes[i];
         let maxRippleIntensity = 0;
 
         for (let j = 0; j < activeWaves.length; j++) {
-          const w = activeWaves[j];
-          const outerBound = w.radius + halfRing;
+          const wave = activeWaves[j];
+          const outerBound = wave.radius + halfRing;
 
-          // Inlined O(1) Spatial Bounding Box Early Rejection (Zero Allocation per frame)
           if (
-            node.x < w.cx - outerBound ||
-            node.x > w.cx + outerBound ||
-            node.y < w.cy - outerBound ||
-            node.y > w.cy + outerBound
+            node.x < wave.cx - outerBound ||
+            node.x > wave.cx + outerBound ||
+            node.y < wave.cy - outerBound ||
+            node.y > wave.cy + outerBound
           ) {
             continue;
           }
 
-          const dx = node.x - w.cx;
-          const dy = node.y - w.cy;
-
+          const dx = node.x - wave.cx;
+          const dy = node.y - wave.cy;
           const dist = getWaveDistance(dx, dy, variant);
-          const diff = Math.abs(dist - w.radius);
+          const diff = Math.abs(dist - wave.radius);
 
           if (diff < halfRing) {
             const rippleIntensity = Math.sin((1.0 - diff / halfRing) * Math.PI);
@@ -232,8 +238,8 @@ export function useRippleCanvas({
           }
         }
 
-        // Active Wave Front
         if (maxRippleIntensity > 0.02) {
+          hasScramblingNode = true;
           node.scrambleUntil = now + scrambleDuration;
           const glyphIndex = Math.floor((nowInt * 0.006 + i) % alphaLen);
           const randomChar = variantChars[glyphIndex];
@@ -245,9 +251,8 @@ export function useRippleCanvas({
             currentStyle = activeStyle;
           }
           ctx.fillText(randomChar, node.x, drawY);
-        }
-        // Smooth Slow Mechanical Decode & Hover Settlement
-        else if (now < node.scrambleUntil) {
+        } else if (now < node.scrambleUntil) {
+          hasScramblingNode = true;
           const remaining = node.scrambleUntil - now;
           const rawProgress = 1.0 - Math.max(0, remaining / scrambleDuration);
           const easeOutCubic = 1.0 - Math.pow(1.0 - rawProgress, 3);
@@ -256,17 +261,15 @@ export function useRippleCanvas({
           const randomChar = rawProgress > 0.65 ? node.char : variantChars[glyphIndex];
 
           const alphaVal = staticOpacity + (1.0 - easeOutCubic) * 0.45;
-          const aIdx = Math.min(100, Math.max(0, Math.floor(alphaVal * 100)));
-          const scrambleStyle = specs.decayColor(ALPHA_STR_TABLE[aIdx]);
+          const alphaIdx = Math.min(100, Math.max(0, Math.floor(alphaVal * 100)));
+          const scrambleStyle = specs.decayColor(ALPHA_STR_TABLE[alphaIdx]);
 
           if (currentStyle !== scrambleStyle) {
             ctx.fillStyle = scrambleStyle;
             currentStyle = scrambleStyle;
           }
           ctx.fillText(randomChar, node.x, node.y);
-        }
-        // Resting Crisp Text
-        else {
+        } else {
           if (currentStyle !== staticColor) {
             ctx.fillStyle = staticColor;
             currentStyle = staticColor;
@@ -274,111 +277,135 @@ export function useRippleCanvas({
           ctx.fillText(node.char, node.x, node.y);
         }
       }
+
+      return isTransitioning || activeWaves.length > 0 || hasScramblingNode;
     },
     [canvasRef, variant, scrambleDuration, waveSpeed, fontSize, staticOpacity],
   );
 
-  // Continuous rAF animation ticker with Automatic 5.5s - 7.5s Idle Pulse Engine
-  const tick = useCallback(
-    (now: number) => {
-      if (!isVisibleRef.current) return;
-      const isIdle = !perfRef.current.reducedMotion && now - lastInteractionRef.current > 3500;
-      const activeWaveCount = wavesRef.current.length;
-
-      if (isIdle && activeWaveCount < 2) {
-        const interval = variant === "matrix" ? 5500 : variant === "editorial" ? 7200 : 6500;
-
-        if (now - lastAmbientPulseRef.current > interval) {
-          lastAmbientPulseRef.current = now;
-          const canvas = canvasRef.current;
-          if (canvas) {
-            const width = canvas.width / perfRef.current.dpr;
-            const height = canvas.height / perfRef.current.dpr;
-
-            let idleCx = width / 2;
-            let idleCy = height / 2;
-
-            if (variant === "matrix") {
-              const col1 = Math.random() * (width * 0.45);
-              const col2 = width * 0.55 + Math.random() * (width * 0.4);
-
-              wavesRef.current.push({
-                cx: col1,
-                cy: Math.random() * (height * 0.25),
-                radius: 0,
-                startTime: now,
-              });
-
-              wavesRef.current.push({
-                cx: col2,
-                cy: Math.random() * (height * 0.25),
-                radius: 0,
-                startTime: now + 750,
-              });
-            } else if (variant === "editorial") {
-              idleCx = width / 2;
-              idleCy = 0;
-              wavesRef.current.push({
-                cx: idleCx,
-                cy: idleCy,
-                radius: 0,
-                startTime: now,
-              });
-            } else {
-              const cornerIdx = Math.floor(Math.random() * 4);
-              const cornerX = cornerIdx % 2 === 0 ? 0 : width;
-              const cornerY = cornerIdx < 2 ? 0 : height;
-
-              wavesRef.current.push({
-                cx: cornerX,
-                cy: cornerY,
-                radius: 0,
-                startTime: now,
-              });
-            }
-          }
-        }
-      }
-
-      renderCanvas(now);
-      animFrameRef.current = requestAnimationFrame(tick);
-    },
-    [canvasRef, variant, renderCanvas],
-  );
-
-  // Continuous rAF loop mount & variant transition handler
+  // Wake/sleep loop + IO + visibilitychange + ResizeObserver
   useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let isDisposed = false;
+
+    const clearPulseTimer = () => {
+      if (pulseTimerRef.current) {
+        clearTimeout(pulseTimerRef.current);
+        pulseTimerRef.current = null;
+      }
+    };
+
+    const stopLoop = () => {
+      if (animFrameRef.current !== null) {
+        cancelAnimationFrame(animFrameRef.current);
+        animFrameRef.current = null;
+      }
+    };
+
+    const spawnAmbientPulse = () => {
+      if (isDisposed || !isVisibleRef.current || document.hidden || reducedMotionRef.current) {
+        return;
+      }
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const width = canvas.width / dprRef.current;
+      const height = canvas.height / dprRef.current;
+      const now = performance.now();
+
+      if (variant === "matrix") {
+        wavesRef.current.push(
+          { cx: Math.random() * (width * 0.45), cy: Math.random() * (height * 0.25), radius: 0, startTime: now },
+          {
+            cx: width * 0.55 + Math.random() * (width * 0.4),
+            cy: Math.random() * (height * 0.25),
+            radius: 0,
+            startTime: now + 750,
+          },
+        );
+      } else if (variant === "editorial") {
+        wavesRef.current.push({ cx: width / 2, cy: 0, radius: 0, startTime: now });
+      } else {
+        const cornerIdx = Math.floor(Math.random() * 4);
+        wavesRef.current.push({
+          cx: cornerIdx % 2 === 0 ? 0 : width,
+          cy: cornerIdx < 2 ? 0 : height,
+          radius: 0,
+          startTime: now,
+        });
+      }
+      wake();
+    };
+
+    const scheduleAmbientPulse = () => {
+      clearPulseTimer();
+      if (isDisposed || !isVisibleRef.current || document.hidden || reducedMotionRef.current) {
+        return;
+      }
+      pulseTimerRef.current = setTimeout(spawnAmbientPulse, getAmbientPulseInterval(variant));
+    };
+
+    const tick = (now: number) => {
+      animFrameRef.current = null;
+      if (isDisposed || !isVisibleRef.current || document.hidden) return;
+
+      const needsNextFrame = renderCanvas(now);
+      if (needsNextFrame && !reducedMotionRef.current) {
+        animFrameRef.current = requestAnimationFrame(tick);
+      } else {
+        scheduleAmbientPulse();
+      }
+    };
+
+    const wake = () => {
+      if (isDisposed || !isVisibleRef.current || document.hidden) return;
+      clearPulseTimer();
+      if (animFrameRef.current === null) {
+        animFrameRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    wakeRef.current = wake;
+
     if (prevVariantRef.current !== variant) {
       transitionStartRef.current = performance.now();
-      const now = performance.now();
-      nodesRef.current.forEach((n, idx) => {
-        n.scrambleUntil = now + 180 + (idx % 12) * 8;
-      });
-
+      if (!reducedMotionRef.current) {
+        const now = performance.now();
+        nodesRef.current.forEach((node, idx) => {
+          node.scrambleUntil = now + 180 + (idx % 12) * 8;
+        });
+      }
       layoutTextOnCanvas();
       prevVariantRef.current = variant;
     } else {
       layoutTextOnCanvas();
     }
 
+    wake();
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+        clearPulseTimer();
+      } else {
+        wake();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     let observer: IntersectionObserver | null = null;
-    const container = containerRef.current;
-    if (container && typeof IntersectionObserver !== "undefined") {
+    if (typeof IntersectionObserver !== "undefined") {
       observer = new IntersectionObserver(
         (entries) => {
-          const entry = entries[0];
-          const visible = entry ? entry.isIntersecting : true;
+          const visible = entries[0]?.isIntersecting ?? true;
           if (visible !== isVisibleRef.current) {
             isVisibleRef.current = visible;
             if (visible) {
-              lastInteractionRef.current = performance.now();
-              lastAmbientPulseRef.current = performance.now();
-              if (!animFrameRef.current) {
-                animFrameRef.current = requestAnimationFrame(tick);
-              }
-            } else if (!visible && animFrameRef.current) {
-              cancelAnimationFrame(animFrameRef.current);
-              animFrameRef.current = null;
+              wake();
+            } else {
+              stopLoop();
+              clearPulseTimer();
             }
           }
         },
@@ -387,41 +414,26 @@ export function useRippleCanvas({
       observer.observe(container);
     }
 
-    if (!animFrameRef.current) {
-      animFrameRef.current = requestAnimationFrame(tick);
-    }
+    const resizeObserver = new ResizeObserver(() => {
+      layoutTextOnCanvas();
+      wake();
+    });
+    resizeObserver.observe(container);
 
     return () => {
-      if (observer) {
-        observer.disconnect();
-        observer = null;
-      }
-      if (animFrameRef.current) {
-        cancelAnimationFrame(animFrameRef.current);
-        animFrameRef.current = null;
-      }
+      isDisposed = true;
+      wakeRef.current = null;
+      clearPulseTimer();
+      stopLoop();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      observer?.disconnect();
+      resizeObserver.disconnect();
     };
-  }, [variant, layoutTextOnCanvas, tick, containerRef]);
+  }, [variant, layoutTextOnCanvas, renderCanvas, containerRef, canvasRef]);
 
-  // Setup resize listeners
-  useEffect(() => {
-    const handleResize = () => {
-      layoutTextOnCanvas();
-      renderCanvas(performance.now());
-    };
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [layoutTextOnCanvas, renderCanvas]);
-
-  useEffect(() => {
-    layoutTextOnCanvas();
-    renderCanvas(performance.now());
-  }, [layoutTextOnCanvas, renderCanvas]);
-
-  // Click handler to launch fluid wave
   const handleClick = useCallback(
     (e: React.MouseEvent<HTMLCanvasElement>) => {
-      lastInteractionRef.current = performance.now();
+      if (reducedMotionRef.current) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -432,14 +444,14 @@ export function useRippleCanvas({
         radius: 0,
         startTime: performance.now(),
       });
+      wakeRef.current?.();
     },
     [canvasRef],
   );
 
-  // Acoustic cursor scramble wake
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLCanvasElement>) => {
-      lastInteractionRef.current = performance.now();
+      if (reducedMotionRef.current) return;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -449,6 +461,7 @@ export function useRippleCanvas({
       const now = performance.now();
       const nodes = nodesRef.current;
       const activeWakeRadius = BAKED_WAKE_RADIUS;
+      let hitAny = false;
 
       if (variant === "matrix") {
         for (let i = 0; i < nodes.length; i++) {
@@ -462,10 +475,10 @@ export function useRippleCanvas({
               dx * (1.6 / taperFactor),
               dy < 0 ? Math.abs(dy) * 2.0 : dy * 0.55,
             );
-
             if (dist < 64) {
               const intensity = 1.0 - dist / 64;
               node.scrambleUntil = now + scrambleDuration + intensity * 240;
+              hitAny = true;
             }
           }
         }
@@ -478,6 +491,7 @@ export function useRippleCanvas({
           if (Math.abs(dy) < 24 && Math.abs(dx) < 220) {
             const intensity = 1.0 - Math.abs(dx) / 220;
             node.scrambleUntil = now + scrambleDuration + intensity * 180;
+            hitAny = true;
           }
         }
       } else {
@@ -488,24 +502,21 @@ export function useRippleCanvas({
 
         for (let i = 0; i < nodes.length; i++) {
           const node = nodes[i];
-
           if (node.x < minX || node.x > maxX || node.y < minY || node.y > maxY) continue;
 
           const dx = node.x - cx;
           const dy = node.y - cy;
-
-          const dist = getWaveDistance(dx, dy, variant);
-          if (dist < activeWakeRadius) {
+          if (getWaveDistance(dx, dy, variant) < activeWakeRadius) {
             node.scrambleUntil = now + scrambleDuration;
+            hitAny = true;
           }
         }
       }
+
+      if (hitAny) wakeRef.current?.();
     },
     [canvasRef, variant, scrambleDuration],
   );
 
-  return {
-    handleClick,
-    handlePointerMove,
-  };
+  return { handleClick, handlePointerMove };
 }
