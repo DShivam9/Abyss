@@ -5,9 +5,15 @@ export const meta = {
   type: "effect" as const,
   sizing: "any" as const,
   peerDependencies: { gsap: "^3.12.5" },
-  files: ["index.tsx", "types.ts", "constants.ts", "styles.module.css"],
+  files: ["index.tsx", "use-optic-grid.ts", "types.ts", "constants.ts", "styles.module.css"],
   added: "2025-06-15",
-  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },
+    {
+      date: "2026-11-29",
+      note: "Extracted GSAP Flip hook with gsap.context cleanup, added reduced-motion support, scoped dropdown click listener, and removed broken font-face and meta re-export.",
+    },
+  ],
   id: "81",
   label: "Optic Grid",
   filename: "components/optic-grid/image-07.webp",
