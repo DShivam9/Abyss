@@ -120,14 +120,18 @@ export function updatePhysicsStep({
   pool,
   imgRefs,
   currentMode,
+  gravity,
   viewportHeight,
   dtSec = 0.0166667,
-}: UpdatePhysicsParams): void {
+}: UpdatePhysicsParams): boolean {
   const dtRatio = dtSec * 60;
+  const effectiveGravity = Math.max(0.05, gravity);
+  let hasActiveBody = false;
 
   for (let i = 0; i < pool.length; i++) {
     const body = pool[i];
     if (!body.active) continue;
+    hasActiveBody = true;
 
     body.age += dtSec;
 
@@ -176,8 +180,8 @@ export function updatePhysicsStep({
             (body.targetRotation - body.rotation) * (1 - Math.pow(1 - 0.03, dtRatio));
           body.scale = Math.max(0.96, body.scale - 0.0004 * dtRatio);
         } else {
-          // Normal: crisp, weighted downward descent with satisfying terminal velocity
-          body.vy = Math.min(13.5, body.vy + 0.38 * dtRatio);
+          // Downward acceleration with terminal velocity clamp
+          body.vy = Math.min(13.5, body.vy + effectiveGravity * 1.35 * dtRatio);
           body.vx *= Math.pow(0.96, dtRatio);
           body.x += body.vx * dtRatio;
           body.y += body.vy * dtRatio;
@@ -200,8 +204,10 @@ export function updatePhysicsStep({
         domNode.style.transform = "translate3d(-9999px, -9999px, 0px)";
       } else {
         domNode.style.transform = `translate3d(${body.x.toFixed(1)}px, ${body.y.toFixed(1)}px, 0px) rotate(${body.rotation.toFixed(1)}deg) scale(${body.scale.toFixed(3)})`;
-        domNode.style.opacity = "1"; // Always solid 100% opacity
+        domNode.style.opacity = "1";
       }
     }
   }
+
+  return hasActiveBody;
 }

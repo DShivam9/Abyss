@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useEffect, useCallback } from "react";
 import { GravityCursorProps } from "./types";
 import { SHAPE_SVGS, BAKED_MAX_ITEMS } from "./constants";
@@ -44,6 +46,7 @@ export function GravityCursor({
   const lastMouseTimeRef = useRef<number>(0);
   const isMouseDownRef = useRef<boolean>(false);
   const isMovingRef = useRef<boolean>(false);
+  const wakeLoopRef = useRef<(() => void) | null>(null);
 
   // Preload and pre-decode all specimen images in background so first mousemove is instantaneous (0ms hitch)
   useEffect(() => {
@@ -90,8 +93,9 @@ export function GravityCursor({
       );
 
       onLifecycleChangeRef.current?.("buildUp");
+      wakeLoopRef.current?.();
     },
-    [imageSize, activeMediaList, onLifecycleChangeRef, perfRef],
+    [imageSize, activeMediaList],
   );
 
   // Mouse & interaction listeners
@@ -170,32 +174,48 @@ export function GravityCursor({
     container.addEventListener("mousemove", handleMouseMove, { passive: true });
     container.addEventListener("mousedown", handleMouseDown);
     window.addEventListener("mouseup", handleMouseUp);
-    window.addEventListener("resize", handleResize, { passive: true });
+
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
 
     return () => {
       container.removeEventListener("mousemove", handleMouseMove);
       container.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mouseup", handleMouseUp);
-      window.removeEventListener("resize", handleResize);
+      resizeObserver.disconnect();
     };
-  }, [spawnSingle, interactionMode, updateBounds]);
+  }, [spawnSingle, interactionMode, updateBounds, imageSize]);
 
-  // Unified animation loop for motion release & dissolve
+  // Wake/sleep physics loop with IO and visibilitychange gating
   useEffect(() => {
     let animId = 0;
     let lastTime = performance.now();
     let isVisible = true;
     let isDisposed = false;
 
+    const stopLoop = () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (isDisposed || !isVisible || document.hidden) return;
+      lastTime = performance.now();
+      if (!animId) animId = requestAnimationFrame(renderLoop);
+    };
+
+    wakeLoopRef.current = startLoop;
+
     const renderLoop = (now: number) => {
-      if (isDisposed || !isVisible) return;
-      animId = requestAnimationFrame(renderLoop);
+      animId = 0;
+      if (isDisposed || !isVisible || document.hidden) return;
 
       const deltaMs = now - lastTime;
       lastTime = now;
-      const dtSec = Math.min(0.1, deltaMs / 1000);
+      const dtSec = Math.min(0.05, Math.max(0.001, deltaMs / 1000));
 
-      // Check if mouse movement has stopped (> 260ms sweet spot pause)
       if (isMovingRef.current && now - lastMouseTimeRef.current > 260) {
         isMovingRef.current = false;
         releaseTrailBodies(poolRef.current, mouseVelRef.current);
@@ -204,7 +224,7 @@ export function GravityCursor({
 
       const viewportHeight = boundsRef.current ? boundsRef.current.height : 900;
 
-      updatePhysicsStep({
+      const hasActiveBody = updatePhysicsStep({
         pool: poolRef.current,
         imgRefs: imgRefs.current,
         currentMode,
@@ -212,25 +232,30 @@ export function GravityCursor({
         viewportHeight,
         dtSec,
       });
+
+      if (hasActiveBody || isMovingRef.current) {
+        animId = requestAnimationFrame(renderLoop);
+      }
     };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) stopLoop();
+      else if (poolRef.current.some((body) => body.active)) startLoop();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     let observer: IntersectionObserver | null = null;
     const container = containerRef.current;
     if (container && typeof IntersectionObserver !== "undefined") {
       observer = new IntersectionObserver(
         (entries) => {
-          const entry = entries[0];
-          const visible = entry ? entry.isIntersecting : true;
+          const visible = entries[0]?.isIntersecting ?? true;
           if (visible !== isVisible) {
             isVisible = visible;
-            if (isVisible && !isDisposed) {
-              lastTime = performance.now();
-              if (!animId) {
-                animId = requestAnimationFrame(renderLoop);
-              }
-            } else if (!isVisible && animId) {
-              cancelAnimationFrame(animId);
-              animId = 0;
+            if (isVisible) {
+              if (poolRef.current.some((body) => body.active)) startLoop();
+            } else {
+              stopLoop();
             }
           }
         },
@@ -239,25 +264,19 @@ export function GravityCursor({
       observer.observe(container);
     }
 
-    animId = requestAnimationFrame(renderLoop);
-
     return () => {
       isDisposed = true;
-      if (observer) {
-        observer.disconnect();
-        observer = null;
-      }
-      if (animId) {
-        cancelAnimationFrame(animId);
-        animId = 0;
-      }
+      wakeLoopRef.current = null;
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      observer?.disconnect();
+      stopLoop();
     };
   }, [gravity, currentMode]);
 
   return (
     <div
       ref={containerRef}
-      className={`relative w-full h-screen bg-[#060608] overflow-hidden select-none cursor-default ${className}`}
+      className={`relative w-full h-full min-h-[480px] bg-[#060608] overflow-hidden select-none cursor-default ${className}`}
       style={style}
     >
       <div className="absolute bottom-5 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none" />

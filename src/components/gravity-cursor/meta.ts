@@ -9,6 +9,10 @@ export const meta = {
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+    {
+      date: "2026-11-29",
+      note: "Added wake/sleep physics loop, visibilitychange, ResizeObserver, wired gravity prop, and added use client directive.",
+    },
   ],
   id: "61",
   label: "Gravity Cursor",
