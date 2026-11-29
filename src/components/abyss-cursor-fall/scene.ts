@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import gsap from "gsap";
 import { SpawnedCard } from "./types";
 import {
   STARK_SVG_PALETTE,
@@ -18,10 +17,14 @@ export interface CursorFallSceneProps {
   cameraParallax: number;
   spinSpeed: number;
   spawnFilter: "images-only" | "shapes-only";
+  dpr?: number;
 }
 
+const POOL_CAPACITY = 160;
+const BASE_CAMERA_Z = 18;
+
 /**
- * Initializes and manages the full Three.js scene, card pooling, razor dynamics, and render loop.
+ * Initializes and manages the Three.js scene, card pooling, wake/sleep rAF loop, and cleanup.
  */
 export function createCursorFallScene(
   container: HTMLDivElement,
@@ -31,15 +34,23 @@ export function createCursorFallScene(
   activePoolRef: React.MutableRefObject<string[]>,
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void,
 ): () => void {
-  const width = container.clientWidth || window.innerWidth;
-  const height = container.clientHeight || window.innerHeight;
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false);
 
-  // 1. Three.js Scene, Volumetric Depth Fog & 3D Camera Setup
+  const getSize = () => ({
+    width: Math.max(container.clientWidth, 1),
+    height: Math.max(container.clientHeight, 1),
+  });
+  const getDpr = () => Math.min(propsRef.current.dpr ?? window.devicePixelRatio ?? 1, 2);
+
+  let { width, height } = getSize();
+
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x070709, 0.032);
 
   const camera = new THREE.PerspectiveCamera(52, width / height, 0.1, 100);
-  camera.position.set(0, 0, 18);
+  camera.position.set(0, 0, BASE_CAMERA_Z);
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -47,10 +58,11 @@ export function createCursorFallScene(
     antialias: true,
     powerPreference: "high-performance",
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(getDpr());
   renderer.setSize(width, height);
 
-  // 2. Synchronous Texture Map Keyed by Image URL
+  let isDisposed = false;
+
   const textureMap = new Map<string, THREE.Texture>();
   const textureLoader = new THREE.TextureLoader();
 
@@ -59,20 +71,26 @@ export function createCursorFallScene(
       fetch(src)
         .then((res) => res.text())
         .then((svgText) => {
+          if (isDisposed) return;
           const whiteSvg = svgText
             .replace(/fill="[^"]*"/g, 'fill="#ffffff"')
             .replace(/stroke="[^"]*"/g, 'stroke="#ffffff"');
           const blob = new Blob([whiteSvg], { type: "image/svg+xml;charset=utf-8" });
           const blobUrl = URL.createObjectURL(blob);
           textureLoader.load(blobUrl, (tex) => {
+            URL.revokeObjectURL(blobUrl);
+            if (isDisposed) {
+              tex.dispose();
+              return;
+            }
             tex.colorSpace = THREE.SRGBColorSpace;
             tex.generateMipmaps = true;
             tex.minFilter = THREE.LinearMipmapLinearFilter;
             textureMap.set(src, tex);
-            URL.revokeObjectURL(blobUrl);
           });
         })
         .catch(() => {
+          if (isDisposed) return;
           const fallbackTex = textureLoader.load(src);
           textureMap.set(src, fallbackTex);
         });
@@ -85,11 +103,10 @@ export function createCursorFallScene(
     }
   });
 
-  const poolCapacity = 160;
   const planeGeo = new THREE.PlaneGeometry(0.78, 1.0);
   const cardPool: SpawnedCard[] = [];
 
-  for (let i = 0; i < poolCapacity; i++) {
+  for (let i = 0; i < POOL_CAPACITY; i++) {
     const mat = new THREE.MeshBasicMaterial({
       transparent: true,
       side: THREE.DoubleSide,
@@ -128,7 +145,6 @@ export function createCursorFallScene(
     });
   }
 
-  // 3. Screen-to-3D Raycast Tracking & Throw Physics
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2(0, 0);
   const prevPointer = new THREE.Vector2(0, 0);
@@ -143,35 +159,55 @@ export function createCursorFallScene(
   let colorCounter = 0;
   let layerCounter = 0;
   let hasStarted = false;
-  let targetZoomZ = 18;
+  let targetZoomZ = BASE_CAMERA_Z;
+
+  let animFrameId = 0;
+  let lastFrameTime = 0;
+  let simTimeSec = 0;
+  let isVisible = true;
+
+  const stopLoop = () => {
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = 0;
+    }
+  };
+
+  const wakeLoop = () => {
+    if (isDisposed || !isVisible || document.hidden) return;
+    lastFrameTime = 0;
+    if (!animFrameId) {
+      animFrameId = requestAnimationFrame(updateLoop);
+    }
+  };
 
   const spawnCardAt3D = (
     worldX: number,
     worldY: number,
-    timeNow: number,
     dX = 0,
     dY = 0,
     moveMag = 1.0,
   ) => {
+    if (isDisposed) return;
+
     let slotIndex = -1;
-    for (let k = 0; k < poolCapacity; k++) {
-      const checkIdx = (poolIndex + k) % poolCapacity;
+    for (let k = 0; k < POOL_CAPACITY; k++) {
+      const checkIdx = (poolIndex + k) % POOL_CAPACITY;
       if (!cardPool[checkIdx].active) {
         slotIndex = checkIdx;
         break;
       }
     }
     if (slotIndex === -1) slotIndex = poolIndex;
-    poolIndex = (slotIndex + 1) % poolCapacity;
+    poolIndex = (slotIndex + 1) % POOL_CAPACITY;
 
     const card = cardPool[slotIndex];
     const { spinSpeed: curSpin } = propsRef.current;
 
     card.active = true;
-    card.spawnTime = timeNow;
+    card.spawnTime = simTimeSec;
     card.speedMag = moveMag;
 
-    // Z-depth layer stagger
     const layerZ = DEPTH_LAYERS[layerCounter % DEPTH_LAYERS.length];
     layerCounter++;
 
@@ -180,7 +216,6 @@ export function createCursorFallScene(
     card.z = layerZ + 0.4;
     card.baseScale = 1.0;
 
-    // Slicing momentum along physical swipe vector
     const normX = dX !== 0 || dY !== 0 ? dX / (Math.hypot(dX, dY) || 1) : 0;
     const normY = dX !== 0 || dY !== 0 ? -dY / (Math.hypot(dX, dY) || 1) : 0;
 
@@ -190,17 +225,29 @@ export function createCursorFallScene(
     const swipeAngle = Math.atan2(normY, normX);
     card.cutAngle = swipeAngle;
 
-    card.vx = normX * moveMag * 2.8 + (Math.random() - 0.5) * 0.3;
-    card.vy = normY * moveMag * 2.8 + (Math.random() - 0.5) * 0.3 + 0.25;
-    card.vz = -0.4;
+    if (prefersReducedMotion) {
+      card.vx = 0;
+      card.vy = 0;
+      card.vz = 0;
+      card.rotX = 0;
+      card.rotY = 0;
+      card.rotZ = 0;
+      card.vRotX = 0;
+      card.vRotY = 0;
+      card.vRotZ = 0;
+    } else {
+      card.vx = normX * moveMag * 2.8 + (Math.random() - 0.5) * 0.3;
+      card.vy = normY * moveMag * 2.8 + (Math.random() - 0.5) * 0.3 + 0.25;
+      card.vz = -0.4;
 
-    card.rotZ = swipeAngle;
-    card.rotX = -normY * 0.45 + (Math.random() - 0.5) * 0.15;
-    card.rotY = normX * 0.45 + (Math.random() - 0.5) * 0.15;
+      card.rotZ = swipeAngle;
+      card.rotX = -normY * 0.45 + (Math.random() - 0.5) * 0.15;
+      card.rotY = normX * 0.45 + (Math.random() - 0.5) * 0.15;
 
-    card.vRotX = (Math.random() - 0.5) * curSpin * 1.5;
-    card.vRotY = (Math.random() - 0.5) * curSpin * 1.5;
-    card.vRotZ = (Math.random() - 0.5) * curSpin * 0.9;
+      card.vRotX = (Math.random() - 0.5) * curSpin * 1.5;
+      card.vRotY = (Math.random() - 0.5) * curSpin * 1.5;
+      card.vRotZ = (Math.random() - 0.5) * curSpin * 0.9;
+    }
 
     const pool = activePoolRef.current;
     const srcUrl = pool[textureCounter % pool.length];
@@ -225,10 +272,12 @@ export function createCursorFallScene(
     card.mesh.material.color.copy(card.initialColor);
     card.mesh.material.needsUpdate = true;
     card.mesh.visible = true;
+    wakeLoop();
   };
 
   const handlePointerMove = (e: PointerEvent) => {
     const rect = container.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
     const clientX = e.clientX - rect.left;
     const clientY = e.clientY - rect.top;
 
@@ -242,9 +291,9 @@ export function createCursorFallScene(
     raycaster.setFromCamera(pointer, camera);
     raycaster.ray.intersectPlane(rayPlane, target3D);
 
-    const timeNow = gsap.ticker.time;
+    const nowMs = performance.now();
     const distMoved = Math.hypot(clientX - lastScreenPos.x, clientY - lastScreenPos.y);
-    const timeSinceLastSpawn = (timeNow - lastSpawnTime) * 1000;
+    const timeSinceLastSpawn = nowMs - lastSpawnTime;
 
     const { spawnDistance: curDist, spawnInterval: curInterval } = propsRef.current;
 
@@ -254,43 +303,54 @@ export function createCursorFallScene(
       const moveMag = Math.min(2.2, Math.max(0.6, distMoved / 30));
 
       lastScreenPos = { x: clientX, y: clientY };
-      lastSpawnTime = timeNow;
-      spawnCardAt3D(target3D.x, target3D.y, timeNow, dX, dY, moveMag);
+      lastSpawnTime = nowMs;
+      spawnCardAt3D(target3D.x, target3D.y, dX, dY, moveMag);
 
       if (!hasStarted) {
         hasStarted = true;
         onLifecycleChange?.("discovery");
         onLifecycleChange?.("buildUp");
       }
+    } else {
+      wakeLoop();
     }
   };
 
   const handleWheel = (e: WheelEvent) => {
     e.preventDefault();
     targetZoomZ = Math.max(10, Math.min(28, targetZoomZ + e.deltaY * 0.008));
+    wakeLoop();
   };
 
   container.addEventListener("wheel", handleWheel, { passive: false });
-  window.addEventListener("pointermove", handlePointerMove);
+  window.addEventListener("pointermove", handlePointerMove, { passive: true });
 
-  const handleResize = () => {
-    if (!container) return;
-    const w = container.clientWidth || window.innerWidth;
-    const h = container.clientHeight || window.innerHeight;
-    camera.aspect = w / h;
+  const resizeObserver = new ResizeObserver(() => {
+    const next = getSize();
+    width = next.width;
+    height = next.height;
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-  };
+    renderer.setPixelRatio(getDpr());
+    renderer.setSize(width, height);
+    renderer.render(scene, camera);
+  });
+  resizeObserver.observe(container);
 
-  window.addEventListener("resize", handleResize);
+  const ambientTimers = [
+    setTimeout(() => spawnCardAt3D(0, 0), 150),
+    setTimeout(() => spawnCardAt3D(0.6, 0.4), 250),
+    setTimeout(() => spawnCardAt3D(-0.6, -0.4), 350),
+  ];
 
-  // Initial ambient spawn on load
-  setTimeout(() => spawnCardAt3D(0, 0, gsap.ticker.time), 150);
-  setTimeout(() => spawnCardAt3D(0.6, 0.4, gsap.ticker.time), 250);
-  setTimeout(() => spawnCardAt3D(-0.6, -0.4, gsap.ticker.time), 350);
+  const updateLoop = (now: number) => {
+    animFrameId = 0;
+    if (isDisposed || !isVisible || document.hidden) return;
 
-  // 4. 120 FPS High-Refresh Rate Loop
-  const updateLoop = (time: number, deltaTime: number) => {
+    const dt = lastFrameTime === 0 ? 0.016 : Math.min((now - lastFrameTime) / 1000, 0.05);
+    lastFrameTime = now;
+    simTimeSec += dt;
+
     const {
       imageSize: curSize,
       lifespan: curLifespan,
@@ -298,33 +358,38 @@ export function createCursorFallScene(
       cameraParallax: curCamParallax,
     } = propsRef.current;
 
-    const dt = Math.min(deltaTime / 1000, 0.033);
-    const lerpFactor = 1 - Math.pow(0.92, dt * 60);
+    const dt60 = dt * 60;
+    const lerpFactor = 1 - Math.pow(0.92, dt60);
     const speedMag = Math.hypot(pointerVel.x, pointerVel.y);
 
-    // Dynamic 3D Camera Orbit & FPV Dolly
-    const targetCamX = pointer.x * curCamParallax * 0.7;
-    const targetCamY = pointer.y * curCamParallax * 0.5;
-    const targetCamZ = targetZoomZ + speedMag * 2.0 - Math.hypot(pointer.x, pointer.y) * 0.5;
+    const targetCamX = prefersReducedMotion ? 0 : pointer.x * curCamParallax * 0.7;
+    const targetCamY = prefersReducedMotion ? 0 : pointer.y * curCamParallax * 0.5;
+    const targetCamZ = prefersReducedMotion
+      ? targetZoomZ
+      : targetZoomZ + speedMag * 2.0 - Math.hypot(pointer.x, pointer.y) * 0.5;
 
     camera.position.x += (targetCamX - camera.position.x) * lerpFactor;
     camera.position.y += (targetCamY - camera.position.y) * lerpFactor;
     camera.position.z += (targetCamZ - camera.position.z) * lerpFactor;
 
-    const lookTargetX = Math.max(-2.5, Math.min(2.5, target3D.x * 0.2));
-    const lookTargetY = Math.max(-2.5, Math.min(2.5, target3D.y * 0.2));
+    const lookTargetX = prefersReducedMotion ? 0 : Math.max(-2.5, Math.min(2.5, target3D.x * 0.2));
+    const lookTargetY = prefersReducedMotion ? 0 : Math.max(-2.5, Math.min(2.5, target3D.y * 0.2));
     camera.lookAt(lookTargetX, lookTargetY, -2.0);
 
-    const rawRoll = -pointerVel.x * 4.0 - pointer.x * 0.08;
+    const rawRoll = prefersReducedMotion ? 0 : -pointerVel.x * 4.0 - pointer.x * 0.08;
     const targetRoll = Math.max(-0.18, Math.min(0.18, rawRoll));
     camera.rotation.z += (targetRoll - camera.rotation.z) * lerpFactor;
 
-    // 3D Void Fall Physics & Desaturation
-    for (let i = 0; i < poolCapacity; i++) {
+    pointerVel.multiplyScalar(Math.pow(0.85, dt60));
+
+    const velDamp = Math.pow(0.96, dt60);
+    let hasActiveCard = false;
+
+    for (let i = 0; i < POOL_CAPACITY; i++) {
       const card = cardPool[i];
       if (!card.active) continue;
 
-      const age = time - card.spawnTime;
+      const age = simTimeSec - card.spawnTime;
       const progress = age / curLifespan;
 
       if (progress >= 1.0) {
@@ -333,20 +398,24 @@ export function createCursorFallScene(
         continue;
       }
 
-      card.vx *= 0.96;
-      card.vy *= 0.96;
+      hasActiveCard = true;
 
-      const gravityFactor = 1.0 + progress * 2.2;
-      const voidPlungeZ = -curFallSpeed * (1.4 + progress * 2.6);
-      const voidGravityY = -curFallSpeed * 0.45 * gravityFactor;
+      if (!prefersReducedMotion) {
+        card.vx *= velDamp;
+        card.vy *= velDamp;
 
-      card.x += card.vx * dt;
-      card.y += (card.vy + voidGravityY) * dt;
-      card.z += voidPlungeZ * dt;
+        const gravityFactor = 1.0 + progress * 2.2;
+        const voidPlungeZ = -curFallSpeed * (1.4 + progress * 2.6);
+        const voidGravityY = -curFallSpeed * 0.45 * gravityFactor;
 
-      card.rotX += card.vRotX * dt;
-      card.rotY += card.vRotY * dt;
-      card.rotZ += card.vRotZ * dt;
+        card.x += card.vx * dt;
+        card.y += (card.vy + voidGravityY) * dt;
+        card.z += voidPlungeZ * dt;
+
+        card.rotX += card.vRotX * dt;
+        card.rotY += card.vRotY * dt;
+        card.rotZ += card.vRotZ * dt;
+      }
 
       const desaturateProgress = Math.max(0, (progress - 0.3) / 0.7);
       if (card.isSvg) {
@@ -359,8 +428,7 @@ export function createCursorFallScene(
         card.mesh.material.color.lerpColors(PURE_WHITE, DESATURATED_PHOTO_GREY, desaturateProgress);
       }
 
-      // Razor Incision Dynamics
-      const emergeProgress = Math.min(1.0, age / 0.22);
+      const emergeProgress = prefersReducedMotion ? 1.0 : Math.min(1.0, age / 0.22);
       const unslit = 1.0 - emergeProgress;
       const unslitEase = unslit * unslit;
 
@@ -378,31 +446,70 @@ export function createCursorFallScene(
 
       const fadeIn = Math.min(1.0, age / 0.04);
       const fadeOut = progress > 0.8 ? Math.max(0, (1.0 - progress) / 0.2) : 1.0;
-      const opacity = fadeIn * fadeOut;
 
       card.mesh.position.set(renderX, renderY, card.z);
       card.mesh.rotation.set(currentRotX, currentRotY, card.rotZ);
       card.mesh.scale.set(scaleX, scaleY, 1);
-      card.mesh.material.opacity = opacity;
+      card.mesh.material.opacity = fadeIn * fadeOut;
     }
 
     renderer.render(scene, camera);
+
+    const cameraMoving =
+      Math.abs(targetCamX - camera.position.x) > 0.005 ||
+      Math.abs(targetCamY - camera.position.y) > 0.005 ||
+      Math.abs(targetCamZ - camera.position.z) > 0.005 ||
+      Math.abs(targetRoll - camera.rotation.z) > 0.002;
+
+    if (hasActiveCard || cameraMoving) {
+      animFrameId = requestAnimationFrame(updateLoop);
+    }
   };
 
-  gsap.ticker.add(updateLoop);
+  const handleVisibilityChange = () => {
+    if (document.hidden) stopLoop();
+    else wakeLoop();
+  };
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  let observer: IntersectionObserver | null = null;
+  if (typeof IntersectionObserver !== "undefined") {
+    observer = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = entries[0]?.isIntersecting ?? true;
+        if (nextVisible !== isVisible) {
+          isVisible = nextVisible;
+          if (isVisible) wakeLoop();
+          else stopLoop();
+        }
+      },
+      { threshold: 0 },
+    );
+    observer.observe(container);
+  }
 
   return () => {
-    gsap.ticker.remove(updateLoop);
+    isDisposed = true;
+    ambientTimers.forEach(clearTimeout);
+    stopLoop();
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+    observer?.disconnect();
+    resizeObserver.disconnect();
     window.removeEventListener("pointermove", handlePointerMove);
     container.removeEventListener("wheel", handleWheel);
-    window.removeEventListener("resize", handleResize);
 
     planeGeo.dispose();
     cardPool.forEach((c) => {
       c.mesh.material.dispose();
     });
     textureMap.forEach((t) => t.dispose());
+    const gl = renderer.getContext();
     renderer.dispose();
-    renderer.forceContextLoss();
+    if (container.contains(canvas)) {
+      container.removeChild(canvas);
+    }
+    if (!canvas.isConnected) {
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    }
   };
 }

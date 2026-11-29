@@ -1,5 +1,6 @@
-import React, { useRef, useMemo } from "react";
-import { useGSAP } from "@gsap/react";
+"use client";
+
+import React, { useEffect, useRef, useMemo } from "react";
 import { AbyssCursorFallProps } from "./types";
 import { DEFAULT_IMAGES } from "./constants";
 import { createCursorFallScene } from "./scene";
@@ -15,6 +16,7 @@ export const AbyssCursorFall: React.FC<AbyssCursorFallProps> = ({
   cameraParallax = 2.8,
   spinSpeed = 1.0,
   spawnFilter = "images-only",
+  dpr,
   className = "",
   style,
   onLifecycleChange,
@@ -46,6 +48,7 @@ export const AbyssCursorFall: React.FC<AbyssCursorFallProps> = ({
     cameraParallax,
     spinSpeed,
     spawnFilter,
+    dpr,
   });
   propsRef.current = {
     spawnDistance,
@@ -56,35 +59,36 @@ export const AbyssCursorFall: React.FC<AbyssCursorFallProps> = ({
     cameraParallax,
     spinSpeed,
     spawnFilter,
+    dpr,
   };
 
-  useGSAP(
-    () => {
-      const container = containerRef.current;
-      if (!container) return;
+  const onLifecycleChangeRef = useRef(onLifecycleChange);
+  onLifecycleChangeRef.current = onLifecycleChange;
 
-      const canvas = document.createElement("canvas");
-      canvas.className = styles.canvas;
-      container.appendChild(canvas);
+  useEffect(() => {
+    const container = containerRef.current;
+    if (typeof window === "undefined" || !container) return;
 
-      const cleanupScene = createCursorFallScene(
-        container,
-        canvas,
-        rawPool,
-        propsRef,
-        activePoolRef,
-        onLifecycleChange,
-      );
+    const canvas = document.createElement("canvas");
+    canvas.className = styles.canvas;
+    container.appendChild(canvas);
 
-      return () => {
-        cleanupScene();
-        if (container.contains(canvas)) {
-          container.removeChild(canvas);
-        }
-      };
-    },
-    { scope: containerRef, dependencies: [rawPool] },
-  );
+    const cleanupScene = createCursorFallScene(
+      container,
+      canvas,
+      rawPool,
+      propsRef,
+      activePoolRef,
+      (state) => onLifecycleChangeRef.current?.(state),
+    );
+
+    return () => {
+      cleanupScene();
+      if (container.contains(canvas)) {
+        container.removeChild(canvas);
+      }
+    };
+  }, [rawPool]);
 
   return <div ref={containerRef} className={`${styles.container} ${className}`} style={style} />;
 };

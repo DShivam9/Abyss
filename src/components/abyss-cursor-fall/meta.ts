@@ -4,10 +4,16 @@ export const meta = {
     "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
   type: "cursor" as const,
   sizing: "global" as const,
-  peerDependencies: { three: "^0.168.0", gsap: "^3.12.5" },
+  peerDependencies: { three: "^0.168.0" },
   files: ["index.tsx", "types.ts", "constants.ts", "scene.ts", "styles.module.css"],
   added: "2025-06-15",
-  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },
+    {
+      date: "2026-11-29",
+      note: "Removed gsap/@gsap/react dependency, added wake/sleep rAF loop, visibilitychange, IO, ResizeObserver, reduced-motion, and guarded loseContext cleanup.",
+    },
+  ],
   id: "70",
   label: "Abyss Cursor Fall",
   filename: "components/abyss-cursor-fall/hero.webp",
