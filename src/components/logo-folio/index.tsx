@@ -25,7 +25,11 @@ export function LogoFolio({
   onLifecycleChange,
   onSelectItem,
 }: LogoFolioProps) {
-  const prefersReducedMotion = Boolean(useReducedMotion());
+  const motionReduced = useReducedMotion();
+  const prefersReducedMotion =
+    Boolean(motionReduced) ||
+    (typeof window !== "undefined" &&
+      Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
   const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
   const [settlingId, setSettlingId] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -33,6 +37,8 @@ export function LogoFolio({
   // Suppress hover scale on close until the user actually moves the pointer
   const [hoverSuppressed, setHoverSuppressed] = useState(false);
   const [isStageInView, setIsStageInView] = useState(true);
+  const [isTabVisible, setIsTabVisible] = useState(true);
+  const isStageActive = isStageInView && isTabVisible;
 
   const stageRef = useRef<HTMLElement | null>(null);
   const rowRef = useRef<HTMLUListElement | null>(null);
@@ -81,7 +87,14 @@ export function LogoFolio({
       { threshold: 0.01 },
     );
     observer.observe(stageEl);
-    return () => observer.disconnect();
+    const handleVisibilityChange = () => {
+      setIsTabVisible(!document.hidden);
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -249,7 +262,7 @@ export function LogoFolio({
                 draggingIndex={draggingIndex}
                 isSettling={settlingId === item.id}
                 hoverSuppressed={hoverSuppressed}
-                isStageVisible={isStageInView}
+                isStageVisible={isStageActive}
                 prefersReducedMotion={prefersReducedMotion}
                 focusOffsetX={focusOffsetX}
                 onDragStart={handleDragStart}
@@ -266,7 +279,7 @@ export function LogoFolio({
           items={items}
           activeIndex={displayIndex}
           item={displayItem}
-          isVisible={isFocused && isStageInView}
+          isVisible={isFocused && isStageActive}
           prefersReducedMotion={prefersReducedMotion}
           onStep={handleStep}
           onSelectIndex={handleSelectIndex}

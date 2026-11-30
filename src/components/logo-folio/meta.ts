@@ -17,7 +17,13 @@ export const meta = {
     "styles.module.css",
   ],
   added: "2025-06-15",
-  updates: [{ date: "2026-11-27", note: "Made standalone by removing shared engine imports." }],
+  updates: [
+    { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },
+    {
+      date: "2026-11-30",
+      note: "Added visibilitychange pause for idle motion and shader canvas, context-loss recovery, guarded WebGL cleanup, and container-relative sizing.",
+    },
+  ],
   id: "86",
   label: "Logo Folio",
   filename: "components/logo-folio/hero.webp",

@@ -11,6 +11,7 @@
   background-color: #000000;
   color: #ffffff;
   -webkit-font-smoothing: antialiased;
+  container-type: inline-size;
 }
 
 .showcase-canvas {
@@ -164,8 +165,8 @@
 .showcase-item-sizer-img {
   display: block;
   width: auto;
-  height: clamp(148px, 14.5vw, 224px);
-  max-width: clamp(172px, 16.5vw, 256px);
+  height: clamp(140px, 14.5cqw, 224px);
+  max-width: clamp(164px, 16.5cqw, 256px);
   object-fit: contain;
   visibility: hidden;
   pointer-events: none;
@@ -202,7 +203,7 @@
 /* Borderless translucent glass plate backed by matte grainy WebGL shader */
 .showcase-plate {
   position: absolute;
-  bottom: clamp(36px, 5.5vh, 64px);
+  bottom: clamp(24px, 4.5vh, 56px);
   left: 50%;
   z-index: 25;
   width: min(620px, calc(100% - 48px));

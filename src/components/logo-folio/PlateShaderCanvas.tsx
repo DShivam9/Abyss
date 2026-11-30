@@ -146,9 +146,17 @@ export function PlateShaderCanvas({
     let elapsed = 0;
     let lastTime = performance.now();
 
+    const stopLoop = () => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const drawCurrentFrame = (now: number) => {
       rafId = 0;
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      if (document.hidden) return;
+      const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
       lastTime = now;
 
       if (!reducedMotionRef.current && isVisibleRef.current) {
@@ -181,12 +189,13 @@ export function PlateShaderCanvas({
 
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-      if (isVisibleRef.current && !reducedMotionRef.current) {
+      if (isVisibleRef.current && !reducedMotionRef.current && !document.hidden) {
         rafId = window.requestAnimationFrame(drawCurrentFrame);
       }
     };
 
     const wake = () => {
+      if (document.hidden) return;
       resize();
       if (rafId === 0) {
         lastTime = performance.now();
@@ -194,16 +203,41 @@ export function PlateShaderCanvas({
       }
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (isVisibleRef.current && !reducedMotionRef.current) {
+        wake();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      stopLoop();
+    };
+    const handleContextRestored = () => {
+      if (isVisibleRef.current) wake();
+    };
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
+    canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
+
     wakeRef.current = wake;
     // Pre-warm one frame on mount so GPU pipeline is ready before first click
     drawCurrentFrame(performance.now());
 
     return () => {
       wakeRef.current = null;
-      window.cancelAnimationFrame(rafId);
+      stopLoop();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
       observer.disconnect();
       if (quadBuffer) gl.deleteBuffer(quadBuffer);
       gl.deleteProgram(program);
+      if (!canvas.isConnected) {
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+      }
     };
   }, []);
 
