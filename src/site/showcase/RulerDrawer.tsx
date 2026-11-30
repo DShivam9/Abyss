@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
+import { COMPONENT_DETAILS } from "@/lib/registry";
 import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
 
 interface RulerDrawerProps {

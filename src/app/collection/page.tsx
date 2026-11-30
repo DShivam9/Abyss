@@ -1,7 +1,7 @@
 "use client";
 
 import React, { Suspense, useEffect, useState } from "react";
-import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
+import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
 import { DockNavbar } from "@/site/layout/DockNavbar";
 import { CollectionCard } from "@/site/collection/CollectionCard";
 import { AmbientFluidCanvas } from "@/site/collection/AmbientFluidCanvas";

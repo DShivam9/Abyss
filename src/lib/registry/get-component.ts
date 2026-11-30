@@ -1,4 +1,4 @@
-import { COMPONENT_DETAILS } from "./component-details";
+import { COMPONENT_DETAILS } from "./generated-meta";
 import { COMPONENT_IMPORTS } from "./component-imports";
 import { ComponentDetail } from "./types";
 

@@ -49,6 +49,6 @@ const ORDERED_DETAILS = [
   accordionWall,
 ] as ComponentDetail[];
 
-export const GENERATED_COMPONENT_DETAILS: Record<string, ComponentDetail> = Object.fromEntries(
+export const COMPONENT_DETAILS: Record<string, ComponentDetail> = Object.fromEntries(
   ORDERED_DETAILS.map((detail) => [detail.slug, detail]),
 );

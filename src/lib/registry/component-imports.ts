@@ -1,4 +1,6 @@
 // AUTO-GENERATED. Do not edit. Run `node scripts/generate-source-map.mjs` to regenerate.
+"use client";
+
 import dynamic from "next/dynamic";
 import React from "react";
 import type { AbyssComponentProps } from "@/lib/engine/types";

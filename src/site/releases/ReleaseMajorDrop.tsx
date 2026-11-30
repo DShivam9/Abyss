@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import type { ReleaseEntry } from "@/lib/data/releases-data";
-import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
+import { COMPONENT_DETAILS } from "@/lib/registry";
 import { cleanSummary, ReleaseDate } from "./ReleaseRow";
 
 interface ReleaseMajorDropProps {

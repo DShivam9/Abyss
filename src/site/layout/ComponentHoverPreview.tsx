@@ -8,7 +8,7 @@ import React, {
   useCallback,
   useState,
 } from "react";
-import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
+import { COMPONENT_DETAILS } from "@/lib/registry";
 
 const PREVIEW_SRC_BY_SLUG = new Map<string, string>(
   Object.values(COMPONENT_DETAILS).map((detail) => {

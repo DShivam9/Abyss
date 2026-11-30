@@ -153,6 +153,8 @@ const importEntries = orderedComponents
   .join("\n");
 
 const componentImportsSource = `// AUTO-GENERATED. Do not edit. Run \`node scripts/generate-source-map.mjs\` to regenerate.
+"use client";
+
 import dynamic from "next/dynamic";
 import React from "react";
 import type { AbyssComponentProps } from "@/lib/engine/types";
@@ -184,7 +186,7 @@ const ORDERED_DETAILS = [
 ${orderedIdentifiers}
 ] as ComponentDetail[];
 
-export const GENERATED_COMPONENT_DETAILS: Record<string, ComponentDetail> = Object.fromEntries(
+export const COMPONENT_DETAILS: Record<string, ComponentDetail> = Object.fromEntries(
   ORDERED_DETAILS.map((detail) => [detail.slug, detail]),
 );
 `;

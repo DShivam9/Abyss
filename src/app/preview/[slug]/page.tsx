@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
+import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
 import { getComponentBg } from "@/lib/registry/layout-utils";
 import PreviewPageClient from "./PreviewPageClient";
 

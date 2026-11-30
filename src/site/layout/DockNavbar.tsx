@@ -4,7 +4,6 @@ import React, { useEffect, useState, useRef, useTransition, useMemo, useCallback
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { SEARCH_INDEX } from "@/lib/registry/search-index";
-import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
 import { toggleTheme as runThemeTransition } from "@/site/layout/ThemeTransition";
 import { buildDockCommands, type CommandItem } from "./dock-commands";
 

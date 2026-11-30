@@ -3,7 +3,7 @@
 import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { RELEASES_DATA, type ReleaseEntry } from "@/lib/data/releases-data";
-import { COMPONENT_DETAILS } from "@/lib/registry/component-details";
+import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
 import { DockNavbar } from "@/site/layout/DockNavbar";
 import { ReleaseMajorDrop } from "@/site/releases/ReleaseMajorDrop";
 import { ReleaseLogItem } from "@/site/releases/ReleaseLogItem";
