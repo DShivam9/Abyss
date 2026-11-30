@@ -76,8 +76,9 @@ export function useCinemaAisle({
   }, [resolvedDpr]);
 
   useEffect(() => {
-    const container = containerRef.current;
-    if (typeof window === "undefined" || !container) return;
+    const rawContainer = containerRef.current;
+    if (typeof window === "undefined" || !rawContainer) return;
+    const container: HTMLDivElement = rawContainer;
 
     const getSize = () => ({
       width: Math.max(container.clientWidth, 1),
