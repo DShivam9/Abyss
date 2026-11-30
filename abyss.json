@@ -1,5 +1,0 @@
-{
-  "$schema": "https://vessel-ui.dev/schema.json",
-  "componentsPath": "src/components/vessel",
-  "utilsPath": "src/lib/utils.ts"
-}
