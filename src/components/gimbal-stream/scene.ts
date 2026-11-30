@@ -223,6 +223,7 @@ export function disposeGimbalScene(
   scene: THREE.Scene,
   renderer: THREE.WebGLRenderer,
   sharedMaterials: THREE.MeshBasicMaterial[],
+  container?: HTMLElement,
 ): void {
   scene.traverse((obj) => {
     if ((obj as THREE.Mesh).isMesh) {
@@ -243,6 +244,13 @@ export function disposeGimbalScene(
     mat.dispose();
   });
 
+  const gl = renderer.getContext();
+  const canvas = renderer.domElement;
   renderer.dispose();
-  renderer.forceContextLoss();
+  if (container && container.contains(canvas)) {
+    container.removeChild(canvas);
+  }
+  if (!canvas.isConnected) {
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+  }
 }
