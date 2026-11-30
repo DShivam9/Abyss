@@ -1,13 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const COMPONENTS_DIR = path.join(ROOT_DIR, "src/components");
-const OUTPUT_DIR = path.join(ROOT_DIR, "src/lib/registry/sources");
+const REGISTRY_DIR = path.join(ROOT_DIR, "src/lib/registry");
+const OUTPUT_DIR = path.join(REGISTRY_DIR, "sources");
 
 if (!fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -46,8 +49,30 @@ async function highlightCode(code, lang) {
   return `<pre class="shiki vesper" style="background-color:#101010;color:#ffffff;padding:1rem;overflow-x:auto;"><code>${escapeHtml(code)}</code></pre>`;
 }
 
-const entries = fs.readdirSync(COMPONENTS_DIR, { withFileTypes: true });
-const activeSlugs = new Set(entries.filter((e) => e.isDirectory()).map((e) => e.name));
+function loadMeta(metaPath) {
+  const source = fs.readFileSync(metaPath, "utf8");
+  const transpiled = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2020,
+    },
+  });
+  const sandbox = { exports: {}, module: { exports: {} } };
+  vm.runInNewContext(transpiled.outputText, sandbox, { filename: metaPath });
+  return sandbox.module.exports.meta ?? sandbox.exports.meta;
+}
+
+function toSafeIdentifier(slug) {
+  const camel = slug.replace(/-([a-z0-9])/g, (_, ch) => ch.toUpperCase());
+  return /^[0-9]/.test(camel) ? `_${camel}` : camel;
+}
+
+const entries = fs
+  .readdirSync(COMPONENTS_DIR, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const activeSlugs = new Set(entries.map((entry) => entry.name));
 
 // Clean up stale source files for removed components
 const existingSourceFiles = fs.readdirSync(OUTPUT_DIR);
@@ -61,13 +86,13 @@ for (const file of existingSourceFiles) {
 }
 
 let generatedCount = 0;
+const discoveredComponents = [];
 
 for (const entry of entries) {
-  if (!entry.isDirectory()) continue;
-
   const slug = entry.name;
   const compDir = path.join(COMPONENTS_DIR, slug);
   const indexPath = path.join(compDir, "index.tsx");
+  const metaPath = path.join(compDir, "meta.ts");
 
   if (!fs.existsSync(indexPath)) {
     console.warn(`[generate-source-map] Warning: No index.tsx found for slug "${slug}". Skipping.`);
@@ -75,11 +100,8 @@ for (const entry of entries) {
   }
 
   const rawSource = fs.readFileSync(indexPath, "utf8");
-
-  // Pre-render syntax-highlighted HTML
   const highlightedHtml = await highlightCode(rawSource, "tsx");
 
-  // Check for any .glsl files in component directory
   const filesInDir = fs.readdirSync(compDir);
   const glslFiles = filesInDir.filter((f) => f.endsWith(".glsl"));
   let glslExport = "";
@@ -102,11 +124,94 @@ export const source = ${JSON.stringify(rawSource)};
 export const html = ${JSON.stringify(highlightedHtml)};
 ${glslExport}`;
 
-  const outPath = path.join(OUTPUT_DIR, `${slug}.ts`);
-  fs.writeFileSync(outPath, fileContent, "utf8");
+  fs.writeFileSync(path.join(OUTPUT_DIR, `${slug}.ts`), fileContent, "utf8");
   generatedCount++;
+
+  if (fs.existsSync(metaPath)) {
+    const meta = loadMeta(metaPath);
+    if (meta && typeof meta === "object") {
+      discoveredComponents.push({ slug, meta });
+    }
+  }
 }
 
+// Order newest first by numeric id descending, fallback to added date descending, then slug
+const orderedComponents = [...discoveredComponents].sort((a, b) => {
+  const idDiff = (Number(b.meta.id) || 0) - (Number(a.meta.id) || 0);
+  if (idDiff !== 0) return idDiff;
+  const dateDiff = String(b.meta.added || "").localeCompare(String(a.meta.added || ""));
+  if (dateDiff !== 0) return dateDiff;
+  return a.slug.localeCompare(b.slug);
+});
+
+// 1. Auto-generate src/lib/registry/component-imports.ts
+const importEntries = orderedComponents
+  .map(
+    ({ slug }) =>
+      `  ${JSON.stringify(slug)}: dynamic(() => import("@/components/${slug}"), {\n    ssr: false,\n  }),`,
+  )
+  .join("\n");
+
+const componentImportsSource = `// AUTO-GENERATED. Do not edit. Run \`node scripts/generate-source-map.mjs\` to regenerate.
+import dynamic from "next/dynamic";
+import React from "react";
+import type { AbyssComponentProps } from "@/lib/engine/types";
+
+export const COMPONENT_IMPORTS: Record<string, React.ComponentType<AbyssComponentProps>> = {
+${importEntries}
+};
+`;
+
+fs.writeFileSync(path.join(REGISTRY_DIR, "component-imports.ts"), componentImportsSource, "utf8");
+
+// 2. Auto-generate src/lib/registry/generated-meta.ts
+const metaImportLines = orderedComponents
+  .map(
+    ({ slug }) => `import { meta as ${toSafeIdentifier(slug)} } from "@/components/${slug}/meta";`,
+  )
+  .join("\n");
+
+const orderedIdentifiers = orderedComponents
+  .map(({ slug }) => `  ${toSafeIdentifier(slug)},`)
+  .join("\n");
+
+const generatedMetaSource = `// AUTO-GENERATED. Do not edit. Run \`node scripts/generate-source-map.mjs\` to regenerate.
+import type { ComponentDetail } from "./types";
+
+${metaImportLines}
+
+const ORDERED_DETAILS = [
+${orderedIdentifiers}
+] as ComponentDetail[];
+
+export const GENERATED_COMPONENT_DETAILS: Record<string, ComponentDetail> = Object.fromEntries(
+  ORDERED_DETAILS.map((detail) => [detail.slug, detail]),
+);
+`;
+
+fs.writeFileSync(path.join(REGISTRY_DIR, "generated-meta.ts"), generatedMetaSource, "utf8");
+
+// 3. Auto-generate src/lib/registry/search-index.ts
+const searchItems = orderedComponents.map(({ slug, meta }) => ({
+  slug: meta.slug || slug,
+  label: meta.label || meta.name || slug,
+  desc: meta.desc || meta.description || "",
+  tags: Array.isArray(meta.tags) ? meta.tags : [],
+}));
+
+const searchIndexSource = `// AUTO-GENERATED. Do not edit. Run \`node scripts/generate-source-map.mjs\` to regenerate.
+export interface SearchIndexItem {
+  slug: string;
+  label: string;
+  desc: string;
+  tags: string[];
+}
+
+export const SEARCH_INDEX: SearchIndexItem[] = ${JSON.stringify(searchItems, null, 2)};
+`;
+
+fs.writeFileSync(path.join(REGISTRY_DIR, "search-index.ts"), searchIndexSource, "utf8");
+
 console.log(
-  `[generate-source-map] Successfully generated sources with syntax highlighting for ${generatedCount} components in ${OUTPUT_DIR}`,
+  `[generate-source-map] Generated ${generatedCount} source maps + component-imports.ts, generated-meta.ts, search-index.ts`,
 );
