@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.next-dev/
+apps/
+dist/
+build/
+package-lock.json
+pnpm-lock.yaml
+src/lib/registry/sources/
+.agents/
+.claude/
+.vscode/
+docs/
+graphify-out/

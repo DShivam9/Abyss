@@ -1,17 +1,59 @@
 {
-  "name": "abyss-monorepo",
+  "name": "abyss",
   "version": "1.0.0",
   "private": true,
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "scripts": {
+    "prepare": "husky",
     "generate:sources": "node scripts/generate-source-map.mjs",
-    "dev": "node scripts/generate-source-map.mjs && npm run dev -w apps/web",
-    "build": "node scripts/generate-source-map.mjs && npm run build --workspaces"
+    "registry:build": "node scripts/build-registry.js",
+    "new:component": "node scripts/generate-component.js",
+    "validate": "node scripts/validate-components.js",
+    "dev": "node scripts/generate-source-map.mjs && next dev",
+    "build": "node scripts/generate-source-map.mjs && node scripts/build-registry.js && next build",
+    "start": "next start",
+    "lint": "eslint src",
+    "analyze": "cross-env ANALYZE=true next build"
+  },
+  "lint-staged": {
+    "src/**/*.{ts,tsx}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{css,json,md,js,mjs}": [
+      "prettier --write"
+    ]
   },
   "dependencies": {
-    "shiki": "^4.4.3"
+    "@gsap/react": "^2.1.1",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
+    "detect-gpu": "^5.0.70",
+    "framer-motion": "^11.5.4",
+    "gsap": "^3.12.5",
+    "lenis": "^1.1.13",
+    "lucide-react": "^0.439.0",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "shiki": "^4.4.3",
+    "three": "^0.168.0"
+  },
+  "devDependencies": {
+    "@next/bundle-analyzer": "^16.3.3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.185.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^9",
+    "eslint-config-next": "^15.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }

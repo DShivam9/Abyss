@@ -6,8 +6,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const ROOT_DIR = path.resolve(__dirname, "..");
-const COMPONENTS_DIR = path.join(ROOT_DIR, "packages/core/src/components");
-const OUTPUT_DIR = path.join(ROOT_DIR, "apps/web/src/lib/registry/sources");
+const COMPONENTS_DIR = path.join(ROOT_DIR, "src/components");
+const OUTPUT_DIR = path.join(ROOT_DIR, "src/lib/registry/sources");
 
 if (!fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -18,7 +18,9 @@ try {
   const shikiModule = await import("shiki");
   codeToHtml = shikiModule.codeToHtml;
 } catch (err) {
-  console.warn(`[generate-source-map] Note: shiki module not found (${err.message}). Using fallback code wrapper.`);
+  console.warn(
+    `[generate-source-map] Note: shiki module not found (${err.message}). Using fallback code wrapper.`,
+  );
 }
 
 function escapeHtml(str) {
@@ -83,10 +85,12 @@ for (const entry of entries) {
   let glslExport = "";
 
   if (glslFiles.length > 0) {
-    const glslParts = glslFiles.map((f) => {
-      const content = fs.readFileSync(path.join(compDir, f), "utf8");
-      return `// --- ${f} ---\n${content}`;
-    }).join("\n\n");
+    const glslParts = glslFiles
+      .map((f) => {
+        const content = fs.readFileSync(path.join(compDir, f), "utf8");
+        return `// --- ${f} ---\n${content}`;
+      })
+      .join("\n\n");
 
     const highlightedGlsl = await highlightCode(glslParts, "glsl");
 
@@ -103,4 +107,6 @@ ${glslExport}`;
   generatedCount++;
 }
 
-console.log(`[generate-source-map] Successfully generated sources with syntax highlighting for ${generatedCount} components in ${OUTPUT_DIR}`);
+console.log(
+  `[generate-source-map] Successfully generated sources with syntax highlighting for ${generatedCount} components in ${OUTPUT_DIR}`,
+);

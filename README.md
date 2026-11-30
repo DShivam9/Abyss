@@ -22,15 +22,15 @@ Abyss is structured as a monorepo. The `apps/web` workspace is the website you s
 
 A few highlights from the collection:
 
-| Component | What It Does |
-|---|---|
-| `gooey-loop` | Infinite editorial card reel where full-bleed photos show through bold letter cutouts that liquefy and drip on hover |
-| `gimbal-stream` | Infinite-scroll 3D gallery inside a ray-marched obsidian chamber with five gimbal-mounted card rings and liquid mercury centerpiece |
-| `cascade-gallery` | Editorial 3D diagonal conveyor gallery with thermal emulsion reveal, lateral tab pull, and a live mechanical chronometer |
-| `theme-toggle-redesign` | Two reimagined light/dark toggles: a 3D plunge dial with expanding screen wave, and a lamp pull cord with Verlet bead physics |
-| `hover-media-stream` | Typography stream with aperture-unroll video reveals and frame-synced ambient backlighting on hover |
-| `erosion-map` | Scroll-driven Perlin noise erosion that weathers images away layer by layer with glowing active edges |
-| `accordion-wall` | Architectural accordion wall with dynamic physical unfolding, responsive typography, and tactile panel states |
+| Component               | What It Does                                                                                                                        |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `gooey-loop`            | Infinite editorial card reel where full-bleed photos show through bold letter cutouts that liquefy and drip on hover                |
+| `gimbal-stream`         | Infinite-scroll 3D gallery inside a ray-marched obsidian chamber with five gimbal-mounted card rings and liquid mercury centerpiece |
+| `cascade-gallery`       | Editorial 3D diagonal conveyor gallery with thermal emulsion reveal, lateral tab pull, and a live mechanical chronometer            |
+| `theme-toggle-redesign` | Two reimagined light/dark toggles: a 3D plunge dial with expanding screen wave, and a lamp pull cord with Verlet bead physics       |
+| `hover-media-stream`    | Typography stream with aperture-unroll video reveals and frame-synced ambient backlighting on hover                                 |
+| `erosion-map`           | Scroll-driven Perlin noise erosion that weathers images away layer by layer with glowing active edges                               |
+| `accordion-wall`        | Architectural accordion wall with dynamic physical unfolding, responsive typography, and tactile panel states                       |
 
 Browse the full collection at [abssy.vercel.app/collection](https://abssy.vercel.app/collection).
 
@@ -38,14 +38,14 @@ Browse the full collection at [abssy.vercel.app/collection](https://abssy.vercel
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 15, React 19, TypeScript |
-| 3D Rendering | Three.js, React Three Fiber, Custom GLSL Shaders |
-| Animation | GSAP with ScrollTrigger, Framer Motion, View Transitions |
-| Scrolling | Lenis |
-| Styling | Tailwind CSS, CSS Modules |
-| Package Manager | npm workspaces (monorepo) |
+| Layer           | Technology                                               |
+| --------------- | -------------------------------------------------------- |
+| Framework       | Next.js 15, React 19, TypeScript                         |
+| 3D Rendering    | Three.js, React Three Fiber, Custom GLSL Shaders         |
+| Animation       | GSAP with ScrollTrigger, Framer Motion, View Transitions |
+| Scrolling       | Lenis                                                    |
+| Styling         | Tailwind CSS, CSS Modules                                |
+| Package Manager | npm workspaces (monorepo)                                |
 
 ---
 

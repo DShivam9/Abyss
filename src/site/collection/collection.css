@@ -1,0 +1,569 @@
+/* =====================================================================
+   Abyss Collection Page — Canonical Styles
+   ===================================================================== */
+
+/* =====================================================================
+   LIVING FLUID GRADIENT (WEBGL MATTE CARBON INK CANVAS)
+   ===================================================================== */
+#ambientCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* =====================================================================
+   GALLERY CONTAINER & ENTRY GATE PINNED STAGE
+   ===================================================================== */
+.gallery-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2vw, 32px) clamp(40px, 5vw, 64px);
+  box-sizing: border-box;
+}
+
+/* Pinned stage that holds the hero in viewport during aperture expansion */
+.gate-pinned-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh + 460px);
+}
+
+.collection-gate {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  text-align: center;
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.gate-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 4.2vh, 48px);
+  pointer-events: auto;
+  user-select: text;
+}
+
+.gate-title-row {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0;
+}
+
+.gate-title {
+  font-family: var(--font-headline), "NewBlack", sans-serif;
+  font-size: clamp(60px, 10.5vw, 136px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  margin: 0;
+  user-select: text;
+  background: linear-gradient(
+    to top,
+    #ffffff 0%,
+    #ffffff 38%,
+    #9c9a93 54%,
+    #2a2a29 70%,
+    #121212 100%
+  );
+  background-size: 100% 300%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  will-change: background-position;
+  transition: background-position 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+/* TOP-RIGHT ARCHITECTURAL INDEX BADGE */
+.gate-count {
+  position: absolute;
+  left: calc(100% + 12px);
+  bottom: calc(100% - 0.12em);
+  font-family: var(--font-soehne, sans-serif);
+  font-size: clamp(48px, 4.5vw, 68px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  margin: 0;
+  user-select: none;
+  z-index: 2;
+  opacity: 0.38;
+  background: linear-gradient(
+    to top,
+    #ffffff 0%,
+    #ffffff 38%,
+    #9c9a93 54%,
+    #2a2a29 70%,
+    #121212 100%
+  );
+  background-size: 100% 300%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  will-change: background-position, opacity;
+  transition: background-position 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+}
+
+body.is-ready .gate-title,
+.is-ready .gate-title,
+body.is-ready .gate-count,
+.is-ready .gate-count {
+  background-position: 0% 100%;
+}
+
+.gate-intro {
+  font-family: var(--font-ui, "Soehne", -apple-system, sans-serif);
+  font-size: clamp(17px, 1.3vw, 21px);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+  color: #9e9c96;
+  max-width: clamp(580px, 52vw, 780px);
+  margin: 0 auto;
+  text-wrap: balance;
+  user-select: text;
+}
+
+.gate-phrase {
+  display: inline;
+  color: #f5f4ef;
+  font-weight: 500;
+}
+
+.gate-phrase-lead {
+  opacity: 1;
+}
+
+.gate-phrase-tail {
+  opacity: 0.38;
+}
+
+/* =====================================================================
+   WALL OF CARDS (Thumbnails framed inside card container)
+   ===================================================================== */
+.gallery-wall {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: clamp(20px, 2vw, 32px);
+  row-gap: clamp(36px, 3.5vw, 56px);
+  position: relative;
+  z-index: 5;
+  margin-top: 24px;
+}
+
+@media (max-width: 1024px) {
+  .gallery-wall {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 18px;
+    row-gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-wall {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+}
+
+/* =====================================================================
+   THE CARD (Full matte container framing the media inside)
+   ===================================================================== */
+.card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(180deg, #1b1b1b 0%, #131313 100%);
+  border: none;
+  border-radius: 14px;
+  padding: 10px 10px 16px 10px;
+  gap: 12px;
+  position: relative;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 8px 20px -2px rgba(0, 0, 0, 0.4);
+  user-select: text;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    0 14px 30px -4px rgba(0, 0, 0, 0.55);
+}
+
+/* Inset Thumbnail Container */
+.card-media {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+  border: none;
+  isolation: isolate;
+}
+
+/* Resting Poster */
+.card-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.92) contrast(1.01);
+  transition:
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, filter;
+}
+
+.card:hover .card-poster {
+  transform: scale(1.025);
+  filter: brightness(1) contrast(1.01);
+}
+
+/* =====================================================================
+   FUTURE VIDEO PREVIEW — Uncomment when public/components/<slug>.mp4
+   files are added and <video className="card-video"> is enabled in CollectionCard.tsx
+   =====================================================================
+.card-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.03);
+  transform-origin: center center;
+  transition:
+    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.card:hover .card-video.is-playing {
+  opacity: 1;
+  transform: scale(1.0);
+}
+===================================================================== */
+
+/* Card Info Row */
+.card-info {
+  padding: 2px 6px 0 6px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-info-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.card-title {
+  font-family: var(--font-ui, "Soehne", -apple-system, sans-serif);
+  font-weight: 600;
+  font-size: 21px;
+  color: var(--text-main, #ffffff);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: text;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: optimizeLegibility;
+  transition: color 0.2s ease;
+}
+
+.card-title-row {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+/* SUPERSCRIPT GLEAM NEW TAG */
+.card-tag-new {
+  display: inline-block;
+  font-family: var(--font-ui, "Soehne", sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+  position: relative;
+  top: -3px;
+  margin-left: 3px;
+  padding-right: 4px;
+  background: linear-gradient(110deg, #9e9c96 0%, #ffffff 42%, #ffffff 58%, #9e9c96 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: tagShimmer 3.2s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@keyframes tagShimmer {
+  0%,
+  20% {
+    background-position: 200% 0;
+  }
+  80%,
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* =====================================================================
+   FUTURE VIDEO REPLAY BUTTON — Uncomment alongside .card-video above
+   =====================================================================
+.card-replay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  user-select: none;
+}
+
+.card:hover .card-replay {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.card-replay:hover {
+  background: #202020;
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: scale(1.08);
+}
+
+.card-replay:active {
+  transform: scale(0.95);
+}
+
+.card-replay-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.card-replay-ring circle {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.card-replay-ring .ring-bg {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.card-replay-ring .ring-progress {
+  stroke: var(--text-main, #ffffff);
+  stroke-linecap: round;
+  stroke-dasharray: 0 87.96;
+  stroke-dashoffset: 0;
+}
+
+.card-replay-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--text-main, #ffffff);
+  opacity: 0.85;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.card-replay:hover .card-replay-icon {
+  opacity: 1;
+}
+
+.card-replay.is-spinning .card-replay-icon {
+  transform: rotate(-360deg);
+}
+===================================================================== */
+
+/* =====================================================================
+   LIGHT MODE STYLES
+   ===================================================================== */
+html[data-theme="light"] .gate-title,
+body.light-theme .gate-title {
+  background: linear-gradient(
+    to top,
+    #080808 0%,
+    #080808 38%,
+    #6e6e6a 54%,
+    #dcdad5 70%,
+    #f4f4f3 100%
+  );
+  background-size: 100% 300%;
+  background-position: 0% 0%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html[data-theme="light"] body.is-ready .gate-title,
+body.light-theme.is-ready .gate-title,
+html[data-theme="light"] .is-ready .gate-title,
+body.light-theme .is-ready .gate-title {
+  background-position: 0% 100%;
+}
+
+html[data-theme="light"] .gate-count,
+body.light-theme .gate-count {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+  -webkit-text-fill-color: #000000;
+  color: #000000;
+  opacity: 0.3;
+}
+
+html[data-theme="light"] .gate-intro,
+body.light-theme .gate-intro {
+  color: #6e6e6a;
+}
+
+html[data-theme="light"] .gate-phrase,
+body.light-theme .gate-phrase {
+  color: #0c0c0c;
+}
+
+html[data-theme="light"] .gate-phrase-tail,
+body.light-theme .gate-phrase-tail {
+  opacity: 0.5;
+}
+
+html[data-theme="light"] .card,
+body.light-theme .card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 6px 16px -2px rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="light"] .card:hover,
+body.light-theme .card:hover {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.05),
+    0 10px 22px -4px rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="light"] .card-media,
+body.light-theme .card-media {
+  background: #eaeaea;
+}
+
+html[data-theme="light"] .card-poster,
+body.light-theme .card-poster {
+  filter: brightness(0.96) contrast(1.01);
+}
+
+html[data-theme="light"] .card-title,
+body.light-theme .card-title {
+  color: #080808;
+}
+
+html[data-theme="light"] .card-tag-new,
+body.light-theme .card-tag-new {
+  background: linear-gradient(110deg, #6e6e6a 0%, #080808 42%, #080808 58%, #6e6e6a 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* FUTURE VIDEO REPLAY BUTTON (LIGHT MODE) — Uncomment alongside .card-replay above
+html[data-theme="light"] .card-replay,
+body.light-theme .card-replay {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+html[data-theme="light"] .card-replay:hover,
+body.light-theme .card-replay:hover {
+  background: #f7f7f6;
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="light"] .card-replay-ring .ring-bg,
+body.light-theme .card-replay-ring .ring-bg {
+  stroke: rgba(0, 0, 0, 0.08);
+}
+
+html[data-theme="light"] .card-replay-ring .ring-progress,
+body.light-theme .card-replay-ring .ring-progress {
+  stroke: #080808;
+}
+
+html[data-theme="light"] .card-replay-icon,
+body.light-theme .card-replay-icon {
+  color: #080808;
+}
+*/

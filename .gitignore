@@ -1,6 +1,7 @@
 node_modules/
 .next/
 .next-dev/
+apps/
 dist/
 build/
 .env*
@@ -9,8 +10,8 @@ build/
 .vscode/
 docs/
 *.png
-!apps/web/public/**/*.png
-!packages/core/**/*.png
+!public/**/*.png
+!src/components/**/*.png
 diff.txt
 *.log
 trace.json
@@ -19,14 +20,14 @@ MEMORY.md
 skills-lock.json
 
 # Local audio assets ignored for tracklist-gallery
-apps/web/public/components/tracklist-gallery/*.mp3
+public/components/tracklist-gallery/*.mp3
 
 # Ignore prototype HTML pages
-apps/web/public/*.html
+public/*.html
 
 # Ignored converted video webp files
-apps/web/public/components/cyclorama-matrix/video-*.webp
+public/components/cyclorama-matrix/video-*.webp
 
 # Auto-generated source maps for code panel
-apps/web/src/lib/registry/sources/*.ts
-!apps/web/src/lib/registry/sources/.gitkeep
+src/lib/registry/sources/*.ts
+!src/lib/registry/sources/.gitkeep
