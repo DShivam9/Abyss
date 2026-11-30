@@ -5,10 +5,11 @@
   "scripts": {
     "prepare": "husky",
     "generate:sources": "node scripts/generate-source-map.mjs",
+    "registry:build": "node scripts/build-registry.js",
     "new:component": "node scripts/generate-component.js",
     "validate": "node scripts/validate-components.js",
     "dev": "node scripts/generate-source-map.mjs && next dev",
-    "build": "node scripts/generate-source-map.mjs && next build",
+    "build": "node scripts/generate-source-map.mjs && node scripts/build-registry.js && next build",
     "start": "next start",
     "lint": "eslint src",
     "analyze": "cross-env ANALYZE=true next build"

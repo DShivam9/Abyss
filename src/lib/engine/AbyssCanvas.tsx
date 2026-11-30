@@ -8,7 +8,7 @@ import { usePerformance } from "./PerformanceProvider";
 export interface AbyssCanvasProps extends AbyssComponentProps {
   vertexShader: string;
   fragmentShader: string;
-  uniforms?: Record<string, any>;
+  uniforms?: Record<string, THREE.IUniform>;
   subdivisions?: { x: number; y: number };
   customGeometry?: THREE.BufferGeometry;
   onClickCanvas?: (uv: THREE.Vector2, clock: THREE.Clock) => void;
