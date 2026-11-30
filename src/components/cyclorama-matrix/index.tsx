@@ -39,8 +39,26 @@ export default function CycloramaMatrix({
     typeof window !== "undefined"
       ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
       : false;
-  const perfRef = useRef({ dpr: resolvedDpr, reducedMotion, tier: "high" as const });
-  perfRef.current = { dpr: resolvedDpr, reducedMotion, tier: "high" as const };
+  const initialOptionsRef = useRef({
+    radiusX,
+    radiusY,
+    baseCamZ,
+    zoomCamZ,
+    friction,
+    dpr: resolvedDpr,
+    reducedMotion,
+    tier: "high" as const,
+  });
+  initialOptionsRef.current = {
+    radiusX,
+    radiusY,
+    baseCamZ,
+    zoomCamZ,
+    friction,
+    dpr: resolvedDpr,
+    reducedMotion,
+    tier: "high" as const,
+  };
   const onCardClickRef = useRef(onCardClick);
   onCardClickRef.current = onCardClick;
 
@@ -58,11 +76,11 @@ export default function CycloramaMatrix({
         baseCamZ,
         zoomCamZ,
         friction,
-        onCardClick: onCardClickRef.current,
-        reducedMotion: perfRef.current.reducedMotion,
+        onCardClick: (index, meta) => onCardClickRef.current?.(index, meta),
+        reducedMotion,
       });
     }
-  }, [radiusX, radiusY, baseCamZ, zoomCamZ, friction, onCardClickRef, perfRef]);
+  }, [radiusX, radiusY, baseCamZ, zoomCamZ, friction, reducedMotion]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -76,30 +94,28 @@ export default function CycloramaMatrix({
       container.appendChild(canvas);
     }
 
+    const opts = initialOptionsRef.current;
     const handle = createCycloramaMatrixScene({
       canvas,
       container,
       fogVeil: fogVeilRef.current,
       media,
       metadata,
-      radiusX,
-      radiusY,
-      baseCamZ,
-      zoomCamZ,
-      friction,
+      radiusX: opts.radiusX,
+      radiusY: opts.radiusY,
+      baseCamZ: opts.baseCamZ,
+      zoomCamZ: opts.zoomCamZ,
+      friction: opts.friction,
       onCardClick: (index, meta) => onCardClickRef.current?.(index, meta),
-      tier: perfRef.current.tier,
-      dpr: perfRef.current.dpr,
-      reducedMotion: perfRef.current.reducedMotion,
+      tier: opts.tier,
+      dpr: opts.dpr,
+      reducedMotion: opts.reducedMotion,
     });
 
     sceneHandleRef.current = handle;
 
     return () => {
       handle.dispose();
-      if (container.contains(canvas)) {
-        container.removeChild(canvas);
-      }
       sceneHandleRef.current = null;
     };
   }, [media, metadata]);

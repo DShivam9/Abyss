@@ -62,8 +62,14 @@ export function createCycloramaMatrixScene(
   let animId = 0;
   let isDestroyed = false;
 
-  let cachedW = container.clientWidth || window.innerWidth;
-  let cachedH = container.clientHeight || window.innerHeight;
+  const getSize = () => ({
+    width: Math.max(container.clientWidth, 1),
+    height: Math.max(container.clientHeight, 1),
+  });
+
+  const initialSize = getSize();
+  let cachedW = initialSize.width;
+  let cachedH = initialSize.height;
 
   const isLow = options.tier === "low";
   const renderer = new THREE.WebGLRenderer({
@@ -123,8 +129,11 @@ export function createCycloramaMatrixScene(
   const resumeVideos = () => {
     mediaPool.forEach((m) => m.vid && m.vid.paused && m.vid.play().catch(() => {}));
   };
-  container.addEventListener("pointerdown", resumeVideos, { once: true });
-  container.addEventListener("touchstart", resumeVideos, { once: true });
+  const pauseVideos = () => {
+    mediaPool.forEach((m) => m.vid && !m.vid.paused && m.vid.pause());
+  };
+  container.addEventListener("pointerdown", resumeVideos, { once: true, passive: true });
+  container.addEventListener("touchstart", resumeVideos, { once: true, passive: true });
 
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const labelTextures = metadata.map((meta) => {
@@ -296,9 +305,11 @@ export function createCycloramaMatrixScene(
   let hasMouse = false;
 
   const onPointerMove = (e: PointerEvent) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    hasMouse = true;
+    const rect = container.getBoundingClientRect();
+    mouseX = e.clientX - rect.left;
+    mouseY = e.clientY - rect.top;
+    hasMouse =
+      mouseX >= 0 && mouseX <= rect.width && mouseY >= 0 && mouseY <= rect.height;
 
     if (introActive) return;
 
@@ -347,23 +358,23 @@ export function createCycloramaMatrixScene(
     velY = velY * 0.5 + dy * wheelSens * 33.0;
   };
 
-  container.addEventListener("pointerdown", onPointerDown);
-  window.addEventListener("pointermove", onPointerMove);
+  container.addEventListener("pointerdown", onPointerDown, { passive: true });
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
   window.addEventListener("pointerup", onPointerUp);
   window.addEventListener("pointercancel", onPointerUp);
   container.addEventListener("wheel", onWheel, { passive: false });
 
-  const handleResize = () => {
-    cachedW = container.clientWidth || window.innerWidth;
-    cachedH = container.clientHeight || window.innerHeight;
+  const resizeObserver = new ResizeObserver(() => {
+    const next = getSize();
+    cachedW = next.width;
+    cachedH = next.height;
     camera.aspect = cachedW / cachedH;
     camera.updateProjectionMatrix();
     renderer.setSize(cachedW, cachedH);
-  };
+  });
+  resizeObserver.observe(container);
 
-  window.addEventListener("resize", handleResize);
-
-  let currentCamZ = baseCamZ + 3.8;
+  let currentCamZ = reducedMotion ? baseCamZ : baseCamZ + 3.8;
   let camZVel = 0;
   let hoveredCard: CardObject | null = null;
 
@@ -380,28 +391,90 @@ export function createCycloramaMatrixScene(
   }
 
   const projVec = new THREE.Vector3();
+  const activeVideoSet = new Set<number>();
   let lastFrame = performance.now();
   let introElapsed = 0.0;
   const INTRO_DELAY = 0.45;
   const INTRO_DURATION = 2.8;
-  let introActive = true;
+  let introActive = !reducedMotion;
+  if (reducedMotion) {
+    introUniform.value = 1.0;
+    panY = 0.0;
+    camera.position.z = baseCamZ;
+    camZUniform.value = baseCamZ;
+    container.style.cursor = "grab";
+    if (fogVeil) {
+      fogVeil.style.opacity = "0";
+      fogVeil.style.display = "none";
+    }
+  }
+
   let isVisible = true;
-  const visibilityObserver = new IntersectionObserver(([entry]) => {
-    isVisible = entry ? entry.isIntersecting : true;
-    if (isVisible) {
-      lastFrame = performance.now();
-      if (!animId && !isDestroyed) {
-        animId = requestAnimationFrame(animate);
-      }
-    } else if (animId) {
+  const stopLoop = () => {
+    if (animId) {
       cancelAnimationFrame(animId);
       animId = 0;
     }
-  });
+  };
+
+  const startLoop = () => {
+    if (isDestroyed || !isVisible || document.hidden) return;
+    lastFrame = performance.now();
+    if (!animId) {
+      animId = requestAnimationFrame(animate);
+    }
+  };
+
+  const handleVisibilityChange = () => {
+    if (document.hidden) {
+      isDragging = false;
+      stopLoop();
+      pauseVideos();
+    } else {
+      isDragging = false;
+      velX = 0;
+      velY = 0;
+      camZVel = 0;
+      resumeVideos();
+      startLoop();
+    }
+  };
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  const handleContextLost = (e: Event) => {
+    e.preventDefault();
+    stopLoop();
+  };
+  const handleContextRestored = () => {
+    resumeVideos();
+    startLoop();
+  };
+  canvas.addEventListener("webglcontextlost", handleContextLost, false);
+  canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
+
+  const visibilityObserver = new IntersectionObserver(
+    ([entry]) => {
+      const nextVisible = entry ? entry.isIntersecting : true;
+      if (nextVisible !== isVisible) {
+        isVisible = nextVisible;
+        if (isVisible) {
+          resumeVideos();
+          startLoop();
+        } else {
+          stopLoop();
+          pauseVideos();
+        }
+      }
+    },
+    { threshold: 0 },
+  );
   visibilityObserver.observe(container);
 
   function animate() {
-    if (isDestroyed || !isVisible) return;
+    if (isDestroyed || !isVisible || document.hidden) {
+      animId = 0;
+      return;
+    }
     animId = requestAnimationFrame(animate);
 
     const now = performance.now();
@@ -536,7 +609,7 @@ export function createCycloramaMatrixScene(
       }
     }
 
-    const activeVideoSet = new Set<number>();
+    activeVideoSet.clear();
     const zoomScale = Math.max(1.0, currentCamZ / baseCamZ);
     const limitX = 19.5 * zoomScale;
     const limitY = 12.5 * zoomScale;
@@ -586,7 +659,7 @@ export function createCycloramaMatrixScene(
     renderer.render(scene, camera);
   }
 
-  animate();
+  startLoop();
 
   return {
     cards,
@@ -614,7 +687,12 @@ export function createCycloramaMatrixScene(
     dispose() {
       isDestroyed = true;
       visibilityObserver.disconnect();
-      cancelAnimationFrame(animId);
+      resizeObserver.disconnect();
+      stopLoop();
+
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
 
       container.removeEventListener("pointerdown", resumeVideos);
       container.removeEventListener("touchstart", resumeVideos);
@@ -624,7 +702,7 @@ export function createCycloramaMatrixScene(
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", onPointerUp);
       container.removeEventListener("wheel", onWheel);
-      window.removeEventListener("resize", handleResize);
+      container.style.cursor = "";
 
       mediaPool.forEach((m) => {
         if (m.vid) {
@@ -645,8 +723,14 @@ export function createCycloramaMatrixScene(
         c.labelMat.dispose();
       });
 
+      const gl = renderer.getContext();
       renderer.dispose();
-      renderer.forceContextLoss();
+      if (container.contains(canvas)) {
+        container.removeChild(canvas);
+      }
+      if (!canvas.isConnected) {
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+      }
     },
   };
 }

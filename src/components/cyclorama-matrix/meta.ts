@@ -8,6 +8,10 @@ export const meta = {
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
+    {
+      date: "2026-11-29",
+      note: "Added visibilitychange video/rAF pause, ResizeObserver, context-loss recovery, and guarded WebGL cleanup.",
+    },
   ],
   id: "80",
   label: "Cyclorama Matrix",
