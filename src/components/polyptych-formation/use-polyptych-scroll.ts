@@ -179,12 +179,12 @@ export function usePolyptychScroll({
         introTimeline.to(
           [tops[1], bots[1], tops[3], bots[3]],
           { scaleY: 1, duration: POLYPTYCH_MOTION.RETICLE_DURATION, ease: "power3.out" },
-          0.25,
+          0.12,
         );
         introTimeline.to(
           [tops[2], bots[2]],
           { scaleY: 1, duration: POLYPTYCH_MOTION.RETICLE_DURATION, ease: "power3.out" },
-          0.5,
+          0.24,
         );
 
         introTimeline.fromTo(
@@ -198,7 +198,7 @@ export function usePolyptychScroll({
             duration: POLYPTYCH_MOTION.TEXT_DURATION,
             ease: "power2.out",
           },
-          0.45,
+          0.18,
         );
 
         introTimeline.to(
@@ -209,7 +209,7 @@ export function usePolyptychScroll({
             duration: POLYPTYCH_MOTION.STRIP_DURATION,
             ease: "power3.out",
           },
-          1.15,
+          0.55,
         );
 
         introTimeline.to(

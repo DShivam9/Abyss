@@ -8,7 +8,6 @@ import {
   buildCorridor,
   disposeCorridor,
   wrap,
-  easeInOutCubic,
   pickDistinctVideo,
 } from "./scene";
 import styles from "./styles.module.css";
@@ -133,11 +132,14 @@ export function useCinemaAisle({
         // Ignore font readiness errors
       }
       if (!isMounted) return;
-      titleTimer = setTimeout(() => {
-        if (isMounted && headerRef.current) {
-          headerRef.current.classList.add(styles.brandHeaderVisible);
-        }
-      }, reducedMotionRef.current ? 100 : 2100);
+      titleTimer = setTimeout(
+        () => {
+          if (isMounted && headerRef.current) {
+            headerRef.current.classList.add(styles.brandHeaderVisible);
+          }
+        },
+        reducedMotionRef.current ? 50 : 450,
+      );
     }
     initTitleReveal();
 
@@ -233,7 +235,7 @@ export function useCinemaAisle({
 
     const resumeVideos = () => {
       videoElements.forEach((vid) => {
-        vid.play().catch(() => { });
+        vid.play().catch(() => {});
       });
     };
 
@@ -324,7 +326,7 @@ export function useCinemaAisle({
         }
       }
 
-      const surgeEase = easeInOutCubic(surgeProgress);
+      const surgeEase = 1.0 - Math.pow(1.0 - surgeProgress, 4);
 
       if (!introActive && !isDown && !reducedMotionRef.current) {
         const driftMultiplier = hoveredIndex !== -1 ? 0.3 : 1.0;
@@ -342,7 +344,7 @@ export function useCinemaAisle({
       currentMouseX += (targetMouseX - currentMouseX) * mouseDamp;
       currentMouseY += (targetMouseY - currentMouseY) * mouseDamp;
 
-      const introDashOffset = introActive ? (surgeEase - 1.0) * 58.0 : 0.0;
+      const introDashOffset = introActive ? (surgeEase - 1.0) * 43.0 : 0.0;
       floorGlassMaterial.uniforms.uScroll.value = currentScroll + introDashOffset;
       floorGlassMaterial.uniforms.uIntroEase.value = introActive ? surgeEase : 1.0;
 

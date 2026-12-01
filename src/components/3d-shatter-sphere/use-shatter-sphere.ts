@@ -286,7 +286,10 @@ export function useShatterSphere({
       const moveVx = (structureGroup.position.x - prevX) / dt;
       const moveVy = (structureGroup.position.y - prevY) / dt;
       const speedMag = Math.hypot(moveVx, moveVy);
-      const rotSpeedMag = Math.hypot(interaction.rotVelRef.current.x, interaction.rotVelRef.current.y);
+      const rotSpeedMag = Math.hypot(
+        interaction.rotVelRef.current.x,
+        interaction.rotVelRef.current.y,
+      );
 
       const stretchAmount = isMotionReduced ? 0 : Math.min(0.28, speedMag * 0.00016);
       const squashAmount = stretchAmount * 0.46;
@@ -376,9 +379,9 @@ export function useShatterSphere({
         const tileSP = Math.max(0, Math.min(1, (shatterProgress - staggerRatio * 0.12) / 0.88));
         const progress = tileSP + Math.sin(tileSP * Math.PI) * 0.05;
 
-        const staggerDelay = (i / totalItems) * 4.0;
+        const staggerDelay = (i / totalItems) * 1.1;
         const tileElapsed = Math.max(0, elapsedSec - staggerDelay);
-        const rawBuildProgress = isMotionReduced ? 1 : Math.min(1, tileElapsed / 3.0);
+        const rawBuildProgress = isMotionReduced ? 1 : Math.min(1, tileElapsed / 1.2);
         const buildProgress = 1 - Math.pow(1 - rawBuildProgress, 3);
         const buildDisplacement = (1 - buildProgress) * 2.2;
         let buildScale = currentCardScale * (0.3 + buildProgress * 0.7);

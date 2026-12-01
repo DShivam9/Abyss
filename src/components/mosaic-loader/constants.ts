@@ -1,7 +1,7 @@
 import type { MosaicSlotPosition } from "./types";
 
 export const DEFAULT_DURATION_MS = 6200;
-export const DEFAULT_START_DELAY_MS = 800;
+export const DEFAULT_START_DELAY_MS = 120;
 
 export const MAX_DELTA_TIME = 0.05;
 export const DEFAULT_FRAME_DELTA = 1 / 60;

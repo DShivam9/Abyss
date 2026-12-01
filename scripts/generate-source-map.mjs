@@ -149,7 +149,7 @@ const orderedComponents = [...discoveredComponents].sort((a, b) => {
 const importEntries = orderedComponents
   .map(
     ({ slug }) =>
-      `  ${JSON.stringify(slug)}: dynamic(() => import("@/components/${slug}"), {\n    ssr: false,\n  }),`,
+      `  ${JSON.stringify(slug)}: dynamic(() => import("@/components/${slug}"), {\n    ssr: false,\n    loading: StageLoadingFallback,\n  }),`,
   )
   .join("\n");
 
@@ -159,6 +159,7 @@ const componentImportsSource = `// AUTO-GENERATED. Do not edit. Run \`node scrip
 import dynamic from "next/dynamic";
 import React from "react";
 import type { AbyssComponentProps } from "@/lib/engine/types";
+import { StageLoadingFallback } from "@/site/showcase/StageLoadingFallback";
 
 export const COMPONENT_IMPORTS: Record<string, React.ComponentType<AbyssComponentProps>> = {
 ${importEntries}

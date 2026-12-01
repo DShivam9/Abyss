@@ -106,35 +106,35 @@ export function loadCardsAndTextures(
 
     cards.forEach((card, idx) => {
       const cardOrder = idx % 24;
-      const delay = 0.06 + cardOrder * 0.045;
+      const delay = 0.03 + cardOrder * 0.032;
 
       gsap.to(card, {
         introThermal: 0.0,
         introPitch: 0.0,
         introFade: 1.0,
-        duration: 1.85,
+        duration: 1.75,
         delay: delay,
-        ease: "power2.inOut",
+        ease: "power3.out",
       });
     });
 
     gsap.to(introBloom, {
       fade: 1.0,
       blur: 0.0,
-      duration: 2.4,
+      duration: 2.1,
       ease: "power3.out",
     });
 
     gsap.fromTo(
       camera.position,
       { z: 47, y: -0.8 },
-      { z: 42, y: 0.0, duration: 2.4, ease: "power3.out" },
+      { z: 42, y: 0.0, duration: 2.1, ease: "power3.out" },
     );
 
     gsap.fromTo(
       ".cascade-hud",
       { opacity: 0, y: -12 },
-      { opacity: 1, y: 0, duration: 1.4, delay: 0.6, ease: "power2.out" },
+      { opacity: 1, y: 0, duration: 1.2, delay: 0.35, ease: "power2.out" },
     );
 
     onReady();

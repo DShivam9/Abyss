@@ -12,14 +12,32 @@ function CollectionContent() {
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    // Liquid light exposure in-animation trigger
-    const timer = setTimeout(() => {
-      setIsReady(true);
-      document.body.classList.add("is-ready");
-    }, 120);
+    let isCancelled = false;
+    let rafId = 0;
+
+    const revealGate = () => {
+      if (isCancelled) return;
+      rafId = requestAnimationFrame(() => {
+        if (isCancelled) return;
+        setIsReady(true);
+        document.body.classList.add("is-ready");
+      });
+    };
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(revealGate).catch(revealGate);
+    } else {
+      revealGate();
+    }
 
     const heroEl = document.getElementById("heroSection");
-    if (!heroEl) return;
+    if (!heroEl) {
+      return () => {
+        isCancelled = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        document.body.classList.remove("is-ready");
+      };
+    }
 
     let ticking = false;
     const onScroll = () => {
@@ -50,7 +68,8 @@ function CollectionContent() {
     onScroll();
 
     return () => {
-      clearTimeout(timer);
+      isCancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
       document.body.classList.remove("is-ready");
       window.removeEventListener("scroll", onScroll);
     };
@@ -88,14 +107,14 @@ function CollectionContent() {
 
         {/* 3-Across Widescreen Gallery Wall */}
         <main className="gallery-wall" id="galleryWall" aria-label="Component Collection Gallery">
-          {ALL_COMPONENTS.map((comp) => (
+          {ALL_COMPONENTS.map((comp, index) => (
             <CollectionCard
               key={comp.slug}
               slug={comp.slug}
               title={comp.label}
               filename={comp.posterSrc ?? comp.filename}
               videoSrc={comp.videoSrc}
-              priority={false}
+              priority={index < 6}
               isNew={Boolean(comp.isNew)}
             />
           ))}

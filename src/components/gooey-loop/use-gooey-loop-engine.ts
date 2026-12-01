@@ -80,12 +80,12 @@ function finalizeCardIntro(controllers: CardController[]) {
 }
 
 function updateCardIntro(controllers: CardController[], elapsed: number) {
-  if (elapsed < 650) return;
+  if (elapsed < 80) return;
 
   for (let i = 0; i < controllers.length; i++) {
     const ctrl = controllers[i];
-    const cardStart = 650 + ctrl.cardIdx * 110;
-    const progress = Math.max(0, Math.min(1.0, (elapsed - cardStart) / 1150));
+    const cardStart = 80 + ctrl.cardIdx * 75;
+    const progress = Math.max(0, Math.min(1.0, (elapsed - cardStart) / 1050));
     if (progress <= 0) continue;
 
     if (progress <= 0.32) {
@@ -167,7 +167,11 @@ function updateCardVisuals(
   let lensTargetX = ctrl.coreX;
   let lensTargetY = ctrl.coreY;
 
-  if (!isDragging && mouseLocalX >= cardLeft - hoverMargin && mouseLocalX <= cardRight + hoverMargin) {
+  if (
+    !isDragging &&
+    mouseLocalX >= cardLeft - hoverMargin &&
+    mouseLocalX <= cardRight + hoverMargin
+  ) {
     const svgX = (mouseLocalX - cardLeft) / cardScale;
     const svgY = (mouseLocalY - cardTop) / cardScale;
     const seamHalfSpan = (ctrl.yBottom - ctrl.yTop) * 0.5 + 46;
@@ -578,7 +582,7 @@ export function useGooeyLoopEngine({
         currentX = introStartX * (1.0 - ease);
         targetX = currentX;
 
-        if (elapsed > 2400 && !uiRevealed) {
+        if (elapsed > 900 && !uiRevealed) {
           uiRevealed = true;
           revealChrome();
         }
@@ -662,8 +666,14 @@ export function useGooeyLoopEngine({
         let globalNormX = 0;
         let globalNormY = 0;
         if (!isDragging && mouseLocalX > -500 && mouseLocalY > -500) {
-          const clampedX = Math.max(-1.0, Math.min(1.0, (mouseLocalX - screenCenter) / screenCenter));
-          const clampedY = Math.max(-1.0, Math.min(1.0, (mouseLocalY - screenCenterY) / screenCenterY));
+          const clampedX = Math.max(
+            -1.0,
+            Math.min(1.0, (mouseLocalX - screenCenter) / screenCenter),
+          );
+          const clampedY = Math.max(
+            -1.0,
+            Math.min(1.0, (mouseLocalY - screenCenterY) / screenCenterY),
+          );
           globalNormX = Math.sign(clampedX) * Math.pow(Math.abs(clampedX), 1.25);
           globalNormY = Math.sign(clampedY) * Math.pow(Math.abs(clampedY), 1.25);
         }

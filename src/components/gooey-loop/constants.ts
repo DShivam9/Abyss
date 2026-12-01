@@ -5,7 +5,7 @@ export const CARD_GAP = 32;
 export const PITCH = CARD_WIDTH + CARD_GAP; // 472px
 export const TRACK_PADDING_LEFT = 32;
 
-export const INTRO_GLIDE_DURATION = 3800; // ms
+export const INTRO_GLIDE_DURATION = 2800; // ms
 
 // Framerate-independent exponential decay rates: factor = 1.0 - Math.exp(-lambda * dt)
 export const LAMBDA_PARALLAX = 2.14;

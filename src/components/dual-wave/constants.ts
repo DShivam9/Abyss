@@ -59,8 +59,8 @@ export const OFFSET_SETTLE_EPSILON = 0.05;
 export const MOUSE_SMOOTHING_TIME_CONSTANT = 0.325;
 export const MOUSE_PARALLAX_PX = 10;
 
-export const ENTRANCE_DURATION_MS = 2800;
-export const RIGHT_COLUMN_DELAY_MS = 80;
+export const ENTRANCE_DURATION_MS = 1500;
+export const RIGHT_COLUMN_DELAY_MS = 60;
 export const SPIN_DISTANCE = 2400;
 export const ENTRANCE_EASE_POWER = 3.4;
 

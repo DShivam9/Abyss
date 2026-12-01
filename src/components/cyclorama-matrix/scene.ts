@@ -320,7 +320,7 @@ export function createCycloramaMatrixScene(
   let lastClientY = 0;
 
   const onPointerDown = (e: PointerEvent) => {
-    if (introActive) return;
+    if (introActive) finishIntro();
     isDragging = true;
     pointerDownX = e.clientX;
     pointerDownY = e.clientY;
@@ -367,7 +367,7 @@ export function createCycloramaMatrixScene(
 
   const onWheel = (e: WheelEvent) => {
     e.preventDefault();
-    if (introActive) return;
+    if (introActive) finishIntro();
     let dx = e.deltaX;
     let dy = e.deltaY;
     if (e.deltaMode === 1) {
@@ -421,19 +421,27 @@ export function createCycloramaMatrixScene(
   const projVec = new THREE.Vector3();
   let lastFrame = performance.now();
   let introElapsed = 0.0;
-  const INTRO_DELAY = 0.45;
-  const INTRO_DURATION = 2.8;
+  const INTRO_DELAY = 0.05;
+  const INTRO_DURATION = 2.4;
   let introActive = !reducedMotion;
-  if (reducedMotion) {
+
+  const finishIntro = () => {
+    introActive = false;
     introUniform.value = 1.0;
-    panY = 0.0;
+    currentCamZ = baseCamZ;
     camera.position.z = baseCamZ;
     camZUniform.value = baseCamZ;
+    panY = 0.0;
+    targetPanY = 0.0;
     container.style.cursor = "grab";
     if (fogVeil) {
       fogVeil.style.opacity = "0";
       fogVeil.style.display = "none";
     }
+  };
+
+  if (reducedMotion) {
+    finishIntro();
   }
 
   let isVisible = true;
@@ -512,7 +520,7 @@ export function createCycloramaMatrixScene(
       introElapsed += dtSec;
       if (introElapsed > INTRO_DELAY) {
         const t = Math.min(1.0, (introElapsed - INTRO_DELAY) / INTRO_DURATION);
-        const ease = t < 0.5 ? 4.0 * t * t * t : 1.0 - Math.pow(-2.0 * t + 2.0, 3.0) / 2.0;
+        const ease = 1.0 - Math.pow(1.0 - t, 4.0);
 
         introUniform.value = ease;
 
@@ -528,15 +536,7 @@ export function createCycloramaMatrixScene(
         }
 
         if (t >= 1.0) {
-          introActive = false;
-          introUniform.value = 1.0;
-          currentCamZ = baseCamZ;
-          panY = 0.0;
-          targetPanY = 0.0;
-          container.style.cursor = "grab";
-          if (fogVeil) {
-            fogVeil.style.display = "none";
-          }
+          finishIntro();
         }
       } else {
         currentCamZ = baseCamZ + 4.2;
