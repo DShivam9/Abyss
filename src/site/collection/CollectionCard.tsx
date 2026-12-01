@@ -1,23 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+
+const FADE_OUT_MS = 460;
 
 export interface CollectionCardProps {
   slug: string;
   title: string;
   filename: string;
-  /* FUTURE VIDEO PREVIEW: Uncomment `videoSrc` when public/components/<slug>.mp4 files are added
   videoSrc?: string;
-  */
   priority?: boolean;
-  /**
-   * FUTURE "NEW" TAG UI:
-   * By default, current catalog components do not show a "New" tag.
-   * When a new component drops in the future:
-   * Pass `isNew={true}` to render the superscript shimmering gleam tag.
-   */
   isNew?: boolean;
 }
 
@@ -25,15 +19,85 @@ export function CollectionCard({
   slug,
   title,
   filename,
+  videoSrc,
   priority = false,
   isNew = false,
 }: CollectionCardProps) {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [shouldMountVideo, setShouldMountVideo] = useState(false);
+  const [isVideoVisible, setIsVideoVisible] = useState(false);
+  const isHoveredRef = useRef(false);
+  const unmountTimerRef = useRef<number | null>(null);
+  const rafRef = useRef<number | null>(null);
 
   const imageSrc = filename.startsWith("/") ? filename : `/${filename}`;
 
+  useEffect(() => {
+    return () => {
+      if (unmountTimerRef.current !== null) window.clearTimeout(unmountTimerRef.current);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleMouseEnter = () => {
+    isHoveredRef.current = true;
+    if (unmountTimerRef.current !== null) {
+      window.clearTimeout(unmountTimerRef.current);
+      unmountTimerRef.current = null;
+    }
+
+    if (!videoSrc) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // If re-hovered mid-fade while still mounted, dissolve straight back in
+    if (shouldMountVideo) {
+      setIsVideoVisible(true);
+      return;
+    }
+
+    setShouldMountVideo(true);
+  };
+
+  const handleVideoPlaying = () => {
+    if (!isHoveredRef.current) return;
+    // Wait one compositor frame so decoded video frame is ready before dissolving opacity in
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      if (isHoveredRef.current) {
+        setIsVideoVisible(true);
+      }
+    });
+  };
+
+  const handleMouseLeave = () => {
+    isHoveredRef.current = false;
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+
+    // Dissolve out first while live frame stays visible; unmount decoder only after fade finishes
+    setIsVideoVisible(false);
+
+    if (unmountTimerRef.current !== null) {
+      window.clearTimeout(unmountTimerRef.current);
+    }
+    unmountTimerRef.current = window.setTimeout(() => {
+      unmountTimerRef.current = null;
+      if (!isHoveredRef.current) {
+        setShouldMountVideo(false);
+      }
+    }, FADE_OUT_MS);
+  };
+
   return (
-    <Link href={`/components/${slug}`} className="card">
+    <Link
+      href={`/components/${slug}`}
+      className="card"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+    >
       <div className="card-media">
         <Image
           src={imageSrc}
@@ -44,20 +108,18 @@ export function CollectionCard({
           className={`card-poster ${isLoaded ? "is-loaded" : ""}`}
           onLoad={() => setIsLoaded(true)}
         />
-        {/*
-          FUTURE VIDEO PREVIEW GUIDE:
-          When component preview videos are added to `public/components/<slug>.mp4`:
-          1. Uncomment `.card-video` and `.card-replay` in `collection.css`.
-          2. Uncomment the `<video>` element below and play/pause it on card mouseEnter/mouseLeave:
+        {videoSrc && shouldMountVideo && (
           <video
-            src={videoSrc || `/components/${slug}.mp4`}
+            src={videoSrc}
+            autoPlay
             muted
             loop
             playsInline
-            preload="none"
-            className="card-video"
+            preload="auto"
+            onPlaying={handleVideoPlaying}
+            className={`card-video ${isVideoVisible ? "is-visible" : ""}`}
           />
-        */}
+        )}
       </div>
 
       <div className="card-info">

@@ -17,6 +17,8 @@ export interface ComponentDetail {
   id: string;
   label: string;
   filename: string;
+  posterSrc?: string;
+  videoSrc?: string;
   desc: string;
   slug: string;
   category: string;

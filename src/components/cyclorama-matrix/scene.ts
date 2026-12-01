@@ -88,11 +88,20 @@ export function createCycloramaMatrixScene(
   camera.lookAt(0, 0, 0);
 
   const textureLoader = new THREE.TextureLoader();
+  const MAX_ACTIVE_VIDEOS = 5;
+
+  // Keep video elements attached to DOM so Chromium does not throttle requestVideoFrameCallback
+  const videoHost = document.createElement("div");
+  videoHost.setAttribute("aria-hidden", "true");
+  videoHost.style.cssText =
+    "position:fixed;bottom:0;right:0;width:1px;height:1px;opacity:0.001;pointer-events:none;overflow:hidden;z-index:-1;";
+  container.appendChild(videoHost);
 
   const mediaPool: MediaPoolItem[] = media.map((item) => {
     const cardW = item.aspect >= 1.0 ? CARD_SIZE : CARD_SIZE * item.aspect;
     const cardH = item.aspect >= 1.0 ? CARD_SIZE / item.aspect : CARD_SIZE;
-    const geom = new THREE.PlaneGeometry(cardW, cardH, isLow ? 16 : 32, isLow ? 16 : 32);
+    const segs = isLow ? 8 : 12;
+    const geom = new THREE.PlaneGeometry(cardW, cardH, segs, segs);
     const path = `/components/cyclorama-matrix/${item.file}`;
 
     let texture: THREE.Texture;
@@ -105,17 +114,25 @@ export function createCycloramaMatrixScene(
       vid.loop = true;
       vid.muted = true;
       vid.playsInline = true;
-      vid.autoplay = true;
       vid.preload = "auto";
       vid.setAttribute("playsinline", "");
       vid.setAttribute("webkit-playsinline", "");
       vid.setAttribute("muted", "");
-      vid.play().catch(() => {});
+      videoHost.appendChild(vid);
 
       const videoTex = new THREE.VideoTexture(vid);
       videoTex.minFilter = THREE.LinearFilter;
       videoTex.magFilter = THREE.LinearFilter;
       videoTex.generateMipmaps = false;
+
+      // Paint first decoded frame even when tile starts paused outside center cap
+      vid.addEventListener(
+        "loadeddata",
+        () => {
+          videoTex.needsUpdate = true;
+        },
+        { once: true },
+      );
 
       texture = videoTex;
     } else {
@@ -126,8 +143,19 @@ export function createCycloramaMatrixScene(
     return { geom, texture, vid, aspect: item.aspect, path, type: item.type };
   });
 
+  const activeVideoSet = new Set<number>();
+  const videoIndices: number[] = [];
+  for (let i = 0; i < mediaPool.length; i++) {
+    if (mediaPool[i].vid) videoIndices.push(i);
+  }
+  const minDistSqByMedia = new Float32Array(mediaPool.length);
+
   const resumeVideos = () => {
-    mediaPool.forEach((m) => m.vid && m.vid.paused && m.vid.play().catch(() => {}));
+    if (reducedMotion) return;
+    activeVideoSet.forEach((idx) => {
+      const vid = mediaPool[idx]?.vid;
+      if (vid && vid.paused) vid.play().catch(() => {});
+    });
   };
   const pauseVideos = () => {
     mediaPool.forEach((m) => m.vid && !m.vid.paused && m.vid.pause());
@@ -138,39 +166,39 @@ export function createCycloramaMatrixScene(
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const labelTextures = metadata.map((meta) => {
     const c = document.createElement("canvas");
-    c.width = c.height = 1024;
+    c.width = c.height = 512;
     const ctx = c.getContext("2d");
     if (!ctx) return new THREE.CanvasTexture(c);
 
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.clearRect(0, 0, 1024, 1024);
+    ctx.clearRect(0, 0, 512, 512);
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
 
-    const titleY = 76;
-    ctx.font = '600 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    const titleY = 38;
+    ctx.font = '600 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
-    ctx.fillText(meta.title, 68, titleY);
+    ctx.fillText(meta.title, 34, titleY);
 
     const pillText = meta.pill;
-    ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    const pW = ctx.measureText(pillText).width + 32;
-    const pH = 44;
-    const pX = 1024 - 68 - pW;
-    const pY = 948 - pH / 2;
+    ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    const pW = ctx.measureText(pillText).width + 16;
+    const pH = 22;
+    const pX = 512 - 34 - pW;
+    const pY = 474 - pH / 2;
 
     ctx.beginPath();
-    ctx.roundRect(pX, pY, pW, pH, 22);
+    ctx.roundRect(pX, pY, pW, pH, 11);
     ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
     ctx.fill();
-    ctx.lineWidth = 2.0;
+    ctx.lineWidth = 1.0;
     ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
     ctx.stroke();
 
     ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
     ctx.textAlign = "center";
-    ctx.fillText(pillText, pX + pW / 2, 948);
+    ctx.fillText(pillText, pX + pW / 2, 474);
 
     const tex = new THREE.CanvasTexture(c);
     tex.generateMipmaps = true;
@@ -181,7 +209,8 @@ export function createCycloramaMatrixScene(
     return tex;
   });
 
-  const bgGeom = new THREE.PlaneGeometry(FRAME_SIZE, FRAME_SIZE, isLow ? 16 : 32, isLow ? 16 : 32);
+  const bgSegs = isLow ? 8 : 12;
+  const bgGeom = new THREE.PlaneGeometry(FRAME_SIZE, FRAME_SIZE, bgSegs, bgSegs);
   const bgGroup = new THREE.Group();
   const cardGroup = new THREE.Group();
   const labelGroup = new THREE.Group();
@@ -308,8 +337,7 @@ export function createCycloramaMatrixScene(
     const rect = container.getBoundingClientRect();
     mouseX = e.clientX - rect.left;
     mouseY = e.clientY - rect.top;
-    hasMouse =
-      mouseX >= 0 && mouseX <= rect.width && mouseY >= 0 && mouseY <= rect.height;
+    hasMouse = mouseX >= 0 && mouseX <= rect.width && mouseY >= 0 && mouseY <= rect.height;
 
     if (introActive) return;
 
@@ -391,7 +419,6 @@ export function createCycloramaMatrixScene(
   }
 
   const projVec = new THREE.Vector3();
-  const activeVideoSet = new Set<number>();
   let lastFrame = performance.now();
   let introElapsed = 0.0;
   const INTRO_DELAY = 0.45;
@@ -610,6 +637,7 @@ export function createCycloramaMatrixScene(
     }
 
     activeVideoSet.clear();
+    minDistSqByMedia.fill(Infinity);
     const zoomScale = Math.max(1.0, currentCamZ / baseCamZ);
     const limitX = 19.5 * zoomScale;
     const limitY = 12.5 * zoomScale;
@@ -637,22 +665,35 @@ export function createCycloramaMatrixScene(
 
         card.labelMat.uniforms.uCellCenter.value.set(x, y);
         card.labelMat.uniforms.uHover.value = card.currentHover;
-      }
 
-      if (Math.abs(x) < limitX + 4.0 && Math.abs(y) < limitY + 3.0) {
-        activeVideoSet.add(card.mediaIndex);
+        if (mediaPool[card.mediaIndex].vid) {
+          const distSq = x * x + y * y;
+          if (distSq < minDistSqByMedia[card.mediaIndex]) {
+            minDistSqByMedia[card.mediaIndex] = distSq;
+          }
+        }
       }
     });
 
-    for (let i = 0; i < mediaPool.length; i++) {
-      const m = mediaPool[i];
-      if (m.vid) {
-        const shouldPlay = activeVideoSet.has(i);
-        if (shouldPlay && m.vid.paused) {
-          m.vid.play().catch(() => {});
-        } else if (!shouldPlay && !m.vid.paused) {
-          m.vid.pause();
+    if (!reducedMotion) {
+      videoIndices.sort((a, b) => minDistSqByMedia[a] - minDistSqByMedia[b]);
+      for (let k = 0; k < videoIndices.length && activeVideoSet.size < MAX_ACTIVE_VIDEOS; k++) {
+        const idx = videoIndices[k];
+        if (minDistSqByMedia[idx] < Infinity) {
+          activeVideoSet.add(idx);
         }
+      }
+    }
+
+    for (let i = 0; i < videoIndices.length; i++) {
+      const idx = videoIndices[i];
+      const vid = mediaPool[idx].vid;
+      if (!vid) continue;
+      const shouldPlay = activeVideoSet.has(idx);
+      if (shouldPlay && vid.paused) {
+        vid.play().catch(() => {});
+      } else if (!shouldPlay && !vid.paused) {
+        vid.pause();
       }
     }
 
@@ -713,6 +754,9 @@ export function createCycloramaMatrixScene(
         m.geom.dispose();
         m.texture.dispose();
       });
+      if (container.contains(videoHost)) {
+        container.removeChild(videoHost);
+      }
 
       labelTextures.forEach((t) => t.dispose());
       bgGeom.dispose();

@@ -11,13 +11,11 @@ import React, {
 import Image from "next/image";
 import { COMPONENT_DETAILS } from "@/lib/registry";
 
-const PREVIEW_SRC_BY_SLUG = new Map<string, string>(
+const PREVIEW_MEDIA_BY_SLUG = new Map<string, { imageSrc: string; videoSrc?: string }>(
   Object.values(COMPONENT_DETAILS).map((detail) => {
-    const src =
-      detail.filename.startsWith("http") || detail.filename.startsWith("/")
-        ? detail.filename
-        : `/${detail.filename}`;
-    return [detail.slug, src];
+    const raw = detail.posterSrc ?? detail.filename;
+    const imageSrc = raw.startsWith("http") || raw.startsWith("/") ? raw : `/${raw}`;
+    return [detail.slug, { imageSrc, videoSrc: detail.videoSrc }];
   }),
 );
 
@@ -35,7 +33,9 @@ export const ComponentHoverPreview = forwardRef<
   ComponentHoverPreviewProps
 >(function ComponentHoverPreview({ active = false }, ref) {
   const windowRef = useRef<HTMLDivElement>(null);
-  const [activeSrc, setActiveSrc] = useState<string | null>(null);
+  const [activeMedia, setActiveMedia] = useState<{ imageSrc: string; videoSrc?: string } | null>(
+    null,
+  );
   const mousePos = useRef({ x: -999, y: -999, curX: -999, curY: -999 });
   const viewportWidthRef = useRef(0);
   const isVisibleRef = useRef(false);
@@ -113,13 +113,17 @@ export const ComponentHoverPreview = forwardRef<
 
   const show = useCallback(
     (slug: string) => {
-      const nextSrc = PREVIEW_SRC_BY_SLUG.get(slug);
-      if (!nextSrc) {
+      const nextMedia = PREVIEW_MEDIA_BY_SLUG.get(slug);
+      if (!nextMedia) {
         hide();
         return;
       }
 
-      setActiveSrc((prev) => (prev === nextSrc ? prev : nextSrc));
+      setActiveMedia((prev) =>
+        prev?.imageSrc === nextMedia.imageSrc && prev?.videoSrc === nextMedia.videoSrc
+          ? prev
+          : nextMedia,
+      );
       windowRef.current?.classList.add("is-active");
       isVisibleRef.current = true;
       startLoop();
@@ -164,15 +168,27 @@ export const ComponentHoverPreview = forwardRef<
       aria-hidden="true"
     >
       <div className="preview-media-container">
-        {activeSrc && (
-          <Image
-            src={activeSrc}
-            alt=""
-            fill
-            sizes="236px"
-            className="preview-media-img is-visible"
-          />
-        )}
+        {activeMedia &&
+          (activeMedia.videoSrc ? (
+            <video
+              key={activeMedia.videoSrc}
+              src={activeMedia.videoSrc}
+              poster={activeMedia.imageSrc}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="preview-media-img is-visible"
+            />
+          ) : (
+            <Image
+              src={activeMedia.imageSrc}
+              alt=""
+              fill
+              sizes="236px"
+              className="preview-media-img is-visible"
+            />
+          ))}
       </div>
     </div>
   );

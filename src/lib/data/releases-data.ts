@@ -30,6 +30,23 @@ export interface ReleaseEntry {
 
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
+    id: "commit-44",
+    date: "2026-12-01",
+    displayDate: "Dec 1, 2026 • 12:40 IST",
+    tags: ["COMPONENT", "MAJOR", "ADDITION"],
+    title: "New in the collection: Logo Folio",
+    summary:
+      "Added Logo Folio, an interactive fan of seven marks you can drag, toss with spring momentum, and inspect in 3D.",
+    affectedSlugs: ["logo-folio"],
+    videoSrc: "/components/logo-folio/preview.mp4",
+    items: [
+      "Curved seven-mark fan with spring drag and toss momentum",
+      "Focused 3D inspection view with matte shaded cards",
+      "Subtle audio cues on selection, stepping, and close",
+      "Full keyboard navigation and reduced-motion support",
+    ],
+  },
+  {
     id: "commit-43",
     date: "2026-10-09",
     displayDate: "Oct 9, 2026 • 21:15 IST",

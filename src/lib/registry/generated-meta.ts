@@ -25,17 +25,33 @@ import { meta as counterReel } from "@/components/counter-reel/meta";
 import { meta as accordionWall } from "@/components/accordion-wall/meta";
 
 const ORDERED_DETAILS = [
-  logoFolio,
+  { videoSrc: "/components/logo-folio/preview.mp4", ...logoFolio },
   gooeyLoop,
   paperCurve,
-  polyptychFormation,
+  {
+    posterSrc: "/components/polyptych-formation/preview-poster.webp",
+    videoSrc: "/components/polyptych-formation/preview.mp4",
+    ...polyptychFormation,
+  },
   opticGrid,
-  cycloramaMatrix,
+  {
+    posterSrc: "/components/cyclorama-matrix/preview-poster.webp",
+    videoSrc: "/components/cyclorama-matrix/preview.mp4",
+    ...cycloramaMatrix,
+  },
   cinemaAisle,
   mosaicLoader,
-  themeToggleRedesign,
+  {
+    posterSrc: "/components/theme-toggle-redesign/preview-poster.webp",
+    videoSrc: "/components/theme-toggle-redesign/preview.mp4",
+    ...themeToggleRedesign,
+  },
   cascadeGallery,
-  gimbalStream,
+  {
+    posterSrc: "/components/gimbal-stream/preview-poster.webp",
+    videoSrc: "/components/gimbal-stream/preview.mp4",
+    ...gimbalStream,
+  },
   hoverMediaStream,
   tracklistGallery,
   abyssCursorFall,

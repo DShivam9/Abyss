@@ -86,7 +86,8 @@ export function ReleaseMajorDrop({ entry, priority = false }: ReleaseMajorDropPr
   const primarySlug = entry.affectedSlugs?.[0];
   const compDetail = primarySlug ? COMPONENT_DETAILS[primarySlug] : null;
 
-  const rawFilename = compDetail?.filename || (primarySlug ? `${primarySlug}.png` : "");
+  const rawFilename =
+    compDetail?.posterSrc || compDetail?.filename || (primarySlug ? `${primarySlug}.png` : "");
   const imageSrc = rawFilename.startsWith("/")
     ? rawFilename
     : rawFilename.startsWith("components/")
@@ -130,7 +131,7 @@ export function ReleaseMajorDrop({ entry, priority = false }: ReleaseMajorDropPr
           className="releases-media-frame relative block mt-7 md:mt-8 max-w-3xl mx-auto aspect-[16/10] w-full rounded-[4px] overflow-hidden"
         >
           <DropMediaStage
-            videoSrc={entry.videoSrc}
+            videoSrc={entry.videoSrc || compDetail?.videoSrc}
             imageSrc={imageSrc}
             alt={compName}
             priority={priority}

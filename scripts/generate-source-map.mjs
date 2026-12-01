@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const COMPONENTS_DIR = path.join(ROOT_DIR, "src/components");
+const PUBLIC_COMPONENTS_DIR = path.join(ROOT_DIR, "public/components");
 const REGISTRY_DIR = path.join(ROOT_DIR, "src/lib/registry");
 const OUTPUT_DIR = path.join(REGISTRY_DIR, "sources");
 
@@ -174,7 +175,20 @@ const metaImportLines = orderedComponents
   .join("\n");
 
 const orderedIdentifiers = orderedComponents
-  .map(({ slug }) => `  ${toSafeIdentifier(slug)},`)
+  .map(({ slug }) => {
+    const id = toSafeIdentifier(slug);
+    const extra = [];
+    if (fs.existsSync(path.join(PUBLIC_COMPONENTS_DIR, slug, "preview-poster.webp"))) {
+      extra.push(`posterSrc: "/components/${slug}/preview-poster.webp"`);
+    }
+    if (fs.existsSync(path.join(PUBLIC_COMPONENTS_DIR, slug, "preview.mp4"))) {
+      extra.push(`videoSrc: "/components/${slug}/preview.mp4"`);
+    }
+    if (extra.length > 0) {
+      return `  { ${extra.join(", ")}, ...${id} },`;
+    }
+    return `  ${id},`;
+  })
   .join("\n");
 
 const generatedMetaSource = `// AUTO-GENERATED. Do not edit. Run \`node scripts/generate-source-map.mjs\` to regenerate.

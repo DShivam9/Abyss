@@ -93,14 +93,9 @@ function CollectionContent() {
               key={comp.slug}
               slug={comp.slug}
               title={comp.label}
-              filename={comp.filename}
+              filename={comp.posterSrc ?? comp.filename}
+              videoSrc={comp.videoSrc}
               priority={false}
-              /*
-                NEW COMPONENT TAG GUIDE:
-                Currently set to false for all 21 catalog components.
-                When adding a newly released piece:
-                Set `isNew={true}` here (or conditionally check comp.isNew).
-              */
               isNew={Boolean(comp.isNew)}
             />
           ))}
