@@ -12,7 +12,7 @@ import {
   writeCookiePreferences,
 } from "@/lib/cookie-preferences";
 import {
-  AbyssCrestStar,
+  CrestMark,
   applySheetHullGeometry,
   buildCrestSheetPath,
   DEFAULT_SHEET_SIZE,
@@ -223,7 +223,7 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
 
   return (
     <div
-      className={`abyss-cookie-backdrop ${visible ? "is-open" : ""}`}
+      className={`cookie-sheet-backdrop ${visible ? "is-open" : ""}`}
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           closeModal();
@@ -234,15 +234,15 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
         ref={sheetRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="abyss-cookie-heading"
-        className={`abyss-cookie-sheet ${visible ? "is-open" : ""}`}
+        aria-labelledby="cookie-sheet-heading"
+        className={`cookie-sheet-sheet ${visible ? "is-open" : ""}`}
       >
         <svg
           ref={hullSvgRef}
           width={DEFAULT_SHEET_SIZE.width}
           height={DEFAULT_SHEET_SIZE.height}
           viewBox={`0 0 ${DEFAULT_SHEET_SIZE.width} ${DEFAULT_SHEET_SIZE.height}`}
-          className="abyss-cookie-hull"
+          className="cookie-sheet-hull"
           aria-hidden="true"
         >
           <path
@@ -254,12 +254,12 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
           />
         </svg>
 
-        <AbyssCrestStar />
+        <CrestMark />
 
         <button
           ref={closeBtnRef}
           type="button"
-          className="abyss-cookie-close"
+          className="cookie-sheet-close"
           onClick={closeModal}
           aria-label="Close Cookie Settings"
         >
@@ -279,8 +279,8 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
           </svg>
         </button>
 
-        <div className="abyss-cookie-content">
-          <div ref={morphRef} className="abyss-cookie-morph">
+        <div className="cookie-sheet-content">
+          <div ref={morphRef} className="cookie-sheet-morph">
             <AnimatePresence mode="popLayout" initial={false} custom={direction}>
               {step === "overview" ? (
                 <motion.div
@@ -293,14 +293,14 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                   transition={
                     prefersReducedMotion ? { duration: 0 } : { duration: 0.24, ease: STEP_EASE }
                   }
-                  className="abyss-cookie-step"
+                  className="cookie-sheet-step"
                 >
                   <div ref={overviewStepRef}>
-                    <h2 id="abyss-cookie-heading" className="abyss-cookie-title">
+                    <h2 id="cookie-sheet-heading" className="cookie-sheet-title">
                       Privacy &amp; Site Storage
                     </h2>
 
-                    <div className="abyss-cookie-copy">
+                    <div className="cookie-sheet-copy">
                       <p>
                         Abyss works without accounts, ad trackers, or marketing cookies. We store
                         your theme choice locally in your browser so dark or light mode stays
@@ -312,7 +312,7 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                         smooth. Read more in our{" "}
                         <Link
                           href="/cookie-policy"
-                          className="abyss-cookie-inline-link"
+                          className="cookie-sheet-inline-link"
                           onClick={closeModal}
                         >
                           Cookie Policy
@@ -321,26 +321,26 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                       </p>
                     </div>
 
-                    <div className="abyss-cookie-actions">
+                    <div className="cookie-sheet-actions">
                       <button
                         type="button"
-                        className="abyss-cookie-primary-btn"
+                        className="cookie-sheet-primary-btn"
                         onClick={handleAcceptAll}
                       >
                         Accept All
                       </button>
 
-                      <div className="abyss-cookie-secondary-links">
+                      <div className="cookie-sheet-secondary-links">
                         <button
                           type="button"
-                          className="abyss-cookie-link-btn"
+                          className="cookie-sheet-link-btn"
                           onClick={handleRejectAll}
                         >
                           Reject All
                         </button>
                         <button
                           type="button"
-                          className="abyss-cookie-link-btn"
+                          className="cookie-sheet-link-btn"
                           onClick={() => goToStep("configure")}
                         >
                           Manage Settings
@@ -360,12 +360,12 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                   transition={
                     prefersReducedMotion ? { duration: 0 } : { duration: 0.24, ease: STEP_EASE }
                   }
-                  className="abyss-cookie-step"
+                  className="cookie-sheet-step"
                 >
                   <div ref={configureStepRef}>
                     <button
                       type="button"
-                      className="abyss-cookie-back-btn"
+                      className="cookie-sheet-back-btn"
                       onClick={() => goToStep("overview")}
                     >
                       <svg
@@ -385,33 +385,33 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                       <span>Back</span>
                     </button>
 
-                    <h2 id="abyss-cookie-heading" className="abyss-cookie-title">
+                    <h2 id="cookie-sheet-heading" className="cookie-sheet-title">
                       Cookie Settings
                     </h2>
-                    <p className="abyss-cookie-desc">Changes save right away on this device.</p>
+                    <p className="cookie-sheet-desc">Changes save right away on this device.</p>
 
-                    <div className="abyss-cookie-rows">
-                      <div className="abyss-cookie-row">
-                        <div className="abyss-cookie-row-info">
-                          <span className="abyss-cookie-row-label">
-                            Theme Storage <code>abyss-theme</code>
+                    <div className="cookie-sheet-rows">
+                      <div className="cookie-sheet-row">
+                        <div className="cookie-sheet-row-info">
+                          <span className="cookie-sheet-row-label">
+                            Theme Storage <code>ui-theme</code>
                           </span>
-                          <span className="abyss-cookie-row-sub">
+                          <span className="cookie-sheet-row-sub">
                             Remembers your light or dark appearance between visits.
                           </span>
                         </div>
-                        <span className="abyss-cookie-always">Always active</span>
+                        <span className="cookie-sheet-always">Always active</span>
                       </div>
 
-                      <div className="abyss-cookie-row">
-                        <div className="abyss-cookie-row-info">
+                      <div className="cookie-sheet-row">
+                        <div className="cookie-sheet-row-info">
                           <label
                             htmlFor="abyss-toggle-analytics"
-                            className="abyss-cookie-row-label"
+                            className="cookie-sheet-row-label"
                           >
                             Vercel Analytics
                           </label>
-                          <span className="abyss-cookie-row-sub">
+                          <span className="cookie-sheet-row-sub">
                             Aggregate route visits, broad region, and device type.
                           </span>
                         </div>
@@ -421,18 +421,18 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                           role="switch"
                           aria-checked={prefs.analytics}
                           onClick={() => handleToggle("analytics")}
-                          className={`abyss-cookie-switch ${prefs.analytics ? "is-on" : ""}`}
+                          className={`cookie-sheet-switch ${prefs.analytics ? "is-on" : ""}`}
                         >
-                          <span className="abyss-cookie-switch-thumb" />
+                          <span className="cookie-sheet-switch-thumb" />
                         </button>
                       </div>
 
-                      <div className="abyss-cookie-row">
-                        <div className="abyss-cookie-row-info">
-                          <label htmlFor="abyss-toggle-speed" className="abyss-cookie-row-label">
+                      <div className="cookie-sheet-row">
+                        <div className="cookie-sheet-row-info">
+                          <label htmlFor="abyss-toggle-speed" className="cookie-sheet-row-label">
                             Vercel Speed Insights
                           </label>
-                          <span className="abyss-cookie-row-sub">
+                          <span className="cookie-sheet-row-sub">
                             Real-world load speed and rendering responsiveness metrics.
                           </span>
                         </div>
@@ -442,33 +442,33 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                           role="switch"
                           aria-checked={prefs.speedInsights}
                           onClick={() => handleToggle("speedInsights")}
-                          className={`abyss-cookie-switch ${prefs.speedInsights ? "is-on" : ""}`}
+                          className={`cookie-sheet-switch ${prefs.speedInsights ? "is-on" : ""}`}
                         >
-                          <span className="abyss-cookie-switch-thumb" />
+                          <span className="cookie-sheet-switch-thumb" />
                         </button>
                       </div>
                     </div>
 
-                    <div className="abyss-cookie-actions">
+                    <div className="cookie-sheet-actions">
                       <button
                         type="button"
-                        className="abyss-cookie-primary-btn"
+                        className="cookie-sheet-primary-btn"
                         onClick={closeModal}
                       >
                         Done
                       </button>
 
-                      <div className="abyss-cookie-secondary-links">
+                      <div className="cookie-sheet-secondary-links">
                         <button
                           type="button"
-                          className="abyss-cookie-link-btn"
+                          className="cookie-sheet-link-btn"
                           onClick={handleRejectAll}
                         >
                           Reject All
                         </button>
                         <button
                           type="button"
-                          className="abyss-cookie-link-btn"
+                          className="cookie-sheet-link-btn"
                           onClick={handleAcceptAll}
                         >
                           Accept All

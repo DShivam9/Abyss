@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { COMPONENT_DETAILS } from "@/lib/registry";
-import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
+import { BrandLogo } from "@/site/layout/BrandLogo";
 
 interface RulerDrawerProps {
   currentSlug: string;
@@ -16,7 +17,7 @@ const ALL_COMPONENTS = Object.values(COMPONENT_DETAILS).sort((a, b) =>
 
 export function RulerDrawer({ currentSlug, onClose }: RulerDrawerProps) {
   const router = useRouter();
-  const listRef = useSmoothScroll<HTMLDivElement>();
+  const listRef = useRef<HTMLDivElement>(null);
   const activeItemRef = useRef<HTMLButtonElement | null>(null);
 
   // Keyboard Escape to close
@@ -48,7 +49,7 @@ export function RulerDrawer({ currentSlug, onClose }: RulerDrawerProps) {
   const handleSelect = (slug: string) => {
     onClose();
     if (slug !== currentSlug) {
-      router.push(`/showcase/${slug}`);
+      router.push(`/components/${slug}`);
     }
   };
 
@@ -75,16 +76,10 @@ export function RulerDrawer({ currentSlug, onClose }: RulerDrawerProps) {
       onTouchMove={(e) => e.stopPropagation()}
     >
       <div ref={listRef} className="ruler-list-wrap">
-        {/* Brand Logo with Authentic Celestial Chromatic Refraction Animation */}
-        <div style={{ paddingLeft: "4px", marginBottom: "20px" }}>
-          <div className="abyss-celestial-logo" aria-hidden="true" style={{ cursor: "default" }}>
-            <svg width="24" height="24" viewBox="0 0 100 100" fill="currentColor">
-              <path
-                d="m50 7.5234 2.2461 29.645 5.9648-15.68-5.2891 24.566 0.089844 1.0898 37.09-22.633-27.855 22.355 20.266-5.3906-24.645 10.09 42.133 11.113-39.566-5.5469 21.109 12.812-25.188-11.445 15.898 34.777-19.363-30.055 3.1523 22.242-7.2656-24.844-21.031 32.656 14.41-31.531-16.945 14.586 17.043-19.578-42.254 5.9141 36.457-9.6016-24.191-3.6328 29.801 0.89844-32.168-25.82 28.945 17.656-11.887-17.145 19.934 22.055 0.097656 0.066406z"
-                fillRule="evenodd"
-              />
-            </svg>
-          </div>
+        <div style={{ marginBottom: "16px" }}>
+          <Link href="/" className="brand-emblem-anchor" aria-label="Home" onClick={onClose}>
+            <BrandLogo />
+          </Link>
         </div>
 
         {/* Top Primary Navigation Links */}

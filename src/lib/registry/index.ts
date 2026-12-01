@@ -1,5 +1,4 @@
 export * from "./types";
-export * from "./vibe-sections";
 export { COMPONENT_DETAILS } from "./generated-meta";
 export { COMPONENT_IMPORTS } from "./component-imports";
 export { getComponent } from "./get-component";

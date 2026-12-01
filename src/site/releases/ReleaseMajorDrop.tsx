@@ -109,7 +109,7 @@ export function ReleaseMajorDrop({ entry, priority = false }: ReleaseMajorDropPr
           style={{ fontFamily: "var(--font-newblack, sans-serif)", textWrap: "balance" }}
         >
           {primarySlug ? (
-            <Link href={`/showcase/${primarySlug}`} className="group transition-colors">
+            <Link href={`/components/${primarySlug}`} className="group transition-colors">
               <span>{entry.title}</span>
               <ExternalLink
                 aria-hidden="true"
@@ -126,7 +126,7 @@ export function ReleaseMajorDrop({ entry, priority = false }: ReleaseMajorDropPr
       {/* Centered studio media canvas: aligned to the log block center with subtle 4px corners */}
       {primarySlug && (
         <Link
-          href={`/showcase/${primarySlug}`}
+          href={`/components/${primarySlug}`}
           className="releases-media-frame relative block mt-7 md:mt-8 max-w-3xl mx-auto aspect-[16/10] w-full rounded-[4px] overflow-hidden"
         >
           <DropMediaStage

@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState, useRef, useTransition, useMemo, useCallback } from "react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { SEARCH_INDEX } from "@/lib/registry/search-index";
 import { toggleTheme as runThemeTransition } from "@/site/layout/ThemeTransition";
+import { BrandLogo } from "./BrandLogo";
 import { buildDockCommands, type CommandItem } from "./dock-commands";
 
 const MENU_ARROW_ICON = (
@@ -24,9 +25,12 @@ const MENU_ARROW_ICON = (
 
 import { ComponentHoverPreview, ComponentHoverPreviewHandle } from "./ComponentHoverPreview";
 
-export function DockNavbar() {
+interface DockNavbarProps {
+  searchOnly?: boolean;
+}
+
+export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
   const router = useRouter();
-  const pathname = usePathname();
   const [, startTransition] = useTransition();
 
   const [mode, setMode] = useState<"closed" | "menu" | "search">("closed");
@@ -251,6 +255,10 @@ export function DockNavbar() {
 
   let lastCategory = "";
 
+  if (searchOnly && mode !== "search") {
+    return null;
+  }
+
   return (
     <>
       {/* ── BACKDROP SCRIM ── */}
@@ -264,73 +272,65 @@ export function DockNavbar() {
       {/* ── MASTER COLUMN ENVELOPE (700PX WIDE) ── */}
       <div className="dock-column-container" data-lenis-prevent>
         {/* 1. TOP NAV BAR */}
-        <header className="skiper-block skiper-top-bar">
-          {/* Left: Abyss Dual-Blade Emblem */}
-          <Link
-            href="/"
-            className="brand-emblem-anchor"
-            title="Abyss"
-            onClick={(e) => {
-              if (pathname === "/") {
-                e.preventDefault();
-                setMode((prev) => (prev === "menu" ? "closed" : "menu"));
-              } else {
-                setMode("closed");
-              }
-            }}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="46 59 420 394" fill="currentColor">
-              <path d="M 293.67 59.65 C 293.98 59.65 294.29 59.65 294.61 59.65 C 294.65 75.82 294.69 91.99 294.71 108.16 C 294.72 115.66 294.73 123.17 294.75 130.68 C 294.77 137.23 294.78 143.77 294.79 150.32 C 294.79 153.78 294.80 157.25 294.81 160.71 C 294.82 163.98 294.83 167.24 294.82 170.51 C 294.82 171.70 294.83 172.90 294.83 174.09 C 294.89 184.31 293.99 193.60 288.97 202.71 C 283.72 211.27 275.56 217.43 267.19 222.70 C 263.25 225.19 259.69 228.12 256.12 231.11 C 255.13 231.93 254.11 232.73 253.10 233.53 C 243.01 241.61 236.37 253.14 231.52 264.95 C 228.33 273.70 226.70 282.38 226.61 291.69 C 226.60 292.36 226.60 293.02 226.59 293.70 C 226.56 295.87 226.53 298.03 226.51 300.20 C 226.49 301.71 226.47 303.22 226.45 304.73 C 226.40 308.28 226.36 311.84 226.32 315.40 C 226.27 319.45 226.22 323.50 226.17 327.55 C 226.06 335.87 225.96 344.20 225.87 352.52 C 224.77 350.37 223.78 348.40 223.24 346.04 C 220.13 333.45 214.77 321.83 206.07 312.13 C 205.16 311.10 204.29 310.04 203.43 308.97 C 190.64 293.32 170.91 283.45 152.32 276.32 C 118.34 263.57 81.93 258.30 46.00 254.59 C 46.00 254.28 46.00 253.97 46.00 253.65 C 46.53 253.62 47.06 253.59 47.61 253.56 C 143.28 248.29 143.28 248.29 174.78 228.10 C 188.31 218.94 199.86 206.24 209.54 193.19 C 210.86 191.41 212.20 189.65 213.55 187.88 C 227.42 169.64 240.13 150.63 252.50 131.34 C 253.18 130.28 253.86 129.22 254.54 128.16 C 268.73 106.05 282.27 83.36 293.67 59.65 Z" />
-              <path d="M 347.09 214.68 C 348.92 215.00 350.75 215.29 352.58 215.59 C 356.68 216.26 360.77 216.95 364.86 217.64 C 373.74 219.14 382.61 220.62 391.49 222.10 C 392.04 222.19 392.60 222.28 393.17 222.38 C 413.91 225.82 434.68 228.60 455.59 230.84 C 459.06 231.21 462.53 231.60 466.00 231.99 C 466.00 232.30 466.00 232.61 466.00 232.93 C 465.63 232.95 465.26 232.98 464.89 233.00 C 387.49 238.31 387.49 238.31 361.27 255.58 C 348.77 264.06 337.98 275.06 328.76 286.96 C 327.64 288.40 326.51 289.82 325.38 291.24 C 317.21 301.49 309.58 312.07 302.17 322.87 C 301.07 324.47 299.96 326.07 298.86 327.66 C 293.09 336.01 287.45 344.43 281.85 352.90 C 274.86 363.48 267.84 374.00 260.00 383.98 C 258.80 385.52 257.62 387.07 256.46 388.63 C 243.75 405.50 229.56 421.63 212.68 434.45 C 211.79 435.14 210.90 435.82 210.02 436.51 C 202.66 442.16 195.21 447.56 187.26 452.35 C 186.63 452.03 186.01 451.72 185.37 451.40 C 185.93 450.91 186.49 450.42 187.07 449.91 C 189.67 447.61 192.23 445.28 194.79 442.93 C 195.21 442.54 195.63 442.15 196.07 441.75 C 214.61 424.54 228.25 401.44 235.79 377.39 C 236.03 376.59 236.28 375.80 236.52 375.01 C 236.74 374.30 236.95 373.60 237.18 372.87 C 237.73 370.94 238.25 369.01 238.72 367.06 C 238.95 366.13 239.18 365.21 239.43 364.28 C 242.95 350.62 242.31 336.51 242.35 322.51 C 242.41 298.69 242.76 276.77 254.69 255.35 C 257.24 251.03 260.36 247.18 263.61 243.37 C 264.36 242.48 265.08 241.55 265.78 240.62 C 273.73 230.40 285.68 223.72 297.43 218.80 C 301.44 217.24 305.50 216.02 309.68 215.04 C 310.13 214.93 310.59 214.82 311.06 214.71 C 322.89 212.01 335.22 212.63 347.09 214.68 Z" />
-            </svg>
-          </Link>
-
-          {/* Right: Actions Group (Global Search + Hamburger) */}
-          <div className="dock-nav-actions">
-            <button
-              className="nav-icon-btn search-trigger-btn"
-              id="searchTriggerBtn"
-              onClick={() => setMode((prev) => (prev === "search" ? "closed" : "search"))}
-              aria-label="Global Search (⌘K)"
-              title="Global Search (⌘K)"
+        {!searchOnly && (
+          <header className="dock-block dock-top-bar">
+            {/* Left: Abyss Dual-Blade Emblem */}
+            <Link
+              href="/"
+              className="brand-emblem-anchor"
+              title="Abyss"
+              onClick={() => setMode("closed")}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="120 -840 720 720"
-                fill="currentColor"
-              >
-                <path d="M260-120q-58 0-99-41t-41-99q0-58 41-99t99-41h60v-160h-60q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99v60h160v-60q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41h-60v160h60q58 0 99 41t41 99q0 58-41 99t-99 41q-58 0-99-41t-41-99v-60H400v60q0 58-41 99t-99 41Zm0-80q25 0 42.5-17.5T320-260v-60h-60q-25 0-42.5 17.5T200-260q0 25 17.5 42.5T260-200Zm440 0q25 0 42.5-17.5T760-260q0-25-17.5-42.5T700-320h-60v60q0 25 17.5 42.5T700-200ZM400-400h160v-160H400v160ZM260-640h60v-60q0-25-17.5-42.5T260-760q-25 0-42.5 17.5T200-700q0 25 17.5 42.5T260-640Zm380 0h60q25 0 42.5-17.5T760-700q0-25-17.5-42.5T700-760q-25 0-42.5 17.5T640-700v60Z" />
-              </svg>
-            </button>
+              <BrandLogo />
+            </Link>
 
-            <button
-              className="nav-icon-btn hamburger-toggle-btn"
-              id="menuToggleBtn"
-              onClick={() => setMode((prev) => (prev === "menu" ? "closed" : "menu"))}
-              aria-label="Toggle Navigation"
-            >
-              <svg
-                className="icon-menu-default"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="120 -720 720 480"
-                fill="currentColor"
+            {/* Right: Actions Group (Global Search + Hamburger) */}
+            <div className="dock-nav-actions">
+              <button
+                className="nav-icon-btn search-trigger-btn"
+                id="searchTriggerBtn"
+                onClick={() => setMode((prev) => (prev === "search" ? "closed" : "search"))}
+                aria-label="Global Search (⌘K)"
+                title="Global Search (⌘K)"
               >
-                <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
-              </svg>
-              <svg
-                className="icon-menu-open"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="120 -720 720 480"
-                fill="currentColor"
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="120 -840 720 720"
+                  fill="currentColor"
+                >
+                  <path d="M260-120q-58 0-99-41t-41-99q0-58 41-99t99-41h60v-160h-60q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99v60h160v-60q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41h-60v160h60q58 0 99 41t41 99q0 58-41 99t-99 41q-58 0-99-41t-41-99v-60H400v60q0 58-41 99t-99 41Zm0-80q25 0 42.5-17.5T320-260v-60h-60q-25 0-42.5 17.5T200-260q0 25 17.5 42.5T260-200Zm440 0q25 0 42.5-17.5T760-260q0-25-17.5-42.5T700-320h-60v60q0 25 17.5 42.5T700-200ZM400-400h160v-160H400v160ZM260-640h60v-60q0-25-17.5-42.5T260-760q-25 0-42.5 17.5T200-700q0 25 17.5 42.5T260-640Zm380 0h60q25 0 42.5-17.5T760-700q0-25-17.5-42.5T700-760q-25 0-42.5 17.5T640-700v60Z" />
+                </svg>
+              </button>
+
+              <button
+                className="nav-icon-btn hamburger-toggle-btn"
+                id="menuToggleBtn"
+                onClick={() => setMode((prev) => (prev === "menu" ? "closed" : "menu"))}
+                aria-label="Toggle Navigation"
               >
-                <path d="M120-240v-80h520v80H120Zm664-40L584-480l200-200 56 56-144 144 144 144-56 56ZM120-440v-80h400v80H120Zm0-200v-80h520v80H120Z" />
-              </svg>
-            </button>
-          </div>
-        </header>
+                <svg
+                  className="icon-menu-default"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="120 -720 720 480"
+                  fill="currentColor"
+                >
+                  <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+                </svg>
+                <svg
+                  className="icon-menu-open"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="120 -720 720 480"
+                  fill="currentColor"
+                >
+                  <path d="M120-240v-80h520v80H120Zm664-40L584-480l200-200 56 56-144 144 144 144-56 56ZM120-440v-80h400v80H120Zm0-200v-80h520v80H120Z" />
+                </svg>
+              </button>
+            </div>
+          </header>
+        )}
 
         {/* 2. MAIN CENTERED DECK CARD */}
-        <main className="skiper-block skiper-main-card" data-lenis-prevent>
+        <main className="dock-block dock-main-card" data-lenis-prevent>
           {/* VIEW A: MENU LINKS LIST */}
           <div className="dock-deck-view deck-view-menu">
             <nav className="menu-links-list">

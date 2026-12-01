@@ -1,0 +1,50 @@
+/* =========================================
+   Shared Design Tokens (Brand-Neutral)
+   Locked dark/light palette & locked fonts
+   ========================================= */
+
+:root {
+  /* Surfaces */
+  --bg-canvas: #080808;
+  --bg-stage: #050505;
+  --bg-surface: #141414;
+  --bg-surface-hover: #191919;
+  --bg-dock: rgba(20, 20, 20, 0.84);
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #eceae5;
+  --text-muted: #86857f;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Typography (locked fonts) */
+  --font-sans: var(--font-soehne), "Soehne", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-newblack), "NewBlack", sans-serif;
+  --font-machina: var(--font-neue-machina), "PP Neue Machina", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* Motion curves (brand-neutral names) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="light"] {
+  /* Studio Daylight (locked light palette) */
+  --bg-canvas: #f4f4f3;
+  --bg-stage: #eaeaea;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #fafafa;
+  --bg-dock: rgba(255, 255, 255, 0.84);
+
+  --text-primary: #080808;
+  --text-secondary: #1a1a1a;
+  --text-muted: #6e6e6a;
+
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.18);
+}

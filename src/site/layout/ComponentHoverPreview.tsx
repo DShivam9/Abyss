@@ -8,12 +8,16 @@ import React, {
   useCallback,
   useState,
 } from "react";
+import Image from "next/image";
 import { COMPONENT_DETAILS } from "@/lib/registry";
 
 const PREVIEW_SRC_BY_SLUG = new Map<string, string>(
   Object.values(COMPONENT_DETAILS).map((detail) => {
-    const rawSrc = detail.filename.startsWith("/") ? detail.filename : `/${detail.filename}`;
-    return [detail.slug, `/_next/image?url=${encodeURIComponent(rawSrc)}&w=384&q=75`];
+    const src =
+      detail.filename.startsWith("http") || detail.filename.startsWith("/")
+        ? detail.filename
+        : `/${detail.filename}`;
+    return [detail.slug, src];
   }),
 );
 
@@ -161,7 +165,13 @@ export const ComponentHoverPreview = forwardRef<
     >
       <div className="preview-media-container">
         {activeSrc && (
-          <img src={activeSrc} alt="" decoding="async" className="preview-media-img is-visible" />
+          <Image
+            src={activeSrc}
+            alt=""
+            fill
+            sizes="236px"
+            className="preview-media-img is-visible"
+          />
         )}
       </div>
     </div>

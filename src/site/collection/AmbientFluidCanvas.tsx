@@ -169,23 +169,16 @@ export function AmbientFluidCanvas() {
     resize();
     window.addEventListener("resize", resize, { passive: true });
 
-    let targetTheme =
-      document.body.classList.contains("light-theme") ||
-      document.documentElement.getAttribute("data-theme") === "light"
-        ? 1.0
-        : 0.0;
+    let targetTheme = document.documentElement.getAttribute("data-theme") === "light" ? 1.0 : 0.0;
     let smoothTheme = targetTheme;
 
     const themeObserver = new MutationObserver(() => {
-      const isLight =
-        document.body.classList.contains("light-theme") ||
-        document.documentElement.getAttribute("data-theme") === "light";
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
       targetTheme = isLight ? 1.0 : 0.0;
     });
-    themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     themeObserver.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-theme", "class"],
+      attributeFilter: ["data-theme"],
     });
 
     let mouseX = window.innerWidth * 0.5;
@@ -277,10 +270,9 @@ export function AmbientFluidCanvas() {
         drawFrame();
       }
     });
-    themeSync.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     themeSync.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-theme", "class"],
+      attributeFilter: ["data-theme"],
     });
 
     const handleResize = () => {

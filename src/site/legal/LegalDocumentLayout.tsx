@@ -1,5 +1,4 @@
 import React from "react";
-import { DockNavbar } from "@/site/layout/DockNavbar";
 import { LegalSidebarNav } from "@/site/legal/LegalSidebarNav";
 import { LegalDatePill } from "@/site/legal/LegalDatePill";
 import "@/site/legal/legal.css";
@@ -21,8 +20,6 @@ export function LegalDocumentLayout({
 }: LegalDocumentLayoutProps) {
   return (
     <div className="legal-doc-shell">
-      <DockNavbar />
-
       <div className="legal-doc-wrap">
         <header className="legal-doc-hero">
           <h1 className="legal-doc-title">{title}</h1>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { LEGACY_THEME_STORAGE_KEY, THEME_STORAGE_KEY } from "@/lib/constants";
 import "./theme-transition.css";
 
 let themeTransitionRunning = false;
@@ -9,9 +10,7 @@ export function toggleTheme(forceTarget?: "light" | "dark") {
   if (typeof window === "undefined") return;
   if (themeTransitionRunning) return;
 
-  const currentIsLight =
-    document.body.classList.contains("light-theme") ||
-    document.documentElement.getAttribute("data-theme") === "light";
+  const currentIsLight = document.documentElement.getAttribute("data-theme") === "light";
 
   if (forceTarget === "light" && currentIsLight) return;
   if (forceTarget === "dark" && !currentIsLight) return;
@@ -20,16 +19,10 @@ export function toggleTheme(forceTarget?: "light" | "dark") {
   const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const applyTheme = () => {
-    if (isGoingLight) {
-      document.body.classList.add("light-theme");
-      document.documentElement.classList.add("light-theme");
-    } else {
-      document.body.classList.remove("light-theme");
-      document.documentElement.classList.remove("light-theme");
-    }
-    document.documentElement.setAttribute("data-theme", isGoingLight ? "light" : "dark");
+    const nextTheme = isGoingLight ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nextTheme);
     try {
-      localStorage.setItem("abyss-theme", isGoingLight ? "light" : "dark");
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {}
   };
 
@@ -59,12 +52,11 @@ export function toggleTheme(forceTarget?: "light" | "dark") {
 
 export function ThemeTransition() {
   useEffect(() => {
-    // Restore saved theme on mount
+    // Restore saved theme on mount (with one-time legacy key fallback)
     try {
-      const savedTheme = localStorage.getItem("abyss-theme");
+      const savedTheme =
+        localStorage.getItem(THEME_STORAGE_KEY) ?? localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
       if (savedTheme === "light") {
-        document.body.classList.add("light-theme");
-        document.documentElement.classList.add("light-theme");
         document.documentElement.setAttribute("data-theme", "light");
       }
     } catch {}

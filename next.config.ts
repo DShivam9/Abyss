@@ -43,6 +43,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/showcase/:slug",
+        destination: "/components/:slug",
+        permanent: true,
+      },
+      {
         source: "/changelog",
         destination: "/releases",
         permanent: true,

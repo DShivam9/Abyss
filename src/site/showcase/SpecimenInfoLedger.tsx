@@ -1,9 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { X, Code2 } from "lucide-react";
 import type { ComponentDetail } from "@/lib/registry/types";
-import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
 
 interface SpecimenInfoLedgerProps {
   component: ComponentDetail;
@@ -59,7 +58,7 @@ export function SpecimenInfoLedger({
   onClose,
   onOpenCode,
 }: SpecimenInfoLedgerProps) {
-  const bodyRef = useSmoothScroll<HTMLDivElement>();
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     if (!isOpen) return;

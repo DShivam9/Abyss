@@ -1,6 +1,8 @@
-export const COOKIE_PREFS_STORAGE_KEY = "abyss_cookie_preferences";
-export const COOKIE_PREFS_EVENT = "abyss:cookie-preferences-changed";
-export const OPEN_COOKIE_SETTINGS_EVENT = "abyss:open-cookie-settings";
+import { COOKIE_STORAGE_KEY, LEGACY_COOKIE_STORAGE_KEY } from "./constants";
+
+export const COOKIE_PREFS_STORAGE_KEY = COOKIE_STORAGE_KEY;
+export const COOKIE_PREFS_EVENT = "ui:cookie-preferences-changed";
+export const OPEN_COOKIE_SETTINGS_EVENT = "ui:open-cookie-settings";
 
 export function openCookieSettings(): void {
   if (typeof window !== "undefined") {
@@ -24,7 +26,9 @@ export function readCookiePreferences(): CookiePreferences {
   }
 
   try {
-    const raw = localStorage.getItem(COOKIE_PREFS_STORAGE_KEY);
+    const raw =
+      localStorage.getItem(COOKIE_PREFS_STORAGE_KEY) ??
+      localStorage.getItem(LEGACY_COOKIE_STORAGE_KEY);
     if (!raw) {
       return DEFAULT_COOKIE_PREFERENCES;
     }

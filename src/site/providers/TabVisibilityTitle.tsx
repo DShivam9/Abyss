@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const AWAY_TITLE = "🫠 Hey, where'd you go?";
+const AWAY_TITLE = "Idle. Saving your RAM.";
 const DELAY_MS = 3000;
 
 export function TabVisibilityTitle() {

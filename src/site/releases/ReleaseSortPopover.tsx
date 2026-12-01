@@ -180,9 +180,9 @@ export function ReleaseSortPopover({
   const [boxGeo, setBoxGeo] = useState({
     width: 280,
     height: 252,
-    pointerX: 44,
+    pointerX: 236.5,
     triggerWidth: 87,
-    isRightAligned: false,
+    isRightAligned: true,
   });
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -199,12 +199,11 @@ export function ReleaseSortPopover({
     const dialogEl = dialogRef.current;
     const triggerEl = triggerRef.current;
     if (!dialogEl || !triggerEl) return;
-    const isRightAligned = !window.matchMedia("(min-width: 1024px)").matches;
     const width = Math.round(dialogEl.offsetWidth);
     const height = Math.round(dialogEl.offsetHeight);
     const triggerWidth = Math.round(triggerEl.offsetWidth);
-    const pointerX = isRightAligned ? width - triggerWidth / 2 : triggerWidth / 2;
-    setBoxGeo({ width, height, pointerX, triggerWidth, isRightAligned });
+    const pointerX = width - triggerWidth / 2;
+    setBoxGeo({ width, height, pointerX, triggerWidth, isRightAligned: true });
   }, []);
 
   useLayoutEffect(() => {

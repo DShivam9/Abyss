@@ -7,6 +7,7 @@ import { RulerDrawer } from "./RulerDrawer";
 import { SpecimenRail } from "./SpecimenRail";
 import { SpecimenInfoLedger } from "./SpecimenInfoLedger";
 import { SpecimenCodeLedger } from "./SpecimenCodeLedger";
+import { DockNavbar } from "@/site/layout/DockNavbar";
 
 interface ShowcaseChromeProps {
   component: ComponentDetail;
@@ -71,53 +72,60 @@ export function ShowcaseChrome({
       className="relative w-full h-screen overflow-hidden"
       style={{ backgroundColor: bgColor || "#0d0d0f" }}
     >
-      {/* Top-Left Keycap Menu Button */}
-      <div className="top-left-menu">
-        <button
-          type="button"
-          className="keycap-symbol"
-          onClick={() => setDrawerOpen((prev) => !prev)}
-          title={drawerOpen ? "Close Navigator (ESC)" : "Open Component Navigator"}
-          aria-label="Component Navigator"
-        >
-          <Menu size={19} strokeWidth={1.75} />
-        </button>
-      </div>
+      <div className="showcase-chrome-layer">
+        {/* Top-Left Keycap Menu Button */}
+        <div className="top-left-menu">
+          <button
+            type="button"
+            className="keycap-symbol"
+            onClick={() => setDrawerOpen((prev) => !prev)}
+            title={drawerOpen ? "Close Navigator (ESC)" : "Open Component Navigator"}
+            aria-label="Component Navigator"
+          >
+            <Menu size={19} strokeWidth={1.75} />
+          </button>
+        </div>
 
-      {/* Chameleon Ruler Drawer Navigator */}
-      <RulerDrawer currentSlug={component?.slug || ""} onClose={() => setDrawerOpen(false)} />
+        {/* Chameleon Ruler Drawer Navigator */}
+        <RulerDrawer currentSlug={component?.slug || ""} onClose={() => setDrawerOpen(false)} />
+      </div>
 
       {/* Main Specimen Viewport */}
       <div className="w-full h-full relative z-0">{children}</div>
 
-      {/* Floating Bottom Specimen Rail Dock */}
-      <SpecimenRail
-        currentSlug={component?.slug || ""}
-        infoOpen={infoOpen}
-        onToggleInfo={handleToggleInfo}
-        codeOpen={codeOpen}
-        onToggleCode={handleToggleCode}
-        controlsOpen={controlsOpen}
-        onToggleControls={() => onToggleControls?.()}
-      />
+      <div className="showcase-chrome-layer">
+        {/* Floating Bottom Specimen Rail Dock */}
+        <SpecimenRail
+          currentSlug={component?.slug || ""}
+          infoOpen={infoOpen}
+          onToggleInfo={handleToggleInfo}
+          codeOpen={codeOpen}
+          onToggleCode={handleToggleCode}
+          controlsOpen={controlsOpen}
+          onToggleControls={() => onToggleControls?.()}
+        />
 
-      {/* Right Slide-out Info Ledger */}
-      <SpecimenInfoLedger
-        component={component}
-        isOpen={infoOpen}
-        onClose={() => setInfoOpen(false)}
-        onOpenCode={() => {
-          setInfoOpen(false);
-          setCodeOpen(true);
-        }}
-      />
+        {/* Right Slide-out Info Ledger */}
+        <SpecimenInfoLedger
+          component={component}
+          isOpen={infoOpen}
+          onClose={() => setInfoOpen(false)}
+          onOpenCode={() => {
+            setInfoOpen(false);
+            setCodeOpen(true);
+          }}
+        />
 
-      {/* Right Slide-out Code Ledger */}
-      <SpecimenCodeLedger
-        component={component}
-        isOpen={codeOpen}
-        onClose={() => setCodeOpen(false)}
-      />
+        {/* Right Slide-out Code Ledger */}
+        <SpecimenCodeLedger
+          component={component}
+          isOpen={codeOpen}
+          onClose={() => setCodeOpen(false)}
+        />
+      </div>
+
+      {/* Cmd+K Search Deck (mounts only when opened) */}
+      <DockNavbar searchOnly />
     </div>
   );
 }

@@ -73,7 +73,7 @@
 }
 
 .gate-title {
-  font-family: var(--font-headline), "NewBlack", sans-serif;
+  font-family: var(--font-display), "NewBlack", sans-serif;
   font-size: clamp(60px, 10.5vw, 136px);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -137,7 +137,7 @@ body.is-ready .gate-count,
 }
 
 .gate-intro {
-  font-family: var(--font-ui, "Soehne", -apple-system, sans-serif);
+  font-family: var(--font-sans, "Soehne", -apple-system, sans-serif);
   font-size: clamp(17px, 1.3vw, 21px);
   font-weight: 400;
   line-height: 1.65;
@@ -298,10 +298,10 @@ body.is-ready .gate-count,
 }
 
 .card-title {
-  font-family: var(--font-ui, "Soehne", -apple-system, sans-serif);
+  font-family: var(--font-sans, "Soehne", -apple-system, sans-serif);
   font-weight: 600;
   font-size: 21px;
-  color: var(--text-main, #ffffff);
+  color: var(--text-primary, #ffffff);
   letter-spacing: -0.025em;
   line-height: 1.25;
   margin: 0;
@@ -325,7 +325,7 @@ body.is-ready .gate-count,
 /* SUPERSCRIPT GLEAM NEW TAG */
 .card-tag-new {
   display: inline-block;
-  font-family: var(--font-ui, "Soehne", sans-serif);
+  font-family: var(--font-sans, "Soehne", sans-serif);
   font-size: 12.5px;
   font-weight: 600;
   letter-spacing: normal;
@@ -419,7 +419,7 @@ body.is-ready .gate-count,
 }
 
 .card-replay-ring .ring-progress {
-  stroke: var(--text-main, #ffffff);
+  stroke: var(--text-primary, #ffffff);
   stroke-linecap: round;
   stroke-dasharray: 0 87.96;
   stroke-dashoffset: 0;
@@ -428,7 +428,7 @@ body.is-ready .gate-count,
 .card-replay-icon {
   width: 14px;
   height: 14px;
-  color: var(--text-main, #ffffff);
+  color: var(--text-primary, #ffffff);
   opacity: 0.85;
   display: block;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
@@ -447,8 +447,7 @@ body.is-ready .gate-count,
 /* =====================================================================
    LIGHT MODE STYLES
    ===================================================================== */
-html[data-theme="light"] .gate-title,
-body.light-theme .gate-title {
+html[data-theme="light"] .gate-title {
   background: linear-gradient(
     to top,
     #080808 0%,
@@ -465,14 +464,11 @@ body.light-theme .gate-title {
 }
 
 html[data-theme="light"] body.is-ready .gate-title,
-body.light-theme.is-ready .gate-title,
-html[data-theme="light"] .is-ready .gate-title,
-body.light-theme .is-ready .gate-title {
+html[data-theme="light"] .is-ready .gate-title {
   background-position: 0% 100%;
 }
 
-html[data-theme="light"] .gate-count,
-body.light-theme .gate-count {
+html[data-theme="light"] .gate-count {
   background: none;
   -webkit-background-clip: initial;
   background-clip: initial;
@@ -481,23 +477,19 @@ body.light-theme .gate-count {
   opacity: 0.3;
 }
 
-html[data-theme="light"] .gate-intro,
-body.light-theme .gate-intro {
+html[data-theme="light"] .gate-intro {
   color: #6e6e6a;
 }
 
-html[data-theme="light"] .gate-phrase,
-body.light-theme .gate-phrase {
+html[data-theme="light"] .gate-phrase {
   color: #0c0c0c;
 }
 
-html[data-theme="light"] .gate-phrase-tail,
-body.light-theme .gate-phrase-tail {
+html[data-theme="light"] .gate-phrase-tail {
   opacity: 0.5;
 }
 
-html[data-theme="light"] .card,
-body.light-theme .card {
+html[data-theme="light"] .card {
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.06);
   box-shadow:
@@ -505,8 +497,7 @@ body.light-theme .card {
     0 6px 16px -2px rgba(0, 0, 0, 0.04);
 }
 
-html[data-theme="light"] .card:hover,
-body.light-theme .card:hover {
+html[data-theme="light"] .card:hover {
   background: #ffffff;
   border-color: rgba(0, 0, 0, 0.12);
   box-shadow:
@@ -514,23 +505,19 @@ body.light-theme .card:hover {
     0 10px 22px -4px rgba(0, 0, 0, 0.06);
 }
 
-html[data-theme="light"] .card-media,
-body.light-theme .card-media {
+html[data-theme="light"] .card-media {
   background: #eaeaea;
 }
 
-html[data-theme="light"] .card-poster,
-body.light-theme .card-poster {
+html[data-theme="light"] .card-poster {
   filter: brightness(0.96) contrast(1.01);
 }
 
-html[data-theme="light"] .card-title,
-body.light-theme .card-title {
+html[data-theme="light"] .card-title {
   color: #080808;
 }
 
-html[data-theme="light"] .card-tag-new,
-body.light-theme .card-tag-new {
+html[data-theme="light"] .card-tag-new {
   background: linear-gradient(110deg, #6e6e6a 0%, #080808 42%, #080808 58%, #6e6e6a 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;

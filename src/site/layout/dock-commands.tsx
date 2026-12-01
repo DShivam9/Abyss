@@ -356,7 +356,7 @@ export function buildDockCommands({
     title: c.label,
     slug: c.slug,
     category: "Components",
-    action: () => navigateTo(`/showcase/${c.slug}`),
+    action: () => navigateTo(`/components/${c.slug}`),
     actionHint: "View",
     icon: COMPONENT_ICON,
   }));

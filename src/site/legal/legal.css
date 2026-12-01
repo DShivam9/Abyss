@@ -1,9 +1,9 @@
 /* Shared document shell & editorial layout for Privacy & Terms */
 .legal-doc-shell {
   --legal-bg: var(--bg-canvas, #080808);
-  --legal-heading: var(--text-main, #ffffff);
+  --legal-heading: var(--text-primary, #ffffff);
   --legal-text: #b4b2aa;
-  --legal-strong: var(--text-body, #eceae5);
+  --legal-strong: var(--text-secondary, #eceae5);
   --legal-marker: rgba(236, 234, 229, 0.72);
   --legal-line: rgba(255, 255, 255, 0.05);
   --legal-link: #ffffff;
@@ -24,9 +24,7 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-html[data-theme="light"] .legal-doc-shell,
-html[data-mode="light"] .legal-doc-shell,
-body.light-theme .legal-doc-shell {
+html[data-theme="light"] .legal-doc-shell {
   --legal-bg: #f4f4f3;
   --legal-heading: #080808;
   --legal-text: #4c4b47;
@@ -66,7 +64,7 @@ body.light-theme .legal-doc-shell {
   line-height: 0.96;
   letter-spacing: -0.025em;
   word-spacing: -0.14em;
-  color: var(--text-main, #ffffff);
+  color: var(--text-primary, #ffffff);
 }
 
 .legal-doc-date-pill {

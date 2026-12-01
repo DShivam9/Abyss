@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { RELEASES_DATA, type ReleaseEntry } from "@/lib/data/releases-data";
 import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
-import { DockNavbar } from "@/site/layout/DockNavbar";
 import { ReleaseMajorDrop } from "@/site/releases/ReleaseMajorDrop";
 import { ReleaseLogItem } from "@/site/releases/ReleaseLogItem";
 import {
@@ -16,24 +15,48 @@ import { ReleaseSearchInput } from "@/site/releases/ReleaseSearchInput";
 import "@/site/releases/releases.css";
 
 const BATCH_SIZE = 6;
+const SEARCH_SETTLE_MS = 140;
+const MIN_LOAD_MS = 650;
+const MAX_MEDIA_WAIT_MS = 1400;
 const ABYSS_EASE = [0.16, 1, 0.3, 1] as const;
 // ponytail: measured pixel bounds prevent layoutId scaleX corner warping; settles <260ms
 const PILL_GLIDE_SPRING = { type: "spring", stiffness: 320, damping: 30, mass: 0.75 } as const;
+const SPOKE_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315] as const;
+
+function ActivitySpinner() {
+  return (
+    <span className="releases-activity-spinner" aria-hidden="true">
+      {SPOKE_ANGLES.map((deg, idx) => (
+        <span
+          key={deg}
+          className="releases-activity-spoke"
+          style={{
+            transform: `rotate(${deg}deg)`,
+            animationDelay: `${-800 + idx * 100}ms`,
+          }}
+        />
+      ))}
+    </span>
+  );
+}
 
 const feedSheetVariants = {
   enter: (dir: number) => ({
     opacity: 0,
-    x: dir * 14,
+    x: dir === 0 ? 0 : dir * 16,
+    y: dir === 0 ? 6 : 0,
   }),
   center: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.195, ease: ABYSS_EASE },
+    y: 0,
+    transition: { duration: 0.32, ease: ABYSS_EASE },
   },
   exit: (dir: number) => ({
     opacity: 0,
-    x: dir * -10,
-    transition: { duration: 0.095, ease: [0.4, 0, 1, 1] as const },
+    x: dir === 0 ? 0 : dir * -14,
+    y: dir === 0 ? -4 : 0,
+    transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] as const },
   }),
 };
 
@@ -67,12 +90,16 @@ export default function ReleasesPage() {
   const [activeFilter, setActiveFilter] = useState<FilterType>("all");
   const [filterDirection, setFilterDirection] = useState<number>(1);
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
   const [selectedMonth, setSelectedMonth] = useState<string>("all");
   const [expandCommand, setExpandCommand] = useState<{ open: boolean; version: number } | null>(
     null,
   );
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+  const [revealFromIndex, setRevealFromIndex] = useState(BATCH_SIZE);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const loadTokenRef = useRef(0);
   const pillRefs = useRef<Partial<Record<FilterType, HTMLButtonElement | null>>>({});
   const [pillBounds, setPillBounds] = useState<{
     x: number;
@@ -114,6 +141,32 @@ export default function ReleasesPage() {
     return () => window.removeEventListener("resize", onResize);
   }, [visualFilter, syncPillBounds]);
 
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
+      setFilterDirection(0);
+      setDebouncedQuery("");
+      setVisibleCount(BATCH_SIZE);
+      setRevealFromIndex(BATCH_SIZE);
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setFilterDirection(0);
+      setDebouncedQuery(trimmed);
+      setVisibleCount(BATCH_SIZE);
+      setRevealFromIndex(BATCH_SIZE);
+    }, SEARCH_SETTLE_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
+
+  useEffect(() => {
+    return () => {
+      loadTokenRef.current += 1;
+    };
+  }, []);
+
   const filteredEntries = useMemo(() => {
     const matches = RELEASES_DATA.filter((entry) => {
       // 1. Tag / Category filter — exact 1:1 counterpart with release tags
@@ -125,8 +178,8 @@ export default function ReleasesPage() {
       if (selectedMonth !== "all" && !entry.date.startsWith(selectedMonth)) return false;
 
       // 3. Search query filter
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
+      if (debouncedQuery) {
+        const q = debouncedQuery.toLowerCase();
         const matchTitle = entry.title.toLowerCase().includes(q);
         const matchSummary = entry.summary ? entry.summary.toLowerCase().includes(q) : false;
         const matchSlugs = entry.affectedSlugs?.some((s) => s.toLowerCase().includes(q));
@@ -141,17 +194,60 @@ export default function ReleasesPage() {
       return [...matches].sort((a, b) => a.date.localeCompare(b.date));
     }
     return matches;
-  }, [activeFilter, selectedMonth, searchQuery, sortOrder]);
+  }, [activeFilter, selectedMonth, debouncedQuery, sortOrder]);
 
   const visibleEntries = filteredEntries.slice(0, visibleCount);
   const hasMore = visibleCount < filteredEntries.length;
 
   const handleShowMore = () => {
-    setVisibleCount((prev) => Math.min(prev + BATCH_SIZE, filteredEntries.length));
+    if (isLoadingMore || !hasMore) return;
+
+    const token = ++loadTokenRef.current;
+    const nextBatch = filteredEntries.slice(visibleCount, visibleCount + BATCH_SIZE);
+    const nextCount = Math.min(visibleCount + BATCH_SIZE, filteredEntries.length);
+
+    setIsLoadingMore(true);
+
+    // Preload any major-drop poster media in the incoming batch before revealing rows
+    const mediaUrls = nextBatch
+      .filter((entry) => isMajorDrop(entry))
+      .map((entry) => {
+        const slug = entry.affectedSlugs?.find((s) => s in COMPONENT_DETAILS);
+        const filename = slug ? COMPONENT_DETAILS[slug]?.filename : undefined;
+        return filename ? (filename.startsWith("/") ? filename : `/${filename}`) : null;
+      })
+      .filter((src): src is string => Boolean(src));
+
+    const mediaReady = Promise.all(
+      mediaUrls.map(
+        (src) =>
+          new Promise<void>((resolve) => {
+            const img = new window.Image();
+            img.onload = () => resolve();
+            img.onerror = () => resolve();
+            img.src = src;
+          }),
+      ),
+    );
+
+    const minDelay = new Promise<void>((resolve) =>
+      window.setTimeout(resolve, prefersReduced ? 0 : MIN_LOAD_MS),
+    );
+    const maxWait = new Promise<void>((resolve) => window.setTimeout(resolve, MAX_MEDIA_WAIT_MS));
+
+    Promise.all([minDelay, Promise.race([mediaReady, maxWait])]).then(() => {
+      if (loadTokenRef.current !== token) return;
+      setRevealFromIndex(visibleCount);
+      setVisibleCount(nextCount);
+      setIsLoadingMore(false);
+    });
   };
 
   const handleFilterChange = (nextFilter: FilterType) => {
     if (nextFilter === visualFilter && nextFilter === activeFilter) return;
+
+    loadTokenRef.current += 1;
+    setIsLoadingMore(false);
 
     const prevIdx = FILTER_OPTIONS.findIndex((o) => o.key === visualFilter);
     const nextIdx = FILTER_OPTIONS.findIndex((o) => o.key === nextFilter);
@@ -162,12 +258,11 @@ export default function ReleasesPage() {
     setVisualFilter(nextFilter);
     setActiveFilter(nextFilter);
     setVisibleCount(BATCH_SIZE);
+    setRevealFromIndex(BATCH_SIZE);
   };
 
   return (
     <div className="releases-page">
-      <DockNavbar />
-
       <main
         id="main-content"
         className="w-full max-w-[1560px] mx-auto px-6 md:px-12 lg:px-20 pt-32 md:pt-40 lg:pt-44 pb-12 md:pb-16"
@@ -195,7 +290,7 @@ export default function ReleasesPage() {
           </div>
 
           {/* Bottom: Filter Pills on left, Search on right */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mt-9 md:mt-11">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mt-9 md:mt-11">
             {/* Left: Filter Pills */}
             <div className="relative flex flex-wrap items-center gap-2.5">
               {pillBounds && (
@@ -236,10 +331,7 @@ export default function ReleasesPage() {
             <div className="flex items-center gap-2.5 sm:justify-end">
               <ReleaseSearchInput
                 value={searchQuery}
-                onChange={(nextValue) => {
-                  setSearchQuery(nextValue);
-                  setVisibleCount(BATCH_SIZE);
-                }}
+                onChange={setSearchQuery}
                 onClear={() => setSearchQuery("")}
               />
 
@@ -247,9 +339,12 @@ export default function ReleasesPage() {
                 sortOrder={sortOrder}
                 onSortOrderChange={(order) => {
                   if (order === sortOrder) return;
+                  loadTokenRef.current += 1;
+                  setIsLoadingMore(false);
                   setFilterDirection(order === "asc" ? 1 : -1);
                   setSortOrder(order);
                   setVisibleCount(BATCH_SIZE);
+                  setRevealFromIndex(BATCH_SIZE);
                 }}
                 monthOptions={monthOptions}
                 selectedMonth={selectedMonth}
@@ -277,67 +372,121 @@ export default function ReleasesPage() {
           </div>
         </header>
 
-        {/* Directional sheet transition synced to pill travel; row hairlines remain untouched */}
-        <AnimatePresence mode="wait" custom={filterDirection} initial={false}>
-          <motion.div
-            key={`${activeFilter}-${sortOrder}-${selectedMonth}`}
-            custom={filterDirection}
-            variants={prefersReduced ? undefined : feedSheetVariants}
-            initial={prefersReduced ? false : "enter"}
-            animate="center"
-            exit={prefersReduced ? undefined : "exit"}
-          >
-            {visibleEntries.length > 0 ? (
-              <section className="max-w-4xl mx-auto">
-                {visibleEntries.map((entry, idx) =>
-                  isMajorDrop(entry) ? (
-                    <ReleaseMajorDrop key={entry.id} entry={entry} priority={idx === 0} />
-                  ) : (
-                    <ReleaseLogItem key={entry.id} entry={entry} expandCommand={expandCommand} />
-                  ),
-                )}
-              </section>
-            ) : (
-              <div className="max-w-4xl mx-auto">
-                <div className="release-row py-16 md:py-20 text-center -mx-4 px-4 rounded-xl">
-                  <p
-                    className="text-2xl md:text-[28px] font-medium text-[var(--rel-body)] leading-snug tracking-normal"
-                    style={{ fontFamily: "var(--font-newblack, sans-serif)", textWrap: "balance" }}
-                  >
-                    Nothing matched that. We checked twice.
-                  </p>
-                  <p
-                    className="mt-2.5 text-[15.5px] md:text-base text-[var(--rel-muted)] leading-relaxed"
-                    style={{ fontFamily: "var(--font-soehne, sans-serif)", textWrap: "pretty" }}
-                  >
-                    Try another word, or reset filters and blame the search bar.
-                  </p>
+        {/* Directional sheet transition synced to pill travel; calm vertical crossfade on search */}
+        <div className="relative min-h-[60vh]">
+          <AnimatePresence mode="wait" custom={filterDirection} initial={false}>
+            <motion.div
+              key={`${activeFilter}-${sortOrder}-${selectedMonth}-${debouncedQuery.toLowerCase()}`}
+              custom={filterDirection}
+              variants={prefersReduced ? undefined : feedSheetVariants}
+              initial={prefersReduced ? false : "enter"}
+              animate="center"
+              exit={prefersReduced ? undefined : "exit"}
+            >
+              {visibleEntries.length > 0 ? (
+                <section className="max-w-4xl mx-auto">
+                  {visibleEntries.map((entry, idx) => {
+                    const isNewBatch = !prefersReduced && idx >= revealFromIndex;
+                    const rowDelay = isNewBatch
+                      ? Math.min((idx - revealFromIndex) * 0.045, 0.22)
+                      : 0;
+                    const content = isMajorDrop(entry) ? (
+                      <ReleaseMajorDrop entry={entry} priority={idx === 0} />
+                    ) : (
+                      <ReleaseLogItem entry={entry} expandCommand={expandCommand} />
+                    );
+
+                    if (!isNewBatch) {
+                      return <React.Fragment key={entry.id}>{content}</React.Fragment>;
+                    }
+
+                    return (
+                      <motion.div
+                        key={entry.id}
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.36, delay: rowDelay, ease: ABYSS_EASE }}
+                      >
+                        {content}
+                      </motion.div>
+                    );
+                  })}
+                </section>
+              ) : (
+                <div className="max-w-4xl mx-auto">
+                  <div className="release-row py-16 md:py-20 text-center -mx-4 px-4 rounded-xl">
+                    <p
+                      className="text-2xl md:text-[28px] font-medium text-[var(--rel-body)] leading-snug tracking-normal"
+                      style={{
+                        fontFamily: "var(--font-newblack, sans-serif)",
+                        textWrap: "balance",
+                      }}
+                    >
+                      Nothing matched that. We checked twice.
+                    </p>
+                    <p
+                      className="mt-2.5 text-[15.5px] md:text-base text-[var(--rel-muted)] leading-relaxed"
+                      style={{ fontFamily: "var(--font-soehne, sans-serif)", textWrap: "pretty" }}
+                    >
+                      Try another word, or reset filters and blame the search bar.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleFilterChange("all");
+                        setSearchQuery("");
+                        setSortOrder("desc");
+                        setSelectedMonth("all");
+                      }}
+                      className="mt-7 releases-show-more-btn"
+                    >
+                      Reset filters
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Show More Button */}
+              {hasMore && (
+                <div className="max-w-4xl mx-auto pt-8 md:pt-10 flex justify-start">
                   <button
                     type="button"
-                    onClick={() => {
-                      handleFilterChange("all");
-                      setSearchQuery("");
-                      setSortOrder("desc");
-                      setSelectedMonth("all");
-                    }}
-                    className="mt-7 releases-show-more-btn"
+                    onClick={handleShowMore}
+                    disabled={isLoadingMore}
+                    aria-busy={isLoadingMore}
+                    className="releases-show-more-btn"
                   >
-                    Reset filters
+                    <AnimatePresence mode="wait" initial={false}>
+                      {isLoadingMore ? (
+                        <motion.span
+                          key="loading"
+                          className="inline-flex items-center gap-2"
+                          initial={prefersReduced ? false : { opacity: 0, y: 3 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={prefersReduced ? undefined : { opacity: 0, y: -3 }}
+                          transition={{ duration: 0.12, ease: ABYSS_EASE }}
+                        >
+                          <ActivitySpinner />
+                          <span>Loading</span>
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="idle"
+                          initial={prefersReduced ? false : { opacity: 0, y: 3 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={prefersReduced ? undefined : { opacity: 0, y: -3 }}
+                          transition={{ duration: 0.1, ease: ABYSS_EASE }}
+                        >
+                          Show more
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
                   </button>
                 </div>
-              </div>
-            )}
-
-            {/* Show More Button */}
-            {hasMore && (
-              <div className="max-w-4xl mx-auto pt-8 md:pt-10 flex justify-start">
-                <button type="button" onClick={handleShowMore} className="releases-show-more-btn">
-                  Show more
-                </button>
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </main>
     </div>
   );

@@ -33,7 +33,7 @@ export function CollectionCard({
   const imageSrc = filename.startsWith("/") ? filename : `/${filename}`;
 
   return (
-    <Link href={`/showcase/${slug}`} className="card">
+    <Link href={`/components/${slug}`} className="card">
       <div className="card-media">
         <Image
           src={imageSrc}

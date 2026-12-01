@@ -3,7 +3,6 @@
 import React, { useRef, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import type { ControlConfig } from "@/lib/registry/types";
-import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
 
 interface ControlsDrawerProps {
   controls?: ControlConfig[];
@@ -23,7 +22,7 @@ export function ControlsDrawer({
   onClose,
 }: ControlsDrawerProps) {
   const drawerRef = useRef<HTMLDivElement>(null);
-  const bodyRef = useSmoothScroll<HTMLDivElement>();
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -109,6 +108,7 @@ export function ControlsDrawer({
       style={dynamicStyle}
       aria-label="Component Parameters"
       onClick={(e) => e.stopPropagation()}
+      onWheel={(e) => e.stopPropagation()}
     >
       {/* Draggable Header */}
       <div className="controls-drawer-header" onPointerDown={handlePointerDown}>

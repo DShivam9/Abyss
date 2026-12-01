@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { X, Copy, Check, ArrowUp } from "lucide-react";
 import type { ComponentDetail } from "@/lib/registry/types";
-import { useSmoothScroll } from "@/lib/hooks/useSmoothScroll";
 
 interface SpecimenCodeLedgerProps {
   component: ComponentDetail;
@@ -91,7 +90,7 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
   const [glslHtml, setGlslHtml] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const bodyRef = useSmoothScroll<HTMLDivElement>();
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = bodyRef.current;

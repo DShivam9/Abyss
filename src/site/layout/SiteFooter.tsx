@@ -91,37 +91,33 @@ function FooterArcLink({
   };
 
   const content = (
-    <span className="abyss-footer-stage">
+    <span className="site-footer-stage">
       {isSplit ? (
         <>
-          <span className="abyss-footer-arc-word is-left">
-            <span ref={leftBaseRef} className="abyss-footer-arc-layer is-base">
+          <span className="site-footer-arc-word is-left">
+            <span ref={leftBaseRef} className="site-footer-arc-layer is-base">
               {left}
             </span>
-            <span ref={leftHoverRef} className="abyss-footer-arc-layer is-hover" aria-hidden="true">
+            <span ref={leftHoverRef} className="site-footer-arc-layer is-hover" aria-hidden="true">
               {left}
             </span>
           </span>
-          <span className="abyss-footer-arc-space" aria-hidden="true" />
-          <span className="abyss-footer-arc-word is-right">
-            <span ref={rightBaseRef} className="abyss-footer-arc-layer is-base">
+          <span className="site-footer-arc-space" aria-hidden="true" />
+          <span className="site-footer-arc-word is-right">
+            <span ref={rightBaseRef} className="site-footer-arc-layer is-base">
               {right}
             </span>
-            <span
-              ref={rightHoverRef}
-              className="abyss-footer-arc-layer is-hover"
-              aria-hidden="true"
-            >
+            <span ref={rightHoverRef} className="site-footer-arc-layer is-hover" aria-hidden="true">
               {right}
             </span>
           </span>
         </>
       ) : (
-        <span className="abyss-footer-arc-word is-single">
-          <span ref={singleBaseRef} className="abyss-footer-arc-layer is-base">
+        <span className="site-footer-arc-word is-single">
+          <span ref={singleBaseRef} className="site-footer-arc-layer is-base">
             {label}
           </span>
-          <span ref={singleHoverRef} className="abyss-footer-arc-layer is-hover" aria-hidden="true">
+          <span ref={singleHoverRef} className="site-footer-arc-layer is-hover" aria-hidden="true">
             {label}
           </span>
         </span>
@@ -135,7 +131,7 @@ function FooterArcLink({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="abyss-footer-link"
+        className="site-footer-link"
         onMouseEnter={handleMouseEnter}
       >
         {content}
@@ -145,7 +141,7 @@ function FooterArcLink({
 
   if (href) {
     return (
-      <Link href={href} className="abyss-footer-link" onMouseEnter={handleMouseEnter}>
+      <Link href={href} className="site-footer-link" onMouseEnter={handleMouseEnter}>
         {content}
       </Link>
     );
@@ -154,7 +150,7 @@ function FooterArcLink({
   return (
     <button
       type="button"
-      className="abyss-footer-link"
+      className="site-footer-link"
       onClick={onClick}
       onMouseEnter={handleMouseEnter}
     >
@@ -178,7 +174,7 @@ export function SiteFooter() {
         return;
       }
 
-      const glyphEls = triggerEl.querySelectorAll<HTMLElement>(".abyss-footer-glyph");
+      const glyphEls = triggerEl.querySelectorAll<HTMLElement>(".site-footer-glyph");
       if (glyphEls.length !== WORDMARK_GLYPHS.length) return;
 
       gsap.registerPlugin(ScrollTrigger);
@@ -221,38 +217,33 @@ export function SiteFooter() {
   );
 
   return (
-    <footer
-      ref={footerRef}
-      id="site-stage-footer"
-      className="abyss-footer"
-      aria-label="Site footer"
-    >
-      <div className="abyss-footer-inner">
-        <nav className="abyss-footer-grid" aria-label="Footer navigation">
-          <div className="abyss-footer-group">
+    <footer ref={footerRef} id="site-stage-footer" className="site-footer" aria-label="Site footer">
+      <div className="site-footer-inner">
+        <nav className="site-footer-grid" aria-label="Footer navigation">
+          <div className="site-footer-group">
             <FooterArcLink href="/" label="Home" />
             <FooterArcLink href="/collection" label="Collection" />
             <FooterArcLink href="/docs" label="Docs" />
             <FooterArcLink href="/releases" label="Releases" />
           </div>
 
-          <div className="abyss-footer-group">
-            <span className="abyss-footer-upcoming">
+          <div className="site-footer-group">
+            <span className="site-footer-upcoming">
               <span>Drops</span>
-              <span className="abyss-footer-soon">Soon</span>
+              <span className="site-footer-soon">Soon</span>
             </span>
-            <span className="abyss-footer-upcoming">
+            <span className="site-footer-upcoming">
               <span>Contribute</span>
-              <span className="abyss-footer-soon">Soon</span>
+              <span className="site-footer-soon">Soon</span>
             </span>
-            <span className="abyss-footer-upcoming">
+            <span className="site-footer-upcoming">
               <span>Join Abyss</span>
-              <span className="abyss-footer-soon">Soon</span>
+              <span className="site-footer-soon">Soon</span>
             </span>
             <FooterArcLink href={GITHUB_REPO_URL} external label="GitHub" />
           </div>
 
-          <div className="abyss-footer-group">
+          <div className="site-footer-group">
             <FooterArcLink href="/privacy-policy" left="Privacy" right="Policy" />
             <FooterArcLink href="/terms-and-conditions" left="Terms &" right="Conditions" />
             <FooterArcLink href="/cookie-policy" left="Cookie" right="Policy" />
@@ -261,10 +252,10 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <div ref={wordmarkWrapRef} className="abyss-footer-wordmark-wrap" aria-hidden="true">
-        <span className="abyss-footer-wordmark">
+      <div ref={wordmarkWrapRef} className="site-footer-wordmark-wrap" aria-hidden="true">
+        <span className="site-footer-wordmark">
           {WORDMARK_GLYPHS.map((glyph, idx) => (
-            <span key={idx} className="abyss-footer-glyph">
+            <span key={idx} className="site-footer-glyph">
               {glyph.char}
             </span>
           ))}

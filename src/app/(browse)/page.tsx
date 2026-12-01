@@ -2,14 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { DockNavbar } from "@/site/layout/DockNavbar";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#080808] text-[#E8E8ED] flex flex-col font-sans selection:bg-white selection:text-black">
-      {/* Main Dock Navbar */}
-      <DockNavbar />
-
       {/* Hero Section — Minimalist Centered ABYSS */}
       <main
         id="main-content"
@@ -31,8 +27,8 @@ export default function HomePage() {
                 Browse Collection
               </div>
 
-              {/* Frost Blue Circle Arrow Reveal */}
-              <div className="bg-[#9be5fb] rounded-full h-12 w-12 flex items-center justify-center absolute right-0 translate-x-0 scale-[0.85] opacity-0 group-hover:translate-x-10 group-hover:scale-100 group-hover:opacity-100 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]">
+              {/* Monochrome Circle Arrow Reveal */}
+              <div className="bg-white rounded-full h-12 w-12 flex items-center justify-center absolute right-0 translate-x-0 scale-[0.85] opacity-0 group-hover:translate-x-10 group-hover:scale-100 group-hover:opacity-100 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]">
                 <span className="grid place-items-center w-full h-full text-black -translate-x-2 group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] delay-75">
                   <svg
                     className="w-4 h-4"

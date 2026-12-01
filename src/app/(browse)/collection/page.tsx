@@ -2,7 +2,6 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
-import { DockNavbar } from "@/site/layout/DockNavbar";
 import { CollectionCard } from "@/site/collection/CollectionCard";
 import { AmbientFluidCanvas } from "@/site/collection/AmbientFluidCanvas";
 import "@/site/collection/collection.css";
@@ -61,9 +60,6 @@ function CollectionContent() {
     <div className="relative w-full min-h-screen">
       {/* Living Fluid WebGL Ambient Canvas */}
       <AmbientFluidCanvas />
-
-      {/* Floating Top Dock Navigation */}
-      <DockNavbar />
 
       {/* 01 Widescreen Gallery Container */}
       <div className="gallery-container">
