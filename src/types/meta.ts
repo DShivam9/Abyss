@@ -29,6 +29,9 @@ export interface ComponentDetail {
   overview?: string;
   useCases?: string[];
   techStack?: string[];
+  files?: string[];
+  peerDependencies?: Record<string, string>;
+  sizing?: string;
   engineeringNotes?: string[];
   codeUsage?: string;
   bgColor?: string;
