@@ -1,0 +1,144 @@
+/* Shared Site UI: Soft Arc-Hover Text & Fit-Content Hover Pill */
+
+.arc-hover-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: clip;
+  padding: 8px 18px;
+  margin: -8px -18px;
+}
+
+.arc-hover-word {
+  position: relative;
+  display: inline-block;
+}
+
+.arc-hover-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.arc-hover-layer {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.arc-hover-layer.is-base {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+.arc-hover-layer.is-hover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.arc-hover-word.is-left .arc-hover-layer.is-hover {
+  transform: translate3d(-20px, 30px, 0) rotate(-6.5deg);
+}
+
+.arc-hover-word.is-right .arc-hover-layer.is-hover {
+  transform: translate3d(20px, 30px, 0) rotate(6.5deg);
+}
+
+.arc-hover-word.is-single .arc-hover-layer.is-hover {
+  transform: translate3d(-22px, 30px, 0) rotate(-6.5deg);
+}
+
+/* Reusable Icon Arc-Hover Stage */
+.arc-hover-icon-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.arc-hover-icon-layer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arc-hover-icon-layer.is-base {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+}
+
+.arc-hover-icon-layer.is-hover {
+  position: absolute;
+  color: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-52px, 52px, 0) rotate(-18deg);
+}
+
+/* Reusable Fit-Content Hover Pill Button/Link */
+.arc-hover-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  background: transparent;
+  border: 0;
+  padding: 2px 0;
+  text-decoration: none;
+  font-family: var(--font-sans, var(--font-soehne, sans-serif));
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.74);
+  cursor: pointer;
+  transition:
+    color 0.18s cubic-bezier(0.23, 1, 0.32, 1),
+    background 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.arc-hover-link.is-pill {
+  padding: 6px 12px;
+  margin-left: -12px;
+  border-radius: 6px;
+  overflow: clip;
+}
+
+.arc-hover-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arc-hover-link:hover {
+    color: #ffffff;
+  }
+
+  .arc-hover-link.is-pill:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+}
+
+html[data-theme="light"] .arc-hover-link {
+  color: rgba(0, 0, 0, 0.72);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .arc-hover-link:hover {
+    color: #080808;
+  }
+
+  html[data-theme="light"] .arc-hover-link.is-pill:hover {
+    background: rgba(0, 0, 0, 0.055);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-hover-layer.is-hover,
+  .arc-hover-icon-layer.is-hover {
+    display: none;
+  }
+}

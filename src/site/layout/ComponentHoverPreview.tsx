@@ -173,11 +173,11 @@ export const ComponentHoverPreview = forwardRef<
             <video
               key={activeMedia.videoSrc}
               src={activeMedia.videoSrc}
-              poster={activeMedia.imageSrc}
               autoPlay
               muted
               loop
               playsInline
+              preload="auto"
               className="preview-media-img is-visible"
             />
           ) : (

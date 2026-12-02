@@ -128,61 +128,55 @@ export const ICON_IN_FRAMES = sampleArcFrames(
   "enter",
 );
 
-// Calibrated sweet-spot arc (~280ms total) with silk opacity crossfade for footer links
+// Calibrated sweet-spot arc with crisp full-opacity exit and clean clip clearance
 export const SOFT_LEFT_OUT_FRAMES = sampleArcFrames(
   { x: 0, y: 0 },
   { x: -12, y: -4 },
-  { x: -18, y: -13 },
+  { x: -20, y: -30 },
   0,
-  5.5,
+  6.5,
   "exit",
-  "out",
 );
 export const SOFT_RIGHT_OUT_FRAMES = sampleArcFrames(
   { x: 0, y: 0 },
   { x: 12, y: -4 },
-  { x: 18, y: -13 },
+  { x: 20, y: -30 },
   0,
-  -5.5,
+  -6.5,
   "exit",
-  "out",
 );
 export const SOFT_LEFT_IN_FRAMES = sampleArcFrames(
-  { x: -18, y: 13 },
+  { x: -20, y: 30 },
   { x: -12, y: 4 },
   { x: 0, y: 0 },
-  -5.5,
+  -6.5,
   0,
   "enter",
-  "in",
 );
 export const SOFT_RIGHT_IN_FRAMES = sampleArcFrames(
-  { x: 18, y: 13 },
+  { x: 20, y: 30 },
   { x: 12, y: 4 },
   { x: 0, y: 0 },
-  5.5,
+  6.5,
   0,
   "enter",
-  "in",
 );
 
 export const SOFT_SINGLE_OUT_FRAMES = sampleArcFrames(
   { x: 0, y: 0 },
   { x: 14, y: -4 },
-  { x: 20, y: -13 },
+  { x: 22, y: -30 },
   0,
-  -5.5,
+  -6.5,
   "exit",
-  "out",
 );
 export const SOFT_SINGLE_IN_FRAMES = sampleArcFrames(
-  { x: -20, y: 13 },
+  { x: -22, y: 30 },
   { x: -14, y: 4 },
   { x: 0, y: 0 },
-  -5.5,
+  -6.5,
   0,
   "enter",
-  "in",
 );
 
 let lastPointerX = -1;

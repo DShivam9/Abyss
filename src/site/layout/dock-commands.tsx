@@ -4,7 +4,7 @@ import { SEARCH_INDEX } from "@/lib/registry/search-index";
 export type CommandItem = {
   id: string;
   title: string;
-  category: "Pages" | "Policies" | "Tuning" | "Components";
+  category: "Pages" | "Policies" | "Theme" | "Components";
   action: () => void;
   icon: React.ReactNode;
   actionHint: string;
@@ -125,8 +125,31 @@ export function buildDockCommands({
       ),
     },
     {
+      id: "page-releases",
+      title: "Releases",
+      category: "Pages",
+      action: () => navigateTo("/releases"),
+      actionHint: "Open",
+      icon: (
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <line x1="3" y1="12" x2="9" y2="12" />
+          <line x1="15" y1="12" x2="21" y2="12" />
+        </svg>
+      ),
+    },
+    {
       id: "page-docs",
-      title: "How It Works",
+      title: "Docs",
       category: "Pages",
       action: () => navigateTo("/docs"),
       actionHint: "Open",
@@ -147,29 +170,6 @@ export function buildDockCommands({
           <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" />
           <path d="M6 13h2" />
           <path d="M6 9h2" />
-        </svg>
-      ),
-    },
-    {
-      id: "page-releases",
-      title: "Releases",
-      category: "Pages",
-      action: () => navigateTo("/releases"),
-      actionHint: "Open",
-      icon: (
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="12" cy="12" r="3" />
-          <line x1="3" y1="12" x2="9" y2="12" />
-          <line x1="15" y1="12" x2="21" y2="12" />
         </svg>
       ),
     },
@@ -204,8 +204,8 @@ export function buildDockCommands({
       ),
     },
     {
-      id: "page-contribution",
-      title: "Contribution",
+      id: "page-contribute",
+      title: "Contribute",
       category: "Pages",
       isStatic: true,
       action: () => {},
@@ -332,19 +332,19 @@ export function buildDockCommands({
     },
   ];
 
-  const tuning: CommandItem[] = [
+  const themeActions: CommandItem[] = [
     {
-      id: "tuning-dark",
-      title: "Toggle Dark Theme",
-      category: "Tuning",
+      id: "theme-dark",
+      title: "Dark Theme",
+      category: "Theme",
       action: () => toggleTheme("dark"),
       actionHint: "Apply",
       icon: THEME_ICON,
     },
     {
-      id: "tuning-light",
-      title: "Toggle Light Theme",
-      category: "Tuning",
+      id: "theme-light",
+      title: "Light Theme",
+      category: "Theme",
       action: () => toggleTheme("light"),
       actionHint: "Apply",
       icon: THEME_ICON,
@@ -361,5 +361,5 @@ export function buildDockCommands({
     icon: COMPONENT_ICON,
   }));
 
-  return [...pages, ...policies, ...tuning, ...components];
+  return [...pages, ...policies, ...themeActions, ...components];
 }

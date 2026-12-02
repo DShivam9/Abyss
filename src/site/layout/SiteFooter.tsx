@@ -1,265 +1,150 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { openCookieSettings } from "@/lib/cookie-preferences";
 import { GITHUB_REPO_URL } from "@/lib/constants";
-import {
-  SOFT_LEFT_IN_FRAMES,
-  SOFT_LEFT_OUT_FRAMES,
-  SOFT_RIGHT_IN_FRAMES,
-  SOFT_RIGHT_OUT_FRAMES,
-  SOFT_SINGLE_IN_FRAMES,
-  SOFT_SINGLE_OUT_FRAMES,
-  type ArcTiming,
-  hasInteractedWithPointer,
-  runOneShotArc,
-  useTrackPointerMovement,
-} from "@/lib/arc-hover";
+import { BrandLogo } from "@/site/layout/BrandLogo";
+import { useTrackPointerMovement } from "@/lib/arc-hover";
+import { ArcHoverIcon, ArcHoverLink, ArcHoverText } from "@/site/ui/ArcHoverLink";
+import { ReleaseUpdatesForm } from "@/site/ui/ReleaseUpdatesForm";
 import "./footer.css";
 
-interface FooterArcLinkProps {
-  href?: string;
-  external?: boolean;
-  onClick?: () => void;
-  left?: string;
-  right?: string;
-  label?: string;
-}
+const GITHUB_MARK_ICON = (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+  </svg>
+);
 
-const SOFT_ARC_TIMING: ArcTiming = {
-  outDuration: 240,
-  inDuration: 280,
-  inDelay: 15,
-  easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-};
-
-const WORDMARK_GLYPHS = [
-  { char: "A", delay: 0.28, depth: 84, scale: 0.92, tilt: 12 },
-  { char: "B", delay: 0.14, depth: 110, scale: 0.89, tilt: 15 },
-  { char: "Y", delay: 0, depth: 136, scale: 0.86, tilt: 18 },
-  { char: "S", delay: 0.14, depth: 110, scale: 0.89, tilt: 15 },
-  { char: "S", delay: 0.28, depth: 84, scale: 0.92, tilt: 12 },
-] as const;
-
-function FooterArcLink({
-  href,
-  external = false,
-  onClick,
-  left,
-  right,
-  label,
-}: FooterArcLinkProps) {
-  const leftBaseRef = useRef<HTMLSpanElement>(null);
-  const leftHoverRef = useRef<HTMLSpanElement>(null);
-  const rightBaseRef = useRef<HTMLSpanElement>(null);
-  const rightHoverRef = useRef<HTMLSpanElement>(null);
-  const singleBaseRef = useRef<HTMLSpanElement>(null);
-  const singleHoverRef = useRef<HTMLSpanElement>(null);
-  const inFlightRef = useRef(false);
-
-  const isSplit = Boolean(left && right);
-
-  const handleMouseEnter = () => {
-    if (!hasInteractedWithPointer()) return;
-
-    if (isSplit) {
-      runOneShotArc(
-        inFlightRef,
-        [
-          { el: leftBaseRef.current, frames: SOFT_LEFT_OUT_FRAMES, role: "out" },
-          { el: rightBaseRef.current, frames: SOFT_RIGHT_OUT_FRAMES, role: "out" },
-          { el: leftHoverRef.current, frames: SOFT_LEFT_IN_FRAMES, role: "in" },
-          { el: rightHoverRef.current, frames: SOFT_RIGHT_IN_FRAMES, role: "in" },
-        ],
-        SOFT_ARC_TIMING,
-      );
-      return;
-    }
-
-    runOneShotArc(
-      inFlightRef,
-      [
-        { el: singleBaseRef.current, frames: SOFT_SINGLE_OUT_FRAMES, role: "out" },
-        { el: singleHoverRef.current, frames: SOFT_SINGLE_IN_FRAMES, role: "in" },
-      ],
-      SOFT_ARC_TIMING,
-    );
-  };
-
-  const content = (
-    <span className="site-footer-stage">
-      {isSplit ? (
-        <>
-          <span className="site-footer-arc-word is-left">
-            <span ref={leftBaseRef} className="site-footer-arc-layer is-base">
-              {left}
-            </span>
-            <span ref={leftHoverRef} className="site-footer-arc-layer is-hover" aria-hidden="true">
-              {left}
-            </span>
-          </span>
-          <span className="site-footer-arc-space" aria-hidden="true" />
-          <span className="site-footer-arc-word is-right">
-            <span ref={rightBaseRef} className="site-footer-arc-layer is-base">
-              {right}
-            </span>
-            <span ref={rightHoverRef} className="site-footer-arc-layer is-hover" aria-hidden="true">
-              {right}
-            </span>
-          </span>
-        </>
-      ) : (
-        <span className="site-footer-arc-word is-single">
-          <span ref={singleBaseRef} className="site-footer-arc-layer is-base">
-            {label}
-          </span>
-          <span ref={singleHoverRef} className="site-footer-arc-layer is-hover" aria-hidden="true">
-            {label}
-          </span>
-        </span>
-      )}
-    </span>
-  );
-
-  if (href && external) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="site-footer-link"
-        onMouseEnter={handleMouseEnter}
-      >
-        {content}
-      </a>
-    );
-  }
-
-  if (href) {
-    return (
-      <Link href={href} className="site-footer-link" onMouseEnter={handleMouseEnter}>
-        {content}
-      </Link>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      className="site-footer-link"
-      onClick={onClick}
-      onMouseEnter={handleMouseEnter}
-    >
-      {content}
-    </button>
-  );
-}
+const CTA_ARROW_ICON = (
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <line x1="6" y1="18" x2="18" y2="6" />
+    <polyline points="9 6 18 6 18 15" />
+  </svg>
+);
 
 export function SiteFooter() {
   useTrackPointerMovement();
-  const footerRef = useRef<HTMLElement>(null);
-  const wordmarkWrapRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const footerEl = footerRef.current;
-      const triggerEl = wordmarkWrapRef.current;
-      if (!footerEl || !triggerEl) return;
-
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-      }
-
-      const glyphEls = triggerEl.querySelectorAll<HTMLElement>(".site-footer-glyph");
-      if (glyphEls.length !== WORDMARK_GLYPHS.length) return;
-
-      gsap.registerPlugin(ScrollTrigger);
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: triggerEl,
-          start: "top+=40px bottom",
-          end: "bottom-=36px bottom",
-          scrub: 0.4,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      WORDMARK_GLYPHS.forEach(({ delay, depth, scale, tilt }, idx) => {
-        tl.fromTo(
-          glyphEls[idx],
-          { y: depth, scale, rotationX: tilt, opacity: 0.24 },
-          {
-            y: 0,
-            scale: 1,
-            rotationX: 0,
-            opacity: 1,
-            duration: 0.68,
-            ease: "power1.out",
-          },
-          delay,
-        );
-      });
-
-      let cancelled = false;
-      document.fonts?.ready.then(() => {
-        if (!cancelled) ScrollTrigger.refresh();
-      });
-
-      return () => {
-        cancelled = true;
-      };
-    },
-    { scope: footerRef },
-  );
 
   return (
-    <footer ref={footerRef} id="site-stage-footer" className="site-footer" aria-label="Site footer">
-      <div className="site-footer-inner">
-        <nav className="site-footer-grid" aria-label="Footer navigation">
-          <div className="site-footer-group">
-            <FooterArcLink href="/" label="Home" />
-            <FooterArcLink href="/collection" label="Collection" />
-            <FooterArcLink href="/docs" label="Docs" />
-            <FooterArcLink href="/releases" label="Releases" />
+    <footer id="site-stage-footer" className="site-footer" aria-label="Site footer">
+      <div className="site-footer-card">
+        <div className="site-footer-top">
+          {/* Top-Left: Brand + Impact Line + Email Updates + Components CTA */}
+          <div className="site-footer-brand-col">
+            <Link href="/" className="site-footer-brand" aria-label="Abyss Home">
+              <span className="site-footer-emblem" aria-hidden="true">
+                <BrandLogo />
+              </span>
+              <span className="site-footer-brand-name">ABYSS</span>
+            </Link>
+
+            <p className="site-footer-tagline">
+              Drop your email for new releases. Zero noise, just fresh drops.
+            </p>
+
+            <ReleaseUpdatesForm variant="inline" showConsent />
+
+            <div className="site-footer-cta-row">
+              <Link href="/collection" className="site-footer-cta-btn">
+                <ArcHoverText left="Browse" right="Collection" />
+                <span className="site-footer-cta-arrow-slot" aria-hidden="true">
+                  <span className="site-footer-cta-arrow is-primary">{CTA_ARROW_ICON}</span>
+                  <span className="site-footer-cta-arrow is-secondary">{CTA_ARROW_ICON}</span>
+                </span>
+              </Link>
+              <a
+                href={GITHUB_REPO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="site-footer-github-btn"
+                aria-label="Abyss on GitHub"
+                title="GitHub"
+              >
+                <ArcHoverIcon>{GITHUB_MARK_ICON}</ArcHoverIcon>
+              </a>
+            </div>
           </div>
 
-          <div className="site-footer-group">
-            <span className="site-footer-upcoming">
-              <span>Drops</span>
-              <span className="site-footer-soon">Soon</span>
-            </span>
-            <span className="site-footer-upcoming">
-              <span>Contribute</span>
-              <span className="site-footer-soon">Soon</span>
-            </span>
-            <span className="site-footer-upcoming">
-              <span>Join Abyss</span>
-              <span className="site-footer-soon">Soon</span>
-            </span>
-            <FooterArcLink href={GITHUB_REPO_URL} external label="GitHub" />
+          {/* Top-Right: 2 Clean Columns (Shared ArcHoverLink + Fit-Content Hover Pill) */}
+          <nav className="site-footer-columns" aria-label="Footer navigation">
+            <div className="site-footer-group">
+              <span className="site-footer-col-label">Library</span>
+              <ArcHoverLink href="/collection" left="All" right="Components" pill />
+              <ArcHoverLink href="/collection?category=3d" label="3D" pill />
+              <ArcHoverLink href="/collection?category=gallery" label="Gallery" pill />
+              <ArcHoverLink href="/collection?category=interaction" label="Interaction" pill />
+              <ArcHoverLink href="/collection?category=scroll" label="Scroll" pill />
+              <ArcHoverLink href="/collection?category=text" label="Text" pill />
+            </div>
+
+            <div className="site-footer-group">
+              <span className="site-footer-col-label">Project</span>
+              <ArcHoverLink href="/" label="Home" pill />
+              <ArcHoverLink href="/releases" label="Releases" pill />
+              <ArcHoverLink href="/docs" label="Docs" pill />
+              <span className="site-footer-upcoming">
+                <span>Drops</span>
+                <span className="site-footer-soon">Soon</span>
+              </span>
+              <span className="site-footer-upcoming">
+                <span>Contribute</span>
+                <span className="site-footer-soon">Soon</span>
+              </span>
+            </div>
+          </nav>
+        </div>
+
+        {/* Bottom: Monumental ABYSS Wordmark + Hairline + Trademark & Legal */}
+        <div className="site-footer-lower">
+          <div className="site-footer-wordmark-wrap" aria-hidden="true">
+            <span className="site-footer-wordmark">ABYSS</span>
           </div>
 
-          <div className="site-footer-group">
-            <FooterArcLink href="/privacy-policy" left="Privacy" right="Policy" />
-            <FooterArcLink href="/terms-and-conditions" left="Terms &" right="Conditions" />
-            <FooterArcLink href="/cookie-policy" left="Cookie" right="Policy" />
-            <FooterArcLink onClick={openCookieSettings} left="Cookie" right="Settings" />
+          <div className="site-footer-bottom-bar">
+            <span className="site-footer-trademark">© 2026 Abyss. All vibes reserved.</span>
+            <nav className="site-footer-legal-nav" aria-label="Legal">
+              <ArcHoverLink
+                href="/privacy-policy"
+                left="Privacy"
+                right="Policy"
+                pill
+                className="site-footer-legal-link"
+              />
+              <ArcHoverLink
+                href="/cookie-policy"
+                left="Cookie"
+                right="Policy"
+                pill
+                className="site-footer-legal-link"
+              />
+              <ArcHoverLink
+                href="/terms-and-conditions"
+                left="Terms &"
+                right="Conditions"
+                pill
+                className="site-footer-legal-link"
+              />
+              <ArcHoverLink
+                onClick={openCookieSettings}
+                left="Cookie"
+                right="Settings"
+                pill
+                className="site-footer-legal-link"
+              />
+            </nav>
           </div>
-        </nav>
-      </div>
-
-      <div ref={wordmarkWrapRef} className="site-footer-wordmark-wrap" aria-hidden="true">
-        <span className="site-footer-wordmark">
-          {WORDMARK_GLYPHS.map((glyph, idx) => (
-            <span key={idx} className="site-footer-glyph">
-              {glyph.char}
-            </span>
-          ))}
-        </span>
+        </div>
       </div>
     </footer>
   );

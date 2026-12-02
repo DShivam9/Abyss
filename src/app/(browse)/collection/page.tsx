@@ -1,14 +1,31 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
 import { CollectionCard } from "@/site/collection/CollectionCard";
 import { AmbientFluidCanvas } from "@/site/collection/AmbientFluidCanvas";
 import "@/site/collection/collection.css";
 
 const ALL_COMPONENTS = Object.values(COMPONENT_DETAILS);
+const CATEGORY_LABELS: Record<string, string> = {
+  "3d": "3D",
+  gallery: "Gallery",
+  interaction: "Interaction",
+  scroll: "Scroll",
+  text: "Text",
+};
 
 function CollectionContent() {
+  const searchParams = useSearchParams();
+  const activeCategory = searchParams.get("category")?.toLowerCase() ?? "";
+  const categoryTitle = CATEGORY_LABELS[activeCategory];
+
+  const visibleComponents = useMemo(() => {
+    if (!categoryTitle) return ALL_COMPONENTS;
+    return ALL_COMPONENTS.filter((comp) => comp.category === activeCategory);
+  }, [activeCategory, categoryTitle]);
+
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -87,9 +104,9 @@ function CollectionContent() {
           <header className="collection-gate" id="heroSection">
             <div className={`gate-main ${isReady ? "is-ready" : ""}`}>
               <div className="gate-title-row">
-                <h1 className="gate-title">Components</h1>
-                <span className="gate-count" aria-label={`${ALL_COMPONENTS.length} components`}>
-                  {ALL_COMPONENTS.length}
+                <h1 className="gate-title">{categoryTitle ?? "Components"}</h1>
+                <span className="gate-count" aria-label={`${visibleComponents.length} components`}>
+                  {visibleComponents.length}
                 </span>
               </div>
               <p className="gate-intro" id="gateIntro">
@@ -107,7 +124,7 @@ function CollectionContent() {
 
         {/* 3-Across Widescreen Gallery Wall */}
         <main className="gallery-wall" id="galleryWall" aria-label="Component Collection Gallery">
-          {ALL_COMPONENTS.map((comp, index) => (
+          {visibleComponents.map((comp, index) => (
             <CollectionCard
               key={comp.slug}
               slug={comp.slug}
