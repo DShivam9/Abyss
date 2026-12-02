@@ -9,7 +9,7 @@ build/
 .agents/
 .claude/
 .vscode/
-docs/
+/docs/
 *.png
 !public/**/*.png
 !src/components/**/*.png
