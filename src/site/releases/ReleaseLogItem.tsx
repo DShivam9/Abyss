@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ReleaseEntry } from "@/lib/data/releases-data";
-import { ReleaseDate } from "./ReleaseRow";
+import { formatShortReleaseDate, ReleaseKindAsterisk } from "./ReleaseRow";
 
 const ABYSS_EASE = [0.16, 1, 0.3, 1] as const;
 const CHEVRON_SPRING = { type: "spring", stiffness: 420, damping: 30, mass: 0.6 } as const;
@@ -11,6 +11,7 @@ const CHEVRON_SPRING = { type: "spring", stiffness: 420, damping: 30, mass: 0.6 
 interface ReleaseLogItemProps {
   entry: ReleaseEntry;
   expandCommand?: { open: boolean; version: number } | null;
+  staggerIndex?: number;
 }
 
 export function splitItems(items: string[]): {
@@ -180,12 +181,12 @@ function LogBulletSection({ label, items, isOpen, onToggle }: LogBulletSectionPr
   );
 }
 
-export function ReleaseLogItem({ entry, expandCommand }: ReleaseLogItemProps) {
+export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: ReleaseLogItemProps) {
   const { improvements, fixes } = splitItems(entry.items || []);
 
-  // Whole log + improvements open by default; fixes collapsed by default
+  // Log summary visible by default; bullet lists collapsed by default for a calm timeline
   const [isLogOpen, setIsLogOpen] = useState(true);
-  const [isImprovementsOpen, setIsImprovementsOpen] = useState(true);
+  const [isImprovementsOpen, setIsImprovementsOpen] = useState(false);
   const [isFixesOpen, setIsFixesOpen] = useState(false);
 
   useEffect(() => {
@@ -195,65 +196,75 @@ export function ReleaseLogItem({ entry, expandCommand }: ReleaseLogItemProps) {
     setIsFixesOpen(expandCommand.open);
   }, [expandCommand]);
 
+  const isFix = Boolean(entry.tags?.includes("FIX") || entry.tag === "FIX");
+  const isComponent = Boolean(entry.tags?.includes("COMPONENT") || entry.tag === "COMPONENT");
+  const entryKind = isFix ? "Fix" : isComponent ? "Component" : "Improvement";
+  const kindClass = isFix ? "is-fix" : isComponent ? "is-component" : "is-improvement";
+
   return (
-    <article className="release-row py-10 md:py-12 -mx-4 px-4 rounded-xl">
-      <div className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-4 md:gap-10 items-start">
-        {/* Left Column: Date */}
-        <ReleaseDate date={entry.date} className="md:pt-[7px]" />
-
-        {/* Right Column: Full-width Header Trigger + Smooth Disclosure Body */}
-        <div className="min-w-0">
-          <button
-            type="button"
-            onClick={() => setIsLogOpen((prev) => !prev)}
-            aria-expanded={isLogOpen}
-            aria-label={isLogOpen ? `Minimize ${entry.title}` : `Expand ${entry.title}`}
-            className="w-full flex items-center justify-between gap-6 py-1 -my-1 -mx-3 px-3 text-left group cursor-pointer select-none"
-          >
-            <h3
-              className="text-xl md:text-[23px] font-medium text-[var(--rel-title)] tracking-normal leading-snug group-hover:opacity-90 transition-opacity duration-150"
-              style={{ fontFamily: "var(--font-newblack, sans-serif)" }}
-            >
-              {entry.title}
-            </h3>
-
-            <span className="w-10 h-10 -mr-1.5 flex items-center justify-center text-[var(--rel-muted)] group-hover:text-[var(--rel-title)] group-active:scale-90 transition-[color,transform] duration-150 shrink-0">
-              <LogChevron isOpen={isLogOpen} size={16} />
-            </span>
-          </button>
-
-          <AccordionDisclosure isOpen={isLogOpen}>
-            <div className="pt-3">
-              {entry.summary && (
-                <p
-                  className="text-[15.5px] text-[var(--rel-summary)] leading-[1.6] font-normal max-w-2xl"
-                  style={{ fontFamily: "var(--font-soehne, sans-serif)", textWrap: "pretty" }}
-                >
-                  {entry.summary}
-                </p>
-              )}
-
-              {(improvements.length > 0 || fixes.length > 0) && (
-                <div className={`${entry.summary ? "mt-5" : ""} space-y-3`}>
-                  <LogBulletSection
-                    label="Improvements"
-                    items={improvements}
-                    isOpen={isImprovementsOpen}
-                    onToggle={() => setIsImprovementsOpen((prev) => !prev)}
-                  />
-
-                  <LogBulletSection
-                    label="Fixes"
-                    items={fixes}
-                    isOpen={isFixesOpen}
-                    onToggle={() => setIsFixesOpen((prev) => !prev)}
-                  />
-                </div>
-              )}
-            </div>
-          </AccordionDisclosure>
-        </div>
+    <article
+      className="release-row py-8 md:py-9"
+      style={{ "--row-idx": staggerIndex } as React.CSSProperties}
+    >
+      <div className="flex items-center gap-3 text-[12.5px] tabular-nums select-none">
+        <time dateTime={entry.date} className="text-[var(--rel-muted)]">
+          {formatShortReleaseDate(entry.date)}
+        </time>
+        <span className={`releases-kind-tag ${kindClass}`}>
+          <ReleaseKindAsterisk />
+          <span>{entryKind}</span>
+        </span>
       </div>
+
+      <button
+        type="button"
+        onClick={() => setIsLogOpen((prev) => !prev)}
+        aria-expanded={isLogOpen}
+        aria-label={isLogOpen ? `Minimize ${entry.title}` : `Expand ${entry.title}`}
+        className="mt-2 w-full flex items-center justify-between gap-6 py-0.5 -my-0.5 -mx-2 px-2 text-left group cursor-pointer select-none"
+      >
+        <h3
+          className="text-[19px] md:text-[20px] font-medium text-[var(--rel-title)] tracking-[-0.01em] leading-snug group-hover:opacity-85 transition-opacity duration-150"
+          style={{ fontFamily: "var(--font-newblack, sans-serif)" }}
+        >
+          {entry.title}
+        </h3>
+
+        <span className="w-8 h-8 -mr-1.5 flex items-center justify-center text-[var(--rel-muted)] group-hover:text-[var(--rel-title)] group-active:scale-90 transition-[color,transform] duration-150 shrink-0">
+          <LogChevron isOpen={isLogOpen} size={15} />
+        </span>
+      </button>
+
+      <AccordionDisclosure isOpen={isLogOpen}>
+        <div className="pt-2.5">
+          {entry.summary && (
+            <p
+              className="text-[14.5px] text-[var(--rel-summary)] leading-[1.65] font-normal max-w-[640px]"
+              style={{ fontFamily: "var(--font-soehne, sans-serif)", textWrap: "pretty" }}
+            >
+              {entry.summary}
+            </p>
+          )}
+
+          {(improvements.length > 0 || fixes.length > 0) && (
+            <div className={`${entry.summary ? "mt-4" : ""} space-y-2.5`}>
+              <LogBulletSection
+                label="Improvements"
+                items={improvements}
+                isOpen={isImprovementsOpen}
+                onToggle={() => setIsImprovementsOpen((prev) => !prev)}
+              />
+
+              <LogBulletSection
+                label="Fixes"
+                items={fixes}
+                isOpen={isFixesOpen}
+                onToggle={() => setIsFixesOpen((prev) => !prev)}
+              />
+            </div>
+          )}
+        </div>
+      </AccordionDisclosure>
     </article>
   );
 }

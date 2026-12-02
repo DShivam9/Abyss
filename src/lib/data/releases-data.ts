@@ -30,6 +30,21 @@ export interface ReleaseEntry {
 
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
+    id: "commit-45",
+    date: "2026-12-03",
+    displayDate: "Dec 3, 2026 • 01:30 IST",
+    tags: ["IMPROVEMENT", "MAJOR"],
+    title: "Redesigned Docs, Releases, and Navigation",
+    summary:
+      "Launched the new documentation portal and redesigned the navigation bar, footer, and releases changelog.",
+    items: [
+      "Added a centered documentation portal with smooth section transitions",
+      "Redesigned the top navigation bar, command palette, and footer",
+      "Rebuilt the releases page with live search, filters, and timeline navigation",
+      "Smoothed component entrance timings and button hover interactions",
+    ],
+  },
+  {
     id: "commit-44",
     date: "2026-12-01",
     displayDate: "Dec 1, 2026 • 12:40 IST",

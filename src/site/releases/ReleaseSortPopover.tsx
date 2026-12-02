@@ -347,15 +347,15 @@ export function ReleaseSortPopover({
                   : { opacity: 1, transition: { duration: 0 } }
               }
             >
-              {/* Anchor droplet inside Sort pill: pulls taut on launch, catches return cleanly */}
+              {/* Anchor droplet inside Filter trigger: pulls taut on launch, catches return cleanly */}
               <motion.div
                 key={isOpen ? "anchor-open" : "anchor-close"}
-                className="absolute rounded-full bg-[var(--rel-popover-anchor)]"
+                className="absolute rounded-[6px] bg-[var(--rel-popover-anchor)]"
                 style={{
                   left: anchorLeft,
-                  top: -58,
+                  top: -46,
                   width: boxGeo.triggerWidth,
-                  height: 46,
+                  height: 34,
                 }}
                 initial={{ opacity: isOpen ? 1 : 0.92, scaleX: 1, scaleY: 1, y: 0 }}
                 animate={{

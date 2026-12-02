@@ -1,72 +1,26 @@
 "use client";
 
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { RELEASES_DATA, type ReleaseEntry } from "@/lib/data/releases-data";
 import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
 import { ReleaseMajorDrop } from "@/site/releases/ReleaseMajorDrop";
 import { ReleaseLogItem } from "@/site/releases/ReleaseLogItem";
-import {
-  ReleaseSortPopover,
-  type MonthOption,
-  type SortOrder,
-} from "@/site/releases/ReleaseSortPopover";
+import { formatMonthHeading, ReleaseKindAsterisk } from "@/site/releases/ReleaseRow";
 import { ReleaseSearchInput } from "@/site/releases/ReleaseSearchInput";
 import "@/site/releases/releases.css";
 
-const BATCH_SIZE = 6;
 const SEARCH_SETTLE_MS = 140;
-const MIN_LOAD_MS = 650;
-const MAX_MEDIA_WAIT_MS = 1400;
-const ABYSS_EASE = [0.16, 1, 0.3, 1] as const;
-// ponytail: measured pixel bounds prevent layoutId scaleX corner warping; settles <260ms
-const PILL_GLIDE_SPRING = { type: "spring", stiffness: 320, damping: 30, mass: 0.75 } as const;
-const SPOKE_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315] as const;
-
-function ActivitySpinner() {
-  return (
-    <span className="releases-activity-spinner" aria-hidden="true">
-      {SPOKE_ANGLES.map((deg, idx) => (
-        <span
-          key={deg}
-          className="releases-activity-spoke"
-          style={{
-            transform: `rotate(${deg}deg)`,
-            animationDelay: `${-800 + idx * 100}ms`,
-          }}
-        />
-      ))}
-    </span>
-  );
-}
-
-const feedSheetVariants = {
-  enter: (dir: number) => ({
-    opacity: 0,
-    x: dir === 0 ? 0 : dir * 16,
-    y: dir === 0 ? 6 : 0,
-  }),
-  center: {
-    opacity: 1,
-    x: 0,
-    y: 0,
-    transition: { duration: 0.32, ease: ABYSS_EASE },
-  },
-  exit: (dir: number) => ({
-    opacity: 0,
-    x: dir === 0 ? 0 : dir * -14,
-    y: dir === 0 ? -4 : 0,
-    transition: { duration: 0.2, ease: [0.23, 1, 0.32, 1] as const },
-  }),
-};
+const FAR_JUMP_THRESHOLD_PX = 1800;
+const MAX_STAGGER_ROWS = 5;
 
 type FilterType = "all" | "components" | "improvements" | "fixes";
 
-const FILTER_OPTIONS: { key: FilterType; label: string }[] = [
+const FILTER_OPTIONS: { key: FilterType; label: string; kindClass?: string }[] = [
   { key: "all", label: "All" },
-  { key: "components", label: "Components" },
-  { key: "improvements", label: "Improvements" },
-  { key: "fixes", label: "Fixes" },
+  { key: "components", label: "Components", kindClass: "is-component" },
+  { key: "improvements", label: "Improvements", kindClass: "is-improvement" },
+  { key: "fixes", label: "Fixes", kindClass: "is-fix" },
 ];
 
 function hasTag(entry: ReleaseEntry, tag: "COMPONENT" | "IMPROVEMENT" | "FIX"): boolean {
@@ -84,100 +38,65 @@ function isMajorDrop(entry: ReleaseEntry): boolean {
   return Boolean(hasTag(entry, "COMPONENT") && hasShowcaseSlug);
 }
 
+interface MonthGroup {
+  key: string;
+  label: string;
+  entries: ReleaseEntry[];
+}
+
 export default function ReleasesPage() {
   const prefersReduced = useReducedMotion();
-  const [visualFilter, setVisualFilter] = useState<FilterType>("all");
   const [activeFilter, setActiveFilter] = useState<FilterType>("all");
   const [filterDirection, setFilterDirection] = useState<number>(1);
+  const [filterEpoch, setFilterEpoch] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("desc");
-  const [selectedMonth, setSelectedMonth] = useState<string>("all");
-  const [expandCommand, setExpandCommand] = useState<{ open: boolean; version: number } | null>(
-    null,
-  );
-  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
-  const [revealFromIndex, setRevealFromIndex] = useState(BATCH_SIZE);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const loadTokenRef = useRef(0);
-  const pillRefs = useRef<Partial<Record<FilterType, HTMLButtonElement | null>>>({});
-  const [pillBounds, setPillBounds] = useState<{
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-  } | null>(null);
+  const [activeMonthKey, setActiveMonthKey] = useState<string>("");
+  const [arrivedMonth, setArrivedMonth] = useState<{ key: string; token: number } | null>(null);
+  const activeMonthRef = useRef<string>("");
+  const scrollLockUntilRef = useRef<number>(0);
+  const arrivalTimerRef = useRef<number>(0);
+  const filterRefs = useRef<Partial<Record<FilterType, HTMLButtonElement | null>>>({});
+  const monthRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const filterNeedleRef = useRef<HTMLSpanElement>(null);
+  const monthNeedleRef = useRef<HTMLSpanElement>(null);
 
-  const monthOptions = useMemo<MonthOption[]>(() => {
-    const seen = new Set<string>();
-    const options: MonthOption[] = [];
-    for (const entry of RELEASES_DATA) {
-      const key = entry.date.slice(0, 7);
-      if (!seen.has(key)) {
-        seen.add(key);
-        const [y, m] = key.split("-").map(Number);
-        const label = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "short" });
-        options.push({ key, label });
+  const moveNeedle = useCallback(
+    (needle: HTMLSpanElement | null, target: HTMLButtonElement | null) => {
+      if (!needle) return;
+      if (!target) {
+        needle.style.opacity = "0";
+        return;
       }
-    }
-    return options;
-  }, []);
-
-  const syncPillBounds = useCallback((filter: FilterType) => {
-    const el = pillRefs.current[filter];
-    if (!el) return;
-    setPillBounds({
-      x: el.offsetLeft,
-      y: el.offsetTop,
-      width: el.offsetWidth,
-      height: el.offsetHeight,
-    });
-  }, []);
-
-  useLayoutEffect(() => {
-    syncPillBounds(visualFilter);
-    const onResize = () => syncPillBounds(visualFilter);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [visualFilter, syncPillBounds]);
+      const centerY = target.offsetTop + target.offsetHeight / 2 - 8;
+      needle.style.transform = `translate3d(0, ${centerY}px, 0)`;
+      needle.style.opacity = "1";
+    },
+    [],
+  );
 
   useEffect(() => {
     const trimmed = searchQuery.trim();
     if (!trimmed) {
       setFilterDirection(0);
       setDebouncedQuery("");
-      setVisibleCount(BATCH_SIZE);
-      setRevealFromIndex(BATCH_SIZE);
       return;
     }
 
     const timer = window.setTimeout(() => {
       setFilterDirection(0);
       setDebouncedQuery(trimmed);
-      setVisibleCount(BATCH_SIZE);
-      setRevealFromIndex(BATCH_SIZE);
     }, SEARCH_SETTLE_MS);
 
     return () => window.clearTimeout(timer);
   }, [searchQuery]);
 
-  useEffect(() => {
-    return () => {
-      loadTokenRef.current += 1;
-    };
-  }, []);
-
   const filteredEntries = useMemo(() => {
-    const matches = RELEASES_DATA.filter((entry) => {
-      // 1. Tag / Category filter — exact 1:1 counterpart with release tags
+    return RELEASES_DATA.filter((entry) => {
       if (activeFilter === "components" && !hasTag(entry, "COMPONENT")) return false;
       if (activeFilter === "improvements" && !hasTag(entry, "IMPROVEMENT")) return false;
       if (activeFilter === "fixes" && !hasTag(entry, "FIX")) return false;
 
-      // 2. Month filter
-      if (selectedMonth !== "all" && !entry.date.startsWith(selectedMonth)) return false;
-
-      // 3. Search query filter
       if (debouncedQuery) {
         const q = debouncedQuery.toLowerCase();
         const matchTitle = entry.title.toLowerCase().includes(q);
@@ -189,303 +108,360 @@ export default function ReleasesPage() {
 
       return true;
     });
+  }, [activeFilter, debouncedQuery]);
 
-    if (sortOrder === "asc") {
-      return [...matches].sort((a, b) => a.date.localeCompare(b.date));
+  const monthGroups = useMemo<MonthGroup[]>(() => {
+    const groups: MonthGroup[] = [];
+    const byKey = new Map<string, MonthGroup>();
+
+    for (const entry of filteredEntries) {
+      const key = entry.date.slice(0, 7);
+      let group = byKey.get(key);
+      if (!group) {
+        group = { key, label: formatMonthHeading(key), entries: [] };
+        byKey.set(key, group);
+        groups.push(group);
+      }
+      group.entries.push(entry);
     }
-    return matches;
-  }, [activeFilter, selectedMonth, debouncedQuery, sortOrder]);
 
-  const visibleEntries = filteredEntries.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredEntries.length;
+    return groups;
+  }, [filteredEntries]);
 
-  const handleShowMore = () => {
-    if (isLoadingMore || !hasMore) return;
+  useLayoutEffect(() => {
+    const update = () =>
+      moveNeedle(filterNeedleRef.current, filterRefs.current[activeFilter] ?? null);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [activeFilter, moveNeedle]);
 
-    const token = ++loadTokenRef.current;
-    const nextBatch = filteredEntries.slice(visibleCount, visibleCount + BATCH_SIZE);
-    const nextCount = Math.min(visibleCount + BATCH_SIZE, filteredEntries.length);
+  // Keep activeMonthKey valid whenever the filtered month groups change
+  useEffect(() => {
+    if (monthGroups.length === 0) {
+      activeMonthRef.current = "";
+      setActiveMonthKey("");
+      return;
+    }
+    const nextKey = monthGroups.some((g) => g.key === activeMonthRef.current)
+      ? activeMonthRef.current
+      : monthGroups[0].key;
+    activeMonthRef.current = nextKey;
+    setActiveMonthKey(nextKey);
+  }, [monthGroups]);
 
-    setIsLoadingMore(true);
+  useLayoutEffect(() => {
+    const update = () =>
+      moveNeedle(
+        monthNeedleRef.current,
+        activeMonthKey ? (monthRefs.current[activeMonthKey] ?? null) : null,
+      );
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [activeMonthKey, monthGroups, moveNeedle]);
 
-    // Preload any major-drop poster media in the incoming batch before revealing rows
-    const mediaUrls = nextBatch
-      .filter((entry) => isMajorDrop(entry))
-      .map((entry) => {
-        const slug = entry.affectedSlugs?.find((s) => s in COMPONENT_DETAILS);
-        const filename = slug ? COMPONENT_DETAILS[slug]?.filename : undefined;
-        return filename ? (filename.startsWith("/") ? filename : `/${filename}`) : null;
-      })
-      .filter((src): src is string => Boolean(src));
+  // Deterministic rAF-throttled scroll tracker; pauses briefly during programmatic jumps
+  useEffect(() => {
+    if (monthGroups.length === 0) return;
 
-    const mediaReady = Promise.all(
-      mediaUrls.map(
-        (src) =>
-          new Promise<void>((resolve) => {
-            const img = new window.Image();
-            img.onload = () => resolve();
-            img.onerror = () => resolve();
-            img.src = src;
-          }),
-      ),
-    );
+    let rafId = 0;
+    const syncActiveMonthFromScroll = () => {
+      rafId = 0;
+      if (performance.now() < scrollLockUntilRef.current) return;
 
-    const minDelay = new Promise<void>((resolve) =>
-      window.setTimeout(resolve, prefersReduced ? 0 : MIN_LOAD_MS),
-    );
-    const maxWait = new Promise<void>((resolve) => window.setTimeout(resolve, MAX_MEDIA_WAIT_MS));
+      const triggerY = 168;
+      let currentKey = monthGroups[0].key;
 
-    Promise.all([minDelay, Promise.race([mediaReady, maxWait])]).then(() => {
-      if (loadTokenRef.current !== token) return;
-      setRevealFromIndex(visibleCount);
-      setVisibleCount(nextCount);
-      setIsLoadingMore(false);
-    });
-  };
+      for (const group of monthGroups) {
+        const el = document.getElementById(`release-month-${group.key}`);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          currentKey = group.key;
+        } else {
+          break;
+        }
+      }
+
+      if (currentKey !== activeMonthRef.current) {
+        activeMonthRef.current = currentKey;
+        moveNeedle(monthNeedleRef.current, monthRefs.current[currentKey] ?? null);
+        setActiveMonthKey(currentKey);
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(syncActiveMonthFromScroll);
+    };
+
+    syncActiveMonthFromScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [monthGroups, moveNeedle]);
+
+  useEffect(() => {
+    return () => {
+      if (arrivalTimerRef.current) window.clearTimeout(arrivalTimerRef.current);
+    };
+  }, []);
 
   const handleFilterChange = (nextFilter: FilterType) => {
-    if (nextFilter === visualFilter && nextFilter === activeFilter) return;
-
-    loadTokenRef.current += 1;
-    setIsLoadingMore(false);
-
-    const prevIdx = FILTER_OPTIONS.findIndex((o) => o.key === visualFilter);
+    if (nextFilter === activeFilter) return;
+    const prevIdx = FILTER_OPTIONS.findIndex((o) => o.key === activeFilter);
     const nextIdx = FILTER_OPTIONS.findIndex((o) => o.key === nextFilter);
     setFilterDirection(nextIdx >= prevIdx ? 1 : -1);
-
-    // Trigger pill glide and directional feed transition together on frame 1
-    syncPillBounds(nextFilter);
-    setVisualFilter(nextFilter);
+    setFilterEpoch((prev) => prev + 1);
     setActiveFilter(nextFilter);
-    setVisibleCount(BATCH_SIZE);
-    setRevealFromIndex(BATCH_SIZE);
+  };
+
+  const handleJumpToMonth = (monthKey: string) => {
+    activeMonthRef.current = monthKey;
+    moveNeedle(monthNeedleRef.current, monthRefs.current[monthKey] ?? null);
+    setActiveMonthKey(monthKey);
+
+    const target = document.getElementById(`release-month-${monthKey}`);
+    if (!target) return;
+
+    const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 96);
+    const distance = Math.abs(targetTop - window.scrollY);
+    const isFarJump = distance > FAR_JUMP_THRESHOLD_PX;
+
+    // Lock scroll-spy while gliding so the rail needle doesn't flicker through intermediate months
+    scrollLockUntilRef.current = performance.now() + (isFarJump || prefersReduced ? 120 : 620);
+
+    window.scrollTo({
+      top: targetTop,
+      behavior: prefersReduced || isFarJump ? "auto" : "smooth",
+    });
+
+    if (!prefersReduced) {
+      const token = Date.now();
+      setArrivedMonth({ key: monthKey, token });
+      if (arrivalTimerRef.current) window.clearTimeout(arrivalTimerRef.current);
+      arrivalTimerRef.current = window.setTimeout(() => {
+        setArrivedMonth((curr) => (curr?.token === token ? null : curr));
+      }, 720);
+    }
   };
 
   return (
     <div className="releases-page">
       <main
         id="main-content"
-        className="w-full max-w-[1560px] mx-auto px-6 md:px-12 lg:px-20 pt-32 md:pt-40 lg:pt-44 pb-12 md:pb-16"
+        className="w-full max-w-[1080px] mx-auto px-6 md:px-10 pt-32 md:pt-40 pb-24 md:pb-32"
       >
-        {/* Page Header: Ultra-widescreen span with left-anchored titles & pills, right-anchored search */}
-        <header className="mb-12 md:mb-16">
-          {/* Top: Title & Subtitle */}
-          <div>
-            <h1
-              className="text-4xl md:text-5xl lg:text-[56px] text-[var(--rel-title)] tracking-[-0.035em] uppercase select-none font-extrabold leading-none"
-              style={{
-                fontFamily: "var(--font-neue-machina, sans-serif)",
-                fontWeight: 800,
-              }}
-            >
-              Releases
-            </h1>
-            <p
-              className="text-base md:text-lg text-[var(--rel-subtitle)] font-normal mt-4 max-w-2xl leading-relaxed"
-              style={{ fontFamily: "var(--font-soehne, sans-serif)" }}
-            >
-              A continuous record of every new component drop, visual tweak, and stability fix
-              across the library.
-            </p>
-          </div>
-
-          {/* Bottom: Filter Pills on left, Search on right */}
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 mt-9 md:mt-11">
-            {/* Left: Filter Pills */}
-            <div className="relative flex flex-wrap items-center gap-2.5">
-              {pillBounds && (
-                <motion.span
-                  aria-hidden="true"
-                  className="releases-filter-pill-indicator"
-                  initial={false}
-                  animate={{
-                    x: pillBounds.x,
-                    y: pillBounds.y,
-                    width: pillBounds.width,
-                    height: pillBounds.height,
-                  }}
-                  transition={prefersReduced ? { duration: 0 } : PILL_GLIDE_SPRING}
-                />
-              )}
-              {FILTER_OPTIONS.map((option) => {
-                const isSelected = visualFilter === option.key;
-                return (
-                  <button
-                    key={option.key}
-                    ref={(el) => {
-                      pillRefs.current[option.key] = el;
-                    }}
-                    type="button"
-                    aria-pressed={activeFilter === option.key}
-                    onClick={() => handleFilterChange(option.key)}
-                    className={`releases-filter-pill ${isSelected ? "is-selected" : ""} ${!pillBounds ? "is-ssr-fallback" : ""}`}
-                  >
-                    <span aria-hidden="true" className="releases-filter-pill-glass" />
-                    <span className="releases-filter-pill-label">{option.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right: Search Box & Sort/Filter Popover */}
-            <div className="flex items-center gap-2.5 sm:justify-end">
+        <div className="grid grid-cols-1 lg:grid-cols-[200px_minmax(0,680px)] gap-10 lg:gap-20 items-start">
+          {/* Left Sticky Navigation Rail: Search + Minimal Filter + Live Scroll Date Tracker */}
+          <aside className="hidden lg:block lg:sticky lg:top-32 space-y-9 select-none">
+            <div>
               <ReleaseSearchInput
                 value={searchQuery}
                 onChange={setSearchQuery}
                 onClear={() => setSearchQuery("")}
               />
-
-              <ReleaseSortPopover
-                sortOrder={sortOrder}
-                onSortOrderChange={(order) => {
-                  if (order === sortOrder) return;
-                  loadTokenRef.current += 1;
-                  setIsLoadingMore(false);
-                  setFilterDirection(order === "asc" ? 1 : -1);
-                  setSortOrder(order);
-                  setVisibleCount(BATCH_SIZE);
-                  setRevealFromIndex(BATCH_SIZE);
-                }}
-                monthOptions={monthOptions}
-                selectedMonth={selectedMonth}
-                onMonthChange={(month) => {
-                  if (month === selectedMonth) return;
-                  const keys = ["all", ...monthOptions.map((m) => m.key)];
-                  const prevIdx = keys.indexOf(selectedMonth);
-                  const nextIdx = keys.indexOf(month);
-                  setFilterDirection(nextIdx >= prevIdx ? 1 : -1);
-                  setSelectedMonth(month);
-                  setVisibleCount(BATCH_SIZE);
-                }}
-                onExpandAll={(open) =>
-                  setExpandCommand((prev) => ({ open, version: (prev?.version ?? 0) + 1 }))
-                }
-                onReset={() => {
-                  if (sortOrder === "desc" && selectedMonth === "all") return;
-                  setFilterDirection(-1);
-                  setSortOrder("desc");
-                  setSelectedMonth("all");
-                  setVisibleCount(BATCH_SIZE);
-                }}
-              />
             </div>
-          </div>
-        </header>
 
-        {/* Directional sheet transition synced to pill travel; calm vertical crossfade on search */}
-        <div className="relative min-h-[60vh]">
-          <AnimatePresence mode="wait" custom={filterDirection} initial={false}>
-            <motion.div
-              key={`${activeFilter}-${sortOrder}-${selectedMonth}-${debouncedQuery.toLowerCase()}`}
-              custom={filterDirection}
-              variants={prefersReduced ? undefined : feedSheetVariants}
-              initial={prefersReduced ? false : "enter"}
-              animate="center"
-              exit={prefersReduced ? undefined : "exit"}
-            >
-              {visibleEntries.length > 0 ? (
-                <section className="max-w-4xl mx-auto">
-                  {visibleEntries.map((entry, idx) => {
-                    const isNewBatch = !prefersReduced && idx >= revealFromIndex;
-                    const rowDelay = isNewBatch
-                      ? Math.min((idx - revealFromIndex) * 0.045, 0.22)
-                      : 0;
-                    const content = isMajorDrop(entry) ? (
-                      <ReleaseMajorDrop entry={entry} priority={idx === 0} />
-                    ) : (
-                      <ReleaseLogItem entry={entry} expandCommand={expandCommand} />
-                    );
+            <nav aria-label="Filter releases by category">
+              <p className="releases-rail-heading">Filter</p>
+              <div className="releases-rail-list">
+                <span ref={filterNeedleRef} aria-hidden="true" className="releases-rail-needle" />
+                {FILTER_OPTIONS.map((option) => {
+                  const isSelected = activeFilter === option.key;
+                  return (
+                    <button
+                      key={option.key}
+                      ref={(el) => {
+                        filterRefs.current[option.key] = el;
+                      }}
+                      type="button"
+                      aria-pressed={isSelected}
+                      onClick={() => handleFilterChange(option.key)}
+                      className={`releases-rail-btn ${isSelected ? "is-active" : ""}`}
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        {option.kindClass && <ReleaseKindAsterisk className={option.kindClass} />}
+                        <span>{option.label}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </nav>
 
-                    if (!isNewBatch) {
-                      return <React.Fragment key={entry.id}>{content}</React.Fragment>;
-                    }
-
+            {monthGroups.length > 0 && (
+              <nav aria-label="Jump to release month">
+                <p className="releases-rail-heading">Timeline</p>
+                <div className="releases-rail-list">
+                  <span ref={monthNeedleRef} aria-hidden="true" className="releases-rail-needle" />
+                  {monthGroups.map((group) => {
+                    const isActive = activeMonthKey === group.key;
                     return (
-                      <motion.div
-                        key={entry.id}
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.36, delay: rowDelay, ease: ABYSS_EASE }}
+                      <button
+                        key={group.key}
+                        ref={(el) => {
+                          monthRefs.current[group.key] = el;
+                        }}
+                        type="button"
+                        aria-current={isActive ? "true" : undefined}
+                        onClick={() => handleJumpToMonth(group.key)}
+                        className={`releases-rail-btn is-month ${isActive ? "is-active" : ""}`}
                       >
-                        {content}
-                      </motion.div>
+                        <span>{group.label}</span>
+                        <span className="releases-rail-count">{group.entries.length}</span>
+                      </button>
                     );
                   })}
-                </section>
-              ) : (
-                <div className="max-w-4xl mx-auto">
-                  <div className="release-row py-16 md:py-20 text-center -mx-4 px-4 rounded-xl">
+                </div>
+              </nav>
+            )}
+          </aside>
+
+          {/* Right Documentation Stream */}
+          <div className="min-w-0">
+            <header className="pb-8 border-b border-[var(--rel-divider)]">
+              <h1
+                className="text-[34px] md:text-[42px] text-[var(--rel-title)] tracking-[-0.03em] select-none font-medium leading-[1.08]"
+                style={{ fontFamily: "var(--font-newblack, sans-serif)" }}
+              >
+                Releases
+              </h1>
+              <p
+                className="text-[16px] md:text-[17px] text-[var(--rel-subtitle)] font-normal mt-3 max-w-[540px] leading-[1.6]"
+                style={{ fontFamily: "var(--font-soehne, sans-serif)", textWrap: "pretty" }}
+              >
+                New components, motion tweaks, and the small fixes that keep the library feeling
+                sharp.
+              </p>
+
+              {/* Mobile Search + Minimal Filter Links */}
+              <div className="lg:hidden mt-6 space-y-4">
+                <ReleaseSearchInput
+                  value={searchQuery}
+                  onChange={setSearchQuery}
+                  onClear={() => setSearchQuery("")}
+                />
+
+                <div className="flex flex-wrap items-center gap-4">
+                  {FILTER_OPTIONS.map((option) => {
+                    const isSelected = activeFilter === option.key;
+                    return (
+                      <button
+                        key={option.key}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => handleFilterChange(option.key)}
+                        className={`releases-mobile-tab inline-flex items-center gap-1.5 ${isSelected ? "is-active" : ""}`}
+                      >
+                        {option.kindClass && <ReleaseKindAsterisk className={option.kindClass} />}
+                        <span>{option.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </header>
+
+            {/* Full Continuous Documentation Stream grouped by Month */}
+            <div className="relative min-h-[50vh]">
+              <div
+                key={`${activeFilter}-${debouncedQuery.toLowerCase()}`}
+                className={`releases-stream ${filterEpoch > 0 ? "is-switching" : ""}`}
+                style={{ "--drift-dir": filterDirection } as React.CSSProperties}
+              >
+                {monthGroups.length > 0 ? (
+                  <div className="divide-y divide-[var(--rel-divider)]">
+                    {(() => {
+                      let globalRowIdx = 0;
+                      return monthGroups.map((group) => {
+                        const isArriving = arrivedMonth?.key === group.key;
+                        return (
+                          <section
+                            key={group.key}
+                            id={`release-month-${group.key}`}
+                            data-month-key={group.key}
+                            className="releases-month-section pt-9 pb-4 first:pt-8"
+                          >
+                            <div className="releases-month-header mb-5">
+                              <span
+                                className="block text-[12px] text-[var(--rel-muted)] tabular-nums"
+                                style={{ fontFamily: "var(--font-soehne, sans-serif)" }}
+                              >
+                                {group.entries.length}{" "}
+                                {group.entries.length === 1 ? "entry" : "entries"}
+                              </span>
+                              <div className="releases-month-title-wrap mt-1">
+                                <h2
+                                  className={`releases-month-title text-[21px] md:text-[23px] font-medium text-[var(--rel-title)] tracking-[-0.015em] leading-snug ${isArriving ? "is-arriving" : ""}`}
+                                  style={{ fontFamily: "var(--font-newblack, sans-serif)" }}
+                                >
+                                  {group.label}
+                                </h2>
+                                {isArriving && (
+                                  <span
+                                    key={arrivedMonth.token}
+                                    aria-hidden="true"
+                                    className="releases-month-arrival-line"
+                                  />
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="releases-month-entries">
+                              {group.entries.map((entry) => {
+                                const staggerIndex = Math.min(globalRowIdx++, MAX_STAGGER_ROWS);
+                                return isMajorDrop(entry) ? (
+                                  <ReleaseMajorDrop
+                                    key={entry.id}
+                                    entry={entry}
+                                    staggerIndex={staggerIndex}
+                                  />
+                                ) : (
+                                  <ReleaseLogItem
+                                    key={entry.id}
+                                    entry={entry}
+                                    staggerIndex={staggerIndex}
+                                  />
+                                );
+                              })}
+                            </div>
+                          </section>
+                        );
+                      });
+                    })()}
+                  </div>
+                ) : (
+                  <div className="py-16 md:py-20">
                     <p
-                      className="text-2xl md:text-[28px] font-medium text-[var(--rel-body)] leading-snug tracking-normal"
-                      style={{
-                        fontFamily: "var(--font-newblack, sans-serif)",
-                        textWrap: "balance",
-                      }}
+                      className="text-xl md:text-[22px] font-medium text-[var(--rel-body)] leading-snug"
+                      style={{ fontFamily: "var(--font-newblack, sans-serif)" }}
                     >
-                      Nothing matched that. We checked twice.
+                      Nothing matched that.
                     </p>
                     <p
-                      className="mt-2.5 text-[15.5px] md:text-base text-[var(--rel-muted)] leading-relaxed"
-                      style={{ fontFamily: "var(--font-soehne, sans-serif)", textWrap: "pretty" }}
+                      className="mt-2 text-[14.5px] text-[var(--rel-muted)] leading-relaxed"
+                      style={{ fontFamily: "var(--font-soehne, sans-serif)" }}
                     >
-                      Try another word, or reset filters and blame the search bar.
+                      Try another word or clear the active filters.
                     </p>
                     <button
                       type="button"
                       onClick={() => {
                         handleFilterChange("all");
                         setSearchQuery("");
-                        setSortOrder("desc");
-                        setSelectedMonth("all");
                       }}
-                      className="mt-7 releases-show-more-btn"
+                      className="mt-5 releases-open-link"
                     >
                       Reset filters
                     </button>
                   </div>
-                </div>
-              )}
-
-              {/* Show More Button */}
-              {hasMore && (
-                <div className="max-w-4xl mx-auto pt-8 md:pt-10 flex justify-start">
-                  <button
-                    type="button"
-                    onClick={handleShowMore}
-                    disabled={isLoadingMore}
-                    aria-busy={isLoadingMore}
-                    className="releases-show-more-btn"
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      {isLoadingMore ? (
-                        <motion.span
-                          key="loading"
-                          className="inline-flex items-center gap-2"
-                          initial={prefersReduced ? false : { opacity: 0, y: 3 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={prefersReduced ? undefined : { opacity: 0, y: -3 }}
-                          transition={{ duration: 0.12, ease: ABYSS_EASE }}
-                        >
-                          <ActivitySpinner />
-                          <span>Loading</span>
-                        </motion.span>
-                      ) : (
-                        <motion.span
-                          key="idle"
-                          initial={prefersReduced ? false : { opacity: 0, y: 3 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={prefersReduced ? undefined : { opacity: 0, y: -3 }}
-                          transition={{ duration: 0.1, ease: ABYSS_EASE }}
-                        >
-                          Show more
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </button>
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </main>
     </div>

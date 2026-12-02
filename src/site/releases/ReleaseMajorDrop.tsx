@@ -1,151 +1,86 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import React from "react";
+import { ArrowUpRight } from "lucide-react";
 import type { ReleaseEntry } from "@/lib/data/releases-data";
-import { COMPONENT_DETAILS } from "@/lib/registry";
-import { cleanSummary, ReleaseDate } from "./ReleaseRow";
+import { cleanSummary, formatShortReleaseDate, ReleaseKindAsterisk } from "./ReleaseRow";
 
 interface ReleaseMajorDropProps {
   entry: ReleaseEntry;
-  priority?: boolean;
+  staggerIndex?: number;
 }
 
-function DropMediaStage({
-  videoSrc,
-  imageSrc,
-  alt,
-  priority = false,
-}: {
-  videoSrc?: string;
-  imageSrc: string;
-  alt: string;
-  priority?: boolean;
-}) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoFailed, setVideoFailed] = useState(false);
-
-  // Respect off-screen animation sleep and reduced-motion preference for drop videos
-  useEffect(() => {
-    const videoEl = videoRef.current;
-    if (!videoEl || !videoSrc || videoFailed) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      videoEl.pause();
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!videoEl) return;
-        if (entry.isIntersecting) {
-          videoEl.play().catch(() => {});
-        } else {
-          videoEl.pause();
-        }
-      },
-      { threshold: 0.15 },
-    );
-
-    observer.observe(videoEl);
-    return () => observer.disconnect();
-  }, [videoSrc, videoFailed]);
-
-  if (videoSrc && !videoFailed) {
-    return (
-      <video
-        ref={videoRef}
-        src={videoSrc}
-        poster={imageSrc}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        onError={() => setVideoFailed(true)}
-        className="w-full h-full object-cover block"
-      />
-    );
-  }
-
-  return (
-    <Image
-      src={imageSrc}
-      alt={alt}
-      fill
-      priority={priority}
-      sizes="(max-width: 768px) 100vw, 768px"
-      className="object-cover"
-    />
-  );
-}
-
-export function ReleaseMajorDrop({ entry, priority = false }: ReleaseMajorDropProps) {
+export function ReleaseMajorDrop({ entry, staggerIndex = 0 }: ReleaseMajorDropProps) {
   const primarySlug = entry.affectedSlugs?.[0];
-  const compDetail = primarySlug ? COMPONENT_DETAILS[primarySlug] : null;
-
-  const rawFilename =
-    compDetail?.posterSrc || compDetail?.filename || (primarySlug ? `${primarySlug}.png` : "");
-  const imageSrc = rawFilename.startsWith("/")
-    ? rawFilename
-    : rawFilename.startsWith("components/")
-      ? `/${rawFilename}`
-      : `/images/${rawFilename}`;
-  const compName =
-    compDetail?.label ||
-    entry.title.replace(/^(New in the collection:\s*|Added\s+)/i, "").replace(/\s+Component$/i, "");
   const displaySummary = cleanSummary(entry.summary);
 
   return (
-    <article className="release-row relative py-12 md:py-14 -mx-4 px-4 rounded-xl">
-      {/* Left Rail Date aligned consistently with regular log items */}
-      <ReleaseDate date={entry.date} className="mb-3 md:mb-0 md:absolute md:left-4 md:top-[64px]" />
-
-      {/* Centered Header: max-w-xl keeps long wrapped titles clear of the left date rail */}
-      <div className="max-w-xl mx-auto text-left md:text-center">
-        <h2
-          className="text-2xl md:text-3xl lg:text-[32px] font-medium text-[var(--rel-title)] tracking-normal leading-tight"
-          style={{ fontFamily: "var(--font-newblack, sans-serif)", textWrap: "balance" }}
-        >
-          {primarySlug ? (
-            <Link href={`/components/${primarySlug}`} className="group transition-colors">
-              <span>{entry.title}</span>
-              <ExternalLink
-                aria-hidden="true"
-                className="inline-block align-middle ml-2 -mt-1 w-5 h-5 md:w-[20px] md:h-[20px] opacity-25 group-hover:opacity-90 transition-opacity duration-200 text-[var(--rel-body)]"
-                strokeWidth={1.8}
-              />
-            </Link>
-          ) : (
-            entry.title
-          )}
-        </h2>
+    <article
+      className="release-row py-8 md:py-9"
+      style={{ "--row-idx": staggerIndex } as React.CSSProperties}
+    >
+      <div className="flex items-center gap-3 text-[12.5px] tabular-nums select-none">
+        <time dateTime={entry.date} className="text-[var(--rel-muted)]">
+          {formatShortReleaseDate(entry.date)}
+        </time>
+        <span className="releases-kind-tag is-component">
+          <ReleaseKindAsterisk />
+          <span>Component</span>
+        </span>
       </div>
 
-      {/* Centered studio media canvas: aligned to the log block center with subtle 4px corners */}
-      {primarySlug && (
-        <Link
-          href={`/components/${primarySlug}`}
-          className="releases-media-frame relative block mt-7 md:mt-8 max-w-3xl mx-auto aspect-[16/10] w-full rounded-[4px] overflow-hidden"
-        >
-          <DropMediaStage
-            videoSrc={entry.videoSrc || compDetail?.videoSrc}
-            imageSrc={imageSrc}
-            alt={compName}
-            priority={priority}
-          />
-        </Link>
-      )}
+      <h3
+        className="mt-2 text-[19px] md:text-[20px] font-medium text-[var(--rel-title)] tracking-[-0.01em] leading-snug"
+        style={{ fontFamily: "var(--font-newblack, sans-serif)", textWrap: "balance" }}
+      >
+        {entry.title}
+      </h3>
 
       {displaySummary && (
         <p
-          className={`${primarySlug ? "mt-5 md:mt-6" : "mt-3.5"} max-w-2xl mx-auto text-left md:text-center text-base md:text-[16.5px] text-[var(--rel-summary)] leading-[1.6] font-normal`}
-          style={{ fontFamily: "var(--font-soehne, sans-serif)", textWrap: "balance" }}
+          className="mt-2.5 text-[14.5px] text-[var(--rel-summary)] leading-[1.65] font-normal max-w-[640px]"
+          style={{ fontFamily: "var(--font-soehne, sans-serif)", textWrap: "pretty" }}
         >
           {displaySummary}
         </p>
+      )}
+
+      {entry.items && entry.items.length > 0 && (
+        <ul className="mt-3.5 space-y-1.5 max-w-[640px]">
+          {entry.items.map((item, idx) => (
+            <li
+              key={idx}
+              className="flex items-baseline gap-2.5 text-[13.5px] text-[var(--rel-bullet-text)] leading-[1.6]"
+              style={{ fontFamily: "var(--font-soehne, sans-serif)" }}
+            >
+              <span
+                className="text-[var(--rel-bullet-dot)] select-none shrink-0"
+                aria-hidden="true"
+              >
+                –
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {primarySlug && (
+        <div className="mt-4">
+          <a
+            href={`/components/${primarySlug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="releases-open-link"
+          >
+            <span>See it live</span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="releases-open-link-arrow w-3.5 h-3.5 shrink-0"
+              strokeWidth={1.75}
+            />
+          </a>
+        </div>
       )}
     </article>
   );
