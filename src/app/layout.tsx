@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { TabVisibilityTitle } from "@/site/providers/TabVisibilityTitle";
 import { TelemetryGate } from "@/site/providers/TelemetryGate";
 import { CookieSettingsLoader } from "@/site/layout/CookieSettingsLoader";
 
@@ -130,7 +129,6 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <TabVisibilityTitle />
         {children}
         <TelemetryGate />
         <CookieSettingsLoader />
