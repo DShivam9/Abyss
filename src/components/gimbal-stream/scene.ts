@@ -7,7 +7,7 @@ import {
   injectCurvatureShader,
   injectMercuryShader,
 } from "./shaders";
-import { createCleanAbyssLogoShape, createLiquidMercuryStudioEnvironment } from "./geometries";
+import { createStarburstShape, createLiquidMercuryStudioEnvironment } from "./geometries";
 
 export interface TierData {
   config: TierConfig;
@@ -76,8 +76,8 @@ export function setupGimbalScene(
   const studioEnvMap = createLiquidMercuryStudioEnvironment(renderer);
   scene.environment = studioEnvMap;
 
-  // 3D Logo Starburst Centerpiece
-  const logoShape = createCleanAbyssLogoShape();
+  // Starburst centerpiece
+  const logoShape = createStarburstShape();
   const logoGeo = new THREE.ExtrudeGeometry(logoShape, {
     steps: 1,
     depth: 0.24,

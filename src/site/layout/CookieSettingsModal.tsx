@@ -406,7 +406,7 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                       <div className="cookie-sheet-row">
                         <div className="cookie-sheet-row-info">
                           <label
-                            htmlFor="abyss-toggle-analytics"
+                            htmlFor="cookie-toggle-analytics"
                             className="cookie-sheet-row-label"
                           >
                             Vercel Analytics
@@ -416,7 +416,7 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                           </span>
                         </div>
                         <button
-                          id="abyss-toggle-analytics"
+                          id="cookie-toggle-analytics"
                           type="button"
                           role="switch"
                           aria-checked={prefs.analytics}
@@ -429,7 +429,7 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
 
                       <div className="cookie-sheet-row">
                         <div className="cookie-sheet-row-info">
-                          <label htmlFor="abyss-toggle-speed" className="cookie-sheet-row-label">
+                          <label htmlFor="cookie-toggle-speed" className="cookie-sheet-row-label">
                             Vercel Speed Insights
                           </label>
                           <span className="cookie-sheet-row-sub">
@@ -437,7 +437,7 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                           </span>
                         </div>
                         <button
-                          id="abyss-toggle-speed"
+                          id="cookie-toggle-speed"
                           type="button"
                           role="switch"
                           aria-checked={prefs.speedInsights}

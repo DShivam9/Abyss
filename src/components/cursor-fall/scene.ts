@@ -181,13 +181,7 @@ export function createCursorFallScene(
     }
   };
 
-  const spawnCardAt3D = (
-    worldX: number,
-    worldY: number,
-    dX = 0,
-    dY = 0,
-    moveMag = 1.0,
-  ) => {
+  const spawnCardAt3D = (worldX: number, worldY: number, dX = 0, dY = 0, moveMag = 1.0) => {
     if (isDisposed) return;
 
     let slotIndex = -1;

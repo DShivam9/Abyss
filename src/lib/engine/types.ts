@@ -32,7 +32,7 @@ export interface ComponentMeta {
   };
 }
 
-export interface AbyssComponentProps {
+export interface ShowcaseComponentProps {
   imageSrc?: string;
   className?: string;
   style?: React.CSSProperties;

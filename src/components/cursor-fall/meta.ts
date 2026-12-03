@@ -1,5 +1,5 @@
 export const meta = {
-  name: "AbyssCursorFall",
+  name: "CursorFall",
   description:
     "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
   type: "cursor" as const,
@@ -15,10 +15,10 @@ export const meta = {
     },
   ],
   id: "70",
-  label: "Abyss Cursor Fall",
-  filename: "components/abyss-cursor-fall/hero.webp",
+  label: "Cursor Fall",
+  filename: "components/cursor-fall/hero.webp",
   desc: "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
-  slug: "abyss-cursor-fall",
+  slug: "cursor-fall",
   category: "gallery",
   subtype: "3d-spawner",
   tags: ["Gallery", "Cursor Spawner", "3D", "Three.js", "WebGL", "Physics"],

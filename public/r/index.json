@@ -9,9 +9,7 @@
       "description": "Interactive 3D geometry gallery mapped across Fibonacci sphere and cuboid shells with inertia drag rotation, cursor proximity repulsion, and explosive radial shatter animations.",
       "type": "effect",
       "sizing": "any",
-      "dependencies": [
-        "three@^0.168.0"
-      ],
+      "dependencies": ["three@^0.168.0"],
       "files": [
         "index.tsx",
         "use-shatter-sphere.ts",
@@ -20,14 +18,7 @@
         "scene.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "3D",
-        "Sphere",
-        "Shatter",
-        "Explosion",
-        "Gallery",
-        "WebGL"
-      ],
+      "tags": ["3D", "Sphere", "Shatter", "Explosion", "Gallery", "WebGL"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -41,52 +32,13 @@
       ]
     },
     {
-      "name": "abyss-cursor-fall",
-      "title": "AbyssCursorFall",
-      "label": "Abyss Cursor Fall",
-      "description": "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
-      "type": "cursor",
-      "sizing": "global",
-      "dependencies": [
-        "three@^0.168.0"
-      ],
-      "files": [
-        "index.tsx",
-        "types.ts",
-        "constants.ts",
-        "scene.ts",
-        "styles.module.css"
-      ],
-      "tags": [
-        "Gallery",
-        "Cursor Spawner",
-        "3D",
-        "Three.js",
-        "WebGL",
-        "Physics"
-      ],
-      "added": "2025-06-15",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine imports."
-        },
-        {
-          "date": "2026-11-29",
-          "note": "Removed gsap/@gsap/react dependency, added wake/sleep rAF loop, visibilitychange, IO, ResizeObserver, reduced-motion, and guarded loseContext cleanup."
-        }
-      ]
-    },
-    {
       "name": "accordion-wall",
       "title": "AccordionWall",
       "label": "Pillar Gallery",
       "description": "Vertical image pillars that rise on hover and expand into a fullscreen gallery with ambient mood lighting.",
       "type": "section",
       "sizing": "any",
-      "dependencies": [
-        "gsap@^3.12.5"
-      ],
+      "dependencies": ["gsap@^3.12.5"],
       "files": [
         "index.tsx",
         "types.ts",
@@ -94,11 +46,7 @@
         "use-accordion-motion.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "GSAP",
-        "Flexbox",
-        "Crease Shadows"
-      ],
+      "tags": ["GSAP", "Flexbox", "Crease Shadows"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -118,10 +66,7 @@
       "description": "Editorial 3D diagonal conveyor gallery with staged hero card expansion, tactile lateral tab pull, refractive glass shaders, and live chronometer telemetry.",
       "type": "section",
       "sizing": "fullscreen",
-      "dependencies": [
-        "three@^0.168.0",
-        "gsap@^3.12.5"
-      ],
+      "dependencies": ["three@^0.168.0", "gsap@^3.12.5"],
       "files": [
         "index.tsx",
         "use-cascade-gallery.ts",
@@ -160,9 +105,7 @@
       "description": "An endless 3D cinematic corridor featuring streaming video panels along curved parabolic gallery walls with real-time video reflections across an obsidian glass runway.",
       "type": "section",
       "sizing": "fullscreen",
-      "dependencies": [
-        "three@^0.168.0"
-      ],
+      "dependencies": ["three@^0.168.0"],
       "files": [
         "index.tsx",
         "use-cinema-aisle.ts",
@@ -172,14 +115,7 @@
         "shaders.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "Three.js",
-        "WebGL",
-        "Gallery",
-        "3D Corridor",
-        "Video Wall",
-        "Reflections"
-      ],
+      "tags": ["Three.js", "WebGL", "Gallery", "3D Corridor", "Video Wall", "Reflections"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -208,12 +144,7 @@
         "InspectSpread.tsx",
         "styles.module.css"
       ],
-      "tags": [
-        "Split Scroll",
-        "Dual Runway",
-        "Window Parallax",
-        "Infinite Loop"
-      ],
+      "tags": ["Split Scroll", "Dual Runway", "Window Parallax", "Infinite Loop"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -227,15 +158,35 @@
       ]
     },
     {
+      "name": "cursor-fall",
+      "title": "CursorFall",
+      "label": "Cursor Fall",
+      "description": "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
+      "type": "cursor",
+      "sizing": "global",
+      "dependencies": ["three@^0.168.0"],
+      "files": ["index.tsx", "types.ts", "constants.ts", "scene.ts", "styles.module.css"],
+      "tags": ["Gallery", "Cursor Spawner", "3D", "Three.js", "WebGL", "Physics"],
+      "added": "2025-06-15",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Made standalone by removing shared engine imports."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Removed gsap/@gsap/react dependency, added wake/sleep rAF loop, visibilitychange, IO, ResizeObserver, reduced-motion, and guarded loseContext cleanup."
+        }
+      ]
+    },
+    {
       "name": "cyclorama-matrix",
       "title": "CycloramaMatrix",
       "label": "Cyclorama Matrix",
       "description": "A curved 3D grid of cards you can drag in any direction with smooth momentum.",
       "type": "section",
       "sizing": "fullscreen",
-      "dependencies": [
-        "three@^0.168.0"
-      ],
+      "dependencies": ["three@^0.168.0"],
       "files": [
         "index.tsx",
         "types.ts",
@@ -244,13 +195,7 @@
         "shaders.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "3D Amphitheater",
-        "Curved Gallery",
-        "WebGL",
-        "Pan Matrix",
-        "Momentum"
-      ],
+      "tags": ["3D Amphitheater", "Curved Gallery", "WebGL", "Pan Matrix", "Momentum"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -270,9 +215,7 @@
       "description": "Two columns of text names gliding vertically along a wave curve, flanking a center photo that updates as items cross the equator.",
       "type": "effect",
       "sizing": "any",
-      "dependencies": [
-        "framer-motion@^11.0.0"
-      ],
+      "dependencies": ["framer-motion@^11.0.0"],
       "files": [
         "index.tsx",
         "types.ts",
@@ -282,13 +225,7 @@
         "progressive-blur.tsx",
         "styles.module.css"
       ],
-      "tags": [
-        "Scroll Wave",
-        "Twin Columns",
-        "Editorial Index",
-        "Typography",
-        "Framer Motion"
-      ],
+      "tags": ["Scroll Wave", "Twin Columns", "Editorial Index", "Typography", "Framer Motion"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -304,16 +241,8 @@
       "description": "Full-screen photography that dissolves organically on scroll, transitioning between image layers with procedural noise and an illuminated edge contour.",
       "type": "effect",
       "sizing": "any",
-      "dependencies": [
-        "gsap@^3.12.5",
-        "@gsap/react@^2.1.1"
-      ],
-      "files": [
-        "index.tsx",
-        "types.ts",
-        "constants.ts",
-        "scene.ts"
-      ],
+      "dependencies": ["gsap@^3.12.5", "@gsap/react@^2.1.1"],
+      "files": ["index.tsx", "types.ts", "constants.ts", "scene.ts"],
       "tags": [
         "Perlin Noise",
         "Erosion Transition",
@@ -340,9 +269,7 @@
       "description": "Multi-tier 3D gimbal stream orbiting card rings around a liquid chrome core with procedural chamber patterns, cylindrical vertex curvature, and inertia-driven orbital scroll.",
       "type": "section",
       "sizing": "fullscreen",
-      "dependencies": [
-        "three@^0.168.0"
-      ],
+      "dependencies": ["three@^0.168.0"],
       "files": [
         "index.tsx",
         "use-gimbal-stream.ts",
@@ -381,9 +308,7 @@
       "description": "An infinite horizontal card reel where photos show through bold letter cutouts that liquefy and drip on hover.",
       "type": "effect",
       "sizing": "any",
-      "dependencies": [
-        "lenis@^1.1.13"
-      ],
+      "dependencies": ["lenis@^1.1.13"],
       "files": [
         "index.tsx",
         "card-plate.tsx",
@@ -392,15 +317,7 @@
         "use-gooey-loop-engine.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "Gooey Loop",
-        "SVG Filters",
-        "Lenis",
-        "Carousel",
-        "Typography",
-        "Masks",
-        "Parallax"
-      ],
+      "tags": ["Gooey Loop", "SVG Filters", "Lenis", "Carousel", "Typography", "Masks", "Parallax"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -421,20 +338,8 @@
       "type": "cursor",
       "sizing": "global",
       "dependencies": [],
-      "files": [
-        "index.tsx",
-        "types.ts",
-        "constants.ts",
-        "physics.ts"
-      ],
-      "tags": [
-        "Cursor",
-        "Gravity",
-        "Physics",
-        "Gallery",
-        "Interactive",
-        "Bounce"
-      ],
+      "files": ["index.tsx", "types.ts", "constants.ts", "physics.ts"],
+      "tags": ["Cursor", "Gravity", "Physics", "Gallery", "Interactive", "Bounce"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -454,9 +359,7 @@
       "description": "Kinetic tactile typography stream with Moiré fine-line interference baseline, alternating aperture unroll video stages, and frame-synchronized ambient backlighting.",
       "type": "section",
       "sizing": "any",
-      "dependencies": [
-        "gsap@^3.12.5"
-      ],
+      "dependencies": ["gsap@^3.12.5"],
       "files": [
         "index.tsx",
         "use-hover-media-stream.ts",
@@ -465,14 +368,7 @@
         "audio.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "Typography",
-        "Hover Stream",
-        "Video",
-        "Moiré Baseline",
-        "GSAP",
-        "120fps"
-      ],
+      "tags": ["Typography", "Hover Stream", "Video", "Moiré Baseline", "GSAP", "120fps"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -492,9 +388,7 @@
       "description": "Seven marks unfurl into a curved fan, toss with spring momentum, and lift into focus with 3D spin and matte shader cards.",
       "type": "section",
       "sizing": "any",
-      "dependencies": [
-        "framer-motion@^11.5.4"
-      ],
+      "dependencies": ["framer-motion@^11.5.4"],
       "files": [
         "index.tsx",
         "constants.ts",
@@ -506,12 +400,7 @@
         "use-idle-motion.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "Framer Motion",
-        "Drag",
-        "Spring",
-        "Showcase"
-      ],
+      "tags": ["Framer Motion", "Drag", "Spring", "Showcase"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -563,23 +452,9 @@
       "description": "Photographic lattice with in-flight optical processing, dynamic glass scale gauges, and seamless GSAP Flip morphing.",
       "type": "effect",
       "sizing": "any",
-      "dependencies": [
-        "gsap@^3.12.5"
-      ],
-      "files": [
-        "index.tsx",
-        "use-optic-grid.ts",
-        "types.ts",
-        "constants.ts",
-        "styles.module.css"
-      ],
-      "tags": [
-        "FLIP Layout",
-        "Optical Filters",
-        "Scale Stepper",
-        "Photo Matrix",
-        "Liquid Silk"
-      ],
+      "dependencies": ["gsap@^3.12.5"],
+      "files": ["index.tsx", "use-optic-grid.ts", "types.ts", "constants.ts", "styles.module.css"],
+      "tags": ["FLIP Layout", "Optical Filters", "Scale Stepper", "Photo Matrix", "Liquid Silk"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -599,10 +474,7 @@
       "description": "Photos and videos roll into view and flatten out like sheets of paper flowing across a printing press.",
       "type": "effect",
       "sizing": "any",
-      "dependencies": [
-        "three@^0.168.0",
-        "lenis@^1.1.13"
-      ],
+      "dependencies": ["three@^0.168.0", "lenis@^1.1.13"],
       "files": [
         "index.tsx",
         "use-paper-curve.ts",
@@ -648,14 +520,7 @@
         "blur-overlay.tsx",
         "styles.module.css"
       ],
-      "tags": [
-        "GSAP",
-        "ScrollTrigger",
-        "Parallax",
-        "Full Bleed",
-        "Cinematic",
-        "Physics"
-      ],
+      "tags": ["GSAP", "ScrollTrigger", "Parallax", "Full Bleed", "Cinematic", "Physics"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -671,10 +536,7 @@
       "description": "Architectural hydraulic compression scroll sequence collapsing a multi-panel photographic formation into symmetric alignment.",
       "type": "section",
       "sizing": "any",
-      "dependencies": [
-        "gsap@^3.12.5",
-        "lenis@^1.1.13"
-      ],
+      "dependencies": ["gsap@^3.12.5", "lenis@^1.1.13"],
       "files": [
         "index.tsx",
         "use-polyptych-scroll.ts",
@@ -717,13 +579,7 @@
         "use-ripple-canvas.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "Typography",
-        "Math Glyphs",
-        "Wave Energy",
-        "Focus Pull",
-        "Editorial"
-      ],
+      "tags": ["Typography", "Math Glyphs", "Wave Energy", "Focus Pull", "Editorial"],
       "added": "2025-06-15",
       "updates": [
         {
@@ -779,9 +635,7 @@
       "description": "Minimalist editorial audio tracklist pairing responsive scroll scrub with album artwork crossfades, synthesized acoustic notch clicks, and dynamic track palette illumination.",
       "type": "section",
       "sizing": "any",
-      "dependencies": [
-        "gsap@^3.12.5"
-      ],
+      "dependencies": ["gsap@^3.12.5"],
       "files": [
         "index.tsx",
         "use-tracklist-gallery.ts",
@@ -790,14 +644,7 @@
         "audio.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "Gallery",
-        "Tracklist",
-        "Audio",
-        "Scroll",
-        "GSAP",
-        "Typography"
-      ],
+      "tags": ["Gallery", "Tracklist", "Audio", "Scroll", "GSAP", "Typography"],
       "added": "2025-06-15",
       "updates": [
         {

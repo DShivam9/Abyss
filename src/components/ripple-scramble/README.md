@@ -5,7 +5,7 @@ Interactive multi-column typography where clicks trigger a radial shockwave, scr
 ## Usage
 
 ```tsx
-import { RippleScramble } from "@abyss-ui/core";
+import { RippleScramble } from "";
 
 <RippleScramble
   variant="classic"

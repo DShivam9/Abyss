@@ -5,7 +5,7 @@ Multi-tier 3D gimbal stream orbiting card rings around a liquid chrome core with
 ## Usage
 
 ```tsx
-import { GimbalStream } from "@abyss-ui/core";
+import { GimbalStream } from "";
 
 <GimbalStream
   gridVariant="plus"

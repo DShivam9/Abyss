@@ -11,16 +11,16 @@
 }
 
 ::view-transition-old(root) {
-  animation-name: abyssThemeOut;
+  animation-name: themeDissolveOut;
   z-index: 1;
 }
 
 ::view-transition-new(root) {
-  animation-name: abyssThemeIn;
+  animation-name: themeDissolveIn;
   z-index: 2;
 }
 
-@keyframes abyssThemeOut {
+@keyframes themeDissolveOut {
   from {
     opacity: 1;
     filter: blur(0px);
@@ -31,7 +31,7 @@
   }
 }
 
-@keyframes abyssThemeIn {
+@keyframes themeDissolveIn {
   from {
     opacity: 0;
     filter: blur(4px);

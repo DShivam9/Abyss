@@ -5,7 +5,7 @@ Dynamic multi-mode media gallery with fluid GSAP Flip transitions, optical filte
 ## Usage
 
 ```tsx
-import { OpticGrid } from "@abyss-ui/core";
+import { OpticGrid } from "";
 
 <OpticGrid defaultMode="contact" defaultFx="none" defaultScale="75" showControls={true} />;
 ```

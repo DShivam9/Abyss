@@ -171,7 +171,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "parallax-bleed",
       "mosaic-loader",
       "accordion-wall",
-      "abyss-cursor-fall",
+      "cursor-fall",
     ],
     items: [
       "Natural cursor tracking with rhythmic shutter waterfall cascade on Gravity Cursor",
@@ -581,8 +581,8 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 11, 2026 • 13:30 IST",
     tags: ["FIX"],
     title: "Fixed Cursor Fall Camera Orbit",
-    summary: "Expanded camera perspective and smoothed edge-tracking for Abyss Cursor Fall.",
-    affectedSlugs: ["abyss-cursor-fall"],
+    summary: "Expanded camera perspective and smoothed edge-tracking for Cursor Fall.",
+    affectedSlugs: ["cursor-fall"],
     items: [
       "Wider 3D camera field of view for spacious void effect",
       "Smoother camera tilt during fast mouse swipes",
@@ -623,9 +623,9 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Cursor Fall & Snake Trail",
     summary: "Atmospheric 3D floating cards and continuous cursor-following image snake.",
-    affectedSlugs: ["abyss-cursor-fall", "image-snake-trail"],
+    affectedSlugs: ["cursor-fall", "image-snake-trail"],
     items: [
-      "Abyss Cursor Fall: 3D cards tumbling in zero gravity",
+      "Cursor Fall: 3D cards tumbling in zero gravity",
       "Image Snake Trail: smooth cursor tracking with recoil wrap",
       "Depth desaturation as cards move deeper into the void",
       "Custom tuning controls in showcase inspector",

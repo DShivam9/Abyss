@@ -5,7 +5,7 @@ Interactive 3D geometry gallery mapped across Fibonacci sphere and cuboid shells
 ## Usage
 
 ```tsx
-import { ShatterSphere } from "@abyss-ui/core";
+import { ShatterSphere } from "";
 
 <ShatterSphere
   shapeMode="sphere"

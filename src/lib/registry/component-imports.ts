@@ -3,10 +3,10 @@
 
 import dynamic from "next/dynamic";
 import React from "react";
-import type { AbyssComponentProps } from "@/lib/engine/types";
+import type { ShowcaseComponentProps } from "@/lib/engine/types";
 import { StageLoadingFallback } from "@/site/showcase/StageLoadingFallback";
 
-export const COMPONENT_IMPORTS: Record<string, React.ComponentType<AbyssComponentProps>> = {
+export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseComponentProps>> = {
   "logo-folio": dynamic(() => import("@/components/logo-folio"), {
     ssr: false,
     loading: StageLoadingFallback,
@@ -59,7 +59,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<AbyssComponen
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "abyss-cursor-fall": dynamic(() => import("@/components/abyss-cursor-fall"), {
+  "cursor-fall": dynamic(() => import("@/components/cursor-fall"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

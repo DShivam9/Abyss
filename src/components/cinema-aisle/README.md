@@ -5,13 +5,13 @@ An endless 3D cinematic corridor featuring streaming video panels along curved p
 ## Installation
 
 ```bash
-npm install @abyss-ui/core three
+npm install three
 ```
 
 ## Usage
 
 ```tsx
-import { CinemaAisle } from "@abyss-ui/core";
+import { CinemaAisle } from "";
 
 export default function Example() {
   return (

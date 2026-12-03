@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useMemo } from "react";
-import { AbyssCursorFallProps } from "./types";
+import { CursorFallProps } from "./types";
 import { DEFAULT_IMAGES } from "./constants";
 import { createCursorFallScene } from "./scene";
 import styles from "./styles.module.css";
 
-export const AbyssCursorFall: React.FC<AbyssCursorFallProps> = ({
+export const CursorFall: React.FC<CursorFallProps> = ({
   images = [],
   spawnDistance = 50,
   spawnInterval = 110,
@@ -93,5 +93,5 @@ export const AbyssCursorFall: React.FC<AbyssCursorFallProps> = ({
   return <div ref={containerRef} className={`${styles.container} ${className}`} style={style} />;
 };
 
-export type { AbyssCursorFallProps };
-export default AbyssCursorFall;
+export type { CursorFallProps };
+export default CursorFall;

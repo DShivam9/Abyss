@@ -5,7 +5,7 @@ Minimalist editorial audio tracklist pairing responsive scroll scrub with album 
 ## Usage
 
 ```tsx
-import { TracklistGallery } from "@abyss-ui/core";
+import { TracklistGallery } from "";
 
 <TracklistGallery
   scrubSmoothness={0.8}

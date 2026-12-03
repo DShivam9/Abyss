@@ -5,7 +5,7 @@
  */
 
 // ─── Easing Curves (Arrays for Framer Motion / GSAP, Strings for CSS) ───
-export const EASE_ABYSS = [0.16, 1, 0.3, 1] as const;
+export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 export const EASE_HEAVY = [0.33, 1, 0.68, 1] as const;
 export const EASE_SNAP = [0.22, 1, 0.36, 1] as const;
 export const EASE_BREATHE = [0.4, 0, 0.2, 1] as const;
@@ -13,7 +13,7 @@ export const EASE_LIFT = [0.0, 0, 0.2, 1] as const;
 export const EASE_DROP = [0.4, 0, 1, 1] as const;
 
 export const EASE_STRINGS = {
-  abyss: "cubic-bezier(0.16, 1, 0.3, 1)",
+  outExpo: "cubic-bezier(0.16, 1, 0.3, 1)",
   heavy: "cubic-bezier(0.33, 1, 0.68, 1)",
   snap: "cubic-bezier(0.22, 1, 0.36, 1)",
   breathe: "cubic-bezier(0.4, 0, 0.2, 1)",

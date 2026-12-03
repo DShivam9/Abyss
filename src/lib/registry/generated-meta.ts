@@ -14,7 +14,7 @@ import { meta as cascadeGallery } from "@/components/cascade-gallery/meta";
 import { meta as gimbalStream } from "@/components/gimbal-stream/meta";
 import { meta as hoverMediaStream } from "@/components/hover-media-stream/meta";
 import { meta as tracklistGallery } from "@/components/tracklist-gallery/meta";
-import { meta as abyssCursorFall } from "@/components/abyss-cursor-fall/meta";
+import { meta as cursorFall } from "@/components/cursor-fall/meta";
 import { meta as rippleScramble } from "@/components/ripple-scramble/meta";
 import { meta as _3dShatterSphere } from "@/components/3d-shatter-sphere/meta";
 import { meta as gravityCursor } from "@/components/gravity-cursor/meta";
@@ -54,7 +54,7 @@ const ORDERED_DETAILS = [
   },
   hoverMediaStream,
   tracklistGallery,
-  abyssCursorFall,
+  cursorFall,
   rippleScramble,
   _3dShatterSphere,
   gravityCursor,

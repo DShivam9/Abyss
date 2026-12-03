@@ -1,13 +1,13 @@
-# Pillar Gallery
+# Accordion Wall
 
 Vertical image pillars that rise on hover and expand into a towering fullscreen gallery with ambient lighting and floating typography.
 
 ## Usage
 
 ```tsx
-import { PillarGallery } from "@abyss-ui/core";
+import { AccordionWall } from "";
 
-<PillarGallery panelCount={8} speed={1.35} />;
+<AccordionWall panelCount={8} speed={1.35} />;
 ```
 
 ## Props

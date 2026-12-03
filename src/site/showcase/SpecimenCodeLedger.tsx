@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { X, Copy, Check, ArrowUp } from "lucide-react";
+import { PACKAGE_NAME } from "@/lib/constants";
 import type { ComponentDetail } from "@/lib/registry/types";
 
 interface SpecimenCodeLedgerProps {
@@ -151,11 +152,12 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
 
   if (!component) return null;
 
+  const pkgSuffix = PACKAGE_NAME ? ` ${PACKAGE_NAME}` : "";
   const installCommands: Record<PackageManager, string> = {
-    npm: `npm install @abyss-ui/core`,
-    pnpm: `pnpm add @abyss-ui/core`,
-    yarn: `yarn add @abyss-ui/core`,
-    bun: `bun add @abyss-ui/core`,
+    npm: `npm install${pkgSuffix}`,
+    pnpm: `pnpm add${pkgSuffix}`,
+    yarn: `yarn add${pkgSuffix}`,
+    bun: `bun add${pkgSuffix}`,
   };
 
   const handleCopy = (text: string, id: string) => {

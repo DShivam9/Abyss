@@ -5,13 +5,13 @@ An architectural redesign of light and dark mode toggling featuring a 3D tactile
 ## Installation
 
 ```bash
-npm install @abyss-ui/core
+npm install
 ```
 
 ## Usage
 
 ```tsx
-import { ThemeToggleRedesign } from "@abyss-ui/core";
+import { ThemeToggleRedesign } from "";
 
 export default function Example() {
   return (

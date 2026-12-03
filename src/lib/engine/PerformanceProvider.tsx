@@ -1,8 +1,28 @@
 import React, { createContext, useContext, useEffect, useState, useMemo, useRef } from "react";
 import { getGPUTier } from "detect-gpu";
+import { GPU_TIER_STORAGE_KEY, LEGACY_GPU_TIER_STORAGE_KEY } from "@/lib/constants";
 import { GpuTier, QualityTier, PerformanceProfile } from "./types";
 
-const STORAGE_KEY = "abyss-gpu-tier";
+function readCachedGpuTier(): GpuTier | null {
+  try {
+    let cached = sessionStorage.getItem(GPU_TIER_STORAGE_KEY);
+    if (cached === null) {
+      const legacy = sessionStorage.getItem(LEGACY_GPU_TIER_STORAGE_KEY);
+      if (legacy !== null) {
+        sessionStorage.setItem(GPU_TIER_STORAGE_KEY, legacy);
+        sessionStorage.removeItem(LEGACY_GPU_TIER_STORAGE_KEY);
+        cached = legacy;
+      }
+    }
+    if (cached !== null) {
+      const parsed = parseInt(cached, 10);
+      if (parsed >= 0 && parsed <= 3) return parsed as GpuTier;
+    }
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+  return null;
+}
 
 export const DEFAULT_PERFORMANCE_PROFILE: PerformanceProfile = {
   gpuTier: 3,
@@ -68,15 +88,8 @@ export const PerformanceProvider: React.FC<PerformanceProviderProps> = ({
   const [gpuTier, setGpuTier] = useState<GpuTier>(() => {
     if (initialTier !== undefined) return initialTier;
     if (typeof window !== "undefined") {
-      try {
-        const cached = sessionStorage.getItem(STORAGE_KEY);
-        if (cached !== null) {
-          const parsed = parseInt(cached, 10);
-          if (parsed >= 0 && parsed <= 3) return parsed as GpuTier;
-        }
-      } catch {
-        // Ignore sessionStorage restrictions
-      }
+      const cached = readCachedGpuTier();
+      if (cached !== null) return cached;
     }
     return 3;
   });
@@ -112,19 +125,11 @@ export const PerformanceProvider: React.FC<PerformanceProviderProps> = ({
 
     let mounted = true;
 
-    try {
-      const cached = sessionStorage.getItem(STORAGE_KEY);
-      if (cached !== null) {
-        const parsed = parseInt(cached, 10);
-        if (parsed >= 0 && parsed <= 3) {
-          const cachedTier = parsed as GpuTier;
-          setGpuTier(cachedTier);
-          setQualityTier(mapTierToQuality(cachedTier));
-          return;
-        }
-      }
-    } catch {
-      // Storage access failed, proceed to detect
+    const cachedTier = readCachedGpuTier();
+    if (cachedTier !== null) {
+      setGpuTier(cachedTier);
+      setQualityTier(mapTierToQuality(cachedTier));
+      return;
     }
 
     getGPUTier()
@@ -134,7 +139,7 @@ export const PerformanceProvider: React.FC<PerformanceProviderProps> = ({
         setGpuTier(tier);
         setQualityTier(mapTierToQuality(tier));
         try {
-          sessionStorage.setItem(STORAGE_KEY, String(tier));
+          sessionStorage.setItem(GPU_TIER_STORAGE_KEY, String(tier));
         } catch {
           // Ignore storage write failure
         }

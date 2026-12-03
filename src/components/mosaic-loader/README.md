@@ -5,13 +5,13 @@ A bespoke editorial preloader coordinating organic constellation image cards wit
 ## Installation
 
 ```bash
-npm install @abyss-ui/core
+npm install
 ```
 
 ## Usage
 
 ```tsx
-import { MosaicLoader } from "@abyss-ui/core";
+import { MosaicLoader } from "";
 
 export default function Example() {
   return (

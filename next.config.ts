@@ -67,6 +67,16 @@ const nextConfig: NextConfig = {
         destination: "/cookie-policy",
         permanent: true,
       },
+      {
+        source: "/components/abyss-cursor-fall",
+        destination: "/components/cursor-fall",
+        permanent: true,
+      },
+      {
+        source: "/preview/abyss-cursor-fall",
+        destination: "/preview/cursor-fall",
+        permanent: true,
+      },
     ];
   },
   async headers() {

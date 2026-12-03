@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-export function createCleanAbyssLogoShape(): THREE.Shape {
+export function createStarburstShape(): THREE.Shape {
   const relCommands = [
     [50, 7.5234],
     [2.2461, 29.645],

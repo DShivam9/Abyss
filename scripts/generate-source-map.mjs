@@ -158,10 +158,10 @@ const componentImportsSource = `// AUTO-GENERATED. Do not edit. Run \`node scrip
 
 import dynamic from "next/dynamic";
 import React from "react";
-import type { AbyssComponentProps } from "@/lib/engine/types";
+import type { ShowcaseComponentProps } from "@/lib/engine/types";
 import { StageLoadingFallback } from "@/site/showcase/StageLoadingFallback";
 
-export const COMPONENT_IMPORTS: Record<string, React.ComponentType<AbyssComponentProps>> = {
+export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseComponentProps>> = {
 ${importEntries}
 };
 `;

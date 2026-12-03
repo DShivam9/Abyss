@@ -5,7 +5,7 @@ An infinite horizontal card reel where photos show through bold letter cutouts t
 ## Usage
 
 ```tsx
-import { GooeyLoop } from "@abyss-ui/core";
+import { GooeyLoop } from "";
 
 <GooeyLoop scrollSpeed={1.0} parallaxIntensity={120} />;
 ```

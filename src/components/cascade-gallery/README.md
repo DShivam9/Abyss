@@ -5,7 +5,7 @@ Editorial 3D diagonal conveyor gallery with staged hero card expansion, tactile 
 ## Usage
 
 ```tsx
-import { CascadeGallery } from "@abyss-ui/core";
+import { CascadeGallery } from "";
 
 <CascadeGallery
   stepDist={0.22}

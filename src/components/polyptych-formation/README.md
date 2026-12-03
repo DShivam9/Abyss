@@ -12,13 +12,13 @@ An architectural hydraulic compression scroll sequence collapsing a multi-panel 
 ## Installation
 
 ```bash
-npm install @abyss-ui/core gsap
+npm install gsap
 ```
 
 ## Usage
 
 ```tsx
-import { PolyptychFormation } from "@abyss-ui/core";
+import { PolyptychFormation } from "";
 
 export default function MyPage() {
   return <PolyptychFormation />;

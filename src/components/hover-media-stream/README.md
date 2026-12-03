@@ -5,7 +5,7 @@ An editorial typography stream that expands video apertures and moiré interfere
 ## Usage
 
 ```tsx
-import { HoverMediaStream } from "@abyss-ui/core";
+import { HoverMediaStream } from "";
 
 <HoverMediaStream backdropBlur={80} ambientBrightness={0.4} lineDuration={1.25} fontSize={62} />;
 ```

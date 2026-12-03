@@ -3,9 +3,9 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ReleaseEntry } from "@/lib/data/releases-data";
+import { EASE_OUT_EXPO } from "@/lib/engine/motion";
 import { formatShortReleaseDate, ReleaseKindAsterisk } from "./ReleaseRow";
 
-const ABYSS_EASE = [0.16, 1, 0.3, 1] as const;
 const CHEVRON_SPRING = { type: "spring", stiffness: 420, damping: 30, mass: 0.6 } as const;
 
 interface ReleaseLogItemProps {
@@ -73,8 +73,8 @@ function AccordionDisclosure({ isOpen, children }: { isOpen: boolean; children: 
             transition: prefersReduced
               ? { duration: 0 }
               : {
-                  height: { duration: 0.32, ease: ABYSS_EASE },
-                  opacity: { duration: 0.24, delay: 0.04, ease: ABYSS_EASE },
+                  height: { duration: 0.32, ease: EASE_OUT_EXPO },
+                  opacity: { duration: 0.24, delay: 0.04, ease: EASE_OUT_EXPO },
                 },
           }}
           exit={
@@ -84,7 +84,7 @@ function AccordionDisclosure({ isOpen, children }: { isOpen: boolean; children: 
                   height: 0,
                   opacity: 0,
                   transition: {
-                    height: { duration: 0.26, ease: ABYSS_EASE },
+                    height: { duration: 0.26, ease: EASE_OUT_EXPO },
                     opacity: { duration: 0.14, ease: "easeOut" },
                   },
                 }
@@ -95,7 +95,7 @@ function AccordionDisclosure({ isOpen, children }: { isOpen: boolean; children: 
             initial={prefersReduced ? false : { y: -6 }}
             animate={{
               y: 0,
-              transition: prefersReduced ? { duration: 0 } : { duration: 0.3, ease: ABYSS_EASE },
+              transition: prefersReduced ? { duration: 0 } : { duration: 0.3, ease: EASE_OUT_EXPO },
             }}
             exit={
               prefersReduced ? { y: 0 } : { y: -4, transition: { duration: 0.16, ease: "easeOut" } }
@@ -160,7 +160,7 @@ function LogBulletSection({ label, items, isOpen, onToggle }: LogBulletSectionPr
                   : {
                       duration: 0.24,
                       delay: Math.min(idx * 0.025, 0.125),
-                      ease: ABYSS_EASE,
+                      ease: EASE_OUT_EXPO,
                     },
               }}
               className="flex items-baseline gap-2.5 text-[14.5px] text-[var(--rel-bullet-text)] leading-[1.6]"

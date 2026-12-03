@@ -5,7 +5,7 @@ Sequential full-bleed editorial sections that glide with internal parallax displ
 ## Usage
 
 ```tsx
-import { ParallaxBleed } from "@abyss-ui/core";
+import { ParallaxBleed } from "";
 
 <ParallaxBleed parallaxIntensity={45} blurDepth={280} blurVariant="pure" />;
 ```

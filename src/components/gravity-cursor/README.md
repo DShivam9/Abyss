@@ -5,7 +5,7 @@ Interactive physics-driven cursor gallery where clicking or hold-dragging stream
 ## Usage
 
 ```tsx
-import { GravityCursor } from "@abyss-ui/core";
+import { GravityCursor } from "";
 
 <GravityCursor
   gravityMode="normal"

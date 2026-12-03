@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import * as THREE from "three";
 
-export interface AbyssCursorFallProps {
+export interface CursorFallProps {
   className?: string;
   style?: CSSProperties;
   dpr?: number;

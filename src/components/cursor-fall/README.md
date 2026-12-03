@@ -1,13 +1,13 @@
-# Abyss Cursor Fall
+# Cursor Fall
 
 Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.
 
 ## Usage
 
 ```tsx
-import { AbyssCursorFall } from "@abyss-ui/core";
+import { CursorFall } from "";
 
-<AbyssCursorFall
+<CursorFall
   spawnFilter="images-only"
   spawnDistance={50}
   spawnInterval={110}

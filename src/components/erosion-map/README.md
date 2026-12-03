@@ -5,7 +5,7 @@ Full-screen photography that dissolves organically on scroll, transitioning betw
 ## Usage
 
 ```tsx
-import { ErosionMap } from "@abyss-ui/core";
+import { ErosionMap } from "";
 
 <ErosionMap
   imageSrc="/showcase/1.jpg"
