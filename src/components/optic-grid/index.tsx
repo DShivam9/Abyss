@@ -1,13 +1,23 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
-import { OpticGridProps, OpticGridMode, OpticGridFx, OpticGridScale } from "./types";
-import { SCALE_LEVELS, LAYOUT_MODES, FX_OPTIONS, DEFAULT_OPTIC_IMAGES } from "./constants";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+
+import {
+  DEFAULT_OPTIC_IMAGES,
+  FX_OPTIONS,
+  LAYOUT_MODES,
+  OpticGridFx,
+  OpticGridMode,
+  OpticGridProps,
+  OpticGridScale,
+  SCALE_LEVELS,
+} from "./config";
 import { useOpticGrid } from "./use-optic-grid";
+
 import styles from "./styles.module.css";
 
-export * from "./types";
-export * from "./constants";
+export * from "./config";
+export * from "./config";
 
 export const OpticGrid: React.FC<OpticGridProps> = ({
   defaultMode = "contact",

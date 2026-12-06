@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useMemo, useRef } from "react";
-import { TracklistGalleryProps, ExtendedTrackItem } from "./types";
-import { DEFAULT_TRACKS } from "./constants";
+
 import { playGlobalAudio } from "./audio";
+import { DEFAULT_TRACKS, ExtendedTrackItem, TracklistGalleryProps } from "./config";
 import { useTracklistGallery } from "./use-tracklist-gallery";
+
 import styles from "./styles.module.css";
 
 export const TracklistGallery: React.FC<TracklistGalleryProps> = ({

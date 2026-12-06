@@ -1,41 +1,9 @@
-import React from "react";
-
-export type ComponentFamily =
-  | "medieval"
-  | "dark-styled"
-  | "premium"
-  | "aesthetic"
-  | "brutalist"
-  | "psychedelic"
-  | "analog-tech"
-  | "naturalist";
-
-export type ComponentEnergy = "silent" | "calm" | "responsive" | "dynamic" | "cinematic";
-
-export type ComponentTrigger =
-  "hover" | "click" | "drag" | "scroll" | "idle" | "key" | "proximity" | "velocity";
-
-export interface ComponentMeta {
-  name: string;
-  slug: string;
-  pitch: string;
-  family: ComponentFamily;
-  energy: ComponentEnergy;
-  triggers: ComponentTrigger[];
-  tech: string[];
-  lifecycle: {
-    idle: string;
-    discovery: string;
-    buildUp: string;
-    peak: string;
-    recovery: string;
-  };
-}
+import type { CSSProperties } from "react";
 
 export interface ShowcaseComponentProps {
   imageSrc?: string;
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
 }

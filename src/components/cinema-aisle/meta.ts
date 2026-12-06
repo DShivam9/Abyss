@@ -1,19 +1,12 @@
 export const meta = {
   name: "CinemaAisle",
+  subtitle: "3D Parabolic Video Corridor",
   description:
     "An endless 3D cinematic corridor featuring streaming video panels along curved parabolic gallery walls with real-time video reflections across an obsidian glass runway.",
   type: "section" as const,
   sizing: "fullscreen" as const,
   peerDependencies: { three: "^0.168.0" },
-  files: [
-    "index.tsx",
-    "use-cinema-aisle.ts",
-    "types.ts",
-    "constants.ts",
-    "scene.ts",
-    "shaders.ts",
-    "styles.module.css",
-  ],
+  files: ["index.tsx", "config.ts", "use-cinema-aisle.ts", "scene.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },

@@ -2,12 +2,14 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+
 import { RELEASES_DATA, type ReleaseEntry } from "@/lib/data/releases-data";
 import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
-import { ReleaseMajorDrop } from "@/site/releases/ReleaseMajorDrop";
 import { ReleaseLogItem } from "@/site/releases/ReleaseLogItem";
-import { formatMonthHeading, ReleaseKindAsterisk } from "@/site/releases/ReleaseRow";
+import { ReleaseMajorDrop } from "@/site/releases/ReleaseMajorDrop";
 import { ReleaseSearchInput } from "@/site/releases/ReleaseSearchInput";
+import { formatMonthHeading, ReleaseKindAsterisk } from "@/site/ui/ReleaseKindMark";
+
 import "@/site/releases/releases.css";
 
 const SEARCH_SETTLE_MS = 140;

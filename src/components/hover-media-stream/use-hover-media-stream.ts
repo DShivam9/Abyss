@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useRef, RefObject } from "react";
+import { RefObject, useEffect, useRef } from "react";
 import gsap from "gsap";
-import { StreamMediaItem } from "./types";
+
+import { playTactileHoverSound } from "./audio";
 import {
   IDLE_TEXT_COLOR,
   STAGE_CLIP_HIDDEN,
   STAGE_CLIP_VISIBLE,
   STREAM_MOTION,
-} from "./constants";
-import { playTactileHoverSound } from "./audio";
+  StreamMediaItem,
+} from "./config";
+
 import styles from "./styles.module.css";
 
 type LifecycleState = "idle" | "discovery" | "buildUp" | "peak" | "recovery";

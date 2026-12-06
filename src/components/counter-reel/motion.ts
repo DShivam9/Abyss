@@ -1,4 +1,5 @@
-import { useEffect, useRef, RefObject, MutableRefObject } from "react";
+import { MutableRefObject, RefObject, useEffect, useRef } from "react";
+
 import {
   CARD_IMAGE_CURSOR_SHIFT_PX,
   CARD_PROXIMITY_FORCE_PX,
@@ -29,7 +30,7 @@ import {
   VIEWFINDER_VEL_BOOST_PX,
   VIEWFINDER_ZOOM_BREATH,
   ZOOM_BREATH_DAMPING,
-} from "./constants";
+} from "./config";
 
 export interface CardElementRefs {
   card: HTMLDivElement | null;

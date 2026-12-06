@@ -1,23 +1,14 @@
 export const meta = {
   // Standardized registry metadata (Section 4.1)
   name: "ThemeToggleRedesign",
+  subtitle: "Tactile Dial & Lamp Cord Toggle",
   slug: "theme-toggle-redesign",
   description:
     "A tactile light and dark mode switch with a circular wave plunge dial and a hanging lamp pull cord.",
   type: "control" as const,
   sizing: "any" as const,
   peerDependencies: {},
-  files: [
-    "index.tsx",
-    "types.ts",
-    "constants.ts",
-    "use-lamp-cord.ts",
-    "lamp-cord-renderer.ts",
-    "CelestialIcon.tsx",
-    "audio.ts",
-    "sounds.ts",
-    "styles.module.css",
-  ],
+  files: ["index.tsx", "config.ts", "use-lamp-cord.ts", "audio.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     {

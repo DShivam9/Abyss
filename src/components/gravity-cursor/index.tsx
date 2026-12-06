@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useEffect, useCallback } from "react";
-import { GravityCursorProps } from "./types";
-import { SHAPE_SVGS, BAKED_MAX_ITEMS } from "./constants";
-import { createInitialPool, spawnBody, releaseTrailBodies, updatePhysicsStep } from "./physics";
+import { useCallback, useEffect, useRef } from "react";
+
+import { BAKED_MAX_ITEMS, GravityCursorProps, SHAPE_SVGS } from "./config";
+import { createInitialPool, releaseTrailBodies, spawnBody, updatePhysicsStep } from "./physics";
 
 export function GravityCursor({
   gravity = 0.28,

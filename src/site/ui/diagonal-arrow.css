@@ -1,0 +1,64 @@
+.ui-diagonal-arrow-slot {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ui-diagonal-arrow {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.ui-diagonal-arrow svg {
+  display: block;
+}
+
+.ui-diagonal-arrow-slot.is-swap .ui-diagonal-arrow.is-primary {
+  opacity: 0.6;
+  transform: translate3d(0, 0, 0);
+}
+
+.ui-diagonal-arrow-slot.is-swap .ui-diagonal-arrow.is-secondary {
+  opacity: 0;
+  transform: translate3d(-14px, 14px, 0);
+}
+
+.ui-diagonal-arrow-slot.is-reveal .ui-diagonal-arrow.is-primary {
+  opacity: 0;
+  transform: translate3d(-14px, 14px, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button):hover .ui-diagonal-arrow-slot.is-swap .ui-diagonal-arrow.is-primary {
+    opacity: 0;
+    transform: translate3d(14px, -14px, 0);
+  }
+
+  :is(a, button):hover .ui-diagonal-arrow-slot.is-swap .ui-diagonal-arrow.is-secondary {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  :is(a, button):hover .ui-diagonal-arrow-slot.is-reveal .ui-diagonal-arrow.is-primary {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-diagonal-arrow {
+    transition: opacity 0.16s ease;
+  }
+}

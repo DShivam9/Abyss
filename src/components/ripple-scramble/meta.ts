@@ -5,14 +5,7 @@ export const meta = {
   type: "effect" as const,
   sizing: "any" as const,
   peerDependencies: {},
-  files: [
-    "index.tsx",
-    "types.ts",
-    "constants.ts",
-    "helpers.ts",
-    "use-ripple-canvas.ts",
-    "styles.module.css",
-  ],
+  files: ["index.tsx", "config.ts", "helpers.ts", "use-ripple-canvas.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },

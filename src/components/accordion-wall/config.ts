@@ -1,0 +1,152 @@
+import type { CSSProperties } from "react";
+
+export interface AccordionWallItem {
+  id?: string;
+  title: string;
+  image: string;
+  moodColor?: string;
+}
+
+export interface AccordionWallProps {
+  /**
+   * List of accordion items to display.
+   */
+  items?: AccordionWallItem[];
+
+  /**
+   * Backward-compatible list of image URLs.
+   */
+  images?: string[];
+
+  /**
+   * Backward-compatible list of titles.
+   */
+  titles?: string[];
+
+  /**
+   * Watermark text displayed in the upper void.
+   * @default "Hover to Unveil • Click to Expand"
+   */
+  watermarkText?: string;
+
+  /**
+   * Number of visible monoliths.
+   * @default 8
+   */
+  panelCount?: number;
+
+  /**
+   * Transition speed in seconds.
+   * @default 1.35
+   */
+  speed?: number;
+
+  /**
+   * Callback when a monolith is clicked to expand into fullscreen view.
+   */
+  onExpand?: (index: number | null) => void;
+
+  /**
+   * Custom CSS class name.
+   */
+  className?: string;
+
+  /**
+   * Optional lifecycle state callback.
+   */
+  onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+
+  /**
+   * Optional device pixel ratio override.
+   */
+  dpr?: number;
+
+  /**
+   * Custom inline styles.
+   */
+  style?: CSSProperties;
+}
+
+export const DEFAULT_ACCORDION_ITEMS: AccordionWallItem[] = [
+  {
+    id: "01",
+    title: "Geigy Graphic",
+    image: "/components/accordion-wall/full-01.webp",
+    moodColor: "#0f2613",
+  },
+  {
+    id: "02",
+    title: "Atelier Cashmere",
+    image: "/components/accordion-wall/full-02.webp",
+    moodColor: "#1c1711",
+  },
+  {
+    id: "03",
+    title: "Vermilion Flora",
+    image: "/components/accordion-wall/full-03.webp",
+    moodColor: "#1a0d12",
+  },
+  {
+    id: "04",
+    title: "Nocturne Feline",
+    image: "/components/accordion-wall/full-04.webp",
+    moodColor: "#1e1914",
+  },
+  {
+    id: "05",
+    title: "Vinyl Studio",
+    image: "/components/accordion-wall/full-05.webp",
+    moodColor: "#1a1816",
+  },
+  {
+    id: "06",
+    title: "Orbital Rings",
+    image: "/components/accordion-wall/full-06.webp",
+    moodColor: "#1e0d10",
+  },
+  {
+    id: "07",
+    title: "Crimson Horizon",
+    image: "/components/accordion-wall/full-07.webp",
+    moodColor: "#260b0e",
+  },
+  {
+    id: "08",
+    title: "Frost Seraph",
+    image: "/components/accordion-wall/full-08.webp",
+    moodColor: "#0a141a",
+  },
+];
+
+export const DEFAULT_PANEL_IMAGES: string[] = DEFAULT_ACCORDION_ITEMS.map((item) => item.image);
+
+export const DEFAULT_SPEED = 1.35;
+
+export const ACCORDION_MOTION = {
+  EASE_PRIMARY: "power3.out",
+  EASE_SECONDARY: "power2.out",
+  EASE_ENTRANCE: "expo.out",
+
+  ENTRANCE_DELAY: 0.15,
+  ENTRANCE_DURATION: 1.2,
+  ENTRANCE_STAGGER: 0.08,
+
+  IDLE_HEIGHT: "220px",
+  HOVER_HEIGHT: "280px",
+  SIBLING_PEEK_HEIGHT: "245px",
+  EXPANDED_HEIGHT: "82%",
+
+  IDLE_SCALE: 1.04,
+  HOVER_SCALE: 1.08,
+  EXPANDED_SCALE: 1.0,
+
+  IDLE_FLEX: 1,
+  HOVER_FLEX: 1.15,
+  EXPANDED_FLEX: 2.6,
+  SIBLING_HOVER_FLEX: 0.98,
+  SIBLING_EXPANDED_FLEX: 0.76,
+
+  SHADOW_IDLE: "0 10px 30px rgba(0, 0, 0, 0.5)",
+  SHADOW_HOVER: "0 -12px 40px -6px rgba(0, 0, 0, 0.85)",
+  SHADOW_EXPANDED: "0 -28px 70px -10px rgba(0, 0, 0, 0.95)",
+} as const;

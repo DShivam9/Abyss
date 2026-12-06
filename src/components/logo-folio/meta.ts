@@ -1,5 +1,6 @@
 export const meta = {
   name: "LogoFolio",
+  subtitle: "Interactive 3D Mark Fan",
   description:
     "Seven marks unfurl into a curved fan, toss with spring momentum, and lift into focus with 3D spin and matte shader cards.",
   type: "section" as const,
@@ -7,13 +8,10 @@ export const meta = {
   peerDependencies: { "framer-motion": "^11.5.4" },
   files: [
     "index.tsx",
-    "constants.ts",
+    "config.ts",
+    "use-logo-folio.ts",
+    "ShowcaseCard.tsx",
     "PlateShaderCanvas.tsx",
-    "ShowcaseDrawer.tsx",
-    "ShowcaseItemCard.tsx",
-    "deck-sound.ts",
-    "plate-shader.ts",
-    "use-idle-motion.ts",
     "styles.module.css",
   ],
   added: "2025-06-15",

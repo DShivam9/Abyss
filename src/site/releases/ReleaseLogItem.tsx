@@ -2,9 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+
 import type { ReleaseEntry } from "@/lib/data/releases-data";
 import { EASE_OUT_EXPO } from "@/lib/engine/motion";
-import { formatShortReleaseDate, ReleaseKindAsterisk } from "./ReleaseRow";
+import {
+  formatShortReleaseDate,
+  getReleaseKind,
+  ReleaseKindAsterisk,
+} from "@/site/ui/ReleaseKindMark";
 
 const CHEVRON_SPRING = { type: "spring", stiffness: 420, damping: 30, mass: 0.6 } as const;
 
@@ -196,10 +201,7 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
     setIsFixesOpen(expandCommand.open);
   }, [expandCommand]);
 
-  const isFix = Boolean(entry.tags?.includes("FIX") || entry.tag === "FIX");
-  const isComponent = Boolean(entry.tags?.includes("COMPONENT") || entry.tag === "COMPONENT");
-  const entryKind = isFix ? "Fix" : isComponent ? "Component" : "Improvement";
-  const kindClass = isFix ? "is-fix" : isComponent ? "is-component" : "is-improvement";
+  const kind = getReleaseKind(entry);
 
   return (
     <article
@@ -210,9 +212,9 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
         <time dateTime={entry.date} className="text-[var(--rel-muted)]">
           {formatShortReleaseDate(entry.date)}
         </time>
-        <span className={`releases-kind-tag ${kindClass}`}>
+        <span className={`releases-kind-tag ${kind.className}`}>
           <ReleaseKindAsterisk />
-          <span>{entryKind}</span>
+          <span>{kind.label}</span>
         </span>
       </div>
 

@@ -2,7 +2,9 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
-import { DockNavbar } from "@/site/layout/DockNavbar";
+
+import { DockNavbar } from "@/site/layout/navbar/DockNavbar";
+
 import styles from "./not-found.module.css";
 
 export function NotFoundView() {

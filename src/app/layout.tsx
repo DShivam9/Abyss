@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
+
 import "./globals.css";
+
+import { CookieSettingsLoader } from "@/site/layout/cookies/CookieSettingsLoader";
 import { TelemetryGate } from "@/site/providers/TelemetryGate";
-import { CookieSettingsLoader } from "@/site/layout/CookieSettingsLoader";
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",

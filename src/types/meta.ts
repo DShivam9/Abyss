@@ -15,7 +15,9 @@ export interface ControlConfig {
 
 export interface ComponentDetail {
   id: string;
+  name?: string;
   label: string;
+  subtitle?: string;
   filename: string;
   posterSrc?: string;
   videoSrc?: string;

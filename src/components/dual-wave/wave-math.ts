@@ -11,7 +11,7 @@ import {
   OFFSCREEN_CULL_MARGIN,
   RIGHT_COLUMN_DELAY_MS,
   SPIN_DISTANCE,
-} from "./constants";
+} from "./config";
 
 export function computeCenterImageWidth(containerWidth: number, isFullscreen: boolean): number {
   return isFullscreen
@@ -28,7 +28,6 @@ export interface WaveFrameParams {
   waveRange: number;
   spacing: number;
   wavePattern: "barrel" | "horizon";
-  maxBlur: number;
   maxRotation: number;
   reducedMotion: boolean;
   smoothOffsetLeft: number;
@@ -46,7 +45,7 @@ export interface WaveFrameParams {
 
 export interface WaveFrameResult {
   closestIdx: number;
-  minCenterDist: number;
+  minCenterDistance: number;
   entranceProgress: number;
 }
 
@@ -60,7 +59,6 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
     waveRange,
     spacing,
     wavePattern,
-    maxBlur,
     maxRotation,
     reducedMotion,
     smoothOffsetLeft,
@@ -103,8 +101,11 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
   const entranceScale = 0.93 + 0.07 * spinEase;
   const entranceFade = Math.min(1.0, entranceProgress * 2.8);
 
-  const velocityMag = Math.min(1.0, (Math.abs(scrollVelocity) + instantSpinSpeed * 0.45) / 2500);
-  const velocityScale = (1.0 - velocityMag * 0.035 * BAKED_VELOCITY_SQUEEZE) * entranceScale;
+  const velocityMagnitude = Math.min(
+    1.0,
+    (Math.abs(scrollVelocity) + instantSpinSpeed * 0.45) / 2500,
+  );
+  const velocityScale = (1.0 - velocityMagnitude * 0.035 * BAKED_VELOCITY_SQUEEZE) * entranceScale;
 
   if (centerImageFrame) {
     centerImageFrame.style.opacity = cardOpacity;
@@ -125,7 +126,7 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
   const mouseContainerY = (smoothMouseY * containerHeight) / 2 + containerHeight / 2;
 
   let closestIdx = activeIdx;
-  let minCenterDist = Infinity;
+  let minCenterDistance = Infinity;
 
   for (let originalIdx = 0; originalIdx < displayCount; originalIdx += 1) {
     const element = itemElements[originalIdx];
@@ -146,27 +147,27 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
     const wrappedOffset =
       ((((offsetWithSpin + totalSpan / 2) % totalSpan) + totalSpan) % totalSpan) - totalSpan / 2;
 
-    let posY = containerHeight / 2 - ITEM_HEIGHT / 2 + wrappedOffset;
-    if (posY < -OFFSCREEN_CULL_MARGIN || posY > containerHeight + OFFSCREEN_CULL_MARGIN) {
+    let itemY = containerHeight / 2 - ITEM_HEIGHT / 2 + wrappedOffset;
+    if (itemY < -OFFSCREEN_CULL_MARGIN || itemY > containerHeight + OFFSCREEN_CULL_MARGIN) {
       if (element.style.visibility !== "hidden") element.style.visibility = "hidden";
       continue;
     }
     if (element.style.visibility !== "visible") element.style.visibility = "visible";
 
     const centerY = containerHeight / 2;
-    const itemCenterY = posY + ITEM_HEIGHT / 2;
-    const distToCenter = Math.abs(itemCenterY - centerY);
-    const normalizedDist = Math.min(1.0, distToCenter / (centerY || 1));
+    const itemCenterY = itemY + ITEM_HEIGHT / 2;
+    const distanceToCenter = Math.abs(itemCenterY - centerY);
+    const normalizedDistance = Math.min(1.0, distanceToCenter / (centerY || 1));
 
-    if (distToCenter < minCenterDist) {
-      minCenterDist = distToCenter;
+    if (distanceToCenter < minCenterDistance) {
+      minCenterDistance = distanceToCenter;
       closestIdx = originalIdx;
     }
 
-    const normalizedY = (posY - centerY) / (centerY || 1);
+    const normalizedY = (itemY - centerY) / (centerY || 1);
     let baseHorizontalOffset = 0;
     let baseAngle = 0;
-    let posZ = 0;
+    let itemZ = 0;
     let pitchX = 0;
 
     if (wavePattern === "horizon") {
@@ -177,18 +178,18 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
     } else {
       const cylinderRadius = Math.max(480, containerHeight * 0.72);
       const theta = wrappedOffset / cylinderRadius;
-      posY = centerY - ITEM_HEIGHT / 2 + Math.sin(theta) * cylinderRadius;
-      posZ = (Math.cos(theta) - 1.0) * cylinderRadius * 0.75;
+      itemY = centerY - ITEM_HEIGHT / 2 + Math.sin(theta) * cylinderRadius;
+      itemZ = (Math.cos(theta) - 1.0) * cylinderRadius * 0.75;
       pitchX = ((-theta * 180) / Math.PI) * (maxRotation / 8.5);
       const barrelFlare = (1.0 - Math.cos(theta)) * (waveRange * 0.55);
       baseHorizontalOffset = pinchX + barrelFlare;
       baseAngle = Math.sin(theta) * maxRotation * (isLeft ? -0.3 : 0.3);
     }
 
-    const centerFocus = Math.exp(-Math.pow(distToCenter / 45, 2));
-    const edgeFade = normalizedDist > 0.95 ? Math.max(0, (1.0 - normalizedDist) / 0.05) : 1.0;
+    const centerFocus = Math.exp(-Math.pow(distanceToCenter / 45, 2));
+    const edgeFade =
+      normalizedDistance > 0.95 ? Math.max(0, (1.0 - normalizedDistance) / 0.05) : 1.0;
     const opacity = Math.min(1.0, (0.35 + centerFocus * 0.65) * edgeFade);
-    void maxBlur;
 
     const effectiveVelocity =
       scrollVelocity + (isLeft ? instantSpinSpeed * 0.4 : -instantSpinSpeed * 0.4);
@@ -201,14 +202,14 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
       ? containerWidth / 2 - baseHorizontalOffset
       : containerWidth / 2 + baseHorizontalOffset;
     const deltaX = mouseContainerX - itemX;
-    const deltaY = mouseContainerY - (posY + ITEM_HEIGHT / 2);
-    const distToMouseSq = deltaX * deltaX + deltaY * deltaY;
+    const deltaY = mouseContainerY - (itemY + ITEM_HEIGHT / 2);
+    const distanceToMouseSq = deltaX * deltaX + deltaY * deltaY;
     const hoverProximity = reducedMotion
       ? 0
-      : Math.exp(-distToMouseSq / (2 * HOVER_RADIUS_PX * HOVER_RADIUS_PX));
-    const effectiveZ = posZ + hoverProximity * HOVER_Z_LIFT;
+      : Math.exp(-distanceToMouseSq / (2 * HOVER_RADIUS_PX * HOVER_RADIUS_PX));
+    const effectiveZ = itemZ + hoverProximity * HOVER_Z_LIFT;
 
-    const renderedY = posY + ambientDrift;
+    const renderedY = itemY + ambientDrift;
     element.style.transform = isLeft
       ? `translate3d(calc(-100% - ${baseHorizontalOffset.toFixed(1)}px), ${renderedY.toFixed(1)}px, ${effectiveZ.toFixed(1)}px) rotateX(${finalPitchX.toFixed(2)}deg) rotate(${finalBaseAngle.toFixed(1)}deg) skewY(${cappedSkew.toFixed(2)}deg)`
       : `translate3d(${baseHorizontalOffset.toFixed(1)}px, ${renderedY.toFixed(1)}px, ${effectiveZ.toFixed(1)}px) rotateX(${finalPitchX.toFixed(2)}deg) rotate(${finalBaseAngle.toFixed(1)}deg) skewY(${cappedSkew.toFixed(2)}deg)`;
@@ -224,5 +225,5 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
     }
   }
 
-  return { closestIdx, minCenterDist, entranceProgress };
+  return { closestIdx, minCenterDistance, entranceProgress };
 }

@@ -8,37 +8,3 @@
   user-select: none;
   z-index: 0;
 }
-
-.brandHeader {
-  position: absolute;
-  top: clamp(18px, 3.5%, 36px);
-  left: 50%;
-  transform: translate(-50%, -8px);
-  font-family:
-    var(--font-soehne),
-    "Soehne",
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
-  font-weight: 400;
-  font-size: clamp(22px, 2.5vw, 32px);
-  color: rgba(255, 255, 255, 0.94);
-  letter-spacing: 0.18em;
-  filter: blur(14px);
-  z-index: 100;
-  pointer-events: none;
-  user-select: none;
-  opacity: 0;
-  transition:
-    opacity 1.8s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.8s cubic-bezier(0.16, 1, 0.3, 1),
-    letter-spacing 2s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.brandHeaderVisible {
-  opacity: 0.94;
-  filter: blur(0px);
-  letter-spacing: 0.04em;
-  transform: translate(-50%, 0);
-}

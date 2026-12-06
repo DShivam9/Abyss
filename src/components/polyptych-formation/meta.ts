@@ -5,7 +5,7 @@ export const meta = {
   type: "section" as const,
   sizing: "any" as const,
   peerDependencies: { gsap: "^3.12.5", lenis: "^1.1.13" },
-  files: ["index.tsx", "use-polyptych-scroll.ts", "types.ts", "constants.ts", "styles.module.css"],
+  files: ["index.tsx", "use-polyptych-scroll.ts", "config.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },

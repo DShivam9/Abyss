@@ -1,19 +1,12 @@
 export const meta = {
   name: "CascadeGallery",
+  subtitle: "3D Diagonal Card Conveyor",
   description:
     "Editorial 3D diagonal conveyor gallery with staged hero card expansion, tactile lateral tab pull, refractive glass shaders, and live chronometer telemetry.",
   type: "section" as const,
   sizing: "fullscreen" as const,
   peerDependencies: { three: "^0.168.0", gsap: "^3.12.5" },
-  files: [
-    "index.tsx",
-    "use-cascade-gallery.ts",
-    "types.ts",
-    "constants.ts",
-    "scene.ts",
-    "shaders.ts",
-    "styles.module.css",
-  ],
+  files: ["index.tsx", "config.ts", "use-cascade-gallery.ts", "scene.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },

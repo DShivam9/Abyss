@@ -1,20 +1,35 @@
 "use client";
 
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DOC_NAV_GROUPS, DOC_PAGES, type DocPageId } from "@/site/docs/docs-data";
 import { DocsArticleBody } from "@/site/docs/DocsArticleBody";
-import { DocsActionButton } from "@/site/docs/DocsActionButton";
 import { DocsRightRail } from "@/site/docs/DocsRightRail";
+import { ActionButton } from "@/site/ui/ActionButton";
 import { GlidingHoverPill, useGlidingHoverPill } from "@/site/ui/GlidingHoverPill";
 import "@/site/docs/docs.css";
 
 const SILK_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const EXIT_EASE: [number, number, number, number] = [0.4, 0, 1, 1];
+const VALID_DOC_IDS = new Set<string>(DOC_PAGES.map((p) => p.id));
 
-export default function DocsPage() {
+function DocsPageContent() {
   const prefersReduced = useReducedMotion();
-  const [activePageId, setActivePageId] = useState<DocPageId>("introduction");
+  const searchParams = useSearchParams();
+  const sectionParam = searchParams.get("section");
+  const initialId: DocPageId =
+    sectionParam && VALID_DOC_IDS.has(sectionParam)
+      ? (sectionParam as DocPageId)
+      : "introduction";
+
+  const [activePageId, setActivePageId] = useState<DocPageId>(initialId);
+
+  useEffect(() => {
+    if (sectionParam && VALID_DOC_IDS.has(sectionParam)) {
+      setActivePageId(sectionParam as DocPageId);
+    }
+  }, [sectionParam]);
 
   const btnRefs = useRef<Partial<Record<DocPageId, HTMLButtonElement | null>>>({});
   const shouldScrollTopRef = useRef(false);
@@ -129,11 +144,11 @@ export default function DocsPage() {
                   prefersReduced
                     ? { opacity: 0, transition: { duration: 0.1 } }
                     : {
-                        opacity: 0,
-                        scale: 0.976,
-                        filter: "blur(4px)",
-                        transition: { duration: 0.15, ease: EXIT_EASE },
-                      }
+                      opacity: 0,
+                      scale: 0.976,
+                      filter: "blur(4px)",
+                      transition: { duration: 0.15, ease: EXIT_EASE },
+                    }
                 }
               >
                 <motion.header
@@ -199,7 +214,7 @@ export default function DocsPage() {
               {prevPage ? (
                 <div className="docs-pager-slot is-prev">
                   <span className="docs-pager-dir">Previous</span>
-                  <DocsActionButton
+                  <ActionButton
                     label={prevPage.title}
                     arrow="left"
                     size="md"
@@ -213,7 +228,7 @@ export default function DocsPage() {
               {nextPage ? (
                 <div className="docs-pager-slot is-next">
                   <span className="docs-pager-dir">Next</span>
-                  <DocsActionButton
+                  <ActionButton
                     label={nextPage.title}
                     arrow="right"
                     size="md"
@@ -233,5 +248,13 @@ export default function DocsPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function DocsPage() {
+  return (
+    <Suspense fallback={null}>
+      <DocsPageContent />
+    </Suspense>
   );
 }

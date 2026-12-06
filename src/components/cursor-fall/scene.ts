@@ -1,12 +1,13 @@
 import * as THREE from "three";
-import { SpawnedCard } from "./types";
+
 import {
-  STARK_SVG_PALETTE,
-  DESATURATED_SVG_GREY,
-  DESATURATED_PHOTO_GREY,
-  PURE_WHITE,
   DEPTH_LAYERS,
-} from "./constants";
+  DESATURATED_PHOTO_GREY,
+  DESATURATED_SVG_GREY,
+  PURE_WHITE,
+  SpawnedCard,
+  STARK_SVG_PALETTE,
+} from "./config";
 
 export interface CursorFallSceneProps {
   spawnDistance: number;

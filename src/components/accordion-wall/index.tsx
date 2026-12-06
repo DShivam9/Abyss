@@ -1,9 +1,15 @@
 "use client";
 
-import React, { useMemo, useRef, useEffect } from "react";
-import { AccordionWallProps, AccordionWallItem } from "./types";
-import { DEFAULT_ACCORDION_ITEMS, DEFAULT_SPEED } from "./constants";
+import React, { useEffect, useMemo, useRef } from "react";
+
+import {
+  AccordionWallItem,
+  AccordionWallProps,
+  DEFAULT_ACCORDION_ITEMS,
+  DEFAULT_SPEED,
+} from "./config";
 import { useAccordionMotion } from "./use-accordion-motion";
+
 import styles from "./styles.module.css";
 
 export const AccordionWall: React.FC<AccordionWallProps> = ({
@@ -131,5 +137,4 @@ export const AccordionWall: React.FC<AccordionWallProps> = ({
   );
 };
 
-export const PillarGallery = AccordionWall;
 export default AccordionWall;

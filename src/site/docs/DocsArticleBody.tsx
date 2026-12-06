@@ -4,9 +4,9 @@ import React from "react";
 import Link from "next/link";
 import { GITHUB_REPO_URL } from "@/lib/constants";
 import type { DocPageId } from "./docs-data";
-import { DocsActionButton } from "./DocsActionButton";
 import { DocsStackWorkbench } from "./DocsStackWorkbench";
-import { DocsCodeBlock, type CodeTabOption } from "./DocsCodeBlock";
+import { ActionButton } from "@/site/ui/ActionButton";
+import { CodeBlock, type CodeTabOption } from "@/site/ui/CodeBlock";
 
 const LICENSE_URL = "https://github.com/DShivam9/Abyss?tab=Apache-2.0-1-ov-file";
 
@@ -144,7 +144,7 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
           </ul>
           {onNavigate && (
             <div className="mt-5">
-              <DocsActionButton
+              <ActionButton
                 label="Open AI Agents guide"
                 arrow="right"
                 onClick={() => onNavigate("ai-agents")}
@@ -196,7 +196,7 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
             <code className="docs-inline-code">components/abyss/logo-folio/</code> and installs its
             peer dependency automatically.
           </p>
-          <DocsCodeBlock tabs={QUICK_START_CLI_TABS} />
+          <CodeBlock tabs={QUICK_START_CLI_TABS} />
         </section>
 
         <section id="use-on-page" className="docs-block">
@@ -207,7 +207,7 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
             (like <code className="docs-inline-code">100vh</code> or{" "}
             <code className="docs-inline-code">600px</code>).
           </p>
-          <DocsCodeBlock filename="app/showcase/page.tsx" code={USAGE_SNIPPET} />
+          <CodeBlock filename="app/showcase/page.tsx" code={USAGE_SNIPPET} />
         </section>
       </div>
     );
@@ -235,7 +235,7 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
             <code className="docs-inline-code">components/abyss/&lt;slug&gt;/</code> and installs
             the required peer packages for you.
           </p>
-          <DocsCodeBlock tabs={INSTALL_CLI_TABS} />
+          <CodeBlock tabs={INSTALL_CLI_TABS} />
         </section>
 
         <section id="manual" className="docs-block">
@@ -270,7 +270,7 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
             components placed below the fold, lazy-load them with{" "}
             <code className="docs-inline-code">next/dynamic</code>:
           </p>
-          <DocsCodeBlock filename="app/page.tsx" code={NEXT_DYNAMIC_SNIPPET} />
+          <CodeBlock filename="app/page.tsx" code={NEXT_DYNAMIC_SNIPPET} />
         </section>
       </div>
     );
@@ -297,7 +297,7 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
               source code, target folder, and peer packages.
             </li>
           </ul>
-          <DocsCodeBlock filename="Registry URLs" code={AGENT_REGISTRY_SNIPPET} />
+          <CodeBlock filename="Registry URLs" code={AGENT_REGISTRY_SNIPPET} />
         </section>
 
         <section id="why-effortless" className="docs-block">
@@ -306,7 +306,7 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
             Give Cursor, Claude Code, Codex, or Antigravity a single prompt and it can pull a
             component and adapt it to your page right away:
           </p>
-          <DocsCodeBlock filename="Example prompt" code={AGENT_PROMPT_SNIPPET} />
+          <CodeBlock filename="Example prompt" code={AGENT_PROMPT_SNIPPET} />
           <ul className="docs-list">
             <li>
               <strong>Zero manual wiring:</strong> Your agent downloads the files and installs only
@@ -354,7 +354,7 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
             and <code className="docs-inline-code">style</code> are exposed directly on the
             component.
           </p>
-          <DocsCodeBlock filename="app/work/page.tsx" code={CUSTOM_PROPS_SNIPPET} />
+          <CodeBlock filename="app/work/page.tsx" code={CUSTOM_PROPS_SNIPPET} />
         </section>
 
         <section id="media-and-content" className="docs-block">
@@ -398,7 +398,7 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
               fonts, spacing, or surfaces.
             </li>
           </ul>
-          <DocsCodeBlock filename="showcase.module.css" code={CSS_OVERRIDE_SNIPPET} />
+          <CodeBlock filename="showcase.module.css" code={CSS_OVERRIDE_SNIPPET} />
         </section>
 
         <section id="going-deeper" className="docs-block">
@@ -595,8 +595,8 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
           meantime, feel free to explore the codebase, open issues, or share ideas on GitHub.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <DocsActionButton label="Browse collection" href="/collection" arrow="up-right" />
-          <DocsActionButton label="Read releases" href="/releases" arrow="up-right" />
+          <ActionButton label="Browse collection" href="/collection" arrow="up-right" />
+          <ActionButton label="Read releases" href="/releases" arrow="up-right" />
         </div>
       </section>
     </div>

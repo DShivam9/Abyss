@@ -9,8 +9,7 @@ export const meta = {
   peerDependencies: {},
   files: [
     "index.tsx",
-    "types.ts",
-    "constants.ts",
+    "config.ts",
     "use-mosaic-sequence.ts",
     "mosaic-helpers.ts",
     "mosaic-loader.css",

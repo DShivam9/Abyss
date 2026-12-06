@@ -1,9 +1,28 @@
 "use client";
 
-import { useEffect, useRef, RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import * as THREE from "three";
-import { CARD_TITLES, TIER_CONFIGS, GIMBAL_LAYOUT } from "./constants";
-import { setupGimbalScene, disposeGimbalScene } from "./scene";
+
+import {
+  AUTO_DRIFT_SCROLL_RATE,
+  CARD_TITLES,
+  CORE_SCALE_CLOSED,
+  CORE_SCALE_OPEN,
+  ENERGY_DAMPING_RATE,
+  GIMBAL_LAYOUT,
+  HOVER_SCALE_DAMPING_RATE,
+  HOVER_TARGET_SCALE,
+  MOUSE_DAMPING_RATE,
+  PILL_DAMPING_RATE,
+  READY_FALLBACK_MS,
+  SCROLL_DAMPING_RATE,
+  TIER_CONFIGS,
+  USER_IDLE_THRESHOLD_MS,
+  VOYAGE_Z_CLOSED,
+  VOYAGE_Z_OPEN,
+} from "./config";
+import { disposeGimbalScene, setupGimbalScene } from "./scene";
+
 import styles from "./styles.module.css";
 
 function expDamp(current: number, target: number, rate: number, dt: number): number {
@@ -66,18 +85,21 @@ export function useGimbalStream({
     waveSpeed,
   };
 
+  // Update renderer pixel ratio immediately when DPR prop changes
   useEffect(() => {
     if (rendererRef.current) {
       rendererRef.current.setPixelRatio(resolvedDpr);
     }
   }, [resolvedDpr]);
 
+  // Morph chamber shader weights smoothly when gridVariant changes
   useEffect(() => {
     if (gridVariant === "plus") targetWeightsRef.current.set(1.0, 0.0, 0.0);
     else if (gridVariant === "ghost") targetWeightsRef.current.set(0.0, 1.0, 0.0);
     else if (gridVariant === "hex") targetWeightsRef.current.set(0.0, 0.0, 1.0);
   }, [gridVariant]);
 
+  // Mount WebGL gimbal scene, scoped input listeners, observers, and frame loop
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -97,7 +119,7 @@ export function useGimbalStream({
       height: Math.max(container.clientHeight, 1),
     });
 
-    let { width: cachedWidth, height: cachedHeight } = getSize();
+    let { width: containerWidth, height: containerHeight } = getSize();
 
     const markReady = () => {
       if (!isDisposed) {
@@ -105,7 +127,7 @@ export function useGimbalStream({
       }
     };
 
-    const readyTimer = setTimeout(markReady, 350);
+    const readyTimer = setTimeout(markReady, READY_FALLBACK_MS);
 
     const {
       scene,
@@ -122,8 +144,8 @@ export function useGimbalStream({
       sharedMaterials,
     } = setupGimbalScene(
       canvas,
-      cachedWidth,
-      cachedHeight,
+      containerWidth,
+      containerHeight,
       "high",
       settingsRef.current.dpr,
       markReady,
@@ -144,10 +166,11 @@ export function useGimbalStream({
     let lastScroll = 0;
     let scrollEnergy = 0.0;
 
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
       lastUserScrollTime = performance.now();
-      const normalizedDelta = THREE.MathUtils.clamp(e.deltaY, -80, 80) * 0.12 + e.deltaY * 0.018;
+      const normalizedDelta =
+        THREE.MathUtils.clamp(event.deltaY, -80, 80) * 0.12 + event.deltaY * 0.018;
       if (!hasFullyUnlocked) targetScrollY = Math.max(0.0, targetScrollY + normalizedDelta);
       else targetScrollY += normalizedDelta;
     };
@@ -165,17 +188,17 @@ export function useGimbalStream({
     let hoveredMesh: THREE.Mesh | null = null;
     const raycaster = new THREE.Raycaster();
 
-    const onPointerMove = (e: PointerEvent) => {
+    const onPointerMove = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      const relX = e.clientX - rect.left;
-      const relY = e.clientY - rect.top;
-      targetMouseX = (relX / rect.width - 0.5) * 2.0;
-      targetMouseY = (relY / rect.height - 0.5) * 2.0;
+      const localX = event.clientX - rect.left;
+      const localY = event.clientY - rect.top;
+      targetMouseX = (localX / rect.width - 0.5) * 2.0;
+      targetMouseY = (localY / rect.height - 0.5) * 2.0;
       pointerNDC.x = targetMouseX;
       pointerNDC.y = -targetMouseY;
-      localMouseX = relX;
-      localMouseY = relY;
+      localMouseX = localX;
+      localMouseY = localY;
     };
 
     const onPointerLeave = () => {
@@ -185,16 +208,16 @@ export function useGimbalStream({
       isPillVisible = false;
     };
 
-    const onTouchStart = (e: TouchEvent) => {
-      if (e.touches.length === 1) lastTouchY = e.touches[0].clientY;
+    const onTouchStart = (event: TouchEvent) => {
+      if (event.touches.length === 1) lastTouchY = event.touches[0].clientY;
     };
-    const onTouchMove = (e: TouchEvent) => {
-      if (e.touches.length === 1) {
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length === 1) {
         lastUserScrollTime = performance.now();
-        const deltaY = (e.touches[0].clientY - lastTouchY) * 0.25;
+        const deltaY = (event.touches[0].clientY - lastTouchY) * 0.25;
         if (!hasFullyUnlocked) targetScrollY = Math.max(0.0, targetScrollY - deltaY);
         else targetScrollY -= deltaY;
-        lastTouchY = e.touches[0].clientY;
+        lastTouchY = event.touches[0].clientY;
       }
     };
 
@@ -206,17 +229,17 @@ export function useGimbalStream({
 
     const resizeObserver = new ResizeObserver(() => {
       const next = getSize();
-      cachedWidth = next.width;
-      cachedHeight = next.height;
-      camera.aspect = cachedWidth / cachedHeight;
+      containerWidth = next.width;
+      containerHeight = next.height;
+      camera.aspect = containerWidth / containerHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(cachedWidth, cachedHeight);
+      renderer.setSize(containerWidth, containerHeight);
     });
     resizeObserver.observe(container);
 
     let lastNow = 0;
     const halfHeight = totalVoyageHeight * 0.5;
-    let currentExplodeProg = 0.0;
+    let explodeProgress = 0.0;
     const currentWeights = new THREE.Vector3(1.0, 0.0, 0.0);
     let animId = 0;
     let isVisible = true;
@@ -245,8 +268,8 @@ export function useGimbalStream({
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    const handleContextLost = (e: Event) => {
-      e.preventDefault();
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
       stopLoop();
     };
     const handleContextRestored = () => {
@@ -263,60 +286,62 @@ export function useGimbalStream({
       }
       animId = requestAnimationFrame(animate);
 
-      const delta =
-        lastNow === 0 ? 0.016 : Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+      const dt = lastNow === 0 ? 0.016 : Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
       lastNow = now;
-      elapsedTime += delta;
-      const t = elapsedTime;
+      elapsedTime += dt;
       const settings = settingsRef.current;
 
-      const isUserActive = now - lastUserScrollTime < 1200;
+      const isUserActive = now - lastUserScrollTime < USER_IDLE_THRESHOLD_MS;
       const targetAutoDrift =
         !isUserActive && hasFullyUnlocked && !settings.reducedMotion ? 1.0 : 0.0;
       autoDriftWeight = THREE.MathUtils.lerp(
         autoDriftWeight,
         targetAutoDrift,
-        1.0 - Math.exp(-2.5 * delta),
+        1.0 - Math.exp(-2.5 * dt),
       );
       if (autoDriftWeight > 0.001) {
-        targetScrollY += 14.0 * delta * autoDriftWeight;
+        targetScrollY += AUTO_DRIFT_SCROLL_RATE * dt * autoDriftWeight;
       }
 
-      accumulatedAutoTime += delta * settings.autoRotateSpeed * 2.0;
-      currentScrollY = expDamp(currentScrollY, targetScrollY, 1.65, delta);
+      accumulatedAutoTime += dt * settings.autoRotateSpeed * 2.0;
+      currentScrollY = expDamp(currentScrollY, targetScrollY, SCROLL_DAMPING_RATE, dt);
 
       const scrollVelocity = Math.abs(currentScrollY - lastScroll);
       lastScroll = currentScrollY;
-      const targetEnergy = Math.min(1.0, (scrollVelocity / Math.max(delta, 0.001)) * 0.0018);
-      scrollEnergy = expDamp(scrollEnergy, targetEnergy, 3.2, delta);
+      const targetEnergy = Math.min(1.0, (scrollVelocity / Math.max(dt, 0.001)) * 0.0018);
+      scrollEnergy = expDamp(scrollEnergy, targetEnergy, ENERGY_DAMPING_RATE, dt);
 
-      currentWeights.lerp(targetWeightsRef.current, 1 - Math.pow(0.92, delta * 60));
+      currentWeights.lerp(targetWeightsRef.current, 1 - Math.pow(0.92, dt * 60));
 
       if (!hasFullyUnlocked && currentScrollY >= GIMBAL_LAYOUT.explodeThreshold) {
         hasFullyUnlocked = true;
       }
 
       if (hasFullyUnlocked) {
-        currentExplodeProg = 1.0;
+        explodeProgress = 1.0;
       } else {
-        const rawP = THREE.MathUtils.clamp(
+        const rawExplodeProgress = THREE.MathUtils.clamp(
           currentScrollY / GIMBAL_LAYOUT.explodeThreshold,
           0.0,
           1.0,
         );
-        currentExplodeProg = THREE.MathUtils.smoothstep(rawP, 0.0, 1.0);
+        explodeProgress = THREE.MathUtils.smoothstep(rawExplodeProgress, 0.0, 1.0);
       }
 
-      const currentZ = THREE.MathUtils.lerp(-310.0, -180.0, currentExplodeProg);
+      const currentZ = THREE.MathUtils.lerp(VOYAGE_Z_CLOSED, VOYAGE_Z_OPEN, explodeProgress);
       voyageRoot.position.z = currentZ;
       logoMount.position.set(0, 0, currentZ);
       backGlow.position.set(0, 0, currentZ - 80.0);
 
-      const currentCoreScale = THREE.MathUtils.lerp(8.0, 22.0, currentExplodeProg);
+      const currentCoreScale = THREE.MathUtils.lerp(
+        CORE_SCALE_CLOSED,
+        CORE_SCALE_OPEN,
+        explodeProgress,
+      );
       logoMount.scale.set(currentCoreScale, currentCoreScale, currentCoreScale);
 
-      currentMouseX = expDamp(currentMouseX, targetMouseX, 3.2, delta);
-      currentMouseY = expDamp(currentMouseY, targetMouseY, 3.2, delta);
+      currentMouseX = expDamp(currentMouseX, targetMouseX, MOUSE_DAMPING_RATE, dt);
+      currentMouseY = expDamp(currentMouseY, targetMouseY, MOUSE_DAMPING_RATE, dt);
 
       camera.position.x = currentMouseX * 8.0;
       camera.position.y = -currentMouseY * 10.0;
@@ -328,91 +353,94 @@ export function useGimbalStream({
       voyageRoot.rotation.x = currentMouseY * 0.025;
       voyageRoot.rotation.y = currentMouseX * 0.03;
 
-      const energyPitch = Math.sin(t * 2.4) * 0.12 * scrollEnergy;
-      const energyRoll = Math.cos(t * 2.1) * 0.14 * scrollEnergy;
+      // Combine centerpiece harmonic tumbling with scroll energy and pointer parallax
+      const energyPitch = Math.sin(elapsedTime * 2.4) * 0.12 * scrollEnergy;
+      const energyRoll = Math.cos(elapsedTime * 2.1) * 0.14 * scrollEnergy;
 
       const autoPitch =
         0.22 +
-        Math.sin(t * 0.58) * 0.28 +
-        Math.cos(t * 0.31) * 0.18 +
+        Math.sin(elapsedTime * 0.58) * 0.28 +
+        Math.cos(elapsedTime * 0.31) * 0.18 +
         Math.sin(currentScrollY * 0.005) * 0.15;
       const autoRoll =
         0.38 +
-        Math.cos(t * 0.47) * 0.24 +
-        Math.sin(t * 0.23) * 0.15 +
+        Math.cos(elapsedTime * 0.47) * 0.24 +
+        Math.sin(elapsedTime * 0.23) * 0.15 +
         Math.sin(currentScrollY * 0.003) * 0.1;
       logoMount.rotation.set(
         autoPitch + currentMouseY * 0.05 + energyPitch,
         currentMouseX * 0.05,
         autoRoll + energyRoll,
       );
-      logoSpinner.rotation.y = -(t * 0.32) + Math.sin(t * 0.42) * 0.35 - currentScrollY * 0.007;
+      logoSpinner.rotation.y =
+        -(elapsedTime * 0.32) + Math.sin(elapsedTime * 0.42) * 0.35 - currentScrollY * 0.007;
 
       const baseRadius = THREE.MathUtils.lerp(
         GIMBAL_LAYOUT.closedRadius,
         GIMBAL_LAYOUT.openRadius,
-        currentExplodeProg,
+        explodeProgress,
       );
       const corridorScroll = hasFullyUnlocked
         ? currentScrollY - GIMBAL_LAYOUT.explodeThreshold
         : 0.0;
 
-      for (let i = 0; i < tiers.length; i++) {
-        const { config, axis, cards } = tiers[i];
-        const unboxedBaseY = THREE.MathUtils.lerp(config.startY, config.baseY, currentExplodeProg);
+      for (let tierIndex = 0; tierIndex < tiers.length; tierIndex++) {
+        const { config, axis, cards } = tiers[tierIndex];
+        const unboxedBaseY = THREE.MathUtils.lerp(config.startY, config.baseY, explodeProgress);
         const rawY = unboxedBaseY + corridorScroll;
         const wrappedY =
           ((((rawY + halfHeight) % totalVoyageHeight) + totalVoyageHeight) % totalVoyageHeight) -
           halfHeight;
         axis.position.y = wrappedY;
 
-        const tidalPhase = t * 0.45 + i * 0.85;
+        const tidalPhase = elapsedTime * 0.45 + tierIndex * 0.85;
         const radialBreath = Math.sin(tidalPhase) * 0.055;
         const tierRadius = baseRadius * (1.0 + radialBreath);
 
-        const tidalTiltX = Math.sin(t * 0.55 + i * 1.1) * 0.035;
-        const tidalTiltZ = Math.cos(t * 0.48 + i * 0.95) * 0.03;
-        const tiltProgress = Math.max(0.0, (currentExplodeProg - 0.1) / 0.9);
+        const tidalTiltX = Math.sin(elapsedTime * 0.55 + tierIndex * 1.1) * 0.035;
+        const tidalTiltZ = Math.cos(elapsedTime * 0.48 + tierIndex * 0.95) * 0.03;
+        const tiltProgress = Math.max(0.0, (explodeProgress - 0.1) / 0.9);
         axis.rotation.x = config.tiltX * tiltProgress + currentMouseY * 0.02 + tidalTiltX;
         axis.rotation.z = config.tiltZ * tiltProgress + currentMouseX * 0.02 + tidalTiltZ;
 
-        const driftFactor = 1.0 + Math.sin(i * 1.6 + t * 0.07) * 0.035;
+        const driftFactor = 1.0 + Math.sin(tierIndex * 1.6 + elapsedTime * 0.07) * 0.035;
         const orbitAngle =
           accumulatedAutoTime * config.direction * driftFactor +
           currentScrollY * config.speedMultiplier * settings.scrollSpeed;
 
-        for (let j = 0; j < cards.length; j++) {
-          const card = cards[j];
+        for (let cardIndex = 0; cardIndex < cards.length; cardIndex++) {
+          const card = cards[cardIndex];
           const theta = card.userData.baseAngle + orbitAngle;
           card.position.set(Math.cos(theta) * tierRadius, 0, Math.sin(theta) * tierRadius);
           card.rotation.y = -theta + Math.PI / 2;
         }
       }
 
-      accumulatedWaveTime += delta * settings.waveSpeed * (1.0 + scrollEnergy * 3.8);
+      accumulatedWaveTime += dt * settings.waveSpeed * (1.0 + scrollEnergy * 3.8);
 
-      customUniforms.uTime.value = t;
+      customUniforms.uTime.value = elapsedTime;
       chamberMat.uniforms.uTime.value = accumulatedWaveTime;
       chamberMat.uniforms.uScrollY.value = currentScrollY * 0.0035;
       chamberMat.uniforms.uScrollEnergy.value = scrollEnergy;
-      chamberMat.uniforms.uChamberAwake.value = currentExplodeProg;
+      chamberMat.uniforms.uChamberAwake.value = explodeProgress;
       chamberMat.uniforms.uMorphWeights.value.copy(currentWeights);
 
       const reactiveWaveBoost = 1.0 + scrollEnergy * 0.7;
       chamberMat.uniforms.uWaveBrightness.value = settings.waveBrightness * reactiveWaveBoost;
       backGlow.intensity =
-        (THREE.MathUtils.lerp(0.6, 2.2, currentExplodeProg) + scrollEnergy * 1.4) *
+        (THREE.MathUtils.lerp(0.6, 2.2, explodeProgress) + scrollEnergy * 1.4) *
         settings.waveBrightness;
 
-      const easedProg = Math.pow(currentExplodeProg, 1.6);
-      const maxSlide = cachedWidth * 0.75 + 300;
-      const textSlide = easedProg * maxSlide;
+      // Slide split title text outward as rings expand
+      const easedExplodeProgress = Math.pow(explodeProgress, 1.6);
+      const maxSlide = containerWidth * 0.75 + 300;
+      const textSlide = easedExplodeProgress * maxSlide;
 
-      const dynamicYaw = 36.0 + currentExplodeProg * 22.0;
-      const dynamicZ = -currentExplodeProg * 140.0;
-      const dynamicPitch = 6.0 - currentExplodeProg * 4.0;
-      const dynamicRoll = 3.0 + currentExplodeProg * 5.0;
-      const dynamicTracking = 0.04 + currentExplodeProg * 0.08;
+      const dynamicYaw = 36.0 + explodeProgress * 22.0;
+      const dynamicZ = -explodeProgress * 140.0;
+      const dynamicPitch = 6.0 - explodeProgress * 4.0;
+      const dynamicRoll = 3.0 + explodeProgress * 5.0;
+      const dynamicTracking = 0.04 + explodeProgress * 0.08;
 
       const leftYaw = dynamicYaw + currentMouseX * 14.0;
       const leftZ = dynamicZ - currentMouseX * 30.0;
@@ -435,11 +463,11 @@ export function useGimbalStream({
       const intersects = raycaster.intersectObjects(allCardMeshes);
 
       if (intersects.length > 0) {
-        const hit = intersects[0].object as THREE.Mesh;
-        hoveredMesh = hit;
-        const idx = hit.userData.imageIdx ?? 0;
+        const hitMesh = intersects[0].object as THREE.Mesh;
+        hoveredMesh = hitMesh;
+        const imageIdx = hitMesh.userData.imageIdx ?? 0;
         if (pillTextRef.current) {
-          pillTextRef.current.textContent = CARD_TITLES[idx] || "STREAM";
+          pillTextRef.current.textContent = CARD_TITLES[imageIdx] || "STREAM";
         }
         isPillVisible = true;
       } else {
@@ -452,8 +480,8 @@ export function useGimbalStream({
           currentPillX = localMouseX + 16;
           currentPillY = localMouseY + 16;
         } else {
-          currentPillX = expDamp(currentPillX, localMouseX + 18, 12.0, delta);
-          currentPillY = expDamp(currentPillY, localMouseY + 18, 12.0, delta);
+          currentPillX = expDamp(currentPillX, localMouseX + 18, PILL_DAMPING_RATE, dt);
+          currentPillY = expDamp(currentPillY, localMouseY + 18, PILL_DAMPING_RATE, dt);
         }
       }
 
@@ -462,12 +490,17 @@ export function useGimbalStream({
         pillRef.current.style.opacity = isPillVisible ? "1" : "0";
       }
 
-      for (let k = 0; k < allCardMeshes.length; k++) {
-        const mesh = allCardMeshes[k];
-        const targetScale = mesh === hoveredMesh ? 1.08 : 1.0;
-        mesh.userData.hoverScale = expDamp(mesh.userData.hoverScale || 1.0, targetScale, 8.0, delta);
-        const s = mesh.userData.hoverScale;
-        mesh.scale.set(s, s, s);
+      for (let cardIndex = 0; cardIndex < allCardMeshes.length; cardIndex++) {
+        const cardMesh = allCardMeshes[cardIndex];
+        const targetScale = cardMesh === hoveredMesh ? HOVER_TARGET_SCALE : 1.0;
+        cardMesh.userData.hoverScale = expDamp(
+          cardMesh.userData.hoverScale || 1.0,
+          targetScale,
+          HOVER_SCALE_DAMPING_RATE,
+          dt,
+        );
+        const hoverScale = cardMesh.userData.hoverScale;
+        cardMesh.scale.set(hoverScale, hoverScale, hoverScale);
       }
 
       renderer.render(scene, camera);

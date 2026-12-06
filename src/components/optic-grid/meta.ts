@@ -5,7 +5,7 @@ export const meta = {
   type: "effect" as const,
   sizing: "any" as const,
   peerDependencies: { gsap: "^3.12.5" },
-  files: ["index.tsx", "use-optic-grid.ts", "types.ts", "constants.ts", "styles.module.css"],
+  files: ["index.tsx", "use-optic-grid.ts", "config.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },

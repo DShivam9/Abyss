@@ -9,7 +9,7 @@ export const meta = {
   peerDependencies: {
     gsap: "^3.12.5",
   },
-  files: ["index.tsx", "types.ts", "constants.ts", "use-accordion-motion.ts", "styles.module.css"],
+  files: ["index.tsx", "config.ts", "use-accordion-motion.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     {

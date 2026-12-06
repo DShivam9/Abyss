@@ -1,4 +1,5 @@
 export const GITHUB_REPO_URL = "https://github.com/dshivam9/abyss";
+export const SITE_URL = "https://abssy.vercel.app";
 export const PACKAGE_NAME = "";
 
 export const THEME_STORAGE_KEY = "ui-theme";

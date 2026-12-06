@@ -257,7 +257,15 @@ export function createErosionScene(
   };
 
   const drawFrame = (timestamp?: number) => {
-    if (!isVisible || isDestroyed || document.hidden || !maskCtx || !maskImgData || !maskData32 || !bufferCtx)
+    if (
+      !isVisible ||
+      isDestroyed ||
+      document.hidden ||
+      !maskCtx ||
+      !maskImgData ||
+      !maskData32 ||
+      !bufferCtx
+    )
       return;
 
     const now = timestamp || performance.now();

@@ -1,8 +1,9 @@
-import { useRef, useEffect } from "react";
-import { ParallaxBleedProps } from "./types";
-import { DEFAULT_BLEED_SECTIONS } from "./constants";
+import { useEffect, useRef } from "react";
+
 import { BlurOverlay } from "./blur-overlay";
+import { DEFAULT_BLEED_SECTIONS, ParallaxBleedProps } from "./config";
 import { useParallaxBleed } from "./use-parallax-bleed";
+
 import styles from "./styles.module.css";
 
 export function ParallaxBleed({

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback, RefObject, MutableRefObject } from "react";
+import { MutableRefObject, RefObject, useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { Flip } from "gsap/Flip";
 import { CustomEase } from "gsap/CustomEase";
-import { OpticGridFx } from "./types";
-import { FX_PROFILES, NEUTRAL_FILTER } from "./constants";
+import { Flip } from "gsap/Flip";
+
+import { FX_PROFILES, NEUTRAL_FILTER, OpticGridFx } from "./config";
+
 import styles from "./styles.module.css";
 
 if (typeof window !== "undefined") {

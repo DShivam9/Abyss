@@ -1,6 +1,7 @@
 export const meta = {
   // Standardized registry metadata (Section 4.1)
   name: "DualWave",
+  subtitle: "Dual-Column Scroll Wave Index",
   slug: "dual-wave",
   description:
     "Two columns of text names gliding vertically along a wave curve, flanking a center photo that updates as items cross the equator.",
@@ -9,15 +10,7 @@ export const meta = {
   peerDependencies: {
     "framer-motion": "^11.0.0",
   },
-  files: [
-    "index.tsx",
-    "types.ts",
-    "constants.ts",
-    "use-dual-wave.ts",
-    "wave-math.ts",
-    "progressive-blur.tsx",
-    "styles.module.css",
-  ],
+  files: ["index.tsx", "config.ts", "use-dual-wave.ts", "wave-math.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     {

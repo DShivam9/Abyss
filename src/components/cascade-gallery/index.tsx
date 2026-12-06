@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { CascadeGalleryProps } from "./types";
-import { DEFAULT_IMAGES } from "./constants";
+
+import { DEFAULT_IMAGES, type CascadeGalleryProps } from "./config";
 import { useCascadeGallery } from "./use-cascade-gallery";
+
 import styles from "./styles.module.css";
 
 export type { CascadeGalleryProps };

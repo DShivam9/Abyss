@@ -33,12 +33,19 @@ function toPascalCase(slug) {
     .join("");
 }
 
+function toTitleCase(slug) {
+  return slug
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
 function getTodayIso() {
   return new Date().toISOString().slice(0, 10);
 }
 
 // ponytail: inline template builders avoid a separate scripts/templates/ directory to maintain
-function buildTemplates({ slug, pascalName, type, sizing, today }) {
+function buildTemplates({ slug, pascalName, label, subtitle, category, type, sizing, today }) {
   const containerCss =
     sizing === "global"
       ? `.container {
@@ -49,23 +56,28 @@ function buildTemplates({ slug, pascalName, type, sizing, today }) {
 }
 `
       : `.container {
+  --bg: #080808;
+  --fg: #ffffff;
+
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
 }
 `;
 
-  const typesTs = `import type { CSSProperties } from "react";
+  const configTs = `import type { CSSProperties } from "react";
 
 export interface ${pascalName}Props {
   className?: string;
   style?: CSSProperties;
   dpr?: number;
 }
-`;
 
-  const constantsTs = `export const MAX_DELTA_TIME = 0.05;
+// Frame-loop safety bounds and exponential damping time constant
+export const MAX_DELTA_TIME = 0.05;
 export const DEFAULT_FRAME_DELTA = 1 / 60;
 export const MAX_DPR = 2;
 export const SMOOTHING_TIME_CONSTANT = 0.15;
@@ -73,38 +85,44 @@ export const SMOOTHING_TIME_CONSTANT = 0.15;
 
   const metaTs = `export const meta = {
   name: "${pascalName}",
+  label: "${label}",
+  subtitle: "${subtitle}",
   slug: "${slug}",
   description: "TODO: One sentence describing what it looks like and does.",
+  category: "${category}",
   type: "${type}" as const,
   sizing: "${sizing}" as const,
   peerDependencies: {},
   files: [
     "index.tsx",
-    "types.ts",
-    "constants.ts",
+    "config.ts",
     "styles.module.css",
   ],
   added: "${today}",
   updates: [],
   tags: [],
+  controls: [],
 };
 `;
 
   const indexTsx = `"use client";
 
 import { useEffect, useRef } from "react";
+
 import {
   DEFAULT_FRAME_DELTA,
   MAX_DELTA_TIME,
   MAX_DPR,
   SMOOTHING_TIME_CONSTANT,
-} from "./constants";
+  type ${pascalName}Props,
+} from "./config";
+
 import styles from "./styles.module.css";
-import type { ${pascalName}Props } from "./types";
 
 export function ${pascalName}({ className, style, dpr }: ${pascalName}Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Run container-scoped animation loop that sleeps when settled, off-screen, or tab-hidden
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -218,7 +236,7 @@ export function ${pascalName}({ className, style, dpr }: ${pascalName}Props) {
 export default ${pascalName};
 `;
 
-  const readmeMd = `# ${pascalName}
+  const readmeMd = `# ${label}
 
 TODO: One sentence describing what this component looks like and does.
 
@@ -239,8 +257,7 @@ export default function Example() {
 
   return {
     "index.tsx": indexTsx,
-    "types.ts": typesTs,
-    "constants.ts": constantsTs,
+    "config.ts": configTs,
     "meta.ts": metaTs,
     "styles.module.css": containerCss,
     "README.md": readmeMd,
@@ -252,6 +269,8 @@ function main() {
   const slug = (args.name || "").trim().toLowerCase();
   const type = (args.type || "effect").trim().toLowerCase();
   const sizing = (args.sizing || "any").trim().toLowerCase();
+  const category = (args.category || "hero-sections").trim().toLowerCase();
+  const subtitle = (args.subtitle || "TODO: Plain Functional Subtitle").trim();
 
   if (!slug || !SLUG_PATTERN.test(slug)) {
     console.error('Error: --name must be kebab-case (e.g. --name="aurora-wave").');
@@ -273,9 +292,13 @@ function main() {
   }
 
   const pascalName = toPascalCase(slug);
+  const label = toTitleCase(slug);
   const files = buildTemplates({
     slug,
     pascalName,
+    label,
+    subtitle,
+    category,
     type,
     sizing,
     today: getTodayIso(),

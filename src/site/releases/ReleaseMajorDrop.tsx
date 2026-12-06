@@ -2,8 +2,11 @@
 
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
+
 import type { ReleaseEntry } from "@/lib/data/releases-data";
-import { cleanSummary, formatShortReleaseDate, ReleaseKindAsterisk } from "./ReleaseRow";
+import { formatShortReleaseDate, ReleaseKindAsterisk } from "@/site/ui/ReleaseKindMark";
+
+import { cleanSummary } from "./ReleaseRow";
 
 interface ReleaseMajorDropProps {
   entry: ReleaseEntry;

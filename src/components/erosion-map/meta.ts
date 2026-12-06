@@ -5,7 +5,7 @@ export const meta = {
   type: "effect" as const,
   sizing: "any" as const,
   peerDependencies: { gsap: "^3.12.5", "@gsap/react": "^2.1.1" },
-  files: ["index.tsx", "types.ts", "constants.ts", "scene.ts"],
+  files: ["index.tsx", "config.ts", "scene.ts"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },

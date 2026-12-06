@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, type MutableRefObject, type RefObject } from "react";
+
 import {
   BAKED_INERTIAL_DAMPING,
   BAKED_SCROLL_SPEED,
@@ -10,8 +11,9 @@ import {
   TOUCH_DELTA_SCALE,
   VELOCITY_DAMPING,
   WHEEL_DELTA_SCALE,
-} from "./constants";
-import type { BleedLifecycleState, BleedSection } from "./types";
+  type BleedLifecycleState,
+  type BleedSection,
+} from "./config";
 
 export interface UseParallaxBleedParams {
   containerRef: RefObject<HTMLDivElement | null>;

@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useRef, useMemo } from "react";
-import { HoverMediaStreamProps } from "./types";
-import { DEFAULT_ITEMS } from "./constants";
+import React, { useMemo, useRef } from "react";
+
+import { DEFAULT_ITEMS, HoverMediaStreamProps } from "./config";
 import { useHoverMediaStream } from "./use-hover-media-stream";
+
 import styles from "./styles.module.css";
 
 export const HoverMediaStream: React.FC<HoverMediaStreamProps> = ({

@@ -1,5 +1,7 @@
 import { forwardRef } from "react";
-import type { PlateItem } from "./types";
+
+import type { PlateItem } from "./config";
+
 import styles from "./styles.module.css";
 
 interface CardPlateProps {

@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useMemo } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ErosionMapProps } from "./types";
-import { DEFAULT_IMAGES } from "./constants";
+
+import { DEFAULT_IMAGES, ErosionMapProps } from "./config";
 import { createErosionScene, ErosionSceneHandle } from "./scene";
 
 if (typeof window !== "undefined") {
@@ -77,7 +77,7 @@ export const ErosionMap: React.FC<ErosionMapProps> = ({
         start: "top top",
         end: "+=6000%",
         pin: true,
-        scrub: 1.5,
+        scrub: true,
         onUpdate: (self) => {
           localScrollProgressRef.current = self.progress;
           sceneHandleRef.current?.updateConfig({ scrollProgress: self.progress });

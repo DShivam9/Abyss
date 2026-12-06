@@ -1,17 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Menu } from "lucide-react";
+
 import type { ComponentDetail } from "@/lib/registry/types";
+import { DockNavbar } from "@/site/layout/navbar/DockNavbar";
+
 import { RulerDrawer } from "./RulerDrawer";
-import { SpecimenRail } from "./SpecimenRail";
-import { SpecimenInfoLedger } from "./SpecimenInfoLedger";
 import { SpecimenCodeLedger } from "./SpecimenCodeLedger";
-import { DockNavbar } from "@/site/layout/DockNavbar";
+import { SpecimenInfoLedger } from "./SpecimenInfoLedger";
+import { SpecimenRail } from "./SpecimenRail";
 
 interface ShowcaseChromeProps {
   component: ComponentDetail;
   children: React.ReactNode;
+  controlValues?: Record<string, number | boolean | string>;
   onToggleControls?: () => void;
   controlsOpen?: boolean;
   bgColor?: string;
@@ -20,6 +23,7 @@ interface ShowcaseChromeProps {
 export function ShowcaseChrome({
   component,
   children,
+  controlValues,
   onToggleControls,
   controlsOpen = false,
   bgColor,
@@ -119,6 +123,7 @@ export function ShowcaseChrome({
         {/* Right Slide-out Code Ledger */}
         <SpecimenCodeLedger
           component={component}
+          controlValues={controlValues}
           isOpen={codeOpen}
           onClose={() => setCodeOpen(false)}
         />

@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useRef } from "react";
-import { RippleScrambleProps, RippleScrambleVariant } from "./types";
+
+import { RippleScrambleProps, RippleScrambleVariant } from "./config";
 import { getVariantSpecs } from "./helpers";
 import { useRippleCanvas } from "./use-ripple-canvas";
+
 import styles from "./styles.module.css";
 
 export const RippleScramble: React.FC<RippleScrambleProps> = ({

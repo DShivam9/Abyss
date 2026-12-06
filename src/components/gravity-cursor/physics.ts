@@ -1,4 +1,4 @@
-import { PhysicsBody } from "./types";
+import { PhysicsBody } from "./config";
 
 export interface UpdatePhysicsParams {
   pool: PhysicsBody[];

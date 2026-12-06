@@ -1,17 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback, RefObject } from "react";
+import { RefObject, useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ExtendedTrackItem } from "./types";
+
 import {
   BAKED_VOLUME,
-  playHapticTick,
+  crossFadeTrackAudio,
+  destroyGlobalAudio,
   getGlobalAudio,
   playGlobalAudio,
-  destroyGlobalAudio,
+  playHapticTick,
   unlockAndPlayAudio,
-  crossFadeTrackAudio,
 } from "./audio";
+import { ExtendedTrackItem } from "./config";
 
 export interface UseTracklistGalleryParams {
   containerRef: RefObject<HTMLDivElement | null>;

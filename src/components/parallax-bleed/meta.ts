@@ -9,8 +9,7 @@ export const meta = {
   peerDependencies: {},
   files: [
     "index.tsx",
-    "types.ts",
-    "constants.ts",
+    "config.ts",
     "use-parallax-bleed.ts",
     "blur-overlay.tsx",
     "styles.module.css",

@@ -1,14 +1,17 @@
 "use client";
 
-import { useRef, useEffect, useCallback, RefObject } from "react";
-import { RippleScrambleVariant, WaveInstance, CharNode } from "./types";
+import { RefObject, useCallback, useEffect, useRef } from "react";
+
 import {
-  CONTINUOUS_TEXT_WALL,
+  ALPHA_STR_TABLE,
   BAKED_RING_WIDTH,
   BAKED_RIPPLE_POWER,
   BAKED_WAKE_RADIUS,
-  ALPHA_STR_TABLE,
-} from "./constants";
+  CharNode,
+  CONTINUOUS_TEXT_WALL,
+  RippleScrambleVariant,
+  WaveInstance,
+} from "./config";
 import { getVariantSpecs, getWaveDistance } from "./helpers";
 
 const VARIANT_TRANSITION_MS = 260;
@@ -316,7 +319,12 @@ export function useRippleCanvas({
 
       if (variant === "matrix") {
         wavesRef.current.push(
-          { cx: Math.random() * (width * 0.45), cy: Math.random() * (height * 0.25), radius: 0, startTime: now },
+          {
+            cx: Math.random() * (width * 0.45),
+            cy: Math.random() * (height * 0.25),
+            radius: 0,
+            startTime: now,
+          },
           {
             cx: width * 0.55 + Math.random() * (width * 0.4),
             cy: Math.random() * (height * 0.25),

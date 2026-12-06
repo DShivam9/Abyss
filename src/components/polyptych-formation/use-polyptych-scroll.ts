@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, RefObject } from "react";
+import { RefObject, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { POLYPTYCH_MOTION } from "./constants";
+
+import { POLYPTYCH_MOTION } from "./config";
+
 import styles from "./styles.module.css";
 
 if (typeof window !== "undefined") {

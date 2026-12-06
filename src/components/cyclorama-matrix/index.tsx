@@ -1,17 +1,19 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-import { CycloramaMatrixProps } from "./types";
+import { useEffect, useRef } from "react";
+
 import {
-  DEFAULT_RADIUS_X,
-  DEFAULT_RADIUS_Y,
+  DEFAULT_ASSET_META,
   DEFAULT_BASE_CAM_Z,
-  DEFAULT_ZOOM_OUT_CAM_Z,
   DEFAULT_FRICTION_PER_SEC,
   DEFAULT_MEDIA_DEF,
-  DEFAULT_ASSET_META,
-} from "./constants";
-import { createCycloramaMatrixScene, CycloramaMatrixSceneHandle } from "./scene";
+  DEFAULT_RADIUS_X,
+  DEFAULT_RADIUS_Y,
+  DEFAULT_ZOOM_OUT_CAM_Z,
+  type CycloramaMatrixProps,
+} from "./config";
+import { createCycloramaMatrixScene, type CycloramaMatrixSceneHandle } from "./scene";
+
 import styles from "./styles.module.css";
 
 export type { CycloramaMatrixProps };

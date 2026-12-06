@@ -5,7 +5,7 @@ export const meta = {
   type: "effect" as const,
   sizing: "any" as const,
   peerDependencies: { three: "^0.168.0", lenis: "^1.1.13" },
-  files: ["index.tsx", "use-paper-curve.ts", "types.ts", "constants.ts", "shaders.ts", "styles.module.css"],
+  files: ["index.tsx", "use-paper-curve.ts", "config.ts", "shaders.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },

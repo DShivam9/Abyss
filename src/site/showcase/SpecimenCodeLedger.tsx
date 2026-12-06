@@ -1,17 +1,55 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import { X, Copy, Check, ArrowUp } from "lucide-react";
-import { PACKAGE_NAME } from "@/lib/constants";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowUp, Check, Copy, Sparkles, X } from "lucide-react";
+
+import { buildAgentInstallPrompt } from "@/lib/agent-prompt";
+import { SITE_URL } from "@/lib/constants";
 import type { ComponentDetail } from "@/lib/registry/types";
 
 interface SpecimenCodeLedgerProps {
   component: ComponentDetail;
+  controlValues?: Record<string, number | boolean | string>;
   isOpen: boolean;
   onClose: () => void;
 }
 
 type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
+
+function toPascalCase(slug: string): string {
+  return slug
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+}
+
+function formatPropValue(value: number | boolean | string): string {
+  if (typeof value === "string") return JSON.stringify(value);
+  return `{${String(value)}}`;
+}
+
+function buildUsageSnippet(
+  component: ComponentDetail,
+  controlValues?: Record<string, number | boolean | string>,
+): string {
+  const componentName = component.name || toPascalCase(component.slug);
+  const controls = component.controls ?? [];
+
+  // Only print props that differ from defaults so the snippet stays concise
+  const changedProps = controls
+    .filter((control) => {
+      if (!controlValues || !(control.key in controlValues)) return false;
+      return controlValues[control.key] !== control.default;
+    })
+    .map((control) => `  ${control.key}=${formatPropValue(controlValues![control.key])}`);
+
+  const jsxElement =
+    changedProps.length > 0
+      ? `<${componentName}\n${changedProps.join("\n")}\n/>`
+      : `<${componentName} />`;
+
+  return `import { ${componentName} } from "@/components/${component.slug}";\n\nexport default function Example() {\n  return ${jsxElement};\n}`;
+}
 
 // ponytail: right-click drag-to-pan for wide code blocks without scrollbars
 function DraggableCodeArea({
@@ -21,16 +59,16 @@ function DraggableCodeArea({
   children: React.ReactNode;
   className?: string;
 }) {
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const isDraggingRef = React.useRef(false);
-  const startXRef = React.useRef(0);
-  const startScrollLeftRef = React.useRef(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const startScrollLeftRef = useRef(0);
 
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.button === 2) {
-      e.preventDefault();
+  const handleMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (event.button === 2) {
+      event.preventDefault();
       isDraggingRef.current = true;
-      startXRef.current = e.clientX;
+      startXRef.current = event.clientX;
       if (containerRef.current) {
         startScrollLeftRef.current = containerRef.current.scrollLeft;
       }
@@ -39,10 +77,10 @@ function DraggableCodeArea({
     }
   };
 
-  React.useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+  useEffect(() => {
+    const handleMouseMove = (event: MouseEvent) => {
       if (!isDraggingRef.current || !containerRef.current) return;
-      const deltaX = e.clientX - startXRef.current;
+      const deltaX = event.clientX - startXRef.current;
       containerRef.current.scrollLeft = startScrollLeftRef.current - deltaX;
     };
 
@@ -62,9 +100,9 @@ function DraggableCodeArea({
     };
   }, []);
 
-  const handleWheel = (e: React.WheelEvent) => {
-    if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-      e.stopPropagation();
+  const handleWheel = (event: React.WheelEvent) => {
+    if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+      event.stopPropagation();
     }
   };
 
@@ -73,8 +111,8 @@ function DraggableCodeArea({
       ref={containerRef}
       className={className}
       onMouseDown={handleMouseDown}
-      onContextMenu={(e) => e.preventDefault()}
-      onDragStart={(e) => e.preventDefault()}
+      onContextMenu={(event) => event.preventDefault()}
+      onDragStart={(event) => event.preventDefault()}
       onWheel={handleWheel}
     >
       {children}
@@ -82,7 +120,12 @@ function DraggableCodeArea({
   );
 }
 
-export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeLedgerProps) {
+export function SpecimenCodeLedger({
+  component,
+  controlValues,
+  isOpen,
+  onClose,
+}: SpecimenCodeLedgerProps) {
   const [pkgManager, setPkgManager] = useState<PackageManager>("npm");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [source, setSource] = useState<string | null>(null);
@@ -94,27 +137,26 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = bodyRef.current;
-    if (!el) return;
+    const element = bodyRef.current;
+    if (!element) return;
 
     const onScroll = () => {
-      setShowScrollTop(el.scrollTop > 180);
+      setShowScrollTop(element.scrollTop > 180);
     };
 
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
+    element.addEventListener("scroll", onScroll, { passive: true });
+    return () => element.removeEventListener("scroll", onScroll);
   }, [bodyRef]);
 
-  // ponytail: native element.scrollTo with smooth behavior replaces custom anim loop
   const handleScrollToTop = () => {
     bodyRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   useEffect(() => {
     if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
         onClose();
       }
     };
@@ -122,7 +164,7 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  // Reset source when component changes
+  // Reset loaded source bundle when switching components
   useEffect(() => {
     setSource(null);
     setHtml(null);
@@ -130,7 +172,7 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
     setGlslHtml(null);
   }, [component?.slug]);
 
-  // Dynamically load component source on drawer open
+  // Dynamically load component source bundle when drawer opens
   useEffect(() => {
     if (!isOpen || !component?.slug || source) return;
     setLoading(true);
@@ -150,15 +192,23 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
       .finally(() => setLoading(false));
   }, [isOpen, component?.slug, source]);
 
-  if (!component) return null;
+  const registryUrl = `${SITE_URL}/r/${component.slug}.json`;
+  const installCommands: Record<PackageManager, string> = useMemo(
+    () => ({
+      npm: `npx shadcn@latest add ${registryUrl}`,
+      pnpm: `pnpm dlx shadcn@latest add ${registryUrl}`,
+      yarn: `yarn dlx shadcn@latest add ${registryUrl}`,
+      bun: `bunx --bun shadcn@latest add ${registryUrl}`,
+    }),
+    [registryUrl],
+  );
 
-  const pkgSuffix = PACKAGE_NAME ? ` ${PACKAGE_NAME}` : "";
-  const installCommands: Record<PackageManager, string> = {
-    npm: `npm install${pkgSuffix}`,
-    pnpm: `pnpm add${pkgSuffix}`,
-    yarn: `yarn add${pkgSuffix}`,
-    bun: `bun add${pkgSuffix}`,
-  };
+  const usageSnippet = useMemo(
+    () => buildUsageSnippet(component, controlValues),
+    [component, controlValues],
+  );
+
+  if (!component) return null;
 
   const handleCopy = (text: string, id: string) => {
     navigator.clipboard.writeText(text);
@@ -166,14 +216,22 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
     setTimeout(() => setCopiedId(null), 1500);
   };
 
+  const handleCopyForAgent = () => {
+    const prompt = buildAgentInstallPrompt({
+      component,
+      cliCommand: installCommands[pkgManager],
+      usageSnippet,
+    });
+    handleCopy(prompt, "agent");
+  };
+
   return (
     <aside
       className={`specimen-ledger ${isOpen ? "open" : ""}`}
       aria-label="Component Code and Integration"
-      onWheel={(e) => e.stopPropagation()}
-      onTouchMove={(e) => e.stopPropagation()}
+      onWheel={(event) => event.stopPropagation()}
+      onTouchMove={(event) => event.stopPropagation()}
     >
-      {/* Close Button */}
       <button
         type="button"
         className="ledger-close-btn"
@@ -184,25 +242,43 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
         <X size={15} />
       </button>
 
-      {/* Scrollable Content Body */}
       <div ref={bodyRef} className="ledger-body">
-        {/* Section 1: Installation */}
+        {/* Section 1: One-line CLI Install */}
         <div className="ledger-section">
-          <span className="section-tag">INSTALLATION</span>
+          <div className="ledger-section-header-row">
+            <span className="section-tag">INSTALL</span>
+            <button
+              type="button"
+              className={`code-agent-copy-btn ${copiedId === "agent" ? "copied" : ""}`}
+              onClick={handleCopyForAgent}
+              title="Copy concise AI install prompt with CLI command and your current settings"
+            >
+              {copiedId === "agent" ? (
+                <>
+                  <Check size={13} strokeWidth={2.2} />
+                  <span>Copied for AI</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles size={13} strokeWidth={1.9} />
+                  <span>Copy for AI Agent</span>
+                </>
+              )}
+            </button>
+          </div>
           <div className="pkg-tabs">
-            {(["npm", "pnpm", "yarn", "bun"] as PackageManager[]).map((mgr) => (
+            {(["npm", "pnpm", "yarn", "bun"] as PackageManager[]).map((manager) => (
               <button
-                key={mgr}
+                key={manager}
                 type="button"
-                className={`pkg-tab ${pkgManager === mgr ? "active" : ""}`}
-                onClick={() => setPkgManager(mgr)}
+                className={`pkg-tab ${pkgManager === manager ? "active" : ""}`}
+                onClick={() => setPkgManager(manager)}
               >
-                {mgr}
+                {manager}
               </button>
             ))}
           </div>
           <div className="code-install-box">
-            {/* ponytail: 28-char install string needs no drag panning */}
             <div className="code-install-content">
               <pre className="code-pre">
                 <code>{installCommands[pkgManager]}</code>
@@ -224,7 +300,34 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
           </div>
         </div>
 
-        {/* Section 2: Source Code */}
+        {/* Section 2: Live Usage Snippet */}
+        <div className="ledger-section">
+          <div className="ledger-section-header-row">
+            <span className="section-tag">USAGE</span>
+            <button
+              type="button"
+              className={`code-copy-text-btn ${copiedId === "usage" ? "copied" : ""}`}
+              onClick={() => handleCopy(usageSnippet, "usage")}
+              title="Copy Usage Snippet"
+              aria-label="Copy Usage Snippet"
+            >
+              {copiedId === "usage" ? (
+                <Check size={15} strokeWidth={2.2} className="copy-icon-check" />
+              ) : (
+                <Copy size={15} strokeWidth={2} className="copy-icon-copy" />
+              )}
+            </button>
+          </div>
+          <div className="code-install-box">
+            <div className="code-install-content">
+              <pre className="code-pre">
+                <code>{usageSnippet}</code>
+              </pre>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 3: Primary Source Code (single clean view, zero file tabs) */}
         <div className="ledger-section">
           <div className="ledger-section-header-row">
             <span className="section-tag">SOURCE CODE</span>
@@ -255,7 +358,7 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
           </DraggableCodeArea>
         </div>
 
-        {/* Section 3: Shaders (GLSL) if present */}
+        {/* Section 4: Standalone GLSL if present */}
         {glslSource && (
           <div className="ledger-section">
             <div className="ledger-section-header-row">
@@ -287,7 +390,6 @@ export function SpecimenCodeLedger({ component, isOpen, onClose }: SpecimenCodeL
         )}
       </div>
 
-      {/* Traversal Smooth Scroll-To-Top Button */}
       <button
         type="button"
         className={`ledger-scroll-top-btn ${showScrollTop ? "visible" : ""}`}

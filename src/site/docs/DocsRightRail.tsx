@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { DocsActionButton } from "./DocsActionButton";
+import { ActionButton } from "@/site/ui/ActionButton";
 import { ReleaseUpdatesForm } from "@/site/ui/ReleaseUpdatesForm";
 
 export function DocsRightRail() {
@@ -14,7 +14,7 @@ export function DocsRightRail() {
           Browse all interactive pieces with live previews, controls, and copy-ready code.
         </p>
         <div className="mt-3.5">
-          <DocsActionButton
+          <ActionButton
             label="Browse components"
             href="/collection"
             arrow="up-right"

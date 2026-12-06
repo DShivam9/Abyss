@@ -1,0 +1,42 @@
+.ui-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-soehne, var(--font-sans, sans-serif));
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.54);
+  cursor: pointer;
+  transition:
+    color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.ui-copy-btn:hover:not(:disabled) {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ui-copy-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ui-copy-btn.is-copied {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] .ui-copy-btn {
+  color: rgba(0, 0, 0, 0.54);
+}
+
+html[data-theme="light"] .ui-copy-btn:hover:not(:disabled),
+html[data-theme="light"] .ui-copy-btn.is-copied {
+  color: #080808;
+  background: rgba(0, 0, 0, 0.065);
+}

@@ -97,16 +97,21 @@ function buildRegistry() {
     }
     seenSlugs.add(slug);
 
-    const peerDeps = meta.peerDependencies && typeof meta.peerDependencies === "object"
-      ? meta.peerDependencies
-      : {};
+    const peerDeps =
+      meta.peerDependencies && typeof meta.peerDependencies === "object"
+        ? meta.peerDependencies
+        : {};
 
     const dependencies = [];
+    const devDependencies = [];
     for (const [depName, version] of Object.entries(peerDeps)) {
       if (!installedDeps.has(depName)) {
         errors.push(`${dirSlug}: peerDependency "${depName}" is not listed in root package.json`);
       }
       dependencies.push(version ? `${depName}@${version}` : depName);
+      if (depName === "three") {
+        devDependencies.push("@types/three");
+      }
     }
 
     const listedFiles = Array.isArray(meta.files) ? meta.files : [];
@@ -124,7 +129,7 @@ function buildRegistry() {
       registryFiles.push({
         path: `components/${slug}/${normalizedRel}`,
         type: getFileRegistryType(normalizedRel),
-        target: `components/abyss/${slug}/${normalizedRel}`,
+        target: `components/${slug}/${normalizedRel}`,
         content,
       });
     }
@@ -138,6 +143,7 @@ function buildRegistry() {
         title: meta.name,
         description: meta.description,
         dependencies,
+        ...(devDependencies.length > 0 ? { devDependencies } : {}),
         files: registryFiles,
       },
       indexEntry: {
@@ -157,7 +163,9 @@ function buildRegistry() {
   }
 
   if (errors.length > 0) {
-    console.error("[build-registry] Validation failed:\n" + errors.map((e) => `  - ${e}`).join("\n"));
+    console.error(
+      "[build-registry] Validation failed:\n" + errors.map((e) => `  - ${e}`).join("\n"),
+    );
     process.exit(1);
   }
 
@@ -186,7 +194,9 @@ function buildRegistry() {
     "utf8",
   );
 
-  console.log(`[build-registry] Generated ${items.length} registry items + index.json in ${OUTPUT_DIR}`);
+  console.log(
+    `[build-registry] Generated ${items.length} registry items + index.json in ${OUTPUT_DIR}`,
+  );
 }
 
 buildRegistry();

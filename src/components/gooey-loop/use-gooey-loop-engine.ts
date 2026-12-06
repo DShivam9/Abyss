@@ -2,24 +2,26 @@
 
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
-import type { CardController, PlateItem } from "./types";
+
 import {
-  CARD_WIDTH,
   CARD_GAP,
-  TRACK_PADDING_LEFT,
+  CARD_WIDTH,
   INTRO_GLIDE_DURATION,
-  LAMBDA_PARALLAX,
-  LAMBDA_LENS_APPROACH,
-  LAMBDA_LENS_LEAVE,
-  LAMBDA_VELOCITY,
-  LAMBDA_HEAD,
-  LAMBDA_CORE,
-  LAMBDA_TAIL,
   LAMBDA_BLUR,
   LAMBDA_BLUR_FADE,
+  LAMBDA_CORE,
   LAMBDA_DRIP_IN,
   LAMBDA_DRIP_OUT,
-} from "./constants";
+  LAMBDA_HEAD,
+  LAMBDA_LENS_APPROACH,
+  LAMBDA_LENS_LEAVE,
+  LAMBDA_PARALLAX,
+  LAMBDA_TAIL,
+  LAMBDA_VELOCITY,
+  TRACK_PADDING_LEFT,
+  type CardController,
+  type PlateItem,
+} from "./config";
 
 const CARD_BASE_HEIGHT = 720;
 const CHROME_VERTICAL_RESERVE_PX = 160;

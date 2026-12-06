@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
+
 import {
   DEFAULT_DURATION_MS,
   DEFAULT_IMAGES,
@@ -8,9 +9,11 @@ import {
   ODOMETER_DIGITS,
   PLACEHOLDER_PIXEL,
   POSITIONS,
-} from "./constants";
+} from "./config";
+
 import "./mosaic-loader.css";
-import type { MosaicLoaderProps } from "./types";
+
+import type { MosaicLoaderProps } from "./config";
 import { useMosaicSequence } from "./use-mosaic-sequence";
 
 export type { MosaicLoaderProps };

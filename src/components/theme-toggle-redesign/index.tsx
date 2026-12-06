@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import { initAudio, playToggleSfx } from "./audio";
-import { CelestialIcon } from "./CelestialIcon";
 import {
   DEFAULT_THEME_TOGGLE_CONFIG,
   DIAL_VIBRATE_MS,
@@ -10,10 +10,44 @@ import {
   WAVE_DARK_COLOR,
   WAVE_EASING,
   WAVE_LIGHT_COLOR,
-} from "./constants";
-import styles from "./styles.module.css";
-import type { ThemeToggleRedesignProps } from "./types";
+  type ThemeToggleRedesignProps,
+} from "./config";
 import { useLampCord } from "./use-lamp-cord";
+
+import styles from "./styles.module.css";
+
+function CelestialIcon({ theme }: { theme: "dark" | "light" }) {
+  const isLight = theme === "light";
+
+  return (
+    <div className={styles.celestialIconWrapper}>
+      <svg
+        className={`${styles.solarRays} ${isLight ? styles.solarRaysLight : styles.solarRaysDark}`}
+        viewBox="0 0 24 24"
+        fill="none"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      >
+        <line x1="12" y1="1" x2="12" y2="3.5" />
+        <line x1="12" y1="20.5" x2="12" y2="23" />
+        <line x1="4.22" y1="4.22" x2="5.99" y2="5.99" />
+        <line x1="18.01" y1="18.01" x2="19.78" y2="19.78" />
+        <line x1="1" y1="12" x2="3.5" y2="12" />
+        <line x1="20.5" y1="12" x2="23" y2="12" />
+        <line x1="4.22" y1="19.78" x2="5.99" y2="18.01" />
+        <line x1="18.01" y1="5.99" x2="19.78" y2="4.22" />
+      </svg>
+
+      <div
+        className={`${styles.celestialCore} ${isLight ? styles.celestialCoreLight : styles.celestialCoreDark}`}
+      >
+        <div
+          className={`${styles.lunarShadow} ${isLight ? styles.lunarShadowLight : styles.lunarShadowDark}`}
+        />
+      </div>
+    </div>
+  );
+}
 
 export function ThemeToggleRedesign({
   variant = DEFAULT_THEME_TOGGLE_CONFIG.variant,
@@ -38,10 +72,12 @@ export function ThemeToggleRedesign({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const activeAnimRef = useRef<Animation | null>(null);
 
+  // Cap DPR to 2x on client mount or when prop changes
   useEffect(() => {
     setResolvedDpr(Math.min(dpr ?? window.devicePixelRatio ?? 1, MAX_DPR));
   }, [dpr]);
 
+  // Track OS reduced-motion preference for dial wave and cord damping
   useEffect(() => {
     const mediaQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     if (!mediaQuery) return;
@@ -51,6 +87,7 @@ export function ThemeToggleRedesign({
     return () => mediaQuery.removeEventListener("change", onChange);
   }, []);
 
+  // Pre-decode embedded click audio when SFX are enabled
   useEffect(() => {
     if (enableAudio) initAudio().catch(() => {});
   }, [enableAudio]);

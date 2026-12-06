@@ -1,9 +1,15 @@
 "use client";
 
 import { FC, useRef } from "react";
-import type { PolyptychFormationProps } from "./types";
-import { DEFAULT_POLYPTYCH_ITEMS, DEFAULT_INTRO_LINES, DEFAULT_OUTRO_LINES } from "./constants";
+
+import {
+  DEFAULT_INTRO_LINES,
+  DEFAULT_OUTRO_LINES,
+  DEFAULT_POLYPTYCH_ITEMS,
+  type PolyptychFormationProps,
+} from "./config";
 import { usePolyptychScroll } from "./use-polyptych-scroll";
+
 import styles from "./styles.module.css";
 
 const RETICLE_COLUMNS = [0, 1, 2, 3, 4];

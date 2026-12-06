@@ -1,5 +1,6 @@
 import gsap from "gsap";
-import { ExtendedTrackItem } from "./types";
+
+import { ExtendedTrackItem } from "./config";
 
 export const BAKED_VOLUME = 0.15;
 

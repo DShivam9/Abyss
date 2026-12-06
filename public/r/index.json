@@ -10,14 +10,7 @@
       "type": "effect",
       "sizing": "any",
       "dependencies": ["three@^0.168.0"],
-      "files": [
-        "index.tsx",
-        "use-shatter-sphere.ts",
-        "types.ts",
-        "constants.ts",
-        "scene.ts",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "use-shatter-sphere.ts", "config.ts", "scene.ts", "styles.module.css"],
       "tags": ["3D", "Sphere", "Shatter", "Explosion", "Gallery", "WebGL"],
       "added": "2025-06-15",
       "updates": [
@@ -39,13 +32,7 @@
       "type": "section",
       "sizing": "any",
       "dependencies": ["gsap@^3.12.5"],
-      "files": [
-        "index.tsx",
-        "types.ts",
-        "constants.ts",
-        "use-accordion-motion.ts",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "config.ts", "use-accordion-motion.ts", "styles.module.css"],
       "tags": ["GSAP", "Flexbox", "Crease Shadows"],
       "added": "2025-06-15",
       "updates": [
@@ -69,11 +56,9 @@
       "dependencies": ["three@^0.168.0", "gsap@^3.12.5"],
       "files": [
         "index.tsx",
+        "config.ts",
         "use-cascade-gallery.ts",
-        "types.ts",
-        "constants.ts",
         "scene.ts",
-        "shaders.ts",
         "styles.module.css"
       ],
       "tags": [
@@ -106,15 +91,7 @@
       "type": "section",
       "sizing": "fullscreen",
       "dependencies": ["three@^0.168.0"],
-      "files": [
-        "index.tsx",
-        "use-cinema-aisle.ts",
-        "types.ts",
-        "constants.ts",
-        "scene.ts",
-        "shaders.ts",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "config.ts", "use-cinema-aisle.ts", "scene.ts", "styles.module.css"],
       "tags": ["Three.js", "WebGL", "Gallery", "3D Corridor", "Video Wall", "Reflections"],
       "added": "2025-06-15",
       "updates": [
@@ -136,14 +113,7 @@
       "type": "section",
       "sizing": "any",
       "dependencies": [],
-      "files": [
-        "index.tsx",
-        "types.ts",
-        "constants.ts",
-        "motion.ts",
-        "InspectSpread.tsx",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "config.ts", "motion.ts", "InspectSpread.tsx", "styles.module.css"],
       "tags": ["Split Scroll", "Dual Runway", "Window Parallax", "Infinite Loop"],
       "added": "2025-06-15",
       "updates": [
@@ -165,7 +135,7 @@
       "type": "cursor",
       "sizing": "global",
       "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "types.ts", "constants.ts", "scene.ts", "styles.module.css"],
+      "files": ["index.tsx", "config.ts", "scene.ts", "styles.module.css"],
       "tags": ["Gallery", "Cursor Spawner", "3D", "Three.js", "WebGL", "Physics"],
       "added": "2025-06-15",
       "updates": [
@@ -187,14 +157,7 @@
       "type": "section",
       "sizing": "fullscreen",
       "dependencies": ["three@^0.168.0"],
-      "files": [
-        "index.tsx",
-        "types.ts",
-        "constants.ts",
-        "scene.ts",
-        "shaders.ts",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "config.ts", "scene.ts", "shaders.ts", "styles.module.css"],
       "tags": ["3D Amphitheater", "Curved Gallery", "WebGL", "Pan Matrix", "Momentum"],
       "added": "2025-06-15",
       "updates": [
@@ -216,15 +179,7 @@
       "type": "effect",
       "sizing": "any",
       "dependencies": ["framer-motion@^11.0.0"],
-      "files": [
-        "index.tsx",
-        "types.ts",
-        "constants.ts",
-        "use-dual-wave.ts",
-        "wave-math.ts",
-        "progressive-blur.tsx",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "config.ts", "use-dual-wave.ts", "wave-math.ts", "styles.module.css"],
       "tags": ["Scroll Wave", "Twin Columns", "Editorial Index", "Typography", "Framer Motion"],
       "added": "2025-06-15",
       "updates": [
@@ -242,7 +197,7 @@
       "type": "effect",
       "sizing": "any",
       "dependencies": ["gsap@^3.12.5", "@gsap/react@^2.1.1"],
-      "files": ["index.tsx", "types.ts", "constants.ts", "scene.ts"],
+      "files": ["index.tsx", "config.ts", "scene.ts"],
       "tags": [
         "Perlin Noise",
         "Erosion Transition",
@@ -270,16 +225,7 @@
       "type": "section",
       "sizing": "fullscreen",
       "dependencies": ["three@^0.168.0"],
-      "files": [
-        "index.tsx",
-        "use-gimbal-stream.ts",
-        "types.ts",
-        "constants.ts",
-        "geometries.ts",
-        "scene.ts",
-        "shaders.ts",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "config.ts", "use-gimbal-stream.ts", "scene.ts", "styles.module.css"],
       "tags": [
         "Three.js",
         "Gimbal Stream",
@@ -312,8 +258,7 @@
       "files": [
         "index.tsx",
         "card-plate.tsx",
-        "types.ts",
-        "constants.ts",
+        "config.ts",
         "use-gooey-loop-engine.ts",
         "styles.module.css"
       ],
@@ -338,7 +283,7 @@
       "type": "cursor",
       "sizing": "global",
       "dependencies": [],
-      "files": ["index.tsx", "types.ts", "constants.ts", "physics.ts"],
+      "files": ["index.tsx", "config.ts", "physics.ts"],
       "tags": ["Cursor", "Gravity", "Physics", "Gallery", "Interactive", "Bounce"],
       "added": "2025-06-15",
       "updates": [
@@ -363,8 +308,7 @@
       "files": [
         "index.tsx",
         "use-hover-media-stream.ts",
-        "types.ts",
-        "constants.ts",
+        "config.ts",
         "audio.ts",
         "styles.module.css"
       ],
@@ -391,13 +335,10 @@
       "dependencies": ["framer-motion@^11.5.4"],
       "files": [
         "index.tsx",
-        "constants.ts",
+        "config.ts",
+        "use-logo-folio.ts",
+        "ShowcaseCard.tsx",
         "PlateShaderCanvas.tsx",
-        "ShowcaseDrawer.tsx",
-        "ShowcaseItemCard.tsx",
-        "deck-sound.ts",
-        "plate-shader.ts",
-        "use-idle-motion.ts",
         "styles.module.css"
       ],
       "tags": ["Framer Motion", "Drag", "Spring", "Showcase"],
@@ -423,8 +364,7 @@
       "dependencies": [],
       "files": [
         "index.tsx",
-        "types.ts",
-        "constants.ts",
+        "config.ts",
         "use-mosaic-sequence.ts",
         "mosaic-helpers.ts",
         "mosaic-loader.css"
@@ -453,7 +393,7 @@
       "type": "effect",
       "sizing": "any",
       "dependencies": ["gsap@^3.12.5"],
-      "files": ["index.tsx", "use-optic-grid.ts", "types.ts", "constants.ts", "styles.module.css"],
+      "files": ["index.tsx", "use-optic-grid.ts", "config.ts", "styles.module.css"],
       "tags": ["FLIP Layout", "Optical Filters", "Scale Stepper", "Photo Matrix", "Liquid Silk"],
       "added": "2025-06-15",
       "updates": [
@@ -475,14 +415,7 @@
       "type": "effect",
       "sizing": "any",
       "dependencies": ["three@^0.168.0", "lenis@^1.1.13"],
-      "files": [
-        "index.tsx",
-        "use-paper-curve.ts",
-        "types.ts",
-        "constants.ts",
-        "shaders.ts",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "use-paper-curve.ts", "config.ts", "shaders.ts", "styles.module.css"],
       "tags": [
         "Three.js",
         "WebGL",
@@ -514,8 +447,7 @@
       "dependencies": [],
       "files": [
         "index.tsx",
-        "types.ts",
-        "constants.ts",
+        "config.ts",
         "use-parallax-bleed.ts",
         "blur-overlay.tsx",
         "styles.module.css"
@@ -537,13 +469,7 @@
       "type": "section",
       "sizing": "any",
       "dependencies": ["gsap@^3.12.5", "lenis@^1.1.13"],
-      "files": [
-        "index.tsx",
-        "use-polyptych-scroll.ts",
-        "types.ts",
-        "constants.ts",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "use-polyptych-scroll.ts", "config.ts", "styles.module.css"],
       "tags": [
         "Hydraulic Scrub",
         "Editorial Placard",
@@ -573,8 +499,7 @@
       "dependencies": [],
       "files": [
         "index.tsx",
-        "types.ts",
-        "constants.ts",
+        "config.ts",
         "helpers.ts",
         "use-ripple-canvas.ts",
         "styles.module.css"
@@ -600,17 +525,7 @@
       "type": "control",
       "sizing": "any",
       "dependencies": [],
-      "files": [
-        "index.tsx",
-        "types.ts",
-        "constants.ts",
-        "use-lamp-cord.ts",
-        "lamp-cord-renderer.ts",
-        "CelestialIcon.tsx",
-        "audio.ts",
-        "sounds.ts",
-        "styles.module.css"
-      ],
+      "files": ["index.tsx", "config.ts", "use-lamp-cord.ts", "audio.ts", "styles.module.css"],
       "tags": [
         "Light Dark Mode",
         "Redesign",
@@ -639,8 +554,7 @@
       "files": [
         "index.tsx",
         "use-tracklist-gallery.ts",
-        "types.ts",
-        "constants.ts",
+        "config.ts",
         "audio.ts",
         "styles.module.css"
       ],

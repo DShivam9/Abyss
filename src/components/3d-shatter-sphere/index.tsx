@@ -1,8 +1,10 @@
 "use client";
 
-import { useRef, useEffect, useCallback, useMemo } from "react";
-import { ShatterSphereProps } from "./types";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+
+import { ShatterSphereProps } from "./config";
 import { useShatterSphere } from "./use-shatter-sphere";
+
 import styles from "./styles.module.css";
 
 export function ShatterSphere({

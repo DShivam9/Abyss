@@ -17,7 +17,7 @@ const REQUIRED_META_FIELDS = [
 ];
 
 // ponytail: regex-based static checks cover Section 5.1 without adding a TypeScript AST parser
-const OUTSIDE_IMPORT_RE = /(?:from\s+["']\.\.\/\.\.|import\s*\(\s*["']\.\.\/\.\.)/;
+const OUTSIDE_IMPORT_RE = /(?:from\s+["'](?:\.\.\/\.\.|@\/)|import\s*\(\s*["'](?:\.\.\/\.\.|@\/))/;
 const WINDOW_SIZE_RE = /\bwindow\.inner(?:Width|Height)\b/;
 const WEBGL_CONTEXT_RE =
   /(?:\.getContext\s*\(\s*["'](?:webgl|webgl2|experimental-webgl)["']|new\s+THREE\.WebGLRenderer\b)/;
@@ -87,7 +87,7 @@ function validateComponent(slug) {
   const combinedSource = codeFiles.map((filePath) => fs.readFileSync(filePath, "utf8")).join("\n");
 
   if (OUTSIDE_IMPORT_RE.test(combinedSource)) {
-    issues.push("has ../../ imports");
+    issues.push("has outside imports (../.. or @/)");
   }
   if (WINDOW_SIZE_RE.test(combinedSource)) {
     issues.push("uses window.innerWidth/Height");

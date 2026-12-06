@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { GimbalStreamProps } from "./types";
+
+import type { GimbalStreamProps } from "./config";
 import { useGimbalStream } from "./use-gimbal-stream";
+
 import styles from "./styles.module.css";
 
 export type { GimbalStreamProps };

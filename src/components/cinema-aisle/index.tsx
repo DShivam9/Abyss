@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { CinemaAisleProps } from "./types";
-import { DEFAULT_VIDEOS } from "./constants";
+
+import { DEFAULT_VIDEOS, type CinemaAisleProps } from "./config";
 import { useCinemaAisle } from "./use-cinema-aisle";
+
 import styles from "./styles.module.css";
 
 export function CinemaAisle({
@@ -13,17 +14,14 @@ export function CinemaAisle({
   reflectionSheen = 0.88,
   corridorWidth = 3.5,
   driftSpeed = 2.0,
-  title = "Cinema Aisle",
   dpr,
   className = "",
   style = {},
 }: CinemaAisleProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLHeadingElement>(null);
 
   useCinemaAisle({
     containerRef,
-    headerRef,
     videos,
     curveFlare,
     scrollSpeed,
@@ -34,13 +32,7 @@ export function CinemaAisle({
   });
 
   return (
-    <div ref={containerRef} className={`${styles.container} ${className}`} style={{ ...style }}>
-      {title && (
-        <h1 ref={headerRef} className={styles.brandHeader}>
-          {title}
-        </h1>
-      )}
-    </div>
+    <div ref={containerRef} className={`${styles.container} ${className}`} style={{ ...style }} />
   );
 }
 

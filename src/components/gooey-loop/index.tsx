@@ -1,10 +1,11 @@
 "use client";
 
 import { FC, useId, useRef } from "react";
-import type { GooeyLoopProps } from "./types";
-import { DEFAULT_PLATES } from "./constants";
+
 import { CardPlate } from "./card-plate";
+import { DEFAULT_PLATES, type GooeyLoopProps } from "./config";
 import { useGooeyLoopEngine } from "./use-gooey-loop-engine";
+
 import styles from "./styles.module.css";
 
 export const GooeyLoop: FC<GooeyLoopProps> = ({

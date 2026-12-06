@@ -1,5 +1,6 @@
 import * as THREE from "three";
-import { MeshData } from "./types";
+
+import { MeshData } from "./config";
 
 export const CUBE_FACES = [
   { normal: new THREE.Vector3(0, 0, 1), rotY: 0, rotX: 0 }, // Front (+Z)

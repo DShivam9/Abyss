@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef, useMemo } from "react";
-import { CursorFallProps } from "./types";
-import { DEFAULT_IMAGES } from "./constants";
+import React, { useEffect, useMemo, useRef } from "react";
+
+import { CursorFallProps, DEFAULT_IMAGES } from "./config";
 import { createCursorFallScene } from "./scene";
+
 import styles from "./styles.module.css";
 
 export const CursorFall: React.FC<CursorFallProps> = ({

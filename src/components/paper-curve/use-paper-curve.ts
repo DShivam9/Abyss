@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, RefObject } from "react";
-import * as THREE from "three";
+import { RefObject, useEffect, useRef } from "react";
 import Lenis from "lenis";
-import { POST_VERTEX_SHADER, POST_FRAGMENT_SHADER } from "./shaders";
+import * as THREE from "three";
+
+import { POST_FRAGMENT_SHADER, POST_VERTEX_SHADER } from "./shaders";
+
 import styles from "./styles.module.css";
 
 interface CardMeshItem {
@@ -107,7 +109,8 @@ export function usePaperCurve({
       height: Math.max(root.clientHeight, 1),
     });
 
-    const getResolvedDpr = () => Math.min(dprPropRef.current ?? window.devicePixelRatio ?? 1, MAX_DPR);
+    const getResolvedDpr = () =>
+      Math.min(dprPropRef.current ?? window.devicePixelRatio ?? 1, MAX_DPR);
 
     let { width: viewportWidth, height: viewportHeight } = getContainerSize();
     const initialDpr = getResolvedDpr();
@@ -325,7 +328,9 @@ export function usePaperCurve({
       lastTime = time;
 
       const rawVelocity = prefersReducedMotion ? 0 : lenis.velocity || 0;
-      const scrollY = prefersReducedMotion ? scroller.scrollTop : lenis.scroll || scroller.scrollTop;
+      const scrollY = prefersReducedMotion
+        ? scroller.scrollTop
+        : lenis.scroll || scroller.scrollTop;
 
       const dampRate = 1 - Math.pow(1 - 0.085, dt * 60);
       fluidVelocity += (rawVelocity - fluidVelocity) * dampRate;

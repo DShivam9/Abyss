@@ -1,17 +1,19 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { notFound } from "next/navigation";
+
+import { PerformanceProvider } from "@/lib/engine/PerformanceProvider";
 import { getComponent } from "@/lib/registry/get-component";
 import { getComponentBg } from "@/lib/registry/layout-utils";
-import { ShowcaseChrome } from "@/site/showcase/ShowcaseChrome";
-import { ControlsDrawer } from "@/site/showcase/ControlsDrawer";
 import {
   ComponentStage,
   getInitialControlValues,
   type ControlValues,
 } from "@/site/showcase/ComponentStage";
-import { PerformanceProvider } from "@/lib/engine/PerformanceProvider";
+import { ControlsDrawer } from "@/site/showcase/ControlsDrawer";
+import { ShowcaseChrome } from "@/site/showcase/ShowcaseChrome";
+
 import "@/site/showcase/showcase.css";
 
 export default function ShowcasePageClient({ slug }: { slug: string }) {
@@ -41,6 +43,7 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
       <ShowcaseChrome
         component={meta}
         bgColor={bgColor}
+        controlValues={controlValues}
         onToggleControls={() => setControlsOpen((prev) => !prev)}
         controlsOpen={controlsOpen}
       >

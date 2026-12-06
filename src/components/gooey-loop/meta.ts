@@ -8,8 +8,7 @@ export const meta = {
   files: [
     "index.tsx",
     "card-plate.tsx",
-    "types.ts",
-    "constants.ts",
+    "config.ts",
     "use-gooey-loop-engine.ts",
     "styles.module.css",
   ],

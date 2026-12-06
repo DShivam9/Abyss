@@ -1,4 +1,4 @@
-import type { BleedBlurVariant } from "./types";
+import type { BleedBlurVariant } from "./config";
 
 interface BlurOverlayProps {
   blurDepth: number;

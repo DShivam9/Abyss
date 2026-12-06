@@ -6,6 +6,7 @@ import {
   type MutableRefObject,
   type RefObject,
 } from "react";
+
 import {
   BAKED_COLUMN_LAG,
   DEFAULT_CONTAINER_HEIGHT,
@@ -24,8 +25,8 @@ import {
   WHEEL_DELTA_SCALE,
   WHEEL_IDLE_TIMEOUT_MS,
   WHEEL_VELOCITY_CAP,
-} from "./constants";
-import type { DualWaveItem } from "./types";
+  type DualWaveItem,
+} from "./config";
 import { applyWaveFrame } from "./wave-math";
 
 interface UseDualWaveParams {
@@ -128,8 +129,8 @@ export function useDualWave({
   useEffect(() => {
     displayItems.forEach((item) => {
       if (item.imageSrc) {
-        const img = new Image();
-        img.src = item.imageSrc;
+        const image = new Image();
+        image.src = item.imageSrc;
       }
     });
   }, [displayItems]);
@@ -220,11 +221,11 @@ export function useDualWave({
     const handlePointerMove = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      const normX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      const normY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+      const normalizedX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const normalizedY = ((event.clientY - rect.top) / rect.height) * 2 - 1;
       mouseTargetRef.current = {
-        x: Math.max(-1, Math.min(1, normX)),
-        y: Math.max(-1, Math.min(1, normY)),
+        x: Math.max(-1, Math.min(1, normalizedX)),
+        y: Math.max(-1, Math.min(1, normalizedY)),
       };
       wakeRef.current?.();
     };
@@ -274,7 +275,7 @@ export function useDualWave({
       const dt = Math.min(rawDt, MAX_DELTA_TIME);
       lastTime = now;
 
-      const cfg = configRef.current;
+      const config = configRef.current;
 
       if (!isInteractingRef.current) {
         scrollVelocityRef.current *= Math.exp(-VELOCITY_DECAY_RATE * dt);
@@ -284,7 +285,7 @@ export function useDualWave({
         scrollOffsetRef.current += scrollVelocityRef.current * dt;
       }
 
-      const effectiveRate = Math.min(0.22, Math.max(0.02, cfg.scrollDamping * 0.75));
+      const effectiveRate = Math.min(0.22, Math.max(0.02, config.scrollDamping * 0.75));
       const leftTimeConstant = -DEFAULT_FRAME_DELTA / Math.log(1 - effectiveRate);
       const leftDiff = scrollOffsetRef.current - smoothOffsetLeftRef.current;
       if (Math.abs(leftDiff) < OFFSET_SETTLE_EPSILON) {
@@ -306,37 +307,36 @@ export function useDualWave({
       smoothMouseRef.current.x += (mouseTargetRef.current.x - smoothMouseRef.current.x) * mouseDamp;
       smoothMouseRef.current.y += (mouseTargetRef.current.y - smoothMouseRef.current.y) * mouseDamp;
 
-      const { closestIdx, minCenterDist, entranceProgress } = applyWaveFrame({
+      const { closestIdx, minCenterDistance, entranceProgress } = applyWaveFrame({
         now,
         entranceStartTime: entranceStartTimeRef.current,
-        containerWidth: cfg.dimensions.width,
-        containerHeight: cfg.dimensions.height,
-        isFullscreen: cfg.isFullscreen,
-        waveRange: cfg.waveRange,
-        spacing: cfg.spacing,
-        wavePattern: cfg.wavePattern,
-        maxBlur: cfg.maxBlur,
-        maxRotation: cfg.maxRotation,
+        containerWidth: config.dimensions.width,
+        containerHeight: config.dimensions.height,
+        isFullscreen: config.isFullscreen,
+        waveRange: config.waveRange,
+        spacing: config.spacing,
+        wavePattern: config.wavePattern,
+        maxRotation: config.maxRotation,
         reducedMotion,
         smoothOffsetLeft: smoothOffsetLeftRef.current,
         smoothOffsetRight: smoothOffsetRightRef.current,
         scrollVelocity: scrollVelocityRef.current,
         smoothMouseX: smoothMouseRef.current.x,
         smoothMouseY: smoothMouseRef.current.y,
-        displayCount: cfg.displayCount,
-        leftColumnCount: cfg.leftColumnCount,
-        rightColumnCount: cfg.rightColumnCount,
+        displayCount: config.displayCount,
+        leftColumnCount: config.leftColumnCount,
+        rightColumnCount: config.rightColumnCount,
         activeIdx: activeIdxRef.current,
         itemElements: itemRefs.current,
         centerImageFrame: centerImageFrameRef.current,
       });
 
-      if (closestIdx >= 0 && closestIdx < cfg.displayCount) {
-        const canUpdate = entranceProgress > 0.65 || minCenterDist < 35;
+      if (closestIdx >= 0 && closestIdx < config.displayCount) {
+        const canUpdate = entranceProgress > 0.65 || minCenterDistance < 35;
         if (
           canUpdate &&
           closestIdx !== activeImageIdxRef.current &&
-          (minCenterDist < 55 || Math.abs(scrollVelocityRef.current) > 80)
+          (minCenterDistance < 55 || Math.abs(scrollVelocityRef.current) > 80)
         ) {
           activeImageIdxRef.current = closestIdx;
           setActiveImageIdx(closestIdx);
@@ -402,12 +402,12 @@ export function useDualWave({
   }, [containerRef, centerImageFrameRef, itemRefs]);
 
   const jumpToItem = useCallback((originalIdx: number, isLeft: boolean, columnIndex: number) => {
-    const cfg = configRef.current;
-    const colCount = isLeft ? cfg.leftColumnCount : cfg.rightColumnCount;
-    const totalSpan = colCount * cfg.spacing;
+    const config = configRef.current;
+    const columnCount = isLeft ? config.leftColumnCount : config.rightColumnCount;
+    const totalSpan = columnCount * config.spacing;
     if (totalSpan <= 0) return;
 
-    const rawTarget = isLeft ? columnIndex * cfg.spacing : -columnIndex * cfg.spacing;
+    const rawTarget = isLeft ? columnIndex * config.spacing : -columnIndex * config.spacing;
     let diff = (rawTarget - scrollOffsetRef.current) % totalSpan;
     if (diff > totalSpan / 2) diff -= totalSpan;
     if (diff < -totalSpan / 2) diff += totalSpan;

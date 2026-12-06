@@ -1,5 +1,10 @@
-import { PHASE_EASE_POWER, PHASE_SPLIT_PERCENT, PHASE_SPLIT_RATIO, POSITIONS } from "./constants";
-import type { MosaicSlotPosition } from "./types";
+import {
+  PHASE_EASE_POWER,
+  PHASE_SPLIT_PERCENT,
+  PHASE_SPLIT_RATIO,
+  POSITIONS,
+  type MosaicSlotPosition,
+} from "./config";
 
 export interface MosaicSlotState {
   pos: MosaicSlotPosition;

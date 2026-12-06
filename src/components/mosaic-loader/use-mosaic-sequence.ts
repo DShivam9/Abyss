@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, type MutableRefObject, type RefObject } from "react";
+
 import {
   CARD_PARALLAX_PX,
   DEFAULT_FRAME_DELTA,
@@ -8,7 +9,7 @@ import {
   IMPLOSION_DELAY_MS,
   MAX_DELTA_TIME,
   MOUSE_SMOOTHING_TIME_CONSTANT,
-} from "./constants";
+} from "./config";
 import {
   buildShuffledIndices,
   createSlotStates,

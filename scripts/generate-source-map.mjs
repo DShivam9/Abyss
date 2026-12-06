@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import ts from "typescript";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -100,8 +100,26 @@ for (const entry of entries) {
     continue;
   }
 
+  const meta = fs.existsSync(metaPath) ? loadMeta(metaPath) : null;
+  if (meta && typeof meta === "object") {
+    discoveredComponents.push({ slug, meta });
+  }
+
   const rawSource = fs.readFileSync(indexPath, "utf8");
   const highlightedHtml = await highlightCode(rawSource, "tsx");
+
+  const declaredFiles =
+    meta && Array.isArray(meta.files) && meta.files.length > 0 ? meta.files : ["index.tsx"];
+  const bundledFiles = declaredFiles
+    .map((relFile) => {
+      const absPath = path.join(compDir, relFile);
+      if (!fs.existsSync(absPath)) return null;
+      return {
+        name: relFile.replace(/\\/g, "/"),
+        content: fs.readFileSync(absPath, "utf8").replace(/\r\n/g, "\n"),
+      };
+    })
+    .filter(Boolean);
 
   const filesInDir = fs.readdirSync(compDir);
   const glslFiles = filesInDir.filter((f) => f.endsWith(".glsl"));
@@ -123,17 +141,11 @@ for (const entry of entries) {
   const fileContent = `// AUTO-GENERATED. Do not edit. Run \`node scripts/generate-source-map.mjs\` to regenerate.
 export const source = ${JSON.stringify(rawSource)};
 export const html = ${JSON.stringify(highlightedHtml)};
+export const files = ${JSON.stringify(bundledFiles)};
 ${glslExport}`;
 
   fs.writeFileSync(path.join(OUTPUT_DIR, `${slug}.ts`), fileContent, "utf8");
   generatedCount++;
-
-  if (fs.existsSync(metaPath)) {
-    const meta = loadMeta(metaPath);
-    if (meta && typeof meta === "object") {
-      discoveredComponents.push({ slug, meta });
-    }
-  }
 }
 
 // Order newest first by numeric id descending, fallback to added date descending, then slug

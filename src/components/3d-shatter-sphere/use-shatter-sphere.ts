@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, RefObject, MutableRefObject } from "react";
+import { MutableRefObject, RefObject, useEffect, useRef } from "react";
 import * as THREE from "three";
-import { MeshData } from "./types";
-import { GALLERY_IMAGES } from "./constants";
-import { createCenterText, loadCoverTextures, buildStructureMeshes } from "./scene";
+
+import { GALLERY_IMAGES, MeshData } from "./config";
+import { buildStructureMeshes, createCenterText, loadCoverTextures } from "./scene";
+
 import styles from "./styles.module.css";
 
 export interface ShatterInteractionRefs {

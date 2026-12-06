@@ -1,20 +1,12 @@
 export const meta = {
   name: "GimbalStream",
+  subtitle: "3D Orbital Card Carousel",
   description:
     "Multi-tier 3D gimbal stream orbiting card rings around a liquid chrome core with procedural chamber patterns, cylindrical vertex curvature, and inertia-driven orbital scroll.",
   type: "section" as const,
   sizing: "fullscreen" as const,
   peerDependencies: { three: "^0.168.0" },
-  files: [
-    "index.tsx",
-    "use-gimbal-stream.ts",
-    "types.ts",
-    "constants.ts",
-    "geometries.ts",
-    "scene.ts",
-    "shaders.ts",
-    "styles.module.css",
-  ],
+  files: ["index.tsx", "config.ts", "use-gimbal-stream.ts", "scene.ts", "styles.module.css"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },

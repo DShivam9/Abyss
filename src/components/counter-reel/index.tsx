@@ -1,15 +1,20 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CounterReelItem, CounterReelProps, SelectedPrintState } from "./types";
+
 import {
   COLUMN_CONFIGS,
+  CounterReelItem,
+  CounterReelProps,
   DEFAULT_LEFT_IMAGES,
   DEFAULT_PRINT_COPY,
   DEFAULT_RIGHT_IMAGES,
-} from "./constants";
+  SelectedPrintState,
+} from "./config";
 import { CardElementRefs, useColumnScroll } from "./motion";
+
 import { InspectSpread } from "./InspectSpread";
+
 import styles from "./styles.module.css";
 
 interface NormalizedPrintItem {

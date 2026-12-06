@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef } from "react";
-import { SelectedPrintState } from "./types";
+
+import { SelectedPrintState } from "./config";
+
 import styles from "./styles.module.css";
 
 interface InspectSpreadProps {

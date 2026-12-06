@@ -1,18 +1,22 @@
 import * as THREE from "three";
-import { CardObject, MediaPoolItem, MediaDef, AssetMetadata } from "./types";
+
 import {
-  CELL_SIZE,
   CARD_SIZE,
-  FRAME_SIZE,
+  CELL_SIZE,
   COLS,
+  FRAME_SIZE,
   ROWS,
-  TOTAL_W,
-  TOTAL_H,
-  SPRING_K,
-  SPRING_D,
   SEED_ORDER,
-} from "./constants";
-import { cardVert, bgVert, labelVert, cardFrag, bgFrag, labelFrag } from "./shaders";
+  SPRING_D,
+  SPRING_K,
+  TOTAL_H,
+  TOTAL_W,
+  type AssetMetadata,
+  type CardObject,
+  type MediaDef,
+  type MediaPoolItem,
+} from "./config";
+import { bgFrag, bgVert, cardFrag, cardVert, labelFrag, labelVert } from "./shaders";
 
 export interface CycloramaMatrixSceneOptions {
   canvas: HTMLCanvasElement;

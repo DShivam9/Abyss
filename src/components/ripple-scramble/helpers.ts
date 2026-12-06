@@ -1,11 +1,11 @@
-import { RippleScrambleVariant } from "./types";
 import {
   ALPHA_CHARS,
-  MATRIX_CHARS,
-  EDITORIAL_CHARS,
-  NEBULA_CHARS,
   ALPHA_STR_TABLE,
-} from "./constants";
+  EDITORIAL_CHARS,
+  MATRIX_CHARS,
+  NEBULA_CHARS,
+  RippleScrambleVariant,
+} from "./config";
 
 /**
  * Pure helper function for distinct variant-specific design specifications.

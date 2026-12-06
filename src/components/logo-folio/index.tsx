@@ -2,20 +2,21 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+
 import {
   DEFAULT_SHOWCASE_ITEMS,
   DRAG_CLICK_THRESHOLD_PX,
+  FOCUS_SPREAD_PX,
   FOCUS_SPRING_TRANSITION,
-  LogoFolioProps,
-  ShowcaseItem,
-} from "./constants";
-import { ShowcaseDrawer } from "./ShowcaseDrawer";
-import { ShowcaseItemCard } from "./ShowcaseItemCard";
-import { playCloseSound, playSelectSound, playStepSound, playUnfurlSound } from "./deck-sound";
-import styles from "./styles.module.css";
+  SETTLE_DURATION_MS,
+  type LogoFolioProps,
+  type ShowcaseItem,
+} from "./config";
+import { playCloseSound, playSelectSound, playStepSound, playUnfurlSound } from "./use-logo-folio";
 
-// Wide outward spread in focused mode so ±1 neighbors frame the active mark symmetrically
-const FOCUS_SPREAD_PX = 340;
+import { ShowcaseDrawer, ShowcaseItemCard } from "./ShowcaseCard";
+
+import styles from "./styles.module.css";
 
 export function LogoFolio({
   items = DEFAULT_SHOWCASE_ITEMS,
@@ -30,15 +31,14 @@ export function LogoFolio({
     Boolean(motionReduced) ||
     (typeof window !== "undefined" &&
       Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches));
+
   const [draggingIndex, setDraggingIndex] = useState<number | null>(null);
   const [settlingId, setSettlingId] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [lastActiveIndex, setLastActiveIndex] = useState(0);
-  // Suppress hover scale on close until the user actually moves the pointer
   const [hoverSuppressed, setHoverSuppressed] = useState(false);
   const [isStageInView, setIsStageInView] = useState(true);
   const [isTabVisible, setIsTabVisible] = useState(true);
-  const isStageActive = isStageInView && isTabVisible;
 
   const stageRef = useRef<HTMLElement | null>(null);
   const rowRef = useRef<HTMLUListElement | null>(null);
@@ -49,35 +49,36 @@ export function LogoFolio({
   const activeIndexRef = useRef<number | null>(null);
   activeIndexRef.current = activeIndex;
 
+  const isStageActive = isStageInView && isTabVisible;
   const isFocused = activeIndex !== null;
   const displayIndex = activeIndex ?? lastActiveIndex;
   const displayItem = items[displayIndex] ?? items[0] ?? null;
 
   // Measure resting centers once on mount and on resize so clicks never force layout reads
   useEffect(() => {
-    const rowEl = rowRef.current;
-    if (!rowEl) return;
+    const rowElement = rowRef.current;
+    if (!rowElement) return;
 
     const measureCenters = () => {
-      const rowMid = rowEl.offsetWidth / 2;
+      const rowMidpoint = rowElement.offsetWidth / 2;
       const centers: number[] = [];
-      for (let i = 0; i < rowEl.children.length; i++) {
-        const li = rowEl.children[i] as HTMLElement;
-        centers.push(li.offsetLeft + li.offsetWidth / 2 - rowMid);
+      for (let i = 0; i < rowElement.children.length; i++) {
+        const listItem = rowElement.children[i] as HTMLElement;
+        centers.push(listItem.offsetLeft + listItem.offsetWidth / 2 - rowMidpoint);
       }
       itemCentersRef.current = centers;
     };
 
     measureCenters();
     const observer = new ResizeObserver(measureCenters);
-    observer.observe(rowEl);
+    observer.observe(rowElement);
     return () => observer.disconnect();
   }, [items.length]);
 
-  // Pause idle RAF + WebGL shader when stage is scrolled off-screen
+  // Pause idle RAF + WebGL shader when stage leaves viewport or tab hides
   useEffect(() => {
-    const stageEl = stageRef.current;
-    if (!stageEl || typeof IntersectionObserver === "undefined") return;
+    const stageElement = stageRef.current;
+    if (!stageElement || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -86,17 +87,20 @@ export function LogoFolio({
       },
       { threshold: 0.01 },
     );
-    observer.observe(stageEl);
+    observer.observe(stageElement);
+
     const handleVisibilityChange = () => {
       setIsTabVisible(!document.hidden);
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
+  // Announce initial idle lifecycle and play entrance unfurl cue
   useEffect(() => {
     onLifecycleChange?.("idle");
     if (sound) playUnfurlSound();
@@ -109,7 +113,7 @@ export function LogoFolio({
 
   const closeFocus = useCallback(() => {
     if (sound) playCloseSound();
-    closeLockUntilRef.current = performance.now() + 450;
+    closeLockUntilRef.current = performance.now() + SETTLE_DURATION_MS;
     setHoverSuppressed(true);
     setActiveIndex(null);
     onLifecycleChange?.("recovery");
@@ -139,6 +143,7 @@ export function LogoFolio({
     [items, sound, onSelectItem],
   );
 
+  // Allow keyboard stepping and Escape close while a mark is focused
   useEffect(() => {
     if (!isFocused) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -179,7 +184,7 @@ export function LogoFolio({
       settleTimerRef.current = window.setTimeout(() => {
         setSettlingId((prev) => (prev === item.id ? null : prev));
         settleTimerRef.current = null;
-      }, 450);
+      }, SETTLE_DURATION_MS);
 
       onLifecycleChange?.("recovery");
 
@@ -187,7 +192,6 @@ export function LogoFolio({
         event.target.blur();
       }
 
-      // Keep wasDraggedRef true for this release even if dragged back near origin
       if (Math.hypot(info.offset.x, info.offset.y) > DRAG_CLICK_THRESHOLD_PX) {
         wasDraggedRef.current = true;
       }
@@ -290,4 +294,4 @@ export function LogoFolio({
 }
 
 export default LogoFolio;
-export * from "./constants";
+export * from "./config";

@@ -30,6 +30,21 @@ export interface ReleaseEntry {
 
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
+    id: "commit-46",
+    date: "2026-12-07",
+    displayDate: "Dec 7, 2026 • 00:08 IST",
+    tags: ["IMPROVEMENT", "MAJOR"],
+    title: "CLI Install, AI Copy & Nav Polish",
+    summary:
+      "Added one-command CLI installs, AI agent copy prompts, streamlined component files, and refined navigation drawer motion.",
+    items: [
+      "Added one-line shadcn CLI install commands across all 22 components",
+      "Added Copy for AI Agent prompt with live prop settings",
+      "Simplified every component into a cleaner 3–5 file structure",
+      "Refined navigation drawer with sequential tab tuck and synced backdrop",
+    ],
+  },
+  {
     id: "commit-45",
     date: "2026-12-03",
     displayDate: "Dec 3, 2026 • 01:30 IST",

@@ -1,10 +1,21 @@
 "use client";
 
-import { useEffect, useRef, RefObject } from "react";
-import * as THREE from "three";
+import { useEffect, useRef, type RefObject } from "react";
 import gsap from "gsap";
-import { PHOTO_CAPTIONS } from "./constants";
-import { CardObject, CASCADE_CONSTANTS, loadCardsAndTextures, disposeCascadeScene } from "./scene";
+import * as THREE from "three";
+
+import {
+  CAMERA_Z,
+  CASCADE_CONSTANTS,
+  COMPRESSED_GAP_BASE,
+  HERO_EXPAND_SCALE,
+  HERO_LIFT_HEIGHT,
+  HERO_TARGET_Z,
+  HOVER_DRIFT_MULTIPLIER,
+  PHOTO_CAPTIONS,
+} from "./config";
+import { disposeCascadeScene, loadCardsAndTextures, type CardObject } from "./scene";
+
 import styles from "./styles.module.css";
 
 export interface UseCascadeGalleryParams {
@@ -51,32 +62,37 @@ export function useCascadeGallery({
       ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
       : false;
 
-  const dprRef = useRef(resolvedDpr);
-  dprRef.current = resolvedDpr;
-  const reducedMotionRef = useRef(reducedMotion);
-  reducedMotionRef.current = reducedMotion;
+  const latestRef = useRef({
+    dpr: resolvedDpr,
+    reducedMotion,
+    ambientDriftSpeed,
+    scrollSensitivity,
+    stepDist,
+    hoverLiftMultiplier,
+    dominoLean,
+  });
+  latestRef.current = {
+    dpr: resolvedDpr,
+    reducedMotion,
+    ambientDriftSpeed,
+    scrollSensitivity,
+    stepDist,
+    hoverLiftMultiplier,
+    dominoLean,
+  };
 
-  const ambientDriftSpeedRef = useRef(ambientDriftSpeed);
-  ambientDriftSpeedRef.current = ambientDriftSpeed;
-  const scrollSensitivityRef = useRef(scrollSensitivity);
-  scrollSensitivityRef.current = scrollSensitivity;
-  const stepDistRef = useRef(stepDist);
-  stepDistRef.current = stepDist;
-  const hoverLiftMultiplierRef = useRef(hoverLiftMultiplier);
-  hoverLiftMultiplierRef.current = hoverLiftMultiplier;
-  const dominoLeanRef = useRef(dominoLean);
-  dominoLeanRef.current = dominoLean;
-
+  // Update renderer pixel ratio immediately when DPR prop changes
   useEffect(() => {
     if (rendererRef.current) {
       rendererRef.current.setPixelRatio(resolvedDpr);
     }
   }, [resolvedDpr]);
 
+  // Mount WebGL diagonal conveyor, hero GSAP choreography, input listeners, and live clock
   useEffect(() => {
     const container = containerRef.current;
-    const phraseLeftEl = phraseLeftRef.current;
-    const phraseRightEl = phraseRightRef.current;
+    const phraseLeftElement = phraseLeftRef.current;
+    const phraseRightElement = phraseRightRef.current;
     if (typeof window === "undefined" || !container) return;
 
     const canvas = document.createElement("canvas");
@@ -100,20 +116,20 @@ export function useCascadeGallery({
       powerPreference: "high-performance",
       precision: "highp",
     });
-    renderer.setPixelRatio(dprRef.current);
+    renderer.setPixelRatio(latestRef.current.dpr);
     renderer.setSize(width, height);
     rendererRef.current = renderer;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(17, width / height, 0.1, 200);
-    camera.position.set(0, 0, 42);
+    camera.position.set(0, 0, CAMERA_Z);
 
     const { cardWidth, cardHeight, dirX, dirY, dirZ, totalCards } = CASCADE_CONSTANTS;
-    const cardGeo = new THREE.PlaneGeometry(cardWidth, cardHeight);
-    cardGeo.translate(0, cardHeight / 2, 0);
+    const cardGeometry = new THREE.PlaneGeometry(cardWidth, cardHeight);
+    cardGeometry.translate(0, cardHeight / 2, 0);
 
-    const proxyGeo = new THREE.PlaneGeometry(cardWidth * 1.05, cardHeight * 1.15);
-    proxyGeo.translate(0, cardHeight / 2, 0);
+    const proxyGeometry = new THREE.PlaneGeometry(cardWidth * 1.05, cardHeight * 1.15);
+    proxyGeometry.translate(0, cardHeight / 2, 0);
     const hitProxies: THREE.Mesh[] = [];
     const cards: CardObject[] = [];
 
@@ -146,9 +162,9 @@ export function useCascadeGallery({
       isHeroClosing = false;
       onHeroCloseCallback = null;
 
-      const cap = PHOTO_CAPTIONS[index % PHOTO_CAPTIONS.length];
-      if (phraseLeftEl) phraseLeftEl.textContent = cap.left;
-      if (phraseRightEl) phraseRightEl.textContent = cap.right;
+      const caption = PHOTO_CAPTIONS[index % PHOTO_CAPTIONS.length];
+      if (phraseLeftElement) phraseLeftElement.textContent = caption.left;
+      if (phraseRightElement) phraseRightElement.textContent = caption.right;
 
       const half = totalCards / 2;
       let offset = index - currentProgress;
@@ -163,46 +179,62 @@ export function useCascadeGallery({
       heroAnim.flyProgress = 0;
       heroAnim.expandScale = 0;
 
-      const scrollObj = { p: currentProgress };
+      const scrollProxy = { progress: currentProgress };
       heroTimeline.to(
-        scrollObj,
+        scrollProxy,
         {
-          p: currentProgress + offset,
+          progress: currentProgress + offset,
           duration: scrollDuration,
           ease: "power2.inOut",
           onUpdate: () => {
-            currentProgress = scrollObj.p;
-            targetProgress = scrollObj.p;
+            currentProgress = scrollProxy.progress;
+            targetProgress = scrollProxy.progress;
           },
         },
         0,
       );
 
       const arriveTime = scrollDuration;
-      heroTimeline.to(heroAnim, { gapOpening: 0.5, duration: 0.85, ease: "power2.out" }, arriveTime);
-      heroTimeline.to(heroAnim, { liftY: 2.2, duration: 0.55, ease: "power1.out" }, arriveTime);
-      heroTimeline.to(heroAnim, { liftY: 0.0, duration: 0.55, ease: "power2.inOut" }, arriveTime + 0.55);
-      heroTimeline.to(heroAnim, { flyProgress: 1.0, duration: 0.95, ease: "power2.out" }, arriveTime);
+      heroTimeline.to(
+        heroAnim,
+        { gapOpening: 0.5, duration: 0.85, ease: "power2.out" },
+        arriveTime,
+      );
+      heroTimeline.to(
+        heroAnim,
+        { liftY: HERO_LIFT_HEIGHT, duration: 0.55, ease: "power1.out" },
+        arriveTime,
+      );
+      heroTimeline.to(
+        heroAnim,
+        { liftY: 0.0, duration: 0.55, ease: "power2.inOut" },
+        arriveTime + 0.55,
+      );
+      heroTimeline.to(
+        heroAnim,
+        { flyProgress: 1.0, duration: 0.95, ease: "power2.out" },
+        arriveTime,
+      );
 
       const bloomTime = arriveTime + 0.9;
       heroTimeline.to(heroAnim, { expandScale: 1.0, duration: 0.7, ease: "power2.out" }, bloomTime);
       heroTimeline.to(heroAnim, { gapOpening: 1.0, duration: 0.7, ease: "power2.out" }, bloomTime);
 
-      if (phraseLeftEl && phraseRightEl) {
+      if (phraseLeftElement && phraseRightElement) {
         heroTimeline.fromTo(
-          [phraseLeftEl, phraseRightEl],
+          [phraseLeftElement, phraseRightElement],
           { opacity: 0 },
           { opacity: 0.9, duration: 0.95, ease: "power2.out" },
           bloomTime + 0.05,
         );
         heroTimeline.fromTo(
-          phraseLeftEl,
+          phraseLeftElement,
           { x: -36 },
           { x: 0, duration: 0.95, ease: "power2.out" },
           bloomTime + 0.05,
         );
         heroTimeline.fromTo(
-          phraseRightEl,
+          phraseRightElement,
           { x: 36 },
           { x: 0, duration: 0.95, ease: "power2.out" },
           bloomTime + 0.05,
@@ -240,20 +272,20 @@ export function useCascadeGallery({
           }
           activeHeroIndex = null;
           isHeroClosing = false;
-          const cb = onHeroCloseCallback;
+          const callback = onHeroCloseCallback;
           onHeroCloseCallback = null;
-          cb?.();
+          callback?.();
         },
       });
 
-      if (phraseLeftEl && phraseRightEl) {
+      if (phraseLeftElement && phraseRightElement) {
         heroTimeline.to(
-          [phraseLeftEl, phraseRightEl],
+          [phraseLeftElement, phraseRightElement],
           { opacity: 0, duration: 0.22, ease: "power2.in" },
           0,
         );
-        heroTimeline.to(phraseLeftEl, { x: -20, duration: 0.22, ease: "power2.in" }, 0);
-        heroTimeline.to(phraseRightEl, { x: 20, duration: 0.22, ease: "power2.in" }, 0);
+        heroTimeline.to(phraseLeftElement, { x: -20, duration: 0.22, ease: "power2.in" }, 0);
+        heroTimeline.to(phraseRightElement, { x: 20, duration: 0.22, ease: "power2.in" }, 0);
       }
 
       heroTimeline.to(heroAnim, { expandScale: 0.0, duration: 0.38, ease: "power2.inOut" }, 0);
@@ -267,11 +299,11 @@ export function useCascadeGallery({
       closeHero(() => openHero(newIndex));
     }
 
-    const handlePointerMove = (e: PointerEvent) => {
+    const handlePointerMove = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
     };
 
     const handlePointerLeave = () => {
@@ -291,26 +323,30 @@ export function useCascadeGallery({
       }
     };
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && (isHeroActive || isHeroClosing)) {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && (isHeroActive || isHeroClosing)) {
         closeHero();
-      } else if (e.key === "ArrowRight" && !isHeroActive && !isHeroClosing) {
+      } else if (event.key === "ArrowRight" && !isHeroActive && !isHeroClosing) {
         targetProgress += 1.8;
         userScrollVelocity += 35;
-      } else if (e.key === "ArrowLeft" && !isHeroActive && !isHeroClosing) {
+      } else if (event.key === "ArrowLeft" && !isHeroActive && !isHeroClosing) {
         targetProgress -= 1.8;
         userScrollVelocity += 35;
-      } else if (e.key === " " && !isHeroActive && !isHeroClosing) {
-        e.preventDefault();
+      } else if (event.key === " " && !isHeroActive && !isHeroClosing) {
+        event.preventDefault();
         targetProgress += 2.5;
         userScrollVelocity += 45;
       }
     };
 
-    const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault();
       if (isHeroActive || isHeroClosing) return;
-      const delta = THREE.MathUtils.clamp(e.deltaY * scrollSensitivityRef.current, -4.0, 4.0);
+      const delta = THREE.MathUtils.clamp(
+        event.deltaY * latestRef.current.scrollSensitivity,
+        -4.0,
+        4.0,
+      );
       targetProgress += delta;
       userScrollVelocity += delta * 18;
     };
@@ -396,22 +432,23 @@ export function useCascadeGallery({
       const now = performance.now();
       const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05);
       lastTime = now;
-      const dt60 = dt * 60;
+      const dtRatio = dt * 60;
+      const latest = latestRef.current;
 
-      if (!isHeroActive && !reducedMotionRef.current) {
-        const driftMultiplier = selectedHoverIndex !== null ? 0.15 : 1.0;
-        targetProgress += ambientDriftSpeedRef.current * driftMultiplier * dt60;
+      if (!isHeroActive && !latest.reducedMotion) {
+        const driftMultiplier = selectedHoverIndex !== null ? HOVER_DRIFT_MULTIPLIER : 1.0;
+        targetProgress += latest.ambientDriftSpeed * driftMultiplier * dtRatio;
       }
 
-      const damp = 1 - Math.pow(1 - 0.16, dt60);
+      const damp = 1 - Math.pow(1 - 0.16, dtRatio);
       currentProgress += (targetProgress - currentProgress) * damp;
 
-      const velDamp = 1 - Math.pow(1 - 0.14, dt60);
-      userScrollVelocity += (0 - userScrollVelocity) * velDamp;
+      const velocityDamp = 1 - Math.pow(1 - 0.14, dtRatio);
+      userScrollVelocity += (0 - userScrollVelocity) * velocityDamp;
 
-      const targetDominoBend = reducedMotionRef.current
+      const targetDominoBend = latest.reducedMotion
         ? 0
-        : THREE.MathUtils.clamp(-userScrollVelocity * 0.025 * dominoLeanRef.current, -0.16, 0.16);
+        : THREE.MathUtils.clamp(-userScrollVelocity * 0.025 * latest.dominoLean, -0.16, 0.16);
 
       if (mouse.x > -900) {
         raycaster.setFromCamera(mouse, camera);
@@ -426,31 +463,31 @@ export function useCascadeGallery({
 
       const half = totalCards / 2;
 
-      for (let i = 0; i < totalCards; i++) {
-        const card = cards[i];
+      for (let cardIndex = 0; cardIndex < totalCards; cardIndex++) {
+        const card = cards[cardIndex];
         if (!card) continue;
-        let offset = i - currentProgress - (card.introOffset || 0);
+        let offset = cardIndex - currentProgress - (card.introOffset || 0);
         offset = ((((offset + half) % totalCards) + totalCards) % totalCards) - half;
 
-        const isThisHero = i === activeHeroIndex;
+        const isThisHero = cardIndex === activeHeroIndex;
         card.group.visible = true;
 
-        card.localPitch += (targetDominoBend - card.localPitch) * (1 - Math.pow(1 - 0.2, dt60));
+        card.localPitch += (targetDominoBend - card.localPitch) * (1 - Math.pow(1 - 0.2, dtRatio));
         card.mesh.rotation.x = card.localPitch + (card.introPitch || 0);
 
         if (isThisHero && activeHeroIndex !== null) {
           const flyProgress = heroAnim.flyProgress;
-          const curScale = THREE.MathUtils.lerp(1.0, 1.85, heroAnim.expandScale);
+          const currentScale = THREE.MathUtils.lerp(1.0, HERO_EXPAND_SCALE, heroAnim.expandScale);
 
-          const slotX = offset * stepDistRef.current * dirX;
-          const slotY = offset * stepDistRef.current * dirY + heroAnim.liftY;
-          const slotZ = offset * stepDistRef.current * dirZ;
+          const slotX = offset * latest.stepDist * dirX;
+          const slotY = offset * latest.stepDist * dirY + heroAnim.liftY;
+          const slotZ = offset * latest.stepDist * dirZ;
 
-          const targetHeroY = -(cardHeight * curScale) / 2;
+          const targetHeroY = -(cardHeight * currentScale) / 2;
           card.group.position.set(
             THREE.MathUtils.lerp(slotX, 0, flyProgress),
             THREE.MathUtils.lerp(slotY, targetHeroY, flyProgress),
-            THREE.MathUtils.lerp(slotZ, 16, flyProgress),
+            THREE.MathUtils.lerp(slotZ, HERO_TARGET_Z, flyProgress),
           );
 
           card.group.rotation.set(
@@ -459,7 +496,7 @@ export function useCascadeGallery({
             THREE.MathUtils.lerp(-0.15, 0, flyProgress),
           );
 
-          card.mesh.scale.setScalar(curScale);
+          card.mesh.scale.setScalar(currentScale);
           card.mesh.position.set(0, 0, 0);
 
           if (card.mat?.uniforms) {
@@ -484,24 +521,30 @@ export function useCascadeGallery({
             }
           }
 
-          const isThisHovered = i === selectedHoverIndex && i !== activeHeroIndex;
+          const isThisHovered = cardIndex === selectedHoverIndex && cardIndex !== activeHeroIndex;
           card.hoverLift +=
-            ((isThisHovered ? 1.0 : 0.0) - card.hoverLift) * (1 - Math.pow(1 - 0.08, dt60));
+            ((isThisHovered ? 1.0 : 0.0) - card.hoverLift) * (1 - Math.pow(1 - 0.08, dtRatio));
 
-          const normalD = offset * stepDistRef.current;
-          let compressedD = normalD;
+          const normalDistance = offset * latest.stepDist;
+          let compressedDistance = normalDistance;
           if (activeHeroIndex !== null) {
             const absOffset = Math.abs(offset);
-            compressedD =
-              offset >= 0 ? 3.8 + absOffset * 0.12 : -3.8 - absOffset * 0.12;
+            compressedDistance =
+              offset >= 0
+                ? COMPRESSED_GAP_BASE + absOffset * 0.12
+                : -COMPRESSED_GAP_BASE - absOffset * 0.12;
           }
 
-          const finalD = THREE.MathUtils.lerp(normalD, compressedD, heroAnim.gapOpening);
-          card.group.position.set(finalD * dirX, finalD * dirY, finalD * dirZ);
+          const finalDistance = THREE.MathUtils.lerp(
+            normalDistance,
+            compressedDistance,
+            heroAnim.gapOpening,
+          );
+          card.group.position.set(finalDistance * dirX, finalDistance * dirY, finalDistance * dirZ);
           card.group.rotation.set(0.14, -0.84, -0.15);
 
           card.mesh.position.set(
-            card.hoverLift * hoverLiftMultiplierRef.current,
+            card.hoverLift * latest.hoverLiftMultiplier,
             card.hoverLift * 0.4,
             card.hoverLift * 0.2,
           );
@@ -519,8 +562,8 @@ export function useCascadeGallery({
 
     const cancelLoader = loadCardsAndTextures(
       images,
-      cardGeo,
-      proxyGeo,
+      cardGeometry,
+      proxyGeometry,
       scene,
       camera,
       hitProxies,
@@ -553,7 +596,7 @@ export function useCascadeGallery({
       if (container.contains(canvas)) {
         container.removeChild(canvas);
       }
-      disposeCascadeScene(cardGeo, proxyGeo, cards, renderer);
+      disposeCascadeScene(cardGeometry, proxyGeometry, hitProxies, cards, renderer);
       rendererRef.current = null;
       container.style.cursor = "default";
     };

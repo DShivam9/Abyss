@@ -1,0 +1,228 @@
+/* Shared Matte / Solid ActionButton across Docs, Navbar Drawers, and Footer */
+.ui-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: none;
+  background: #161616;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--font-soehne, var(--font-sans, sans-serif));
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: clip;
+  transition:
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ui-action-btn:hover {
+  color: #ffffff;
+}
+
+.ui-action-btn:active {
+  transform: scale(0.985);
+}
+
+html[data-theme="light"] .ui-action-btn {
+  background: #e9e8e4;
+  color: #141414;
+}
+
+html[data-theme="light"] .ui-action-btn:hover {
+  color: #080808;
+}
+
+.ui-action-btn.is-solid {
+  background: var(--doc-chip-active-bg, #ffffff);
+  color: var(--doc-chip-active-ink, #080808);
+}
+
+.ui-action-btn.is-solid:hover {
+  color: var(--doc-chip-active-ink, #080808);
+}
+
+html[data-theme="light"] .ui-action-btn.is-solid {
+  background: var(--doc-chip-active-bg, #0c0c0c);
+  color: var(--doc-chip-active-ink, #ffffff);
+}
+
+html[data-theme="light"] .ui-action-btn.is-solid:hover {
+  color: var(--doc-chip-active-ink, #ffffff);
+}
+
+.ui-action-btn.is-md {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.ui-action-btn.is-full {
+  width: 100%;
+}
+
+/* Arc-hover matte variant (Navbar drawers & Footer CTAs) */
+.ui-action-btn.is-arc {
+  align-self: flex-start;
+  width: fit-content;
+  height: 38px;
+  padding: 0 15px;
+  gap: 10px;
+  border-radius: 9px;
+  background: #1b1b1b;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ui-action-btn.is-arc.is-lg {
+  height: 42px;
+  padding: 0 18px;
+  gap: 8px;
+  border-radius: 8px;
+}
+
+.ui-action-btn.is-arc:hover {
+  background: #232323;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .ui-action-btn.is-arc {
+  background: #ecebe7;
+  color: #111111;
+}
+
+html[data-theme="light"] .ui-action-btn.is-arc:hover {
+  background: #e2e1dc;
+  color: #000000;
+}
+
+.ui-action-arc-left {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.ui-action-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.44);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme="light"] .ui-action-count {
+  color: rgba(0, 0, 0, 0.44);
+}
+
+/* Directional Off-Edge Arrow Swap (Docs buttons) */
+.ui-action-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ui-action-label {
+  display: inline-block;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ui-action-arrow-left {
+  position: absolute;
+  left: 0;
+  transform: translate3d(-38px, 0, 0);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ui-action-arrow-right {
+  transform: translate3d(0, 0, 0);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ui-action-btn.is-dir-right.is-full .ui-action-arrow-left {
+  transform: translate3d(-84px, 0, 0);
+}
+
+.ui-action-btn.is-dir-up-right .ui-action-arrow-left {
+  transform: translate3d(-32px, 32px, 0);
+}
+
+.ui-action-btn.is-dir-up-right.is-full .ui-action-arrow-left {
+  transform: translate3d(-44px, 44px, 0);
+}
+
+.ui-action-btn.is-dir-right:hover .ui-action-label,
+.ui-action-btn.is-dir-up-right:hover .ui-action-label {
+  transform: translate3d(22px, 0, 0);
+}
+
+.ui-action-btn.is-dir-right:hover .ui-action-arrow-left,
+.ui-action-btn.is-dir-up-right:hover .ui-action-arrow-left,
+.ui-action-btn.is-dir-up-right.is-full:hover .ui-action-arrow-left {
+  transform: translate3d(0, 0, 0);
+}
+
+.ui-action-btn.is-dir-right:hover .ui-action-arrow-right {
+  transform: translate3d(38px, 0, 0);
+}
+
+.ui-action-btn.is-dir-right.is-full:hover .ui-action-arrow-right {
+  transform: translate3d(84px, 0, 0);
+}
+
+.ui-action-btn.is-dir-up-right:hover .ui-action-arrow-right {
+  transform: translate3d(32px, -32px, 0);
+}
+
+.ui-action-btn.is-dir-up-right.is-full:hover .ui-action-arrow-right {
+  transform: translate3d(44px, -44px, 0);
+}
+
+/* Mirrored Left Arrow Off-Edge Swap */
+.ui-action-arrow-rest-left {
+  transform: translate3d(0, 0, 0);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ui-action-arrow-enter-right {
+  position: absolute;
+  right: 0;
+  transform: translate3d(38px, 0, 0);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ui-action-btn.is-dir-left:hover .ui-action-label {
+  transform: translate3d(-22px, 0, 0);
+}
+
+.ui-action-btn.is-dir-left:hover .ui-action-arrow-rest-left {
+  transform: translate3d(-38px, 0, 0);
+}
+
+.ui-action-btn.is-dir-left:hover .ui-action-arrow-enter-right {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-action-label,
+  .ui-action-arrow-left,
+  .ui-action-arrow-right,
+  .ui-action-arrow-rest-left,
+  .ui-action-arrow-enter-right {
+    transition: none;
+  }
+}

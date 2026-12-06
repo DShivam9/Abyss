@@ -1,14 +1,14 @@
 import React, {
+  MutableRefObject,
+  RefObject,
+  useCallback,
+  useEffect,
   useRef,
   useState,
-  useEffect,
-  useCallback,
-  RefObject,
-  MutableRefObject,
 } from "react";
 import gsap from "gsap";
-import { AccordionWallItem } from "./types";
-import { ACCORDION_MOTION, DEFAULT_SPEED } from "./constants";
+
+import { ACCORDION_MOTION, AccordionWallItem, DEFAULT_SPEED } from "./config";
 
 type LifecycleState = "idle" | "discovery" | "buildUp" | "peak" | "recovery";
 
@@ -292,7 +292,15 @@ export function useAccordionMotion({
         });
       });
     },
-    [activeItems, ambientEchoRef, centerCueRef, pillarWrapsRef, runInContext, scaleDuration, tweenPillar],
+    [
+      activeItems,
+      ambientEchoRef,
+      centerCueRef,
+      pillarWrapsRef,
+      runInContext,
+      scaleDuration,
+      tweenPillar,
+    ],
   );
 
   const dismissSelection = useCallback(() => {

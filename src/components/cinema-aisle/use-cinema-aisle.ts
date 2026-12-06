@@ -1,16 +1,27 @@
 "use client";
 
-import { useEffect, useRef, RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import * as THREE from "three";
-import { DEFAULT_VIDEOS, CORRIDOR_CONFIG } from "./constants";
+
 import {
-  setupVideoStreams,
+  AUTO_DRIFT_BASE_STEP,
+  CORRIDOR_CONFIG,
+  DEFAULT_VIDEOS,
+  FRUSTUM_MAX_Z,
+  FRUSTUM_MIN_Z,
+  HOVER_DRIFT_MULTIPLIER,
+  HOVER_FOCUS_ACTIVE,
+  HOVER_FOCUS_DIMMED,
+  SCROLL_DAMPING_RATE,
+  VELOCITY_DECAY_RATE,
+} from "./config";
+import {
   buildCorridor,
   disposeCorridor,
-  wrap,
   pickDistinctVideo,
+  setupVideoStreams,
+  wrap,
 } from "./scene";
-import styles from "./styles.module.css";
 
 function dampedLerp(current: number, target: number, dampFactor = 0.08, dt = 0.016): number {
   return current + (target - current) * (1 - Math.pow(1 - dampFactor, dt * 60));
@@ -22,7 +33,6 @@ function expDamp(current: number, target: number, rate: number, dt: number): num
 
 export interface UseCinemaAisleParams {
   containerRef: RefObject<HTMLDivElement | null>;
-  headerRef: RefObject<HTMLHeadingElement | null>;
   videos: string[];
   curveFlare: number;
   scrollSpeed: number;
@@ -34,7 +44,6 @@ export interface UseCinemaAisleParams {
 
 export function useCinemaAisle({
   containerRef,
-  headerRef,
   videos,
   curveFlare,
   scrollSpeed,
@@ -52,28 +61,33 @@ export function useCinemaAisle({
       ? (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
       : false;
 
-  const dprRef = useRef(resolvedDpr);
-  dprRef.current = resolvedDpr;
-  const reducedMotionRef = useRef(reducedMotion);
-  reducedMotionRef.current = reducedMotion;
+  const latestRef = useRef({
+    dpr: resolvedDpr,
+    reducedMotion,
+    curveFlare,
+    scrollSpeed,
+    reflectionSheen,
+    corridorWidth,
+    driftSpeed,
+  });
+  latestRef.current = {
+    dpr: resolvedDpr,
+    reducedMotion,
+    curveFlare,
+    scrollSpeed,
+    reflectionSheen,
+    corridorWidth,
+    driftSpeed,
+  };
 
-  const flareRef = useRef(curveFlare);
-  flareRef.current = curveFlare;
-  const speedRef = useRef(scrollSpeed);
-  speedRef.current = scrollSpeed;
-  const sheenRef = useRef(reflectionSheen);
-  sheenRef.current = reflectionSheen;
-  const widthRef = useRef(corridorWidth);
-  widthRef.current = corridorWidth;
-  const driftRef = useRef(driftSpeed);
-  driftRef.current = driftSpeed;
-
+  // Update renderer pixel ratio immediately when DPR prop changes
   useEffect(() => {
     if (rendererRef.current) {
       rendererRef.current.setPixelRatio(resolvedDpr);
     }
   }, [resolvedDpr]);
 
+  // Mount WebGL video corridor, scoped wheel/drag listeners, observers, and render loop
   useEffect(() => {
     const rawContainer = containerRef.current;
     if (typeof window === "undefined" || !rawContainer) return;
@@ -100,7 +114,7 @@ export function useCinemaAisle({
       precision: "highp",
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(dprRef.current);
+    renderer.setPixelRatio(latestRef.current.dpr);
     rendererRef.current = renderer;
     container.appendChild(renderer.domElement);
 
@@ -114,34 +128,16 @@ export function useCinemaAisle({
     const { items, primaryPickMeshes, floorGlassMaterial } = buildCorridor(
       scene,
       videoTextures,
-      flareRef.current,
-      sheenRef.current,
+      latestRef.current.curveFlare,
+      latestRef.current.reflectionSheen,
     );
 
     const { TOTAL_COLUMNS, Z_STEP, FRONT_WRAP } = CORRIDOR_CONFIG;
-    const TOTAL_DEPTH = TOTAL_COLUMNS * Z_STEP;
-    const BACK_WRAP = FRONT_WRAP - TOTAL_DEPTH;
-    const WRAP_RANGE = FRONT_WRAP - BACK_WRAP;
+    const totalDepth = TOTAL_COLUMNS * Z_STEP;
+    const backWrap = FRONT_WRAP - totalDepth;
+    const wrapRange = FRONT_WRAP - backWrap;
 
     let isMounted = true;
-    let titleTimer: ReturnType<typeof setTimeout> | null = null;
-    async function initTitleReveal() {
-      try {
-        await document.fonts.ready;
-      } catch {
-        // Ignore font readiness errors
-      }
-      if (!isMounted) return;
-      titleTimer = setTimeout(
-        () => {
-          if (isMounted && headerRef.current) {
-            headerRef.current.classList.add(styles.brandHeaderVisible);
-          }
-        },
-        reducedMotionRef.current ? 50 : 450,
-      );
-    }
-    initTitleReveal();
 
     const raycaster = new THREE.Raycaster();
     const mousePointer = new THREE.Vector2(-999, -999);
@@ -154,27 +150,27 @@ export function useCinemaAisle({
 
     let targetScroll = 0;
     let currentScroll = 0;
-    let scrollVel = 0;
-    let isDown = false;
-    let startY = 0;
-    let introActive = !reducedMotionRef.current;
+    let scrollVelocity = 0;
+    let isDragging = false;
+    let dragStartY = 0;
+    let introActive = !latestRef.current.reducedMotion;
 
-    const onPointerMove = (e: PointerEvent) => {
+    const onPointerMove = (event: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
-      targetMouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      targetMouseY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      targetMouseX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      targetMouseY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
       mousePointer.x = targetMouseX;
       mousePointer.y = targetMouseY;
       pointerDirty = true;
 
-      if (isDown && !introActive) {
-        const delta = e.clientY - startY;
-        const dragStep = delta * 0.024 * speedRef.current;
+      if (isDragging && !introActive) {
+        const delta = event.clientY - dragStartY;
+        const dragStep = delta * 0.024 * latestRef.current.scrollSpeed;
         targetScroll -= dragStep;
         currentScroll -= dragStep;
-        scrollVel = 0;
-        startY = e.clientY;
+        scrollVelocity = 0;
+        dragStartY = event.clientY;
       }
     };
 
@@ -183,28 +179,29 @@ export function useCinemaAisle({
       pointerDirty = true;
     };
 
-    const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
       if (introActive) return;
 
-      let dy = e.deltaY;
-      if (e.deltaMode === 1) dy *= 18;
-      else if (e.deltaMode === 2) dy *= 80;
+      let deltaY = event.deltaY;
+      if (event.deltaMode === 1) deltaY *= 18;
+      else if (event.deltaMode === 2) deltaY *= 80;
 
       const normalizedDelta =
-        (Math.sign(dy) * Math.min(Math.abs(dy), 100) * 0.0022 + dy * 0.0008) * speedRef.current;
+        (Math.sign(deltaY) * Math.min(Math.abs(deltaY), 100) * 0.0022 + deltaY * 0.0008) *
+        latestRef.current.scrollSpeed;
       targetScroll += normalizedDelta;
-      scrollVel = scrollVel * 0.45 + normalizedDelta * 28.0;
+      scrollVelocity = scrollVelocity * 0.45 + normalizedDelta * 28.0;
     };
 
-    const onPointerDown = (e: PointerEvent) => {
+    const onPointerDown = (event: PointerEvent) => {
       if (introActive) return;
-      isDown = true;
-      startY = e.clientY;
+      isDragging = true;
+      dragStartY = event.clientY;
     };
 
     const onPointerUp = () => {
-      isDown = false;
+      isDragging = false;
     };
 
     container.addEventListener("pointermove", onPointerMove, { passive: true });
@@ -221,7 +218,7 @@ export function useCinemaAisle({
     });
     resizeObserver.observe(container);
 
-    const INTRO_DURATION = CORRIDOR_CONFIG.INTRO_DURATION;
+    const introDuration = CORRIDOR_CONFIG.INTRO_DURATION;
     let appStartTime: number | null = null;
     let hoveredIndex = -1;
     let hoveredIsLeft = false;
@@ -230,12 +227,12 @@ export function useCinemaAisle({
     let isVisible = true;
 
     const pauseVideos = () => {
-      videoElements.forEach((vid) => vid.pause());
+      videoElements.forEach((video) => video.pause());
     };
 
     const resumeVideos = () => {
-      videoElements.forEach((vid) => {
-        vid.play().catch(() => {});
+      videoElements.forEach((video) => {
+        video.play().catch(() => {});
       });
     };
 
@@ -254,12 +251,12 @@ export function useCinemaAisle({
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
-        isDown = false;
+        isDragging = false;
         stopLoop();
         pauseVideos();
       } else {
-        scrollVel = 0;
-        isDown = false;
+        scrollVelocity = 0;
+        isDragging = false;
         lastRenderTimestamp = 0;
         resumeVideos();
         startLoop();
@@ -267,9 +264,9 @@ export function useCinemaAisle({
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    const canvasEl = renderer.domElement;
-    const handleContextLost = (e: Event) => {
-      e.preventDefault();
+    const canvas = renderer.domElement;
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
       stopLoop();
     };
     const handleContextRestored = () => {
@@ -277,8 +274,8 @@ export function useCinemaAisle({
       resumeVideos();
       startLoop();
     };
-    canvasEl.addEventListener("webglcontextlost", handleContextLost, false);
-    canvasEl.addEventListener("webglcontextrestored", handleContextRestored, false);
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
+    canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
 
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
@@ -305,41 +302,43 @@ export function useCinemaAisle({
       }
       animId = requestAnimationFrame(animate);
 
-      const dtSec =
+      const dt =
         lastRenderTimestamp === 0
           ? 0.016
           : Math.min(0.05, Math.max(0.001, (timestamp - lastRenderTimestamp) / 1000));
       lastRenderTimestamp = timestamp;
-      const dtRatio = dtSec * 60;
+      const dtRatio = dt * 60;
+      const latest = latestRef.current;
 
       if (!appStartTime) appStartTime = timestamp;
       const totalElapsed = timestamp - appStartTime;
 
       let surgeProgress = 1.0;
       if (introActive) {
-        surgeProgress = Math.min(1.0, totalElapsed / INTRO_DURATION);
+        surgeProgress = Math.min(1.0, totalElapsed / introDuration);
         if (surgeProgress >= 1.0) {
           introActive = false;
           targetScroll = 0;
           currentScroll = 0;
-          scrollVel = 0;
+          scrollVelocity = 0;
         }
       }
 
       const surgeEase = 1.0 - Math.pow(1.0 - surgeProgress, 4);
 
-      if (!introActive && !isDown && !reducedMotionRef.current) {
-        const driftMultiplier = hoveredIndex !== -1 ? 0.3 : 1.0;
-        targetScroll += 0.0035 * speedRef.current * driftMultiplier * driftRef.current * dtRatio;
+      if (!introActive && !isDragging && !latest.reducedMotion) {
+        const driftMultiplier = hoveredIndex !== -1 ? HOVER_DRIFT_MULTIPLIER : 1.0;
+        targetScroll +=
+          AUTO_DRIFT_BASE_STEP * latest.scrollSpeed * driftMultiplier * latest.driftSpeed * dtRatio;
       }
 
-      if (!introActive && !isDown) {
-        targetScroll += scrollVel * dtSec;
-        scrollVel *= Math.exp(-3.8 * dtSec);
-        if (Math.abs(scrollVel) < 0.0001) scrollVel = 0;
+      if (!introActive && !isDragging) {
+        targetScroll += scrollVelocity * dt;
+        scrollVelocity *= Math.exp(-VELOCITY_DECAY_RATE * dt);
+        if (Math.abs(scrollVelocity) < 0.0001) scrollVelocity = 0;
       }
 
-      currentScroll = expDamp(currentScroll, targetScroll, 4.8, dtSec);
+      currentScroll = expDamp(currentScroll, targetScroll, SCROLL_DAMPING_RATE, dt);
       const mouseDamp = 1 - Math.pow(1 - 0.055, dtRatio);
       currentMouseX += (targetMouseX - currentMouseX) * mouseDamp;
       currentMouseY += (targetMouseY - currentMouseY) * mouseDamp;
@@ -349,9 +348,9 @@ export function useCinemaAisle({
       floorGlassMaterial.uniforms.uIntroEase.value = introActive ? surgeEase : 1.0;
 
       const isMotionActive =
-        Math.abs(scrollVel) > 0.0005 || Math.abs(targetScroll - currentScroll) > 0.0005;
+        Math.abs(scrollVelocity) > 0.0005 || Math.abs(targetScroll - currentScroll) > 0.0005;
       if (pointerDirty || isMotionActive) {
-        if (!isDown && mousePointer.x > -900) {
+        if (!isDragging && mousePointer.x > -900) {
           raycaster.setFromCamera(mousePointer, camera);
           const hits = raycaster.intersectObjects(primaryPickMeshes);
           if (hits.length > 0) {
@@ -364,36 +363,46 @@ export function useCinemaAisle({
           }
         } else {
           hoveredIndex = -1;
-          container.style.cursor = isDown ? "grabbing" : "default";
+          container.style.cursor = isDragging ? "grabbing" : "default";
         }
         pointerDirty = false;
       }
 
       const hasHover = hoveredIndex !== -1;
       const totalVideos = videoTextures.length;
-      const activeFlare = flareRef.current;
-      const activeSheen = sheenRef.current;
-      const baseWallX = widthRef.current;
+      const activeFlare = latest.curveFlare;
+      const activeSheen = latest.reflectionSheen;
+      const baseWallX = latest.corridorWidth;
 
-      for (let i = 0; i < items.length; i++) {
-        const item = items[i];
-        const isHoverL = hasHover && hoveredIndex === i && hoveredIsLeft;
-        const isHoverR = hasHover && hoveredIndex === i && !hoveredIsLeft;
+      for (let columnIndex = 0; columnIndex < items.length; columnIndex++) {
+        const item = items[columnIndex];
+        const isHoverLeft = hasHover && hoveredIndex === columnIndex && hoveredIsLeft;
+        const isHoverRight = hasHover && hoveredIndex === columnIndex && !hoveredIsLeft;
 
-        item.focusL = dampedLerp(item.focusL, isHoverL ? 1.1 : hasHover ? 0.94 : 1.0, 0.09, dtSec);
-        item.focusR = dampedLerp(item.focusR, isHoverR ? 1.1 : hasHover ? 0.94 : 1.0, 0.09, dtSec);
-        item.hoverPopL = dampedLerp(item.hoverPopL, isHoverL ? 1.0 : 0.0, 0.1, dtSec);
-        item.hoverPopR = dampedLerp(item.hoverPopR, isHoverR ? 1.0 : 0.0, 0.1, dtSec);
+        item.focusL = dampedLerp(
+          item.focusL,
+          isHoverLeft ? HOVER_FOCUS_ACTIVE : hasHover ? HOVER_FOCUS_DIMMED : 1.0,
+          0.09,
+          dt,
+        );
+        item.focusR = dampedLerp(
+          item.focusR,
+          isHoverRight ? HOVER_FOCUS_ACTIVE : hasHover ? HOVER_FOCUS_DIMMED : 1.0,
+          0.09,
+          dt,
+        );
+        item.hoverPopL = dampedLerp(item.hoverPopL, isHoverLeft ? 1.0 : 0.0, 0.1, dt);
+        item.hoverPopR = dampedLerp(item.hoverPopR, isHoverRight ? 1.0 : 0.0, 0.1, dt);
 
-        const matL = item.meshL.material as THREE.ShaderMaterial;
-        const matLRefl = item.meshL_refl.material as THREE.ShaderMaterial;
-        const matR = item.meshR.material as THREE.ShaderMaterial;
-        const matRRefl = item.meshR_refl.material as THREE.ShaderMaterial;
+        const leftMaterial = item.meshL.material as THREE.ShaderMaterial;
+        const leftReflMaterial = item.meshL_refl.material as THREE.ShaderMaterial;
+        const rightMaterial = item.meshR.material as THREE.ShaderMaterial;
+        const rightReflMaterial = item.meshR_refl.material as THREE.ShaderMaterial;
 
-        matL.uniforms.uFocus.value = item.focusL;
-        matLRefl.uniforms.uFocus.value = item.focusL;
-        matR.uniforms.uFocus.value = item.focusR;
-        matRRefl.uniforms.uFocus.value = item.focusR;
+        leftMaterial.uniforms.uFocus.value = item.focusL;
+        leftReflMaterial.uniforms.uFocus.value = item.focusL;
+        rightMaterial.uniforms.uFocus.value = item.focusR;
+        rightReflMaterial.uniforms.uFocus.value = item.focusR;
 
         let z: number;
         if (introActive) {
@@ -401,19 +410,19 @@ export function useCinemaAisle({
           z = item.initialZ + (targetZ - item.initialZ) * surgeEase;
         } else {
           const rawZ = item.restingZ + currentScroll;
-          z = wrap(rawZ, BACK_WRAP, FRONT_WRAP);
-          const currentWrap = Math.floor((rawZ - BACK_WRAP) / WRAP_RANGE);
+          z = wrap(rawZ, backWrap, FRONT_WRAP);
+          const currentWrap = Math.floor((rawZ - backWrap) / wrapRange);
           if (item.lastWrapCount !== currentWrap) {
             item.lastWrapCount = currentWrap;
-            item.idxL = pickDistinctVideo(i, true, items, TOTAL_COLUMNS, totalVideos);
-            const texL = videoTextures[item.idxL];
-            matL.uniforms.map.value = texL;
-            matLRefl.uniforms.map.value = texL;
+            item.idxL = pickDistinctVideo(columnIndex, true, items, TOTAL_COLUMNS, totalVideos);
+            const leftTexture = videoTextures[item.idxL];
+            leftMaterial.uniforms.map.value = leftTexture;
+            leftReflMaterial.uniforms.map.value = leftTexture;
 
-            item.idxR = pickDistinctVideo(i, false, items, TOTAL_COLUMNS, totalVideos);
-            const texR = videoTextures[item.idxR];
-            matR.uniforms.map.value = texR;
-            matRRefl.uniforms.map.value = texR;
+            item.idxR = pickDistinctVideo(columnIndex, false, items, TOTAL_COLUMNS, totalVideos);
+            const rightTexture = videoTextures[item.idxR];
+            rightMaterial.uniforms.map.value = rightTexture;
+            rightReflMaterial.uniforms.map.value = rightTexture;
 
             item.lY = -0.55 + Math.random() * 1.4;
             item.rY = -0.55 + Math.random() * 1.4;
@@ -424,7 +433,7 @@ export function useCinemaAisle({
           }
         }
 
-        const inFrustum = z >= -44.0 && z <= 4.5;
+        const inFrustum = z >= FRUSTUM_MIN_Z && z <= FRUSTUM_MAX_Z;
         item.meshL.visible = inFrustum;
         item.meshL_refl.visible = inFrustum;
         item.meshR.visible = inFrustum;
@@ -433,43 +442,43 @@ export function useCinemaAisle({
         item.meshR_hit.visible = inFrustum;
         if (!inFrustum) continue;
 
-        const curScaleL = item.baseScaleL * (1.0 + item.hoverPopL * 0.03);
-        item.meshL.scale.set(curScaleL, curScaleL, 1);
-        item.meshL_refl.scale.set(curScaleL, curScaleL, 1);
-        item.meshL_hit.scale.set(curScaleL, curScaleL, 1);
+        const leftScale = item.baseScaleL * (1.0 + item.hoverPopL * 0.03);
+        item.meshL.scale.set(leftScale, leftScale, 1);
+        item.meshL_refl.scale.set(leftScale, leftScale, 1);
+        item.meshL_hit.scale.set(leftScale, leftScale, 1);
 
-        const curScaleR = item.baseScaleR * (1.0 + item.hoverPopR * 0.03);
-        item.meshR.scale.set(curScaleR, curScaleR, 1);
-        item.meshR_refl.scale.set(curScaleR, curScaleR, 1);
-        item.meshR_hit.scale.set(curScaleR, curScaleR, 1);
+        const rightScale = item.baseScaleR * (1.0 + item.hoverPopR * 0.03);
+        item.meshR.scale.set(rightScale, rightScale, 1);
+        item.meshR_refl.scale.set(rightScale, rightScale, 1);
+        item.meshR_hit.scale.set(rightScale, rightScale, 1);
 
         const depthWeight = Math.max(0.12, 1.0 - Math.min(1.0, Math.abs(z - 1.5) / 18.0));
         const slideX = currentMouseX * 0.12 * depthWeight;
         const slideY = currentMouseY * 0.1 * depthWeight;
 
-        matL.uniforms.uCurvePower.value = activeFlare;
-        matLRefl.uniforms.uCurvePower.value = activeFlare;
-        matR.uniforms.uCurvePower.value = activeFlare;
-        matRRefl.uniforms.uCurvePower.value = activeFlare;
-        matLRefl.uniforms.uSheen.value = activeSheen;
-        matRRefl.uniforms.uSheen.value = activeSheen;
+        leftMaterial.uniforms.uCurvePower.value = activeFlare;
+        leftReflMaterial.uniforms.uCurvePower.value = activeFlare;
+        rightMaterial.uniforms.uCurvePower.value = activeFlare;
+        rightReflMaterial.uniforms.uCurvePower.value = activeFlare;
+        leftReflMaterial.uniforms.uSheen.value = activeSheen;
+        rightReflMaterial.uniforms.uSheen.value = activeSheen;
 
-        const flareT = Math.max(0.0, Math.min(1.0, (z + 7.5) / 14.5));
-        const curveFlareVal = Math.pow(flareT, 2.1) * activeFlare;
+        const flareProgress = Math.max(0.0, Math.min(1.0, (z + 7.5) / 14.5));
+        const curveFlareOffset = Math.pow(flareProgress, 2.1) * activeFlare;
 
-        const primaryX_L = -(baseWallX + item.lOffset) - slideX + item.hoverPopL * 0.15;
-        const primaryY_L = item.lY + slideY + item.hoverPopL * 0.09;
-        item.meshL.position.set(primaryX_L, primaryY_L, z);
-        item.meshL_hit.position.set(primaryX_L - curveFlareVal, primaryY_L, z);
+        const leftX = -(baseWallX + item.lOffset) - slideX + item.hoverPopL * 0.15;
+        const leftY = item.lY + slideY + item.hoverPopL * 0.09;
+        item.meshL.position.set(leftX, leftY, z);
+        item.meshL_hit.position.set(leftX - curveFlareOffset, leftY, z);
         item.meshL_hit.rotation.y = Math.PI / 2;
-        item.meshL_refl.position.set(primaryX_L, 2.0 * CORRIDOR_CONFIG.FLOOR_Y - primaryY_L, z);
+        item.meshL_refl.position.set(leftX, 2.0 * CORRIDOR_CONFIG.FLOOR_Y - leftY, z);
 
-        const primaryX_R = +(baseWallX - item.rOffset) + slideX - item.hoverPopR * 0.15;
-        const primaryY_R = item.rY + slideY + item.hoverPopR * 0.09;
-        item.meshR.position.set(primaryX_R, primaryY_R, z);
-        item.meshR_hit.position.set(primaryX_R + curveFlareVal, primaryY_R, z);
+        const rightX = +(baseWallX - item.rOffset) + slideX - item.hoverPopR * 0.15;
+        const rightY = item.rY + slideY + item.hoverPopR * 0.09;
+        item.meshR.position.set(rightX, rightY, z);
+        item.meshR_hit.position.set(rightX + curveFlareOffset, rightY, z);
         item.meshR_hit.rotation.y = -Math.PI / 2;
-        item.meshR_refl.position.set(primaryX_R, 2.0 * CORRIDOR_CONFIG.FLOOR_Y - primaryY_R, z);
+        item.meshR_refl.position.set(rightX, 2.0 * CORRIDOR_CONFIG.FLOOR_Y - rightY, z);
       }
 
       renderer.render(scene, camera);
@@ -483,9 +492,8 @@ export function useCinemaAisle({
       visibilityObserver.disconnect();
       resizeObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
-      canvasEl.removeEventListener("webglcontextlost", handleContextLost);
-      canvasEl.removeEventListener("webglcontextrestored", handleContextRestored);
-      if (titleTimer) clearTimeout(titleTimer);
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
 
       container.removeEventListener("pointermove", onPointerMove);
       container.removeEventListener("pointerleave", onPointerLeave);
@@ -497,5 +505,5 @@ export function useCinemaAisle({
       disposeCorridor(scene, renderer, videoElements, videoTextures, container);
       rendererRef.current = null;
     };
-  }, [containerRef, headerRef, videos]);
+  }, [containerRef, videos]);
 }

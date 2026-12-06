@@ -5,7 +5,7 @@ export const meta = {
   type: "cursor" as const,
   sizing: "global" as const,
   peerDependencies: {},
-  files: ["index.tsx", "types.ts", "constants.ts", "physics.ts"],
+  files: ["index.tsx", "config.ts", "physics.ts"],
   added: "2025-06-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },

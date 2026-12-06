@@ -1,17 +1,19 @@
 "use client";
 
 import { useRef } from "react";
-import { PaperCurveProps } from "./types";
+
 import {
-  DEFAULT_SPREADS,
-  DEFAULT_CURVATURE,
-  DEFAULT_MOMENTUM_FLEX,
-  DEFAULT_DEPTH_PARALLAX,
-  DEFAULT_EXIT_CURL,
   BAKED_CURVE_DEPTH,
   BAKED_SPAN_CAMBER,
-} from "./constants";
+  DEFAULT_CURVATURE,
+  DEFAULT_DEPTH_PARALLAX,
+  DEFAULT_EXIT_CURL,
+  DEFAULT_MOMENTUM_FLEX,
+  DEFAULT_SPREADS,
+  PaperCurveProps,
+} from "./config";
 import { usePaperCurve } from "./use-paper-curve";
+
 import styles from "./styles.module.css";
 
 function getSpreadClass(variant?: string): string {
