@@ -47,7 +47,7 @@ export function ScrollShowcaseLayout({
 
   return (
     <div className="relative w-full" style={{ height: runwayHeight }}>
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#070708]">{content}</div>
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-transparent">{content}</div>
     </div>
   );
 }

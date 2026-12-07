@@ -38,4 +38,7 @@ export interface ComponentDetail {
   codeUsage?: string;
   bgColor?: string;
   isNew?: boolean;
+  type?: string;
+  added?: string;
+  updates?: { date: string; note: string }[];
 }

@@ -9,7 +9,7 @@ interface GalleryShowcaseLayoutProps {
 export function GalleryShowcaseLayout({ children }: GalleryShowcaseLayoutProps) {
   return (
     <div
-      className="h-screen w-screen overflow-y-auto overflow-x-hidden bg-[#070708]"
+      className="h-full w-full overflow-y-auto overflow-x-hidden bg-transparent"
       data-lenis-prevent
     >
       {children}

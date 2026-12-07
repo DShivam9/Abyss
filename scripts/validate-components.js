@@ -108,6 +108,19 @@ function validateComponent(slug) {
     issues.push("useState for continuous value");
   }
 
+  // Enforce seamless resize inside Split-Stage: no w-screen, and ResizeObserver calling setSize() must render synchronously
+  if (/\bw-screen\b/.test(combinedSource)) {
+    issues.push("uses w-screen instead of w-full");
+  }
+  const resizeObserverBlocks =
+    combinedSource.match(/new\s+ResizeObserver\s*\([\s\S]*?\}\s*\)/g) ?? [];
+  const hasBlindSetSize = resizeObserverBlocks.some(
+    (block) => /renderer\.setSize\s*\(/.test(block) && !/\.render\s*\(/.test(block),
+  );
+  if (hasBlindSetSize) {
+    issues.push("ResizeObserver calls renderer.setSize() without immediate render()");
+  }
+
   return issues;
 }
 

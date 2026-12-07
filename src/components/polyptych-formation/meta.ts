@@ -19,7 +19,7 @@ export const meta = {
   filename: "components/polyptych-formation/rubenimages-p-1Lj8CknZA-unsplash.webp",
   desc: "Architectural hydraulic compression scroll sequence collapsing a multi-panel photographic formation into symmetric alignment.",
   slug: "polyptych-formation",
-  category: "interaction",
+  category: "scroll",
   subtype: "galleries",
   bgColor: "#060608",
   tags: [

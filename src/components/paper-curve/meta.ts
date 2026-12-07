@@ -19,7 +19,7 @@ export const meta = {
   filename: "components/paper-curve/hero.webp",
   desc: "Photos and videos roll into view and flatten out like sheets of paper flowing across a printing press.",
   slug: "paper-curve",
-  category: "interaction",
+  category: "scroll",
   subtype: "galleries",
   bgColor: "#eae7e1",
   tags: ["Three.js", "WebGL", "Gallery", "Paper Curve", "Curved Scroll", "Lenis", "Video Stream"],

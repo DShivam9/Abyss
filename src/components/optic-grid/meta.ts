@@ -19,7 +19,7 @@ export const meta = {
   filename: "components/optic-grid/image-07.webp",
   desc: "Photographic lattice with in-flight optical processing, dynamic glass scale gauges, and seamless GSAP Flip morphing.",
   slug: "optic-grid",
-  category: "interaction",
+  category: "gallery",
   subtype: "galleries",
   tags: ["FLIP Layout", "Optical Filters", "Scale Stepper", "Photo Matrix", "Liquid Silk"],
   previewType: "gallery",

@@ -20,7 +20,7 @@ export const meta = {
   filename: "components/cinema-aisle/hero.png",
   desc: "An endless 3D cinematic corridor featuring streaming video panels along curved parabolic gallery walls with real-time video reflections across an obsidian glass runway.",
   slug: "cinema-aisle",
-  category: "interaction",
+  category: "scroll",
   subtype: "galleries",
   tags: ["Three.js", "WebGL", "Gallery", "3D Corridor", "Video Wall", "Reflections"],
   previewType: "gallery",

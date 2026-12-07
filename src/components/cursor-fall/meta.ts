@@ -19,7 +19,7 @@ export const meta = {
   filename: "components/cursor-fall/hero.webp",
   desc: "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
   slug: "cursor-fall",
-  category: "gallery",
+  category: "interaction",
   subtype: "3d-spawner",
   tags: ["Gallery", "Cursor Spawner", "3D", "Three.js", "WebGL", "Physics"],
   previewType: "gallery",

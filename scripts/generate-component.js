@@ -63,6 +63,7 @@ function buildTemplates({ slug, pascalName, label, subtitle, category, type, siz
   width: 100%;
   height: 100%;
   overflow: hidden;
+  container-type: inline-size;
   background: var(--bg);
   color: var(--fg);
 }
@@ -167,9 +168,16 @@ export function ${pascalName}({ className, style, dpr }: ${pascalName}Props) {
       }
     };
 
+    let resizeCommitTimer: number | null = null;
     const resizeObserver = new ResizeObserver(() => {
       containerWidth = container.clientWidth;
       containerHeight = container.clientHeight;
+      // Update cheap projection/aspect immediately; debounce heavy GPU framebuffer setSize(w, h, false) + render()
+      if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
+      resizeCommitTimer = window.setTimeout(() => {
+        resizeCommitTimer = null;
+        wake();
+      }, 120);
       wake();
     });
     resizeObserver.observe(container);
@@ -214,6 +222,7 @@ export function ${pascalName}({ className, style, dpr }: ${pascalName}Props) {
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);

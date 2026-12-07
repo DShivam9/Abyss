@@ -19,7 +19,7 @@ export const meta = {
   filename: "components/cyclorama-matrix/img-01.webp",
   desc: "A curved 3D grid of cards you can drag in any direction with smooth momentum.",
   slug: "cyclorama-matrix",
-  category: "interaction",
+  category: "3d",
   subtype: "galleries",
   tags: ["3D Amphitheater", "Curved Gallery", "WebGL", "Pan Matrix", "Momentum"],
   previewType: "shader",

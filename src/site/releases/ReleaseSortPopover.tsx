@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { ListFilter } from "lucide-react";
 
 export type SortOrder = "desc" | "asc";
 
@@ -278,20 +279,7 @@ export function ReleaseSortPopover({
         }
         className={`releases-sort-btn relative z-[41] ${isOpen ? "is-open" : ""}`}
       >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.8}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="w-4 h-4 shrink-0"
-        >
-          <path d="M13.354 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14v6a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341l1.218-1.348" />
-          <path d="M16 6h6" />
-          <path d="M19 3v6" />
-        </svg>
+        <ListFilter size={16} strokeWidth={1.85} className="shrink-0" aria-hidden="true" />
         <span>Filter</span>
         {hasCustomFilter && (
           <span

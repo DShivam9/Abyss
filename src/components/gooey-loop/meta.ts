@@ -25,7 +25,7 @@ export const meta = {
   filename: "components/gooey-loop/image-01.webp",
   desc: "An infinite horizontal card reel where photos show through bold letter cutouts that liquefy and drip on hover.",
   slug: "gooey-loop",
-  category: "interaction",
+  category: "gallery",
   subtype: "galleries",
   bgColor: "#faf9f7",
   tags: ["Gooey Loop", "SVG Filters", "Lenis", "Carousel", "Typography", "Masks", "Parallax"],

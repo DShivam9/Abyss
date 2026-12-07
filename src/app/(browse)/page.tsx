@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -30,18 +31,7 @@ export default function HomePage() {
               {/* Monochrome Circle Arrow Reveal */}
               <div className="bg-white rounded-full h-12 w-12 flex items-center justify-center absolute right-0 translate-x-0 scale-[0.85] opacity-0 group-hover:translate-x-10 group-hover:scale-100 group-hover:opacity-100 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)]">
                 <span className="grid place-items-center w-full h-full text-black -translate-x-2 group-hover:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.165,0.84,0.44,1)] delay-75">
-                  <svg
-                    className="w-4 h-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
+                  <ArrowRight className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
                 </span>
               </div>
             </Link>

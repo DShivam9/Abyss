@@ -1,43 +1,129 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-const FADE_OUT_MS = 460;
+import type { CollectionView } from "./CollectionDock";
+
+const VIDEO_INTENT_DELAY_MS = 80;
+const VIDEO_FADE_OUT_MS = 500;
+const LOOP_FADE_LEAD_SECONDS = 0.52;
+const LOOP_RESTART_DELAY_MS = 460;
 
 export interface CollectionCardProps {
   slug: string;
   title: string;
+  categoryLabel: string;
   filename: string;
   videoSrc?: string;
   priority?: boolean;
   isNew?: boolean;
+  isHidden?: boolean;
+  view?: CollectionView;
+  onListHover?: (slug: string) => void;
 }
 
-export function CollectionCard({
+export const CollectionCard = React.memo(function CollectionCard({
   slug,
   title,
+  categoryLabel,
   filename,
   videoSrc,
   priority = false,
   isNew = false,
+  isHidden = false,
+  view = "grid",
+  onListHover,
 }: CollectionCardProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [shouldMountVideo, setShouldMountVideo] = useState(false);
   const [isVideoVisible, setIsVideoVisible] = useState(false);
+
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const isHoveredRef = useRef(false);
+  const isLoopResettingRef = useRef(false);
+  const reducedMotionRef = useRef(false);
+  const intentTimerRef = useRef<number | null>(null);
   const unmountTimerRef = useRef<number | null>(null);
+  const loopTimerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
 
   const imageSrc = filename.startsWith("/") ? filename : `/${filename}`;
 
+  const clearPendingTimers = () => {
+    if (intentTimerRef.current !== null) {
+      window.clearTimeout(intentTimerRef.current);
+      intentTimerRef.current = null;
+    }
+    if (unmountTimerRef.current !== null) {
+      window.clearTimeout(unmountTimerRef.current);
+      unmountTimerRef.current = null;
+    }
+    if (loopTimerRef.current !== null) {
+      window.clearTimeout(loopTimerRef.current);
+      loopTimerRef.current = null;
+    }
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  };
+
+  // Cache reduced-motion preference once and clean up pending video timers on unmount
   useEffect(() => {
+    reducedMotionRef.current =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     return () => {
-      if (unmountTimerRef.current !== null) window.clearTimeout(unmountTimerRef.current);
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      clearPendingTimers();
     };
   }, []);
+
+  // Immediately stop and release video decoder when card is filtered out
+  useEffect(() => {
+    if (!isHidden) return;
+    isHoveredRef.current = false;
+    isLoopResettingRef.current = false;
+    clearPendingTimers();
+    setIsVideoVisible(false);
+    setShouldMountVideo(false);
+  }, [isHidden]);
+
+  const scheduleLoopRestart = () => {
+    if (isLoopResettingRef.current || !isHoveredRef.current) return;
+    isLoopResettingRef.current = true;
+    setIsVideoVisible(false);
+
+    if (loopTimerRef.current !== null) {
+      window.clearTimeout(loopTimerRef.current);
+    }
+
+    loopTimerRef.current = window.setTimeout(() => {
+      loopTimerRef.current = null;
+      const video = videoRef.current;
+      if (!isHoveredRef.current || !video) {
+        isLoopResettingRef.current = false;
+        return;
+      }
+
+      video.currentTime = 0;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          isLoopResettingRef.current = false;
+        });
+      }
+
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = null;
+        isLoopResettingRef.current = false;
+        if (isHoveredRef.current) {
+          setIsVideoVisible(true);
+        }
+      });
+    }, LOOP_RESTART_DELAY_MS);
+  };
 
   const handleMouseEnter = () => {
     isHoveredRef.current = true;
@@ -46,88 +132,166 @@ export function CollectionCard({
       unmountTimerRef.current = null;
     }
 
-    if (!videoSrc) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!videoSrc || reducedMotionRef.current) return;
 
-    // If re-hovered mid-fade while still mounted, dissolve straight back in
     if (shouldMountVideo) {
+      isLoopResettingRef.current = false;
+      const video = videoRef.current;
+      if (video && video.paused) {
+        video.play().catch(() => {});
+      }
       setIsVideoVisible(true);
       return;
     }
 
-    setShouldMountVideo(true);
+    if (intentTimerRef.current !== null) {
+      window.clearTimeout(intentTimerRef.current);
+    }
+
+    intentTimerRef.current = window.setTimeout(() => {
+      intentTimerRef.current = null;
+      if (isHoveredRef.current) {
+        setShouldMountVideo(true);
+      }
+    }, VIDEO_INTENT_DELAY_MS);
   };
 
   const handleVideoPlaying = () => {
-    if (!isHoveredRef.current) return;
-    // Wait one compositor frame so decoded video frame is ready before dissolving opacity in
+    if (!isHoveredRef.current || isLoopResettingRef.current) return;
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+
     rafRef.current = requestAnimationFrame(() => {
       rafRef.current = null;
-      if (isHoveredRef.current) {
+      if (isHoveredRef.current && !isLoopResettingRef.current) {
         setIsVideoVisible(true);
       }
     });
   };
 
+  const handleTimeUpdate = () => {
+    if (!isHoveredRef.current || isLoopResettingRef.current) return;
+    const video = videoRef.current;
+    if (!video || !Number.isFinite(video.duration) || video.duration <= 1.2) return;
+
+    if (video.duration - video.currentTime <= LOOP_FADE_LEAD_SECONDS) {
+      scheduleLoopRestart();
+    }
+  };
+
+  const handleVideoEnded = () => {
+    if (!isHoveredRef.current) return;
+    scheduleLoopRestart();
+  };
+
   const handleMouseLeave = () => {
     isHoveredRef.current = false;
-    if (rafRef.current !== null) {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    }
+    isLoopResettingRef.current = false;
+    clearPendingTimers();
 
-    // Dissolve out first while live frame stays visible; unmount decoder only after fade finishes
     setIsVideoVisible(false);
 
-    if (unmountTimerRef.current !== null) {
-      window.clearTimeout(unmountTimerRef.current);
-    }
     unmountTimerRef.current = window.setTimeout(() => {
       unmountTimerRef.current = null;
       if (!isHoveredRef.current) {
         setShouldMountVideo(false);
       }
-    }, FADE_OUT_MS);
+    }, VIDEO_FADE_OUT_MS);
   };
+
+  const sizes =
+    view === "cinema"
+      ? "(max-width: 768px) 100vw, 50vw"
+      : "(max-width: 540px) 100vw, (max-width: 860px) 50vw, (max-width: 1180px) 33vw, 25vw";
+
+  // Full-width matte studio slat in list view (video plays in shared top-right preview)
+  if (view === "list") {
+    return (
+      <Link
+        href={`/components/${slug}`}
+        data-flip-id={slug}
+        className={`collection-card is-list${isHidden ? " is-hidden" : ""}`}
+        aria-hidden={isHidden || undefined}
+        tabIndex={isHidden ? -1 : undefined}
+        onMouseEnter={() => onListHover?.(slug)}
+        onFocus={() => onListHover?.(slug)}
+      >
+        <div className="collection-list-left">
+          <span className="collection-list-title">{title}</span>
+          {isNew && <span className="collection-card-new">NEW</span>}
+        </div>
+
+        <span className="collection-list-leader" aria-hidden="true" />
+
+        <div className="collection-list-right">
+          <span className="collection-list-category">{categoryLabel}</span>
+          <span className="collection-list-arrow-chip" aria-hidden="true">
+            <ArrowUpRight
+              className="collection-list-arrow"
+              size={14}
+              strokeWidth={1.85}
+              aria-hidden="true"
+            />
+          </span>
+        </div>
+      </Link>
+    );
+  }
 
   return (
     <Link
       href={`/components/${slug}`}
-      className="card"
+      data-flip-id={slug}
+      className={`collection-card is-${view}${isHidden ? " is-hidden" : ""}`}
+      aria-hidden={isHidden || undefined}
+      tabIndex={isHidden ? -1 : undefined}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <div className="card-media">
+      <div className="collection-card-media">
         <Image
           src={imageSrc}
           alt={title}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes={sizes}
           priority={priority}
-          className={`card-poster ${isLoaded ? "is-loaded" : ""}`}
+          className={`collection-card-poster ${isLoaded ? "is-loaded" : ""}`}
           onLoad={() => setIsLoaded(true)}
         />
+
         {videoSrc && shouldMountVideo && (
           <video
+            ref={videoRef}
             src={videoSrc}
             autoPlay
             muted
-            loop
             playsInline
             preload="auto"
             onPlaying={handleVideoPlaying}
-            className={`card-video ${isVideoVisible ? "is-visible" : ""}`}
+            onTimeUpdate={handleTimeUpdate}
+            onEnded={handleVideoEnded}
+            className={`collection-card-video ${isVideoVisible ? "is-visible" : ""}`}
           />
         )}
+
+        {isNew && <span className="collection-card-new is-overlay">NEW</span>}
+
+        <span className="collection-card-notch" aria-hidden="true">
+          <ArrowUpRight
+            className="collection-card-notch-glyph"
+            size={14}
+            strokeWidth={1.85}
+            aria-hidden="true"
+          />
+        </span>
       </div>
 
-      <div className="card-info">
-        <div className="card-title-row">
-          <span className="card-title">{title}</span>
-          {isNew && <span className="card-tag-new">NEW</span>}
+      <div className="collection-card-footer">
+        <div className="collection-card-left">
+          <span className="collection-card-title">{title}</span>
         </div>
+
+        <span className="collection-card-category">{categoryLabel}</span>
       </div>
     </Link>
   );
-}
+});

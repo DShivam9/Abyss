@@ -19,7 +19,7 @@ export const meta = {
   filename: "components/gravity-cursor/hero.webp",
   desc: "Interactive physics-driven cursor gallery where clicking or hold-dragging stream-spawns image bodies that fall with gravity, bounce elastically on the spatial floor, and dissolve cleanly.",
   slug: "gravity-cursor",
-  category: "gallery",
+  category: "interaction",
   subtype: "interactive-physics",
   tags: ["Cursor", "Gravity", "Physics", "Gallery", "Interactive", "Bounce"],
   previewType: "gallery",

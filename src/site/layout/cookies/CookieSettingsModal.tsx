@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { animate, AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, X } from "lucide-react";
 
 import {
   COOKIE_PREFS_EVENT,
@@ -265,20 +266,7 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
           onClick={closeModal}
           aria-label="Close Cookie Settings"
         >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
+          <X size={16} strokeWidth={1.75} aria-hidden="true" />
         </button>
 
         <div className="cookie-sheet-content">
@@ -370,20 +358,7 @@ export function CookieSettingsModal({ initialOpen = false }: { initialOpen?: boo
                       className="cookie-sheet-back-btn"
                       onClick={() => goToStep("overview")}
                     >
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <line x1="19" y1="12" x2="5" y2="12" />
-                        <polyline points="12 19 5 12 12 5" />
-                      </svg>
+                      <ArrowLeft size={14} strokeWidth={1.85} aria-hidden="true" />
                       <span>Back</span>
                     </button>
 

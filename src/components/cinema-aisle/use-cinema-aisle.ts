@@ -113,7 +113,9 @@ export function useCinemaAisle({
       powerPreference: "high-performance",
       precision: "highp",
     });
-    renderer.setSize(width, height);
+    renderer.setSize(width, height, false);
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
     renderer.setPixelRatio(latestRef.current.dpr);
     rendererRef.current = renderer;
     container.appendChild(renderer.domElement);
@@ -210,11 +212,17 @@ export function useCinemaAisle({
     container.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointerup", onPointerUp);
 
+    let resizeCommitTimer: number | null = null;
     const resizeObserver = new ResizeObserver(() => {
       const next = getSize();
       camera.aspect = next.width / next.height;
       camera.updateProjectionMatrix();
-      renderer.setSize(next.width, next.height);
+      if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
+      resizeCommitTimer = window.setTimeout(() => {
+        resizeCommitTimer = null;
+        renderer.setSize(next.width, next.height, false);
+        renderer.render(scene, camera);
+      }, 120);
     });
     resizeObserver.observe(container);
 
@@ -489,6 +497,7 @@ export function useCinemaAisle({
     return () => {
       isMounted = false;
       stopLoop();
+      if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
       visibilityObserver.disconnect();
       resizeObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibilityChange);

@@ -3,17 +3,18 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { Command } from "lucide-react";
 
 import { useTrackPointerMovement } from "@/lib/arc-hover";
 import { SEARCH_INDEX } from "@/lib/registry/search-index";
 import { toggleTheme as runThemeTransition } from "@/site/layout/theme/ThemeTransition";
 import { ArcHoverText } from "@/site/ui/ArcHoverLink";
+import { CursorVideoPreview, type CursorVideoPreviewHandle } from "@/site/ui/CursorVideoPreview";
 import { GlidingHoverPill, useGlidingHoverPill } from "@/site/ui/GlidingHoverPill";
 
 import { buildDockCommands, type CommandItem } from "./dock-commands";
 
 import { BrandLogo } from "../BrandLogo";
-import { ComponentHoverPreview, ComponentHoverPreviewHandle } from "./ComponentHoverPreview";
 import { DockCollectionPanel } from "./DockCollectionPanel";
 import { DockDocsPanel } from "./DockDocsPanel";
 import { DockMorePanel } from "./DockMorePanel";
@@ -75,7 +76,7 @@ export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const resultsViewportRef = useRef<HTMLDivElement>(null);
   const activePillRef = useRef<HTMLDivElement>(null);
-  const previewRef = useRef<ComponentHoverPreviewHandle>(null);
+  const previewRef = useRef<CursorVideoPreviewHandle>(null);
   const selectedIndexRef = useRef<number>(-1);
   const hasMovedMouseRef = useRef<boolean>(false);
 
@@ -561,14 +562,7 @@ export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
                   aria-label="Global Search (⌘K)"
                   title="Global Search (⌘K)"
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="120 -840 720 720"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M260-120q-58 0-99-41t-41-99q0-58 41-99t99-41h60v-160h-60q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99v60h160v-60q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41h-60v160h60q58 0 99 41t41 99q0 58-41 99t-99 41q-58 0-99-41t-41-99v-60H400v60q0 58-41 99t-99 41Zm0-80q25 0 42.5-17.5T320-260v-60h-60q-25 0-42.5 17.5T200-260q0 25 17.5 42.5T260-200Zm440 0q25 0 42.5-17.5T760-260q0-25-17.5-42.5T700-320h-60v60q0 25 17.5 42.5T700-200ZM400-400h160v-160H400v160ZM260-640h60v-60q0-25-17.5-42.5T260-760q-25 0-42.5 17.5T200-700q0 25 17.5 42.5T260-640Zm380 0h60q25 0 42.5-17.5T760-700q0-25-17.5-42.5T700-760q-25 0-42.5 17.5T640-700v60Z" />
-                  </svg>
+                  <Command size={14} strokeWidth={1.9} aria-hidden="true" />
                   <span className="site-nav-keycap">K</span>
                 </button>
               </div>
@@ -713,9 +707,12 @@ export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
           {/* COMMAND DECK (SEARCH) */}
           <div className="dock-deck-view deck-view-search" data-lenis-prevent>
             <div className="search-input-box">
-              <svg className="search-input-icon" viewBox="120 -840 720 720" fill="currentColor">
-                <path d="M260-120q-58 0-99-41t-41-99q0-58 41-99t99-41h60v-160h-60q-58 0-99-41t-41-99q0-58 41-99t99-41q58 0 99 41t41 99v60h160v-60q0-58 41-99t99-41q58 0 99 41t41 99q0 58-41 99t-99 41h-60v160h60q58 0 99 41t41 99q0 58-41 99t-99 41q-58 0-99-41t-41-99v-60H400v60q0 58-41 99t-99 41Zm0-80q25 0 42.5-17.5T320-260v-60h-60q-25 0-42.5 17.5T200-260q0 25 17.5 42.5T260-200Zm440 0q25 0 42.5-17.5T760-260q0-25-17.5-42.5T700-320h-60v60q0 25 17.5 42.5T700-200ZM400-400h160v-160H400v160ZM260-640h60v-60q0-25-17.5-42.5T260-760q-25 0-42.5 17.5T200-700q0 25 17.5 42.5T260-640Zm380 0h60q25 0 42.5-17.5T760-700q0-25-17.5-42.5T700-760q-25 0-42.5 17.5T640-700v60Z" />
-              </svg>
+              <Command
+                className="search-input-icon"
+                size={18}
+                strokeWidth={1.85}
+                aria-hidden="true"
+              />
               <input
                 ref={searchInputRef}
                 type="text"
@@ -825,7 +822,15 @@ export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
       </div>
 
       {/* ── CURSOR PREVIEW WINDOW (HOVER STREAM) ── */}
-      <ComponentHoverPreview ref={previewRef} active={mode === "search"} />
+      <CursorVideoPreview
+        ref={previewRef}
+        active={mode === "search"}
+        id="cursorPreviewWindow"
+        className="cursor-preview-window"
+        frameClassName="preview-media-container"
+        width={236}
+        height={148}
+      />
     </>
   );
 }

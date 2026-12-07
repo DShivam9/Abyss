@@ -60,7 +60,9 @@ export function createCursorFallScene(
     powerPreference: "high-performance",
   });
   renderer.setPixelRatio(getDpr());
-  renderer.setSize(width, height);
+  renderer.setSize(width, height, false);
+  canvas.style.width = "100%";
+  canvas.style.height = "100%";
 
   let isDisposed = false;
 
@@ -320,15 +322,21 @@ export function createCursorFallScene(
   container.addEventListener("wheel", handleWheel, { passive: false });
   window.addEventListener("pointermove", handlePointerMove, { passive: true });
 
+  let resizeCommitTimer: number | null = null;
   const resizeObserver = new ResizeObserver(() => {
     const next = getSize();
     width = next.width;
     height = next.height;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(getDpr());
-    renderer.setSize(width, height);
-    renderer.render(scene, camera);
+    if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
+    resizeCommitTimer = window.setTimeout(() => {
+      resizeCommitTimer = null;
+      if (isDisposed) return;
+      renderer.setPixelRatio(getDpr());
+      renderer.setSize(width, height, false);
+      renderer.render(scene, camera);
+    }, 120);
   });
   resizeObserver.observe(container);
 
@@ -488,6 +496,7 @@ export function createCursorFallScene(
     ambientTimers.forEach(clearTimeout);
     stopLoop();
     document.removeEventListener("visibilitychange", handleVisibilityChange);
+    if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
     observer?.disconnect();
     resizeObserver.disconnect();
     window.removeEventListener("pointermove", handlePointerMove);

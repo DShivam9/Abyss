@@ -19,7 +19,7 @@ export const meta = {
   filename: "components/3d-shatter-sphere/hero.webp",
   desc: "Interactive 3D geometry gallery mapped across Fibonacci sphere and cuboid shells with inertia drag rotation, cursor proximity repulsion, and explosive radial shatter animations.",
   slug: "3d-shatter-sphere",
-  category: "gallery",
+  category: "3d",
   subtype: "3d-interactive",
   tags: ["3D", "Sphere", "Shatter", "Explosion", "Gallery", "WebGL"],
   previewType: "gallery",

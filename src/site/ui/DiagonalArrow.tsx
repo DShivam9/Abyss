@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { ArrowUpRight } from "lucide-react";
 
 import "./diagonal-arrow.css";
 
@@ -11,22 +12,7 @@ interface DiagonalArrowProps {
 }
 
 function DiagonalArrowGlyph({ size }: { size: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <line x1="6" y1="18" x2="18" y2="6" />
-      <polyline points="9 6 18 6 18 15" />
-    </svg>
-  );
+  return <ArrowUpRight size={size} strokeWidth={2.2} aria-hidden="true" />;
 }
 
 export function DiagonalArrow({ mode = "swap", size = 14, className = "" }: DiagonalArrowProps) {

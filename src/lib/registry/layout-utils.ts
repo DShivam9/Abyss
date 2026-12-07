@@ -39,7 +39,7 @@ export function getLayoutType(meta: ComponentDetail, slug: string) {
   return { isSelfContainedScroll, isFullBleed, isText, isScroll, isGallery, isTransition };
 }
 
-const DEFAULT_BG = "#070708";
+const DEFAULT_BG = "#080808";
 
 export function getComponentBg(slug: string, meta?: ComponentDetail): string {
   if (meta?.bgColor) return meta.bgColor;

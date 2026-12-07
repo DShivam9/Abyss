@@ -83,7 +83,9 @@ export function createCycloramaMatrixScene(
     precision: isLow ? "mediump" : "highp",
   });
   renderer.setPixelRatio(options.dpr ?? window.devicePixelRatio ?? 1);
-  renderer.setSize(cachedW, cachedH);
+  renderer.setSize(cachedW, cachedH, false);
+  canvas.style.width = "100%";
+  canvas.style.height = "100%";
   renderer.setClearColor(0x030305, 1);
 
   const scene = new THREE.Scene();
@@ -396,13 +398,20 @@ export function createCycloramaMatrixScene(
   window.addEventListener("pointercancel", onPointerUp);
   container.addEventListener("wheel", onWheel, { passive: false });
 
+  let resizeCommitTimer: number | null = null;
   const resizeObserver = new ResizeObserver(() => {
     const next = getSize();
     cachedW = next.width;
     cachedH = next.height;
     camera.aspect = cachedW / cachedH;
     camera.updateProjectionMatrix();
-    renderer.setSize(cachedW, cachedH);
+    if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
+    resizeCommitTimer = window.setTimeout(() => {
+      resizeCommitTimer = null;
+      if (isDestroyed) return;
+      renderer.setSize(cachedW, cachedH, false);
+      renderer.render(scene, camera);
+    }, 120);
   });
   resizeObserver.observe(container);
 
@@ -731,6 +740,7 @@ export function createCycloramaMatrixScene(
     },
     dispose() {
       isDestroyed = true;
+      if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
       visibilityObserver.disconnect();
       resizeObserver.disconnect();
       stopLoop();

@@ -3,162 +3,208 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { COMPONENT_DETAILS } from "@/lib/registry";
-import { BrandLogo } from "@/site/layout/BrandLogo";
+import { ArrowUpRight } from "lucide-react";
+
+import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
+import { CursorVideoPreview, type CursorVideoPreviewHandle } from "@/site/ui/CursorVideoPreview";
+
+import { useLouverWave } from "./use-louver-wave";
 
 interface RulerDrawerProps {
   currentSlug: string;
+  isOpen: boolean;
   onClose: () => void;
 }
 
-const ALL_COMPONENTS = Object.values(COMPONENT_DETAILS).sort((a, b) =>
+export const SORTED_SHOWCASE_COMPONENTS = Object.values(COMPONENT_DETAILS).sort((a, b) =>
   a.label.localeCompare(b.label, undefined, { numeric: true, sensitivity: "base" }),
 );
 
-export function RulerDrawer({ currentSlug, onClose }: RulerDrawerProps) {
+const SITE_PAGES = [
+  { href: "/collection", label: "Collection" },
+  { href: "/docs", label: "Docs" },
+  { href: "/releases", label: "Releases" },
+] as const;
+
+// 4 precision ticks per 28px row (index 1 aligns dead-center with label)
+const ROW_TICKS = [0, 1, 2, 3] as const;
+
+export function RulerDrawer({ currentSlug, isOpen, onClose }: RulerDrawerProps) {
   const router = useRouter();
-  const listRef = useRef<HTMLDivElement>(null);
-  const activeItemRef = useRef<HTMLButtonElement | null>(null);
+  const previewRef = useRef<CursorVideoPreviewHandle>(null);
+  const hideTimerRef = useRef<number | null>(null);
 
-  // Keyboard Escape to close
+  const { trackRef, barElsRef, handlePointerMove, handlePointerLeave } = useLouverWave(
+    isOpen,
+    currentSlug,
+  );
+
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        onClose();
+    if (!isOpen) {
+      if (hideTimerRef.current !== null) {
+        window.clearTimeout(hideTimerRef.current);
+        hideTimerRef.current = null;
       }
+      previewRef.current?.hide();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose]);
-
-  // Auto-center active specimen row when drawer is opened or slug changes
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (activeItemRef.current) {
-        activeItemRef.current.scrollIntoView({
-          block: "center",
-          behavior: "smooth",
-        });
-      }
-    }, 120);
-
-    return () => clearTimeout(timer);
-  }, [currentSlug]);
+  }, []);
 
   const handleSelect = (slug: string) => {
+    previewRef.current?.hide();
     onClose();
     if (slug !== currentSlug) {
       router.push(`/components/${slug}`);
     }
   };
 
-  const handleGoCollection = () => {
-    onClose();
-    router.push("/collection");
+  const handleComponentHover = (slug: string) => {
+    if (hideTimerRef.current !== null) {
+      window.clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+    previewRef.current?.show(slug);
   };
 
-  const handleGoDocs = () => {
-    onClose();
-    router.push("/docs");
+  const handlePreviewLeave = () => {
+    if (hideTimerRef.current !== null) window.clearTimeout(hideTimerRef.current);
+    hideTimerRef.current = window.setTimeout(() => {
+      previewRef.current?.hide();
+      hideTimerRef.current = null;
+    }, 90);
   };
 
-  const handleGoReleases = () => {
-    onClose();
-    router.push("/releases");
-  };
+  let barIndex = 0;
+  let rowIndex = 0;
 
   return (
-    <aside
-      className="ruler-drawer"
-      aria-label="Component Navigator"
-      onWheel={(e) => e.stopPropagation()}
-      onTouchMove={(e) => e.stopPropagation()}
-    >
-      <div ref={listRef} className="ruler-list-wrap">
-        <div style={{ marginBottom: "16px" }}>
-          <Link href="/" className="brand-emblem-anchor" aria-label="Home" onClick={onClose}>
-            <BrandLogo />
-          </Link>
-        </div>
+    <>
+      <div
+        className={`studio-nav-scrim ${isOpen ? "is-open" : ""}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
 
-        {/* Top Primary Navigation Links */}
-        <div className="top-links-group">
-          <button type="button" className="top-nav-link" onClick={handleGoCollection}>
-            <span className="arrow-icon">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </span>
-            <span className="label">Collection</span>
-          </button>
-          <button type="button" className="top-nav-link" onClick={handleGoDocs}>
-            <span className="arrow-icon">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </span>
-            <span className="label">Docs</span>
-          </button>
-          <button type="button" className="top-nav-link" onClick={handleGoReleases}>
-            <span className="arrow-icon">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </span>
-            <span className="label">Releases</span>
-          </button>
-        </div>
+      <aside
+        className={`studio-nav-drawer ${isOpen ? "is-open" : ""}`}
+        aria-label="Component Navigator"
+        aria-hidden={!isOpen}
+        onWheel={(e) => e.stopPropagation()}
+        onTouchMove={(e) => e.stopPropagation()}
+      >
+        <div className="studio-nav-viewport">
+          <div
+            ref={trackRef}
+            className="studio-nav-track"
+            onPointerMove={handlePointerMove}
+            onPointerLeave={() => {
+              handlePointerLeave();
+              handlePreviewLeave();
+            }}
+          >
+            {/* Pages at top — exact same typography size & weight as components */}
+            <nav className="studio-nav-pages" aria-label="Site pages">
+              {SITE_PAGES.map((page) => {
+                const staggerIdx = Math.min(rowIndex++, 14);
+                return (
+                  <Link
+                    key={page.href}
+                    href={page.href}
+                    className="studio-nav-row is-page"
+                    style={{ "--row-i": staggerIdx } as React.CSSProperties}
+                    onMouseEnter={handlePreviewLeave}
+                    onClick={onClose}
+                  >
+                    <span className="studio-louver-slot" aria-hidden="true">
+                      {ROW_TICKS.map((tick) => {
+                        const idx = barIndex++;
+                        const isPrimary = tick === 1;
+                        return (
+                          <span
+                            key={tick}
+                            ref={(el) => {
+                              barElsRef.current[idx] = el;
+                            }}
+                            className={`studio-louver-bar ${isPrimary ? "is-primary" : "is-sub"}`}
+                            data-primary={isPrimary ? "true" : "false"}
+                            data-active="false"
+                          />
+                        );
+                      })}
+                    </span>
+                    <span className="studio-nav-page-text">
+                      <span>{page.label}</span>
+                      <ArrowUpRight
+                        size={12}
+                        strokeWidth={1.75}
+                        className="studio-nav-page-arrow"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
 
-        {/* Section Divider: COLLECTION */}
-        <div className="section-divider">
-          <div className="divider-line line-left" />
-          <span className="divider-label">Collection</span>
-          <div className="divider-line line-right" />
+            {/* Components List */}
+            <div className="studio-nav-components">
+              {SORTED_SHOWCASE_COMPONENTS.map((comp, compIdx) => {
+                const isActive = comp.slug === currentSlug;
+                const numLabel = String(compIdx + 1).padStart(2, "0");
+                const staggerIdx = Math.min(rowIndex++, 14);
+                return (
+                  <button
+                    key={comp.slug}
+                    type="button"
+                    className={`studio-nav-row is-component ${isActive ? "is-active" : ""}`}
+                    style={{ "--row-i": staggerIdx } as React.CSSProperties}
+                    onMouseEnter={() => handleComponentHover(comp.slug)}
+                    onMouseLeave={handlePreviewLeave}
+                    onClick={() => handleSelect(comp.slug)}
+                  >
+                    <span className="studio-louver-slot" aria-hidden="true">
+                      {ROW_TICKS.map((tick) => {
+                        const idx = barIndex++;
+                        const isPrimary = tick === 1;
+                        const isBarActive = isPrimary && isActive;
+                        return (
+                          <span
+                            key={tick}
+                            ref={(el) => {
+                              barElsRef.current[idx] = el;
+                            }}
+                            className={`studio-louver-bar ${isPrimary ? "is-primary" : "is-sub"} ${isBarActive ? "is-active" : ""}`}
+                            data-primary={isPrimary ? "true" : "false"}
+                            data-active={isBarActive ? "true" : "false"}
+                          />
+                        );
+                      })}
+                    </span>
+                    <span className="studio-nav-item-label">
+                      <span className="studio-nav-item-num">{numLabel}</span>
+                      <span>{comp.label}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
+      </aside>
 
-        {/* Numbered Components List */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
-          {ALL_COMPONENTS.map((comp, idx) => {
-            const isActive = comp.slug === currentSlug;
-            const formattedIdx = String(idx + 1).padStart(2, "0");
-
-            return (
-              <button
-                key={comp.slug}
-                ref={isActive ? activeItemRef : null}
-                type="button"
-                className={`nav-item ${isActive ? "active" : ""}`}
-                onClick={() => handleSelect(comp.slug)}
-              >
-                <span className="bracket">[{formattedIdx}]</span>
-                <span className="title">{comp.label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </aside>
+      <CursorVideoPreview
+        ref={previewRef}
+        active={isOpen}
+        className="studio-nav-cursor-preview"
+        frameClassName="studio-nav-cursor-preview-frame"
+        width={192}
+        height={120}
+      />
+    </>
   );
 }
