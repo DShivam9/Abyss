@@ -8,16 +8,30 @@ const COMPONENTS_DIR = path.join(ROOT_DIR, "src", "components");
 const OUTPUT_DIR = path.join(ROOT_DIR, "public", "r");
 const PACKAGE_JSON_PATH = path.join(ROOT_DIR, "package.json");
 
-const REQUIRED_META_FIELDS = [
-  "name",
-  "slug",
-  "description",
-  "type",
-  "sizing",
-  "peerDependencies",
-  "files",
-  "added",
-];
+const REQUIRED_META_FIELDS = ["name", "slug", "type", "sizing", "files", "added"];
+
+function buildRegistryDocs(meta) {
+  const notes = [];
+  if (meta.sizing === "fullscreen") {
+    notes.push(
+      "Wrap this component in a container with an explicit height (for example height: 100vh).",
+    );
+  } else if (meta.sizing === "contained") {
+    notes.push("Place this component inside a container with a defined width and height.");
+  } else if (meta.sizing === "global") {
+    notes.push("Mount this component once near your app or page root so it overlays the viewport.");
+  }
+
+  if (Array.isArray(meta.goodToKnow)) {
+    for (const tip of meta.goodToKnow) {
+      if (typeof tip === "string" && tip.trim()) {
+        notes.push(tip.trim());
+      }
+    }
+  }
+
+  return notes.join(" ");
+}
 
 function loadMeta(metaPath) {
   const source = fs.readFileSync(metaPath, "utf8");
@@ -88,6 +102,11 @@ function buildRegistry() {
       }
     }
 
+    const resolvedDescription = String(meta.intro || "").trim();
+    if (!resolvedDescription) {
+      errors.push(`${dirSlug}: missing required meta field "intro" (or legacy "description")`);
+    }
+
     const slug = String(meta.slug || dirSlug);
     if (slug !== dirSlug) {
       errors.push(`${dirSlug}: meta.slug ("${slug}") does not match folder name`);
@@ -134,6 +153,8 @@ function buildRegistry() {
       });
     }
 
+    const registryDocs = buildRegistryDocs(meta);
+
     items.push({
       slug,
       registryItem: {
@@ -141,16 +162,17 @@ function buildRegistry() {
         name: slug,
         type: "registry:component",
         title: meta.name,
-        description: meta.description,
+        description: resolvedDescription,
         dependencies,
         ...(devDependencies.length > 0 ? { devDependencies } : {}),
         files: registryFiles,
+        ...(registryDocs ? { docs: registryDocs } : {}),
       },
       indexEntry: {
         name: slug,
         title: meta.name,
         label: meta.label ?? meta.name,
-        description: meta.description,
+        description: resolvedDescription,
         type: meta.type,
         sizing: meta.sizing,
         dependencies,

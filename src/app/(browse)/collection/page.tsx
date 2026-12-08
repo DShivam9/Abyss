@@ -52,31 +52,6 @@ const CATEGORY_OPTIONS: readonly CollectionFilterOption[] = CATEGORY_ORDER.map((
       : ALL_COMPONENTS.filter((comp) => comp.category === item.id).length,
 }));
 
-const TRIGGERS_BY_SLUG: Record<string, readonly Exclude<CollectionTrigger, "all">[]> = {
-  "3d-shatter-sphere": ["drag", "cursor"],
-  "accordion-wall": ["hover", "click"],
-  "cascade-gallery": ["scroll", "drag", "click"],
-  "cinema-aisle": ["scroll"],
-  "counter-reel": ["scroll", "cursor", "click"],
-  "cursor-fall": ["cursor"],
-  "cyclorama-matrix": ["drag"],
-  "dual-wave": ["scroll"],
-  "erosion-map": ["scroll"],
-  "gimbal-stream": ["scroll"],
-  "gooey-loop": ["hover"],
-  "gravity-cursor": ["click", "drag", "cursor"],
-  "hover-media-stream": ["hover"],
-  "logo-folio": ["hover", "click"],
-  "mosaic-loader": ["click"],
-  "optic-grid": ["hover", "click"],
-  "paper-curve": ["scroll"],
-  "parallax-bleed": ["scroll"],
-  "polyptych-formation": ["scroll"],
-  "ripple-scramble": ["click"],
-  "theme-toggle-redesign": ["click", "drag"],
-  "tracklist-gallery": ["scroll"],
-};
-
 const TRIGGER_ORDER: readonly { id: CollectionTrigger; label: string }[] = [
   { id: "all", label: "All" },
   { id: "scroll", label: "Scroll" },
@@ -87,14 +62,17 @@ const TRIGGER_ORDER: readonly { id: CollectionTrigger; label: string }[] = [
 ];
 
 const TRIGGER_OPTIONS: readonly CollectionFilterOption<CollectionTrigger>[] = TRIGGER_ORDER.map(
-  (item) => ({
-    id: item.id,
-    label: item.label,
-    count:
-      item.id === "all"
-        ? ALL_COMPONENTS.length
-        : ALL_COMPONENTS.filter((comp) => TRIGGERS_BY_SLUG[comp.slug]?.includes(item.id)).length,
-  }),
+  (item) => {
+    const triggerId = item.id;
+    return {
+      id: triggerId,
+      label: item.label,
+      count:
+        triggerId === "all"
+          ? ALL_COMPONENTS.length
+          : ALL_COMPONENTS.filter((comp) => comp.interactions?.includes(triggerId)).length,
+    };
+  },
 );
 
 function CollectionContent() {
@@ -293,7 +271,7 @@ function CollectionContent() {
 
     for (const comp of ALL_COMPONENTS) {
       if (activeCategory !== "all" && comp.category !== activeCategory) continue;
-      if (activeTrigger !== "all" && !TRIGGERS_BY_SLUG[comp.slug]?.includes(activeTrigger)) {
+      if (activeTrigger !== "all" && !comp.interactions?.includes(activeTrigger)) {
         continue;
       }
       if (sortBy === "new" && !comp.isNew) continue;
@@ -304,7 +282,7 @@ function CollectionContent() {
         const catMatch = (CATEGORY_LABELS[comp.category] ?? comp.category)
           .toLowerCase()
           .includes(query);
-        const triggerMatch = (TRIGGERS_BY_SLUG[comp.slug] ?? []).some((t) => t.includes(query));
+        const triggerMatch = (comp.interactions ?? []).some((t) => t.includes(query));
         if (!labelMatch && !slugMatch && !catMatch && !triggerMatch) continue;
       }
 

@@ -29,61 +29,58 @@ export interface SelectedPrintState {
 }
 
 export interface CounterReelProps {
+  /** Extra CSS class applied to the outer stage. */
   className?: string;
+  /** Inline styles applied to the outer stage. */
   style?: CSSProperties;
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
-  /**
-   * List of images (or rich items with title/description) for Left Column.
+  /** Images or rich print objects shown in the left column.
+   * @content
    */
   leftImages?: CounterReelItem[];
 
-  /**
-   * List of images (or rich items with title/description) for Right Column.
+  /** Images or rich print objects shown in the right column.
+   * @content
    */
   rightImages?: CounterReelItem[];
 
-  /**
-   * Normalized scroll progress (0 to 1).
+  /** External normalized scroll progress from 0 to 1.
    * @default 0
    */
   scrollProgress?: number;
 
-  /**
-   * Corner border radius in pixels.
+  /** Corner rounding on each print card in pixels.
    * @default 0
    */
   borderRadius?: number;
 
-  /**
-   * Column Gap Spacing in pixels.
+  /** Horizontal gap between the left and right columns in pixels.
    * @default 16
    */
   columnGap?: number;
 
-  /**
-   * Vertical Image Gap in pixels.
+  /** Vertical gap between prints inside each column in pixels.
    * @default 20
    */
   imageGap?: number;
 
-  /**
-   * Inner viewfinder parallax strength (0 to 1.6).
+  /** Strength of inner image parallax shift inside each card.
    * @default 1
    */
   parallaxIntensity?: number;
 
-  /**
-   * Top and bottom paper-roll curl strength (0 to 1.5).
+  /** Depth of the 3D curl at the top and bottom edges.
    * @default 1
    */
   rollIntensity?: number;
 
-  /**
-   * Capture wheel events on the stage for internal runway scrolling.
-   * Set false when embedding inside a normally scrolling page.
+  /** Capture wheel events on the stage to drive the columns directly.
    * @default true
    */
   captureScroll?: boolean;

@@ -1,7 +1,7 @@
 /**
  * Abyss — Releases Data
  *
- * Rules for writing entries (from docs/writing.md):
+ * Rules for writing entries (from docs/craft/writing.md):
  * 1. Title: Max 6 words, name component or fix ("Added Gimbal Stream", "Fixed drawer scroll").
  * 2. Summary: 1 simple sentence of user-visible impact.
  * 3. Bullets: Max 4 items, <=12 words each, only user-visible changes.

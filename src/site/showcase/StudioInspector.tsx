@@ -1,16 +1,22 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Copy, Sparkles, X } from "lucide-react";
 
 import { buildAgentInstallPrompt } from "@/lib/agent-prompt";
 import { SITE_URL } from "@/lib/constants";
 import type { ComponentDetail, ControlConfig } from "@/lib/registry/types";
+import { buildZipBlob } from "@/lib/zip";
+import {
+  AnimatedFolderDownIcon,
+  AnimatedSparklesIcon,
+  StrokeCheckIcon,
+} from "@/site/ui/AnimatedIcons";
+import type { CodeTabOption } from "@/site/ui/CodeBlock";
+import { CopyButton } from "@/site/ui/CopyButton";
 
-import { SpecimenInfoSheet } from "./SpecimenInfoSheet";
+import { SpecimenInfoSheet } from "./info/SpecimenInfoSheet";
+
 import type { StudioPanelMode } from "./SpecimenRail";
-
-type PackageManager = "npm" | "pnpm" | "yarn" | "bun";
 
 interface StudioInspectorProps {
   component: ComponentDetail;
@@ -18,10 +24,9 @@ interface StudioInspectorProps {
   controlValues: Record<string, string | number | boolean>;
   activePanel: Exclude<StudioPanelMode, null>;
   isOpen: boolean;
+  onDismissCode: () => void;
   onClose: () => void;
 }
-
-const PACKAGE_MANAGERS: readonly PackageManager[] = ["npm", "pnpm", "yarn", "bun"];
 
 function toPascalCase(slug: string): string {
   return slug
@@ -54,35 +59,62 @@ function buildUsageSnippet(
 
 export function StudioInspector({
   component,
-  controls,
+  controls: _controls,
   controlValues,
   activePanel,
   isOpen,
-  onClose,
+  onDismissCode,
+  onClose: _onClose,
 }: StudioInspectorProps) {
-  const [pkgManager, setPkgManager] = useState<PackageManager>("npm");
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  void _controls;
+  void _onClose;
+
   const [source, setSource] = useState<string | null>(null);
   const [html, setHtml] = useState<string | null>(null);
+  const [bundledFiles, setBundledFiles] = useState<Array<{ name: string; content: string }>>([]);
   const [glslSource, setGlslSource] = useState<string | null>(null);
   const [glslHtml, setGlslHtml] = useState<string | null>(null);
+  const [markdownDocs, setMarkdownDocs] = useState<string>("");
   const [loadingSource, setLoadingSource] = useState(false);
+  const [codeTab, setCodeTab] = useState<"tsx" | "glsl">("tsx");
+  const [downloadedCode, setDownloadedCode] = useState(false);
+  const [copiedAiCode, setCopiedAiCode] = useState(false);
+  const [isDraggingPlate, setIsDraggingPlate] = useState(false);
 
-  const scrollBodyRef = useRef<HTMLDivElement>(null);
+  const infoScrollRef = useRef<HTMLDivElement>(null);
+  const codeScrollRef = useRef<HTMLDivElement>(null);
+  const plateRef = useRef<HTMLDivElement>(null);
+
+  const isCodeOpen = isOpen && activePanel === "code";
 
   useEffect(() => {
-    scrollBodyRef.current?.scrollTo({ top: 0 });
-  }, [activePanel, component.slug]);
+    infoScrollRef.current?.scrollTo({ top: 0 });
+  }, [component.slug]);
+
+  useEffect(() => {
+    codeScrollRef.current?.scrollTo({ top: 0 });
+  }, [component.slug, codeTab]);
+
+  // Reset any inline drag transform when code plate state settles
+  useEffect(() => {
+    if (isCodeOpen && plateRef.current) {
+      plateRef.current.style.transform = "";
+    }
+  }, [isCodeOpen]);
 
   useEffect(() => {
     setSource(null);
     setHtml(null);
+    setBundledFiles([]);
     setGlslSource(null);
     setGlslHtml(null);
+    setMarkdownDocs("");
+    setCodeTab("tsx");
   }, [component.slug]);
 
+  // Load generated source, Shiki HTML, and Markdown docs lazily when inspector opens
   useEffect(() => {
-    if (!isOpen || activePanel !== "code" || !component.slug || source) return;
+    if (!isOpen || !component.slug || source !== null) return;
     let cancelled = false;
     setLoadingSource(true);
     import(`@/lib/registry/sources/${component.slug}`)
@@ -90,8 +122,10 @@ export function StudioInspector({
         if (cancelled) return;
         setSource(mod.source || "// Source not available");
         setHtml(mod.html || null);
+        setBundledFiles(Array.isArray(mod.files) ? mod.files : []);
         setGlslSource(mod.glslSource || null);
         setGlslHtml(mod.glslHtml || null);
+        setMarkdownDocs(mod.markdownDocs || "");
       })
       .catch(() => {
         if (cancelled) return;
@@ -99,6 +133,7 @@ export function StudioInspector({
         setHtml(null);
         setGlslSource(null);
         setGlslHtml(null);
+        setMarkdownDocs("");
       })
       .finally(() => {
         if (!cancelled) setLoadingSource(false);
@@ -107,16 +142,16 @@ export function StudioInspector({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, activePanel, component.slug, source]);
+  }, [isOpen, component.slug, source]);
 
   const registryUrl = `${SITE_URL}/r/${component.slug}.json`;
-  const installCommands: Record<PackageManager, string> = useMemo(
-    () => ({
-      npm: `npx shadcn@latest add ${registryUrl}`,
-      pnpm: `pnpm dlx shadcn@latest add ${registryUrl}`,
-      yarn: `yarn dlx shadcn@latest add ${registryUrl}`,
-      bun: `bunx --bun shadcn@latest add ${registryUrl}`,
-    }),
+  const installTabs: readonly CodeTabOption[] = useMemo(
+    () => [
+      { id: "npm", label: "npm", code: `npx shadcn@latest add ${registryUrl}` },
+      { id: "pnpm", label: "pnpm", code: `pnpm dlx shadcn@latest add ${registryUrl}` },
+      { id: "yarn", label: "yarn", code: `yarn dlx shadcn@latest add ${registryUrl}` },
+      { id: "bun", label: "bun", code: `bunx --bun shadcn@latest add ${registryUrl}` },
+    ],
     [registryUrl],
   );
 
@@ -125,21 +160,102 @@ export function StudioInspector({
     [component, controlValues],
   );
 
-  const copyText = (text: string, id: string) => {
-    navigator.clipboard?.writeText(text).catch(() => {});
-    setCopiedId(id);
-    window.setTimeout(() => {
-      setCopiedId((prev) => (prev === id ? null : prev));
-    }, 1400);
+  const agentPrompt = useMemo(
+    () =>
+      buildAgentInstallPrompt({
+        component,
+        cliCommand: installTabs[0].code,
+        usageSnippet,
+      }),
+    [component, installTabs, usageSnippet],
+  );
+
+  const activeCodeText = codeTab === "glsl" && glslSource ? glslSource : source;
+  const activeCodeHtml = codeTab === "glsl" && glslHtml ? glslHtml : html;
+  const activeFilename = codeTab === "glsl" ? "shader.glsl" : `${component.slug}.tsx`;
+
+  const handleCopyAiCode = () => {
+    if (!agentPrompt || typeof navigator === "undefined" || !navigator.clipboard) return;
+    navigator.clipboard
+      .writeText(agentPrompt)
+      .then(() => {
+        setCopiedAiCode(true);
+        window.setTimeout(() => setCopiedAiCode(false), 1800);
+      })
+      .catch(() => setCopiedAiCode(false));
   };
 
-  const handleCopyForAgent = () => {
-    const prompt = buildAgentInstallPrompt({
-      component,
-      cliCommand: installCommands[pkgManager],
-      usageSnippet,
-    });
-    copyText(prompt, "agent");
+  const handleDownloadZip = () => {
+    const entries = bundledFiles.map((file) => ({
+      path: `${component.slug}/${file.name}`,
+      content: file.content,
+    }));
+    if (entries.length === 0 && source) {
+      entries.push({ path: `${component.slug}/index.tsx`, content: source });
+    }
+    if (markdownDocs) {
+      entries.push({ path: `${component.slug}/README.md`, content: markdownDocs });
+    }
+    if (entries.length === 0) return;
+
+    const blob = buildZipBlob(entries);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${component.slug}.zip`;
+    link.click();
+    URL.revokeObjectURL(url);
+    setDownloadedCode(true);
+    window.setTimeout(() => setDownloadedCode(false), 1800);
+  };
+
+  const handlePlateDismissPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0 || !isCodeOpen) return;
+    const plate = plateRef.current;
+    if (!plate) return;
+
+    event.preventDefault();
+    setIsDraggingPlate(true);
+
+    const startX = event.clientX;
+    let lastX = startX;
+    let lastT = performance.now();
+    let vx = 0;
+    let currentDx = 0;
+    let didDrag = false;
+
+    const onMove = (moveEvent: PointerEvent) => {
+      const now = performance.now();
+      const dt = Math.max(1, now - lastT);
+      const rawDx = moveEvent.clientX - startX;
+      if (Math.abs(rawDx) > 5) didDrag = true;
+      vx = (moveEvent.clientX - lastX) / dt;
+      lastX = moveEvent.clientX;
+      lastT = now;
+
+      // Soft rubber-band right; smooth physical slide left revealing Info underneath
+      currentDx = rawDx > 0 ? Math.min(12, rawDx * 0.14) : rawDx;
+      plate.style.transform = `translate3d(${currentDx.toFixed(1)}px, 0, 0)`;
+    };
+
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      setIsDraggingPlate(false);
+
+      const shouldDismiss = !didDrag || currentDx < -110 || (vx < -0.55 && currentDx < -36);
+      if (shouldDismiss) {
+        onDismissCode();
+        window.requestAnimationFrame(() => {
+          if (plateRef.current) plateRef.current.style.transform = "";
+        });
+      } else {
+        plate.style.transform = "";
+      }
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
   };
 
   return (
@@ -150,170 +266,110 @@ export function StudioInspector({
       onWheel={(e) => e.stopPropagation()}
       onTouchMove={(e) => e.stopPropagation()}
     >
+      {/* Base Layer: Info Sheet stays persistently mounted underneath */}
       <div className="studio-inspector-surface">
-        {activePanel === "code" && (
-          <header className="studio-inspector-header">
-            <div className="studio-inspector-heading">
-              <span className="studio-inspector-category">Code</span>
-              <h1 className="studio-inspector-title">{component.label}</h1>
-            </div>
+        <div ref={infoScrollRef} className="studio-inspector-body is-info">
+          <SpecimenInfoSheet
+            component={component}
+            installTabs={installTabs}
+            tunedUsageSnippet={usageSnippet}
+            agentPrompt={agentPrompt}
+            markdownDocs={markdownDocs}
+          />
+        </div>
+      </div>
 
-            <div className="studio-inspector-actions">
-              <button
-                type="button"
-                className={`studio-ai-btn ${copiedId === "agent" ? "is-copied" : ""}`}
-                onClick={handleCopyForAgent}
-                title="Copy concise AI install prompt with current settings"
-              >
-                {copiedId === "agent" ? (
-                  <Check size={13} strokeWidth={2} aria-hidden="true" />
-                ) : (
-                  <Sparkles size={13} strokeWidth={1.85} aria-hidden="true" />
-                )}
-                <span>{copiedId === "agent" ? "Copied" : "Copy for AI"}</span>
-              </button>
-
-              <button
-                type="button"
-                className="studio-icon-btn"
-                onClick={onClose}
-                aria-label="Close panel"
-                title="Close (ESC)"
-              >
-                <X size={15} strokeWidth={1.9} aria-hidden="true" />
-              </button>
-            </div>
-          </header>
-        )}
-
+      {/* Top Overlay Layer: Matte Code Plate slides in over Info & peels left to reveal Info */}
+      <div
+        ref={plateRef}
+        className={`studio-code-plate-overlay ${isCodeOpen ? "is-open" : ""} ${isDraggingPlate ? "is-dragging" : ""}`}
+        aria-hidden={!isCodeOpen}
+      >
         <div
-          ref={scrollBodyRef}
-          className={`studio-inspector-body ${activePanel === "info" ? "is-info" : ""}`}
+          className="studio-code-dismiss-handle"
+          role="button"
+          tabIndex={isCodeOpen ? 0 : -1}
+          aria-label="Click or drag left to return to info"
+          title="Drag left to close"
+          onPointerDown={handlePlateDismissPointerDown}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onDismissCode();
+            }
+          }}
         >
-          {activePanel === "info" ? (
-            <SpecimenInfoSheet component={component} controls={controls} />
-          ) : (
-            <>
-              <section className="studio-section">
-                <div className="studio-section-head">
-                  <span className="studio-section-label">Install</span>
-                  <div className="studio-pm-tabs" role="tablist" aria-label="Package manager">
-                    {PACKAGE_MANAGERS.map((pm) => (
-                      <button
-                        key={pm}
-                        type="button"
-                        role="tab"
-                        aria-selected={pkgManager === pm}
-                        className={`studio-pm-tab ${pkgManager === pm ? "is-active" : ""}`}
-                        onClick={() => setPkgManager(pm)}
-                      >
-                        {pm}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+          <span className="studio-code-notch-pill" aria-hidden="true" />
+        </div>
 
-                <div className="studio-code-row">
-                  <code className="studio-code-inline">{installCommands[pkgManager]}</code>
-                  <button
-                    type="button"
-                    className="studio-copy-btn"
-                    onClick={() => copyText(installCommands[pkgManager], "install")}
-                    aria-label="Copy install command"
-                  >
-                    {copiedId === "install" ? (
-                      <Check size={13} strokeWidth={2} aria-hidden="true" />
-                    ) : (
-                      <Copy size={13} strokeWidth={1.85} aria-hidden="true" />
-                    )}
-                  </button>
-                </div>
-              </section>
+        {/* Floating top pill inside Code plate */}
+        <div className="studio-code-pill">
+          <div className="studio-code-tabs">
+            <button
+              type="button"
+              className={`studio-code-file-btn ${codeTab === "tsx" ? "is-active" : ""}`}
+              onClick={() => setCodeTab("tsx")}
+            >
+              {component.slug}.tsx
+            </button>
+            {glslSource && (
+              <button
+                type="button"
+                className={`studio-code-file-btn ${codeTab === "glsl" ? "is-active" : ""}`}
+                onClick={() => setCodeTab("glsl")}
+              >
+                shader.glsl
+              </button>
+            )}
+          </div>
 
-              <section className="studio-section">
-                <div className="studio-section-head">
-                  <span className="studio-section-label">Usage</span>
-                  <button
-                    type="button"
-                    className="studio-copy-btn"
-                    onClick={() => copyText(usageSnippet, "usage")}
-                    aria-label="Copy usage snippet"
-                  >
-                    {copiedId === "usage" ? (
-                      <Check size={13} strokeWidth={2} aria-hidden="true" />
-                    ) : (
-                      <Copy size={13} strokeWidth={1.85} aria-hidden="true" />
-                    )}
-                  </button>
-                </div>
-                <pre className="studio-code-block">
-                  <code>{usageSnippet}</code>
-                </pre>
-              </section>
+          <span className="studio-code-pill-sep" aria-hidden="true" />
 
-              <section className="studio-section">
-                <div className="studio-section-head">
-                  <span className="studio-section-label">Source</span>
-                  {source && (
-                    <button
-                      type="button"
-                      className="studio-copy-btn"
-                      onClick={() => copyText(source, "source")}
-                      aria-label="Copy source code"
-                    >
-                      {copiedId === "source" ? (
-                        <Check size={13} strokeWidth={2} aria-hidden="true" />
-                      ) : (
-                        <Copy size={13} strokeWidth={1.85} aria-hidden="true" />
-                      )}
-                    </button>
-                  )}
-                </div>
+          <div className="studio-code-topbar-actions">
+            <button
+              type="button"
+              className={`studio-code-ai-btn ${copiedAiCode ? "is-done" : ""}`}
+              onClick={handleCopyAiCode}
+              aria-label="Copy AI install prompt"
+              title="Copy AI install prompt with current settings"
+            >
+              {copiedAiCode ? <StrokeCheckIcon size={13} /> : <AnimatedSparklesIcon size={13} />}
+              <span>{copiedAiCode ? "Copied" : "Copy for AI"}</span>
+            </button>
 
-                {loadingSource ? (
-                  <div className="studio-code-loading">Loading source…</div>
-                ) : html ? (
-                  <div
-                    className="studio-code-block studio-shiki-wrap"
-                    dangerouslySetInnerHTML={{ __html: html }}
-                  />
-                ) : (
-                  <pre className="studio-code-block">
-                    <code>{source || "// Source unavailable"}</code>
-                  </pre>
-                )}
-              </section>
-
-              {glslSource && (
-                <section className="studio-section">
-                  <div className="studio-section-head">
-                    <span className="studio-section-label">Shader (GLSL)</span>
-                    <button
-                      type="button"
-                      className="studio-copy-btn"
-                      onClick={() => copyText(glslSource, "glsl")}
-                      aria-label="Copy GLSL shader"
-                    >
-                      {copiedId === "glsl" ? (
-                        <Check size={13} strokeWidth={2} aria-hidden="true" />
-                      ) : (
-                        <Copy size={13} strokeWidth={1.85} aria-hidden="true" />
-                      )}
-                    </button>
-                  </div>
-                  {glslHtml ? (
-                    <div
-                      className="studio-code-block studio-shiki-wrap"
-                      dangerouslySetInnerHTML={{ __html: glslHtml }}
-                    />
+            {activeCodeText && (
+              <>
+                <button
+                  type="button"
+                  className={`studio-code-dl-btn ${downloadedCode ? "is-done" : ""}`}
+                  onClick={handleDownloadZip}
+                  aria-label={`Download ${component.slug}.zip`}
+                  title={downloadedCode ? "Downloaded ZIP" : `Download ${component.slug}.zip`}
+                >
+                  {downloadedCode ? (
+                    <StrokeCheckIcon size={13.5} />
                   ) : (
-                    <pre className="studio-code-block">
-                      <code>{glslSource}</code>
-                    </pre>
+                    <AnimatedFolderDownIcon size={14.5} />
                   )}
-                </section>
-              )}
-            </>
+                </button>
+                <CopyButton text={activeCodeText} ariaLabel={`Copy ${activeFilename}`} />
+              </>
+            )}
+          </div>
+        </div>
+
+        <div ref={codeScrollRef} className="studio-inspector-body is-code">
+          {loadingSource ? (
+            <div className="studio-code-loading">Loading source…</div>
+          ) : activeCodeHtml ? (
+            <div
+              className="studio-code-block studio-shiki-wrap"
+              dangerouslySetInnerHTML={{ __html: activeCodeHtml }}
+            />
+          ) : (
+            <pre className="studio-code-block">
+              <code>{activeCodeText || "// Source unavailable"}</code>
+            </pre>
           )}
         </div>
       </div>

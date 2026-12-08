@@ -1,18 +1,28 @@
 import type { CSSProperties } from "react";
 
 export interface GimbalStreamProps {
+  /** Background grid pattern drawn behind the rings. @default "plus" */
   gridVariant?: "plus" | "ghost" | "hex";
+  /** How fast the rings drift on their own when idle. @default 0.1 */
   autoRotateSpeed?: number;
+  /** How quickly scrolling spins the card rings. @default 0.0045 */
   scrollSpeed?: number;
+  /** How strongly cards bend along each circular ring. @default 6.5 */
   cardBendMultiplier?: number;
+  /** Brightness of the central chrome sphere glow. @default 3.2 */
   glowIntensity?: number;
+  /** Brightness of the subtle background wave lighting. @default 1.0 */
   waveBrightness?: number;
+  /** Speed of the background wave motion. @default 1.0 */
   waveSpeed?: number;
+  /** Pixel density cap for canvas rendering (1 to 2). @default 2 */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
+  /** Extra CSS class added to the outer wrapper. */
   className?: string;
+  /** Inline styles added to the outer wrapper. */
   style?: CSSProperties;
 }
 

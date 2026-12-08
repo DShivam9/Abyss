@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+import { TicketTag } from "@/site/ui/TicketTag";
+
 import type { CollectionView } from "./CollectionDock";
 
 const VIDEO_INTENT_DELAY_MS = 80;
@@ -217,7 +219,7 @@ export const CollectionCard = React.memo(function CollectionCard({
       >
         <div className="collection-list-left">
           <span className="collection-list-title">{title}</span>
-          {isNew && <span className="collection-card-new">NEW</span>}
+          {isNew && <TicketTag>NEW</TicketTag>}
         </div>
 
         <span className="collection-list-leader" aria-hidden="true" />
@@ -273,7 +275,7 @@ export const CollectionCard = React.memo(function CollectionCard({
           />
         )}
 
-        {isNew && <span className="collection-card-new is-overlay">NEW</span>}
+        {isNew && <TicketTag className="collection-card-new is-overlay">NEW</TicketTag>}
 
         <span className="collection-card-notch" aria-hidden="true">
           <ArrowUpRight

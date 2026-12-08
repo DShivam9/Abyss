@@ -3,35 +3,38 @@ import type { CSSProperties } from "react";
 export type RippleScrambleVariant = "classic" | "editorial" | "matrix" | "nebula";
 
 export interface RippleScrambleProps {
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
+  /** Maximum device pixel ratio for the 2D canvas, capped at 2.
+   * @default 2
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
+  /** Color theme and scramble glyph character set.
+   * @default "classic"
+   */
   variant?: RippleScrambleVariant;
-  /**
-   * Radial expansion speed in px/s.
+  /** Outward expansion speed of click ripples in pixels per second.
    * @default 950
    */
   waveSpeed?: number;
-  /**
-   * Scramble hold duration in ms.
+  /** Milliseconds a letter stays scrambled before resolving back.
    * @default 340
    */
   scrambleDuration?: number;
-  /**
-   * Base typographic font size in px.
+  /** Font size in pixels for the canvas typography grid.
    * @default 24
    */
   fontSize?: number;
-  /**
-   * Line height scale multiplier.
+  /** Vertical line-height multiplier between rows of text.
    * @default 1.65
    */
   lineHeightScale?: number;
-  /**
-   * Resting text field opacity.
+  /** Resting text opacity when no wave is passing through.
    * @default 0.32
    */
   staticOpacity?: number;

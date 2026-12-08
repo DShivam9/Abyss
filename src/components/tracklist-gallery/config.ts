@@ -18,33 +18,34 @@ export interface ExtendedTrackItem extends TrackItem {
 }
 
 export interface TracklistGalleryProps {
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
-  /**
-   * List of audio tracks to showcase in gallery.
+  /** Track items with title, artist, cover image URL, and optional audio file URL.
+   * @content
    */
   tracks?: TrackItem[];
-  /**
-   * Scroll scrub smoothness in seconds.
+  /** Scroll inertia smoothing duration in seconds.
    * @default 0.8
    */
   scrubSmoothness?: number;
-  /**
-   * Active title font size in pixels.
+  /** Font size in pixels for the active track title.
    * @default 72
    */
   titleSize?: number;
-  /**
-   * Crossfade duration between album artworks in seconds.
+  /** Crossfade duration in seconds between album covers.
    * @default 0.5
    */
   artworkCrossfade?: number;
-  /**
-   * Total scroll height in pixels per track item.
+  /** Virtual scroll distance in pixels required to advance one track.
    * @default 400
    */
   itemScrollDistance?: number;

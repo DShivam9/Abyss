@@ -1,42 +1,70 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "74",
+  slug: "hover-media-stream",
   name: "HoverMediaStream",
-  description:
-    "Kinetic tactile typography stream with Moiré fine-line interference baseline, alternating aperture unroll video stages, and frame-synchronized ambient backlighting.",
-  type: "section" as const,
-  sizing: "any" as const,
+  label: "Hover Media Stream",
+  subtitle: "Typography list that reveals video clips on hover",
+  intro:
+    "A bold editorial list where hovering any title opens a video or image frame, expands a striped baseline underneath, and tints the background with the clip's colors.",
+
+  category: "text",
+  interactions: ["hover"],
+  type: "section",
+  sizing: "contained",
+  touch: "Tap any headline row on touch screens to reveal its floating media preview.",
+  tags: ["Typography", "Hover", "Video", "GSAP", "Audio"],
+  previewType: "text",
+  filename: "components/hover-media-stream/hero.webp",
+
+  goodFor: [
+    "Agency index pages previewing short film or case study clips on hover",
+    "Portfolio project lists pairing large titles with live video reels",
+    "Production studio rosters showing motion teasers without leaving the page",
+  ],
+  notFor: [
+    "Touch-only mobile pages where hover gestures are not available",
+    "Long lists with dozens of heavy unoptimized video files",
+  ],
+
+  goodToKnow: [
+    "Set enableAudio={false} to mute the short Web Audio click on row hover.",
+    "Browser audio unlocks after the visitor's first click or keypress on the page.",
+    "Give the container an explicit height so the blurred ambient backdrop stays neatly framed.",
+  ],
+
+  performance: {
+    phoneLoad: "medium",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion:
+      "Reveals hovered media and text colors directly without clip-path or line animations.",
+    keyboard: "Headline links stay Tab-focusable; hover previews are decorative.",
+    screenReader: "Headlines render as standard accessible text rows.",
+  },
+
+  howItWorks: [
+    "Each row wires mouseenter and mouseleave listeners inside a single GSAP context.",
+    "Hovering unrolls the media box via CSS clip-path, animates a multi-strand baseline under the text, crossfades a blurred ambient video layer behind the list, and triggers a subtle Web Audio tick.",
+  ],
+
   peerDependencies: { gsap: "^3.12.5" },
+  dependencyNotes: {
+    gsap: "Animates clip-path media reveals, baseline strands, and ambient backdrop fades.",
+  },
   files: ["index.tsx", "use-hover-media-stream.ts", "config.ts", "audio.ts", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-08-20",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
     {
       date: "2026-11-29",
-      note: "Extracted hover engine hook with gsap.context cleanup, fixed GSAP easing strings, added reduced-motion and visibility video pause, scoped backdrop to container.",
+      note: "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes.",
     },
   ],
-  id: "74",
-  label: "Hover Media Stream",
-  filename: "components/hover-media-stream/hero.webp",
-  desc: "Kinetic tactile typography stream with Moiré fine-line interference baseline, alternating aperture unroll video stages, and frame-synchronized ambient backlighting.",
-  slug: "hover-media-stream",
-  category: "text",
-  subtype: "stream",
-  tags: ["Typography", "Hover Stream", "Video", "Moiré Baseline", "GSAP", "120fps"],
-  previewType: "text",
-  overview:
-    "An editorial typography stream that expands video apertures and moiré interference baselines on hover, synchronized with ambient backdrop glow and tactile audio feedback.",
-  techStack: ["React", "GSAP", "Tailwind CSS"],
-  useCases: [
-    "Interactive agency index pages previewing video case studies on typography hover.",
-    "Portfolio project directories revealing embedded media reels and atmospheric ambient lighting.",
-    "Editorial film and production studio rosters previewing teaser clips on title hover.",
-  ],
-  engineeringNotes: [
-    "Coordinates dual-stage aperture expansion with CSS clip-path and sub-pixel GSAP tweens.",
-    "Calculates procedural moiré baseline interference lines using alternating high-frequency spans.",
-    "Generates synthesized tactile detent audio ticks on pointer enter using Web Audio API oscillators.",
-    "Syncs full-screen ambient backdrops with active row media for immersive color bleeding.",
-  ],
+
   controls: [
     {
       type: "slider",
@@ -47,7 +75,6 @@ export const meta = {
       max: 150,
       step: 5,
       unit: "px",
-      description: "Adjusts the pixel blur radius applied to the ambient background media.",
     },
     {
       type: "slider",
@@ -57,7 +84,6 @@ export const meta = {
       min: 0.05,
       max: 0.8,
       step: 0.01,
-      description: "Sets the maximum opacity of the frame-synchronized ambient backlight.",
     },
     {
       type: "slider",
@@ -68,7 +94,6 @@ export const meta = {
       max: 2.5,
       step: 0.05,
       unit: "s",
-      description: "Controls the animation duration for the expanding baseline and moiré strands.",
     },
     {
       type: "slider",
@@ -79,7 +104,6 @@ export const meta = {
       max: 96,
       step: 2,
       unit: "px",
-      description: "Sets the base typography font size for the interactive title stream.",
     },
   ],
 };

@@ -1,0 +1,120 @@
+/* Perforated Gallery Ticket Stub (True Transparent Side Cutouts via Mask) */
+
+.ui-ticket-tag {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5px 9px;
+  border-radius: 2px;
+  background: var(--accent, #ff5e1a);
+  color: var(--accent-ink, #080808);
+  font-family: var(--font-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-mask-image:
+    radial-gradient(circle 3.5px at 0 50%, transparent 3px, #000 3.5px),
+    radial-gradient(circle 3.5px at 100% 50%, transparent 3px, #000 3.5px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 3.5px at 0 50%, transparent 3px, #000 3.5px),
+    radial-gradient(circle 3.5px at 100% 50%, transparent 3px, #000 3.5px);
+  mask-composite: intersect;
+}
+
+.ui-ticket-tag.is-md {
+  height: 21px;
+  padding: 0 10.5px;
+  border-radius: 2.5px;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  -webkit-mask-image:
+    radial-gradient(circle 3.8px at 0 50%, transparent 3.3px, #000 3.8px),
+    radial-gradient(circle 3.8px at 100% 50%, transparent 3.3px, #000 3.8px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 3.8px at 0 50%, transparent 3.3px, #000 3.8px),
+    radial-gradient(circle 3.8px at 100% 50%, transparent 3.3px, #000 3.8px);
+  mask-composite: intersect;
+}
+
+.ui-ticket-tag.is-animated::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -30%;
+  width: 160%;
+  background: linear-gradient(
+    105deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.16) 36%,
+    rgba(255, 255, 255, 0.54) 50%,
+    rgba(255, 255, 255, 0.16) 64%,
+    transparent 82%
+  );
+  transform: translateX(-110%);
+  will-change: transform;
+  animation: ticketSilkySheen 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes ticketSilkySheen {
+  0%,
+  52% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-ticket-tag.is-animated::after {
+    animation: none;
+  }
+}
+
+.ui-ticket-tag.is-stub {
+  padding: 3.5px 8px;
+  border-radius: 4px;
+  -webkit-mask-image:
+    radial-gradient(circle 2.2px at 0 50%, transparent 1.8px, #000 2.2px),
+    radial-gradient(circle 2.2px at 100% 50%, transparent 1.8px, #000 2.2px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 2.2px at 0 50%, transparent 1.8px, #000 2.2px),
+    radial-gradient(circle 2.2px at 100% 50%, transparent 1.8px, #000 2.2px);
+  mask-composite: intersect;
+}
+
+.ui-ticket-tag.is-subtle {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+}
+
+html[data-theme="light"] .ui-ticket-tag.is-subtle {
+  background: rgba(0, 0, 0, 0.08);
+  color: rgba(8, 8, 8, 0.72);
+}
+
+.ui-ticket-tag.is-danger {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.ui-ticket-tag.is-link {
+  transition: opacity 160ms var(--ease-out-cubic);
+}
+
+.ui-ticket-tag.is-link:hover {
+  opacity: 0.85;
+}

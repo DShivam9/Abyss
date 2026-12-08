@@ -1,48 +1,75 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "70",
+  slug: "cursor-fall",
   name: "CursorFall",
-  description:
-    "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
-  type: "cursor" as const,
-  sizing: "global" as const,
+  label: "Cursor Fall",
+  subtitle: "3D cursor trail spawning tumbling image and shape cards",
+  intro:
+    "Moving your pointer across the screen launches 3D photo and vector cards into depth. Cursor speed sets each card's throw angle and spin before gravity pulls it down into the background.",
+
+  category: "interaction",
+  interactions: ["cursor", "scroll"],
+  type: "cursor",
+  sizing: "global",
+  touch: "Falls back gracefully on touch devices where no hover cursor is present.",
+  tags: ["Three.js", "WebGL", "Cursor", "3D", "Physics"],
+  previewType: "gallery",
+  filename: "components/cursor-fall/hero.webp",
+
+  goodFor: [
+    "Creative portfolio heroes where pointer movement scatters project cards",
+    "Studio splash screens showing quick visual snapshots on cursor flick",
+    "Landing pages layering playful 3D media behind minimal typography",
+  ],
+  notFor: [
+    "Dense reading pages where falling visuals distract from copy",
+    "Touch-only mobile pages without a hovering pointer",
+  ],
+
+  goodToKnow: [
+    'Switch between photos and colored vector marks using spawnFilter="images-only" or "shapes-only".',
+    "The animation loop sleeps automatically when no cards are active, keeping idle CPU usage near zero.",
+    "Mouse wheel input subtly shifts camera depth while pointer movement drives subtle orbit parallax.",
+  ],
+
+  performance: {
+    phoneLoad: "medium",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Disables card spawning and camera sway when reduced motion is enabled.",
+    keyboard: "Decorative cursor trail; no keyboard focus traps.",
+    screenReader: "Decorative cursor trail marked aria-hidden so screen readers skip it.",
+  },
+
+  howItWorks: [
+    "Three.js maintains a fixed pool of plane meshes with cached WebP and SVG textures.",
+    "When pointer movement exceeds spawnDistance and spawnInterval, a card launches along the cursor's perpendicular velocity vector with gravity and tumble spin, fading out after its lifespan while the loop sleeps when the pool empties.",
+  ],
+
   peerDependencies: { three: "^0.168.0" },
+  dependencyNotes: {
+    three: "Renders the 3D WebGL card pool, perspective camera parallax, and depth fog.",
+  },
   files: ["index.tsx", "config.ts", "scene.ts", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-08-09",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },
     {
       date: "2026-11-29",
-      note: "Removed gsap/@gsap/react dependency, added wake/sleep rAF loop, visibilitychange, IO, ResizeObserver, reduced-motion, and guarded loseContext cleanup.",
+      note: "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup.",
     },
   ],
-  id: "70",
-  label: "Cursor Fall",
-  filename: "components/cursor-fall/hero.webp",
-  desc: "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
-  slug: "cursor-fall",
-  category: "interaction",
-  subtype: "3d-spawner",
-  tags: ["Gallery", "Cursor Spawner", "3D", "Three.js", "WebGL", "Physics"],
-  previewType: "gallery",
-  overview:
-    "Three.js WebGL cursor spawner that casts textured media cards into a deep three-dimensional void. Cursor velocity drives card ejection angle and rotational tumble before gravity pulls them downward through atmospheric fog and perspective camera parallax.",
-  techStack: ["React", "Three.js", "WebGL", "GSAP", "TypeScript"],
-  useCases: [
-    "Creative developer portfolio heroes where cursor motion scatters floating project cards across the screen.",
-    "Architectural studio portfolios that showcase project snapshots tumbling through a cinematic 3D perspective.",
-    "Music artist and entertainment landing screens that generate an endless stream of album artwork on pointer flick.",
-  ],
-  engineeringNotes: [
-    "Reuses a shared Three.js plane geometry and caches loaded textures in memory to maintain a constant 60fps draw call profile.",
-    "Computes pointer velocity vectors to impart perpendicular ejection speed and multi-axis tumble on newly spawned cards.",
-    "Integrates smooth GSAP camera orbit damping that tracks mouse position to create responsive scene depth.",
-  ],
+
   controls: [
     {
       type: "select",
       key: "spawnFilter",
       label: "Spawn Type",
       default: "images-only",
-      description: "Filters spawned cards between photographic imagery and vector geometric marks.",
       options: [
         { label: "Images", value: "images-only" },
         { label: "Shapes", value: "shapes-only" },
@@ -57,7 +84,6 @@ export const meta = {
       max: 180,
       step: 5,
       unit: "px",
-      description: "Minimum cursor displacement in pixels required to trigger a card spawn.",
     },
     {
       type: "slider",
@@ -68,8 +94,6 @@ export const meta = {
       max: 400,
       step: 10,
       unit: "ms",
-      description:
-        "Enforces cooldown timing between spawns to prevent buffer flooding during rapid gestures.",
     },
     {
       type: "slider",
@@ -79,7 +103,6 @@ export const meta = {
       min: 0.5,
       max: 4.5,
       step: 0.1,
-      description: "Scales the world-space dimensions of spawned 3D cards.",
     },
     {
       type: "slider",
@@ -90,7 +113,6 @@ export const meta = {
       max: 6.0,
       step: 0.2,
       unit: "s",
-      description: "Duration in seconds before cards fade out and dissolve into the void.",
     },
     {
       type: "slider",
@@ -100,8 +122,6 @@ export const meta = {
       min: 0.5,
       max: 8.0,
       step: 0.5,
-      description:
-        "Sets downward acceleration speed dragging cards through the atmospheric depth plane.",
     },
     {
       type: "slider",
@@ -111,7 +131,6 @@ export const meta = {
       min: 0.5,
       max: 6.0,
       step: 0.2,
-      description: "Multiplies subtle camera tilt and position shifts following pointer movement.",
     },
   ],
 };

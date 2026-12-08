@@ -19,11 +19,17 @@ export interface ShowcaseItem {
 }
 
 export interface LogoFolioProps {
+  /** Marks displayed in the fan (title, image, accent color, summary). @content */
   items?: ShowcaseItem[];
+  /** Plays subtle click and spin audio feedback when true. @default true */
   sound?: boolean;
+  /** Callback fired when a mark is focused or closed. */
   onSelectItem?: (item: ShowcaseItem | null) => void;
+  /** Extra CSS class added to the outer wrapper. */
   className?: string;
+  /** Inline styles added to the outer wrapper. */
   style?: CSSProperties;
+  /** Pixel density cap for the card plate canvas (1 to 2). @default 2 */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;

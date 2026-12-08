@@ -1,17 +1,26 @@
 import type { CSSProperties } from "react";
 
 export interface CinemaAisleProps {
+  /** Extra CSS class added to the outer wrapper. */
   className?: string;
+  /** Inline styles added to the outer wrapper. */
   style?: CSSProperties;
+  /** Pixel density cap for canvas rendering (1 to 2). @default 2 */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
+  /** Looping MP4 video URLs displayed along the corridor walls. @content */
   videos?: string[];
+  /** How strongly the side walls curve outward. @default 6.2 */
   curveFlare?: number;
+  /** Multiplier for wheel and touch scroll speed. @default 1.0 */
   scrollSpeed?: number;
+  /** Brightness of the dark glass floor reflections (0 to 1). @default 0.88 */
   reflectionSheen?: number;
+  /** Distance between the left and right video walls. @default 3.5 */
   corridorWidth?: number;
+  /** Automatic forward cruise speed when idle. @default 2.0 */
   driftSpeed?: number;
 }
 

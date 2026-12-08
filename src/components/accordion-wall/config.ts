@@ -8,62 +8,51 @@ export interface AccordionWallItem {
 }
 
 export interface AccordionWallProps {
-  /**
-   * List of accordion items to display.
+  /** Pillar items with title, image URL, and optional background mood color.
+   * @content
    */
   items?: AccordionWallItem[];
 
-  /**
-   * Backward-compatible list of image URLs.
+  /** Legacy shorthand array of image URLs.
+   * @deprecated Use items instead.
    */
   images?: string[];
 
-  /**
-   * Backward-compatible list of titles.
+  /** Legacy shorthand array of titles.
+   * @deprecated Use items instead.
    */
   titles?: string[];
 
-  /**
-   * Watermark text displayed in the upper void.
+  /** Subtle prompt text shown above the row of pillars.
    * @default "Hover to Unveil • Click to Expand"
+   * @content
    */
   watermarkText?: string;
 
-  /**
-   * Number of visible monoliths.
+  /** Number of visible image pillars across the row (4 to 8).
    * @default 8
    */
   panelCount?: number;
 
-  /**
-   * Transition speed in seconds.
+  /** Transition duration in seconds for hover lifts and click expansions.
    * @default 1.35
    */
   speed?: number;
 
-  /**
-   * Callback when a monolith is clicked to expand into fullscreen view.
-   */
+  /** Callback fired with the expanded pillar index, or null when closed. */
   onExpand?: (index: number | null) => void;
 
-  /**
-   * Custom CSS class name.
-   */
+  /** Extra CSS class applied to the outer container. */
   className?: string;
 
-  /**
-   * Optional lifecycle state callback.
-   */
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
 
-  /**
-   * Optional device pixel ratio override.
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
    */
   dpr?: number;
 
-  /**
-   * Custom inline styles.
-   */
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
 }
 

@@ -1,24 +1,29 @@
 .ui-copy-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
+  gap: 6px;
+  padding: 5px 10px;
   border-radius: 7px;
   border: none;
   background: transparent;
   font-family: var(--font-soehne, var(--font-sans, sans-serif));
   font-size: 12px;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(255, 255, 255, 0.56);
   cursor: pointer;
   transition:
-    color 0.16s ease,
-    background-color 0.16s ease;
+    color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ui-copy-btn:hover:not(:disabled) {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.08);
+}
+
+.ui-copy-btn:active:not(:disabled) {
+  transform: scale(0.965);
 }
 
 .ui-copy-btn:disabled {
@@ -28,7 +33,99 @@
 
 .ui-copy-btn.is-copied {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Stacked icon slot with unhurried glide-out + SVG stroke-draw check */
+.ui-copy-icon-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.ui-copy-icon {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-copy-icon.is-idle {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ui-copy-btn.is-copied .ui-copy-icon.is-idle {
+  opacity: 0;
+  transform: translateY(-5px) scale(0.75);
+}
+
+.ui-copy-icon.is-done {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.ui-copy-btn.is-copied .ui-copy-icon.is-done {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stroke-drawn checkmark path */
+.ui-stroke-check-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 440ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+}
+
+.is-copied .ui-stroke-check-path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 520ms cubic-bezier(0.22, 1, 0.36, 1) 110ms;
+}
+
+/* Vertical label roll (grid-area locks width so button never jumps!) */
+.ui-roll-slot {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.ui-roll-text {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ui-roll-text.is-idle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.is-copied .ui-roll-text.is-idle {
+  opacity: 0;
+  transform: translateY(-115%);
+}
+
+.ui-roll-text.is-done {
+  opacity: 0;
+  transform: translateY(115%);
+}
+
+.is-copied .ui-roll-text.is-done {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 html[data-theme="light"] .ui-copy-btn {
@@ -39,4 +136,13 @@ html[data-theme="light"] .ui-copy-btn:hover:not(:disabled),
 html[data-theme="light"] .ui-copy-btn.is-copied {
   color: #080808;
   background: rgba(0, 0, 0, 0.065);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-copy-btn,
+  .ui-copy-icon,
+  .ui-stroke-check-path,
+  .ui-roll-text {
+    transition: none;
+  }
 }

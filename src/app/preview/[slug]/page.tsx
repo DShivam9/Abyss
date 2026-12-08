@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+
 import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
 import { getComponentBg } from "@/lib/registry/layout-utils";
+
 import PreviewPageClient from "./PreviewPageClient";
 
 interface PageProps {
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title,
-    description: comp?.desc || "Abyss component isolated preview.",
+    description: comp?.intro || "Abyss component isolated preview.",
   };
 }
 

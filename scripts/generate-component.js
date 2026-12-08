@@ -4,8 +4,8 @@ const path = require("node:path");
 const ROOT_DIR = path.resolve(__dirname, "..");
 const COMPONENTS_DIR = path.join(ROOT_DIR, "src", "components");
 
-const VALID_TYPES = new Set(["effect", "section", "control", "cursor"]);
-const VALID_SIZINGS = new Set(["any", "fullscreen", "global"]);
+const VALID_TYPES = new Set(["section", "element", "overlay", "cursor", "loader", "background"]);
+const VALID_SIZINGS = new Set(["contained", "fullscreen", "global"]);
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function parseArgs(argv) {
@@ -72,8 +72,13 @@ function buildTemplates({ slug, pascalName, label, subtitle, category, type, siz
   const configTs = `import type { CSSProperties } from "react";
 
 export interface ${pascalName}Props {
+  /** Extra CSS class added to the outer wrapper. */
   className?: string;
+
+  /** Inline styles added to the outer wrapper. */
   style?: CSSProperties;
+
+  /** Pixel density cap for canvas rendering (1 to 2). @default 2 */
   dpr?: number;
 }
 
@@ -84,25 +89,63 @@ export const MAX_DPR = 2;
 export const SMOOTHING_TIME_CONSTANT = 0.15;
 `;
 
-  const metaTs = `export const meta = {
+  const metaTs = `import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "0",
+  slug: "${slug}",
   name: "${pascalName}",
   label: "${label}",
+  // TODO: Plain functional subtitle (<= 5 words)
   subtitle: "${subtitle}",
-  slug: "${slug}",
-  description: "TODO: One sentence describing what it looks like and does.",
   category: "${category}",
-  type: "${type}" as const,
-  sizing: "${sizing}" as const,
+  // TODO: Pick matching interactions: "scroll" | "hover" | "drag" | "click" | "cursor"
+  interactions: ["hover"],
+  type: "${type}",
+  added: "${today}",
+
+  // TODO: 1-2 plain-English sentences (<= 40 words). Describe what visitors see and do.
+  intro: "TODO: Describe what visitors see and how they interact with it.",
+
+  // TODO: 2-4 real page scenarios (<= 12 words each)
+  goodFor: [
+    "TODO: Real page scenario where this component fits well",
+  ],
+  // TODO: 1-3 honest limits (<= 12 words each)
+  notFor: [],
+
   peerDependencies: {},
+  dependencyNotes: {},
+
+  sizing: "${sizing}",
+  // TODO: How touch visitors interact (<= 18 words)
+  touch: "TODO: Describe touch behavior or write Not supported",
+  performance: {
+    pausesOffscreen: true,
+    phoneLoad: "light",
+  },
+  accessibility: {
+    reducedMotion: "TODO: How reduced motion behaves",
+    keyboard: "Not supported yet",
+    screenReader: "TODO: What screen readers announce",
+  },
+
+  // TODO: 1-4 practical setup rules (<= 20 words each)
+  goodToKnow: [
+    "Place this inside a box with an explicit height so it stays visible.",
+  ],
+
+  // TODO: Optional 1-3 concise technical bullets (<= 20 words each)
+  howItWorks: [],
+
   files: [
     "index.tsx",
     "config.ts",
     "styles.module.css",
   ],
-  added: "${today}",
-  updates: [],
   tags: [],
   controls: [],
+  updates: [],
 };
 `;
 
@@ -245,40 +288,20 @@ export function ${pascalName}({ className, style, dpr }: ${pascalName}Props) {
 export default ${pascalName};
 `;
 
-  const readmeMd = `# ${label}
-
-TODO: One sentence describing what this component looks like and does.
-
-## Usage
-
-\`\`\`tsx
-import { ${pascalName} } from "./${slug}";
-
-export default function Example() {
-  return (
-    <div style={{ width: "100%", height: "100vh" }}>
-      <${pascalName} />
-    </div>
-  );
-}
-\`\`\`
-`;
-
   return {
     "index.tsx": indexTsx,
     "config.ts": configTs,
     "meta.ts": metaTs,
     "styles.module.css": containerCss,
-    "README.md": readmeMd,
   };
 }
 
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const slug = (args.name || "").trim().toLowerCase();
-  const type = (args.type || "effect").trim().toLowerCase();
-  const sizing = (args.sizing || "any").trim().toLowerCase();
-  const category = (args.category || "hero-sections").trim().toLowerCase();
+  const type = (args.type || "section").trim().toLowerCase();
+  const sizing = (args.sizing || "contained").trim().toLowerCase();
+  const category = (args.category || "interaction").trim().toLowerCase();
   const subtitle = (args.subtitle || "TODO: Plain Functional Subtitle").trim();
 
   if (!slug || !SLUG_PATTERN.test(slug)) {
@@ -322,6 +345,7 @@ function main() {
   for (const filename of Object.keys(files)) {
     console.log(`  - ${filename}`);
   }
+  console.log("Run `npm run generate:sources` to generate README.md, docs.md, and registry files.");
 }
 
 main();

@@ -1,6 +1,5 @@
 import React from "react";
 import {
-  BookOpen,
   CircleDashed,
   Cookie,
   GitCommitHorizontal,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { SEARCH_INDEX } from "@/lib/registry/search-index";
+import { AnimatedScrollIcon } from "@/site/ui/AnimatedIcons";
 
 export type CommandItem = {
   id: string;
@@ -60,7 +60,7 @@ export function buildDockCommands({
       category: "Pages",
       action: () => navigateTo("/docs"),
       actionHint: "Open",
-      icon: <BookOpen size={18} strokeWidth={1.75} aria-hidden="true" />,
+      icon: <AnimatedScrollIcon size={18} />,
     },
     {
       id: "page-drops",

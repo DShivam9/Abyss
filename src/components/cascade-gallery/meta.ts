@@ -1,52 +1,73 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "76",
+  slug: "cascade-gallery",
   name: "CascadeGallery",
-  subtitle: "3D Diagonal Card Conveyor",
-  description:
-    "Editorial 3D diagonal conveyor gallery with staged hero card expansion, tactile lateral tab pull, refractive glass shaders, and live chronometer telemetry.",
-  type: "section" as const,
-  sizing: "fullscreen" as const,
+  label: "Cascade Gallery",
+  subtitle: "3D diagonal card rack with click-to-expand view",
+  intro:
+    "Streams image cards along an angled 3D rail. Scrolling tilts the stack like dominoes, hovering pulls a card upward like an index tab, and clicking brings it forward to inspect.",
+
+  category: "3d",
+  interactions: ["scroll", "hover", "click"],
+  type: "section",
+  sizing: "fullscreen",
+  touch: "Swipe vertically to move the 3D card rack and tap any card to bring it forward.",
+  tags: ["Three.js", "WebGL", "GSAP", "Gallery", "3D"],
+  previewType: "gallery",
+  bgColor: "#f4f1ea",
+  filename: "components/cascade-gallery/hero.webp",
+
+  goodFor: [
+    "Product archives and industrial design showcases",
+    "Studio portfolios with many project stills to scan",
+    "Photo series where visitors click into a single frame",
+  ],
+  notFor: [
+    "Text-heavy case studies or long reading layouts",
+    "Compact sidebars or narrow multi-column grids",
+  ],
+
+  goodToKnow: [
+    "Give the wrapper an explicit height such as h-screen so the WebGL canvas fills it.",
+    "Scroll events over the canvas move the rack instead of scrolling the page.",
+    "Clicking a card opens it in the center; click again or press Escape to close.",
+  ],
+
+  performance: {
+    phoneLoad: "medium",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Stops automatic rack drift and snaps hero transitions.",
+    keyboard: "Press Escape to close an expanded card.",
+    screenReader:
+      "Canvas gallery with an overlay heading and close button when a card is expanded.",
+  },
+
+  howItWorks: [
+    "Three.js draws 120 plane meshes along a diagonal 3D path using modulo wrapping so the loop never ends.",
+    "Pointer raycasting detects hovered cards to lift them upward, while a GSAP timeline pulls the clicked card forward and spreads neighboring cards apart.",
+    "An IntersectionObserver and visibilitychange listener pause rendering when hidden.",
+  ],
+
   peerDependencies: { three: "^0.168.0", gsap: "^3.12.5" },
+  dependencyNotes: {
+    three: "Renders the 3D WebGL card rack, lighting shaders, and pointer raycasting.",
+    gsap: "Animates the staged lift and center zoom when a card is clicked.",
+  },
   files: ["index.tsx", "config.ts", "use-cascade-gallery.ts", "scene.ts", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-08-26",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
     {
       date: "2026-11-29",
-      note: "Extracted WebGL hook, added visibilitychange pause, ResizeObserver, container-scoped input and HUD layout, texture disposal, and guarded loseContext.",
+      note: "Extract webgl hook, visibilitychange, container HUD, ResizeObserver, loseContext.",
     },
   ],
-  id: "76",
-  label: "Cascade Gallery",
-  filename: "components/cascade-gallery/hero.webp",
-  desc: "Editorial 3D diagonal conveyor gallery with staged hero card expansion, tactile lateral tab pull, refractive glass shaders, and live chronometer telemetry.",
-  slug: "cascade-gallery",
-  category: "3d",
-  subtype: "gallery",
-  bgColor: "#f4f1ea",
-  tags: [
-    "Three.js",
-    "Cascade Gallery",
-    "Thermal Emulsion",
-    "Optical Glass",
-    "Editorial Conveyor",
-    "Mechanical Clock",
-    "3D WebGL",
-    "GSAP 3D Choreography",
-  ],
-  previewType: "gallery",
-  overview:
-    "Diagonal 3D conveyor gallery streaming editorial image cards along a continuous spatial rack. Cards tilt with domino inertia during scroll, lift vertically like tactile index tabs on hover, and transition into staged hero inspection with refractive glass shaders.",
-  techStack: ["React", "Three.js", "WebGL", "GSAP", "TypeScript"],
-  useCases: [
-    "Industrial design archives and physical product launches showcasing concept renders along a tactile conveyor.",
-    "Design studio project showcases featuring progressive hero card expansion and detailed project metadata.",
-    "Digital art exhibitions and photography archives displaying high-resolution works on a continuous spatial runway.",
-  ],
-  engineeringNotes: [
-    "Employs custom Three.js GLSL shaders with chromatic dispersion and depth-based fresnel falloff on card surfaces.",
-    "Choreographs multi-stage hero expansion and resting card domino lean using synced GSAP timelines.",
-    "Implements continuous circular conveyor math with modulo positioning to render infinite card streams efficiently.",
-  ],
+
   controls: [
     {
       type: "slider",
@@ -56,8 +77,6 @@ export const meta = {
       min: 0.2,
       max: 0.28,
       step: 0.01,
-      description:
-        "Controls the spatial packing density and spacing between consecutive cards on the conveyor rack.",
     },
     {
       type: "slider",
@@ -67,7 +86,6 @@ export const meta = {
       min: 0.8,
       max: 3.0,
       step: 0.1,
-      description: "Adjusts the vertical tab pull distance when hovering individual cards.",
     },
     {
       type: "slider",
@@ -77,8 +95,6 @@ export const meta = {
       min: 0.5,
       max: 2.5,
       step: 0.1,
-      description:
-        "Sets the inertial pitch angle cards tilt into during fast drag or wheel acceleration.",
     },
     {
       type: "slider",
@@ -88,7 +104,6 @@ export const meta = {
       min: 0.0,
       max: 0.05,
       step: 0.002,
-      description: "Sets the autonomous cruising velocity of the conveyor when idle.",
     },
     {
       type: "slider",
@@ -99,7 +114,6 @@ export const meta = {
       max: 0.015,
       step: 0.0005,
       unit: "x",
-      description: "Multiplies wheel and drag input responsiveness across the diagonal rail.",
     },
   ],
 };

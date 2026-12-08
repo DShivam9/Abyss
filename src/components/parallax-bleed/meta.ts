@@ -1,12 +1,56 @@
-export const meta = {
-  // Standardized registry metadata (Section 4.1)
-  name: "ParallaxBleed",
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "60",
   slug: "parallax-bleed",
-  description:
-    "Four full-bleed image sections stacked with internal parallax displacement, inertial scroll momentum, and edge blur vignettes.",
-  type: "effect" as const,
-  sizing: "any" as const,
+  name: "ParallaxBleed",
+  label: "Parallax Bleed",
+  subtitle: "Stacked full-bleed photo sections with edge blur falloff",
+  intro:
+    "Four full-bleed editorial sections stacked in a smooth scroll flow. Each photo glides inside its frame with inertial parallax while customizable optical edge vignettes soften the seams between chapters.",
+
+  category: "scroll",
+  interactions: ["scroll"],
+  type: "section",
+  sizing: "contained",
+  touch: "Swipe vertically on touch devices to scroll smoothly through the parallax frames.",
+  tags: ["Parallax", "Scroll", "Full Bleed", "Blur", "Editorial"],
+  previewType: "scroll",
+  filename: "components/parallax-bleed/hero.webp",
+
+  goodFor: [
+    "Chapter-based brand stories and campaign landing pages",
+    "Hardware or physical product showcases using full-bleed imagery",
+    "Editorial case studies transitioning smoothly across four visual beats",
+  ],
+  notFor: [
+    "Dense text articles or multi-column documentation pages",
+    "Small inline cards where full-bleed parallax feels cramped",
+  ],
+
+  goodToKnow: [
+    "Pick from five edge falloff styles via blurVariant: pure, refractive, liquid, crt, or thermal.",
+    "Adjust imageBrightness so white overlay titles stay readable on bright photos.",
+    "Zero external dependencies; the animation loop sleeps automatically once scroll momentum settles.",
+  ],
+
+  performance: {
+    phoneLoad: "light",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Disables inertial momentum and reduces internal parallax travel.",
+    keyboard: "Standard page scrolling with Page Up, Page Down, and Arrow keys.",
+    screenReader: "Section titles and image alt text remain in normal document order.",
+  },
+
+  howItWorks: [
+    "Wheel and touch deltas feed a damped virtual scroll target inside a wake/sleep requestAnimationFrame loop.",
+    "Each section updates its image and headline via translate3d transforms based on scroll progress, while an optional BlurOverlay renders progressive edge vignettes between frames.",
+  ],
+
   peerDependencies: {},
+  dependencyNotes: {},
   files: [
     "index.tsx",
     "config.ts",
@@ -14,39 +58,18 @@ export const meta = {
     "blur-overlay.tsx",
     "styles.module.css",
   ],
-  added: "2025-06-15",
+
+  added: "2026-07-29",
   updates: [
     {
       date: "2026-11-27",
-      note: "Made standalone with wake/sleep loop, visibilitychange pause, reduced-motion handling, and tightened dt clamp.",
+      note: "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup.",
     },
   ],
-  tags: ["GSAP", "ScrollTrigger", "Parallax", "Full Bleed", "Cinematic", "Physics"],
 
-  // Existing site fields kept until Phase 2 deletes component-details.ts
-  id: "60",
-  label: "Parallax Bleed",
-  filename: "components/parallax-bleed/hero.webp",
-  desc: "4 full-bleed image sections stacked sequentially with deep internal parallax bounds, virtual camera momentum, and weighted layer micro-latency.",
-  category: "scroll",
-  subtype: "full-bleed",
-  previewType: "scroll" as const,
-  overview:
-    "Sequential full-bleed editorial sections that glide with internal parallax displacement, weighted layer inertia, and progressive depth-of-field edge vignettes.",
-  techStack: ["React", "GSAP", "Tailwind CSS"],
-  useCases: [
-    "Immersive narrative storytelling sections for agency portfolios and design studio showcases.",
-    "High-impact editorial features introducing flagship hardware or physical design collections.",
-    "Chapter-based product manifestos and campaign journeys structured across full-bleed viewports.",
-  ],
-  engineeringNotes: [
-    "Decouples scroll input from visual transforms using an inertial momentum accumulator loop.",
-    "Executes sub-pixel parallax translation directly on isolated GPU compositing layers.",
-    "Calculates dynamic optical edge falloff using configurable progressive backdrop filters.",
-  ],
   controls: [
     {
-      type: "slider" as const,
+      type: "slider",
       key: "parallaxIntensity",
       label: "Internal Parallax",
       default: 100,
@@ -54,11 +77,9 @@ export const meta = {
       max: 150,
       step: 5,
       unit: "%",
-      description:
-        "Controls the maximum percentage of internal image shift relative to scroll movement.",
     },
     {
-      type: "slider" as const,
+      type: "slider",
       key: "blurDepth",
       label: "Progressive Blur",
       default: 280,
@@ -66,11 +87,9 @@ export const meta = {
       max: 400,
       step: 20,
       unit: "px",
-      description:
-        "Adjusts the pixel spread of the progressive optical edge blur between sections.",
     },
     {
-      type: "slider" as const,
+      type: "slider",
       key: "imageBrightness",
       label: "Image Brightness",
       default: 90,
@@ -78,16 +97,12 @@ export const meta = {
       max: 120,
       step: 5,
       unit: "%",
-      description:
-        "Sets the baseline image brightness to balance visual contrast against white typography.",
     },
     {
-      type: "select" as const,
+      type: "select",
       key: "blurVariant",
       label: "Edge Falloff",
       default: "pure",
-      description:
-        "Switches the edge transition filter between pure blur, refractive glass, liquid caustic, CRT scanlines, and thermal haze.",
       options: [
         { label: "Pure Blur", value: "pure" },
         { label: "Refractive Glass", value: "refractive" },

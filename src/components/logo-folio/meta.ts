@@ -1,11 +1,59 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "86",
+  slug: "logo-folio",
   name: "LogoFolio",
-  subtitle: "Interactive 3D Mark Fan",
-  description:
-    "Seven marks unfurl into a curved fan, toss with spring momentum, and lift into focus with 3D spin and matte shader cards.",
-  type: "section" as const,
-  sizing: "any" as const,
-  peerDependencies: { "framer-motion": "^11.5.4" },
+  label: "Logo Folio",
+  subtitle: "Interactive 3D mark fan",
+  category: "interaction",
+  interactions: ["drag", "click", "hover"],
+  type: "section",
+  added: "2026-11-27",
+
+  intro:
+    "Floating brand marks fan out across the screen with soft spring physics. Visitors toss the row, click any mark to focus it, and drag sideways to spin it in 3D.",
+
+  goodFor: [
+    "Design studios presenting brand marks or identity studies",
+    "Product pages highlighting 5 to 9 core emblems or badges",
+    "Portfolios pairing tactile inspection with a short detail card",
+  ],
+  notFor: [
+    "Large logo walls with more than 12 items",
+    "Text-heavy feature tables or dense comparison grids",
+  ],
+
+  peerDependencies: {
+    "framer-motion": "^11.5.4",
+  },
+  dependencyNotes: {
+    "framer-motion": "Drives the spring toss, focus zoom, and 3D spin physics",
+  },
+
+  sizing: "contained",
+  touch: "Swipe horizontally to toss marks; tap to focus and drag to spin",
+  performance: {
+    pausesOffscreen: true,
+    phoneLoad: "medium",
+  },
+  accessibility: {
+    reducedMotion: "Disables floating idle drift while keeping tap focus active",
+    keyboard: "Supports Tab focus, Enter to inspect, and Escape to close",
+    screenReader: "Announces each mark title, summary, and focus state",
+  },
+
+  goodToKnow: [
+    "Give the parent box at least 480px of height so focused marks and detail cards fit comfortably.",
+    "Use crisp SVGs or transparent PNGs for each mark so 3D zoom stays razor sharp.",
+  ],
+
+  howItWorks: [
+    "Separates entrance, focus, drag, hover, spin, and idle transforms onto isolated layers.",
+    "Renders supersampled SVGs so zoomed marks stay sharp without GPU upscaling blur.",
+    "Pauses idle motion and plate canvas rendering automatically when the tab is hidden.",
+  ],
+
   files: [
     "index.tsx",
     "config.ts",
@@ -14,36 +62,22 @@ export const meta = {
     "PlateShaderCanvas.tsx",
     "styles.module.css",
   ],
-  added: "2025-06-15",
+  filename: "components/logo-folio/hero.webp",
+  bgColor: "#000000",
+  isNew: true,
+  previewType: "gallery",
+  tags: ["framer-motion", "drag", "spring", "logos", "showcase", "3d"],
+
+  controls: [],
+
   updates: [
-    { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },
     {
       date: "2026-11-30",
-      note: "Added visibilitychange pause for idle motion and shader canvas, context-loss recovery, guarded WebGL cleanup, and container-relative sizing.",
+      note: "Paused background animation on hidden tabs and improved responsive container sizing.",
+    },
+    {
+      date: "2026-11-27",
+      note: "Removed shared site helpers so the component copies cleanly into any React app.",
     },
   ],
-  id: "86",
-  label: "Logo Folio",
-  filename: "components/logo-folio/hero.webp",
-  desc: "Seven marks unfurl into a curved fan, toss with spring momentum, and lift into focus with 3D spin and matte shader cards.",
-  slug: "logo-folio",
-  isNew: true,
-  category: "interaction",
-  subtype: "galleries",
-  bgColor: "#000000",
-  tags: ["Framer Motion", "Drag", "Spring", "Showcase"],
-  previewType: "gallery",
-  overview:
-    "An overlapping row of floating marks that drop in with soft buoyancy, toss with pointer momentum, and step into center focus while neighbors step back and blur. Drag any focused mark sideways to spin it in place.",
-  techStack: ["React", "TypeScript", "Framer Motion", "CSS Modules"],
-  useCases: [
-    "Product studios presenting interactive brand marks or visual studies.",
-    "Portfolio showcases pairing tactile pointer physics with a clean detail drawer.",
-    "Interactive emblem galleries with weighted 360-degree spin inspection.",
-  ],
-  engineeringNotes: [
-    "Isolated transform layers prevent entrance, focus, drag, hover, spin, and idle motion from colliding.",
-    "2x supersampled SVG rendering keeps focused marks sharp at 1.85x zoom without GPU upscaling blur.",
-  ],
-  controls: [],
 };

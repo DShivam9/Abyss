@@ -11,19 +11,28 @@ export interface PolyptychItem {
 }
 
 export interface PolyptychFormationProps {
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
-  /** Array of media panel items */
+  /** Seven photo panel items mapped by role (hero, midLeft, midRight, topLeft, topRight, bottomLeft, bottomRight).
+   * @content
+   */
   items?: PolyptychItem[];
-  /** Intro text placard lines */
+  /** Lines displayed on the opening placard before scroll compression begins.
+   * @content
+   */
   introLines?: string[];
-  /** Outro dialogue placard lines */
+  /** Lines revealed after the panels finish compressing into alignment.
+   * @content
+   */
   outroLines?: string[];
-  /** Additional CSS class names */
+  /** Extra CSS class applied to the outer container. */
   className?: string;
-  /** Inline CSS properties */
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
 }
 

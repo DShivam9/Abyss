@@ -29,8 +29,7 @@ export function getLayoutType(meta: ComponentDetail, slug: string) {
     (isSelfContainedScroll ||
       meta.category === "gallery" ||
       meta.category === "svg" ||
-      previewType === "gallery" ||
-      (meta.category !== "scroll" && (meta.subtype === "gallery" || meta.subtype === "ring")));
+      previewType === "gallery");
   const isTransition =
     !isText &&
     !isSelfContainedScroll &&

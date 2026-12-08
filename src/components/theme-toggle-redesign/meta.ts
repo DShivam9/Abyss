@@ -1,55 +1,70 @@
-export const meta = {
-  // Standardized registry metadata (Section 4.1)
-  name: "ThemeToggleRedesign",
-  subtitle: "Tactile Dial & Lamp Cord Toggle",
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "77",
   slug: "theme-toggle-redesign",
-  description:
-    "A tactile light and dark mode switch with a circular wave plunge dial and a hanging lamp pull cord.",
-  type: "control" as const,
-  sizing: "any" as const,
+  name: "ThemeToggleRedesign",
+  label: "Theme Toggle Redesign",
+  subtitle: "Physical push dial and hanging lamp cord theme switch",
+  intro:
+    "Two tactile light and dark mode switches in one component: a 3D push dial that expands a circular wave across the stage, and a hanging lamp cord simulated with 28-bead Verlet physics and optional click audio.",
+
+  category: "interaction",
+  interactions: ["click", "drag"],
+  type: "element",
+  sizing: "contained",
+  touch: "Tap or drag the toggle knob on touch screens to switch between light and dark themes.",
+  tags: ["Theme Toggle", "Verlet Physics", "Canvas 2D", "Audio"],
+  previewType: "transition",
+  filename: "components/theme-toggle-redesign/hero.webp",
+
+  goodFor: [
+    "Creative portfolios wanting a memorable light and dark mode switch",
+    "Interactive hero or footer micro-moments with physical feedback",
+    "Design showcases demonstrating Canvas physics and Web Audio clicks",
+  ],
+  notFor: [
+    "Compact navigation bars that only fit a 24px icon button",
+    "Silent enterprise dashboards where playful sound effects are unwanted",
+  ],
+
+  goodToKnow: [
+    'Switch between the push button and hanging pull chain with variant="dial" or variant="lamp".',
+    "Set enableAudio={false} to mute the synthesized mechanical click sound.",
+    "The lamp cord loop automatically sleeps once the chain settles, so idle CPU usage drops to zero.",
+  ],
+
+  performance: {
+    phoneLoad: "light",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Disables the expanding circular wave and dampens lamp cord swing.",
+    keyboard: "Tab to the toggle button and press Enter or Space to switch themes.",
+    screenReader:
+      "Uses a semantic switch button with aria-checked state and clear accessible label.",
+  },
+
+  howItWorks: [
+    "In dial mode, clicking triggers a CSS clip-path circle expanding from the button's exact coordinates.",
+    "In lamp mode, a 2D Canvas runs a 28-bead Verlet chain with gravity and relaxation constraints; pulling past the trigger threshold flips the theme and plays a short Web Audio click transient.",
+  ],
+
   peerDependencies: {},
+  dependencyNotes: {},
   files: ["index.tsx", "config.ts", "use-lamp-cord.ts", "audio.ts", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-08-26",
   updates: [
     {
       date: "2026-11-27",
-      note: "Made standalone with wake/sleep cord loop, container ResizeObserver, and scoped pointer listeners.",
+      note: "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup.",
     },
   ],
-  tags: [
-    "Light Dark Mode",
-    "Redesign",
-    "3D Push Dial",
-    "Lamp Pull Cord",
-    "Verlet Physics",
-    "Acoustic Audio",
-    "Haptic Touch",
-  ],
 
-  // Existing site fields kept until Phase 2 deletes component-details.ts
-  id: "77",
-  label: "Theme Toggle Redesign",
-  filename: "components/theme-toggle-redesign/hero.webp",
-  desc: "An architectural redesign of light and dark mode toggling featuring a 3D tactile dial plunge button with circular expanding wave immersion and a physical lamp pull cord with 28-bead Verlet physics.",
-  category: "interaction",
-  subtype: "toggles",
-  previewType: "transition" as const,
-  overview:
-    "Architectural reconsideration of light and dark mode switching through physical tactile metaphors. Offers two interchangeable variants: a precision-machined 3D plunge dial driving a 1400ms circular expanding screen wave immersion, and an interactive hanging lamp pull cord governed by 28-bead Verlet constraint physics, realistic chain sag, acoustic micro-clicks, and volumetric overhead ambient illumination.",
-  techStack: ["React", "TypeScript", "Canvas 2D", "HTML5 (DOM / CSS)"],
-  useCases: [
-    "High-craft agency websites and creative studio portfolios seeking memorable tactile interactions for global color mode switching.",
-    "Design systems and component showcases requiring an elevated, non-standard alternative to traditional flat toggle switches.",
-    "Interactive product landing pages integrating realistic physics simulations and acoustic haptic feedback into micro-moments.",
-  ],
-  engineeringNotes: [
-    "Simulates a 28-bead dangling pull cord using iterative Verlet integration with relaxation constraints and velocity damping.",
-    "Drives circular screen wave transitions using sub-pixel element geometry calculation and CSS clip-path animation.",
-    "Synthesizes dual-channel acoustic click transients upon engage and release thresholds with native vibration API fallbacks.",
-  ],
   controls: [
     {
-      type: "select" as const,
+      type: "select",
       key: "variant",
       label: "Variant",
       default: "dial",
@@ -57,16 +72,12 @@ export const meta = {
         { label: "3D Dial", value: "dial" },
         { label: "Lamp Cord", value: "lamp" },
       ],
-      description:
-        "Switches between the machined 3D circular plunge dial and the hanging Verlet lamp cord.",
     },
     {
-      type: "toggle" as const,
+      type: "toggle",
       key: "enableAudio",
       label: "Acoustic SFX",
       default: true,
-      description:
-        "Enables tactile mechanical click audio transients on toggle engage and release.",
     },
   ],
 };

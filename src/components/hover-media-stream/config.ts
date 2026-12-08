@@ -11,17 +11,40 @@ export interface StreamMediaItem {
 }
 
 export interface HoverMediaStreamProps {
+  /** Rows with titles, video or image sources, and optional highlight palettes.
+   * @content
+   */
   items?: StreamMediaItem[];
+  /** Blur radius in pixels applied to the ambient background video layer.
+   * @default 80
+   */
   backdropBlur?: number;
+  /** Maximum opacity of the blurred ambient background layer.
+   * @default 0.4
+   */
   ambientBrightness?: number;
+  /** Duration in seconds for the expanding baseline strands on hover.
+   * @default 1.25
+   */
   lineDuration?: number;
+  /** Base font size in pixels for the list titles.
+   * @default 62
+   */
   fontSize?: number;
+  /** Play a short synthesized click sound when hovering rows.
+   * @default true
+   */
   enableAudio?: boolean;
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
 }
 

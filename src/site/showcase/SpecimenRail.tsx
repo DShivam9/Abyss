@@ -1,27 +1,34 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, Code2, FileText, SlidersHorizontal } from "lucide-react";
+
+import {
+  AnimatedBracesIcon,
+  AnimatedCommandIcon,
+  AnimatedExternalPreviewIcon,
+  AnimatedScrollIcon,
+} from "@/site/ui/AnimatedIcons";
 
 export type StudioPanelMode = "info" | "code" | null;
 
 interface SpecimenRailProps {
   currentSlug: string;
   activePanel: StudioPanelMode;
-  controlsOpen: boolean;
-  hasControls: boolean;
   onTogglePanel: (panel: Exclude<StudioPanelMode, null>) => void;
-  onToggleControls: () => void;
 }
 
-export function SpecimenRail({
-  currentSlug,
-  activePanel,
-  controlsOpen,
-  hasControls,
-  onTogglePanel,
-  onToggleControls,
-}: SpecimenRailProps) {
+export function SpecimenRail({ currentSlug, activePanel, onTogglePanel }: SpecimenRailProps) {
+  const handleOpenCommand = () => {
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "k",
+        metaKey: true,
+        ctrlKey: true,
+        bubbles: true,
+      }),
+    );
+  };
+
   const handleOpenIsolated = () => {
     if (currentSlug) {
       window.open(`/preview/${encodeURIComponent(currentSlug)}`, "_blank", "noopener,noreferrer");
@@ -38,7 +45,7 @@ export function SpecimenRail({
         aria-label="Component overview"
         title="Overview (I)"
       >
-        <FileText size={15} strokeWidth={1.85} aria-hidden="true" />
+        <AnimatedScrollIcon size={16} />
       </button>
 
       <button
@@ -49,23 +56,18 @@ export function SpecimenRail({
         aria-label="Install and source code"
         title="Code & Install (C)"
       >
-        <Code2 size={15} strokeWidth={1.85} aria-hidden="true" />
+        <AnimatedBracesIcon size={16} />
       </button>
 
-      {hasControls && (
-        <button
-          type="button"
-          className={`studio-dock-icon-btn ${controlsOpen ? "is-active" : ""}`}
-          onClick={onToggleControls}
-          aria-pressed={controlsOpen}
-          aria-label="Live parameters"
-          title="Parameters (P)"
-        >
-          <SlidersHorizontal size={15} strokeWidth={1.85} aria-hidden="true" />
-        </button>
-      )}
-
-      <span className="studio-dock-sep" aria-hidden="true" />
+      <button
+        type="button"
+        className="studio-dock-icon-btn"
+        onClick={handleOpenCommand}
+        aria-label="Open command menu"
+        title="Command menu (⌘K)"
+      >
+        <AnimatedCommandIcon size={15.5} />
+      </button>
 
       <button
         type="button"
@@ -74,7 +76,7 @@ export function SpecimenRail({
         aria-label="Open isolated fullscreen preview"
         title="Open isolated preview"
       >
-        <ArrowUpRight size={15} strokeWidth={1.85} aria-hidden="true" />
+        <AnimatedExternalPreviewIcon size={15.5} />
       </button>
     </nav>
   );

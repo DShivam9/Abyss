@@ -1,14 +1,33 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { PanelLeft, PanelLeftClose, RotateCcw, X } from "lucide-react";
 
 import type { ComponentDetail, ControlConfig } from "@/lib/registry/types";
 import { DockNavbar } from "@/site/layout/navbar/DockNavbar";
+import { AnimatedSettingsIcon, AnimatedSidebarIcon } from "@/site/ui/AnimatedIcons";
 
 import { RulerDrawer } from "./RulerDrawer";
 import { SpecimenRail, type StudioPanelMode } from "./SpecimenRail";
 import { StudioInspector } from "./StudioInspector";
+import { StudioParametersPopover } from "./StudioParametersPopover";
+
+function isLightHexColor(hex?: string): boolean {
+  if (!hex || !hex.startsWith("#")) return false;
+  const clean = hex.slice(1);
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : clean;
+  if (full.length !== 6) return false;
+  const r = parseInt(full.slice(0, 2), 16) / 255;
+  const g = parseInt(full.slice(2, 4), 16) / 255;
+  const b = parseInt(full.slice(4, 6), 16) / 255;
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum > 0.52;
+}
 
 interface ShowcaseChromeProps {
   component: ComponentDetail;
@@ -36,6 +55,7 @@ export function ShowcaseChrome({
 
   const hasControls = controls.length > 0;
   const isSplit = activePanel !== null;
+  const isLightStage = isLightHexColor(bgColor || component.bgColor);
 
   const handleStageTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
     // Single quiet resize notification once 320ms width glide settles
@@ -46,11 +66,24 @@ export function ShowcaseChrome({
 
   const handleTogglePanel = (panel: Exclude<StudioPanelMode, null>) => {
     if (navOpen) setNavOpen(false);
-    if (activePanel === panel) {
+    if (panel === "code") {
+      if (activePanel === "code") {
+        // Closing Code peels plate away to reveal Info underneath (stays 50/50)
+        setRenderedPanel("info");
+        setActivePanel("info");
+      } else {
+        setRenderedPanel("code");
+        setActivePanel("code");
+      }
+      return;
+    }
+
+    // Info is the main exit for the 50/50 split
+    if (activePanel === "info") {
       setActivePanel(null);
     } else {
-      setRenderedPanel(panel);
-      setActivePanel(panel);
+      setRenderedPanel("info");
+      setActivePanel("info");
     }
   };
 
@@ -68,7 +101,12 @@ export function ShowcaseChrome({
       if (e.key === "Escape") {
         if (navOpen) setNavOpen(false);
         else if (controlsOpen) setControlsOpen(false);
-        else if (activePanel) setActivePanel(null);
+        else if (activePanel === "code") {
+          setRenderedPanel("info");
+          setActivePanel("info");
+        } else if (activePanel) {
+          setActivePanel(null);
+        }
       } else if (!e.metaKey && !e.ctrlKey && !e.altKey) {
         if (e.key === "i" || e.key === "I") {
           handleTogglePanel("info");
@@ -87,7 +125,7 @@ export function ShowcaseChrome({
 
   return (
     <div
-      className={`studio-shell ${isSplit ? "is-split" : ""} ${navOpen ? "is-nav-open" : ""}`}
+      className={`studio-shell ${isSplit ? "is-split" : ""} ${isLightStage ? "is-light-stage" : ""} ${activePanel === "code" ? "is-code-open" : ""} ${navOpen ? "is-nav-open" : ""}`}
       style={{ "--stage-bg": bgColor || "#080808" } as React.CSSProperties}
     >
       {/* Left Navigator Drawer (Components & Pages) */}
@@ -106,30 +144,27 @@ export function ShowcaseChrome({
         aria-label={navOpen ? "Close component navigator" : "Open component navigator"}
         title={navOpen ? "Close navigator (ESC)" : "Navigator"}
       >
-        {navOpen ? (
-          <PanelLeftClose size={16} strokeWidth={1.85} aria-hidden="true" />
-        ) : (
-          <PanelLeft size={16} strokeWidth={1.85} aria-hidden="true" />
-        )}
+        <AnimatedSidebarIcon size={19} isOpen={navOpen} />
       </button>
 
       {/* Fixed Top-Right Icon-Only Dock (permanently anchored over right component stage) */}
       <SpecimenRail
         currentSlug={component.slug}
         activePanel={activePanel}
-        controlsOpen={controlsOpen}
-        hasControls={hasControls}
         onTogglePanel={handleTogglePanel}
-        onToggleControls={() => setControlsOpen((prev) => !prev)}
       />
 
-      {/* Left 50%: Dedicated Info OR Code Panel sliding in smoothly from left */}
+      {/* Left 50%: Persistent Info Base + Layered Code Plate Overlay */}
       <StudioInspector
         component={component}
         controls={controls}
         controlValues={controlValues}
         activePanel={renderedPanel}
         isOpen={isSplit}
+        onDismissCode={() => {
+          setRenderedPanel("info");
+          setActivePanel("info");
+        }}
         onClose={() => setActivePanel(null)}
       />
 
@@ -140,121 +175,30 @@ export function ShowcaseChrome({
         </div>
       </div>
 
-      {/* Floating Tactile Parameters Popover (anchored directly below top-right controls) */}
+      {/* Standalone Bottom-Right Tune / Parameters Button */}
       {hasControls && (
-        <div
-          className={`studio-controls-popover ${controlsOpen ? "is-open" : ""}`}
-          role="dialog"
-          aria-label="Component parameters"
-          aria-hidden={!controlsOpen}
-          onClick={(e) => e.stopPropagation()}
-          onWheel={(e) => e.stopPropagation()}
+        <button
+          type="button"
+          className={`studio-bottom-right-btn ${controlsOpen ? "is-open" : ""}`}
+          onClick={() => setControlsOpen((prev) => !prev)}
+          aria-expanded={controlsOpen}
+          aria-label={controlsOpen ? "Close live parameters" : "Open live parameters"}
+          title="Parameters (P)"
         >
-          <div className="studio-popover-head">
-            <span className="studio-section-label">Parameters</span>
-            <div className="studio-popover-actions">
-              <button
-                type="button"
-                className="studio-popover-icon-btn"
-                onClick={() => onResetControls?.()}
-                aria-label="Reset parameters"
-                title="Reset defaults"
-              >
-                <RotateCcw size={13} strokeWidth={1.9} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="studio-popover-icon-btn"
-                onClick={() => setControlsOpen(false)}
-                aria-label="Close parameters"
-                title="Close (ESC)"
-              >
-                <X size={14} strokeWidth={1.9} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+          <AnimatedSettingsIcon size={16} />
+        </button>
+      )}
 
-          <div className="studio-controls-list">
-            {controls.map((ctrl, idx) => {
-              const val = controlValues[ctrl.key] ?? ctrl.default;
-              const key = `${ctrl.key}-${idx}`;
-
-              if (ctrl.type === "slider") {
-                const min = ctrl.min ?? 0;
-                const max = ctrl.max ?? 100;
-                const step = ctrl.step ?? (max <= 2 ? 0.01 : 1);
-                const numVal = Number(val);
-                const pct = Math.min(100, Math.max(0, ((numVal - min) / (max - min)) * 100));
-
-                return (
-                  <div key={key} className="studio-scrubber">
-                    <div className="studio-scrubber-fill" style={{ width: `${pct}%` }} />
-                    <span className="studio-scrubber-label">{ctrl.label}</span>
-                    <span className="studio-scrubber-val">
-                      {numVal.toFixed(step < 1 ? 2 : 0)}
-                      {ctrl.unit || ""}
-                    </span>
-                    <input
-                      type="range"
-                      min={min}
-                      max={max}
-                      step={step}
-                      value={numVal}
-                      onChange={(e) => onControlChange?.(ctrl.key, parseFloat(e.target.value))}
-                      className="studio-scrubber-input"
-                      aria-label={ctrl.label}
-                    />
-                  </div>
-                );
-              }
-
-              if (ctrl.type === "select" && ctrl.options) {
-                return (
-                  <div key={key} className="studio-control-group">
-                    <span className="studio-control-name">{ctrl.label}</span>
-                    <div className="studio-segmented">
-                      {ctrl.options.map((opt) => {
-                        const optVal = typeof opt === "string" ? opt : opt.value;
-                        const optLabel = typeof opt === "string" ? opt : opt.label;
-                        const active = String(val) === String(optVal);
-                        return (
-                          <button
-                            key={optVal}
-                            type="button"
-                            className={`studio-seg-btn ${active ? "is-active" : ""}`}
-                            onClick={() => onControlChange?.(ctrl.key, optVal)}
-                          >
-                            {optLabel}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              }
-
-              if (ctrl.type === "toggle") {
-                const checked = Boolean(val);
-                return (
-                  <div key={key} className="studio-toggle-row">
-                    <span className="studio-control-name">{ctrl.label}</span>
-                    <button
-                      type="button"
-                      role="switch"
-                      aria-checked={checked}
-                      className={`studio-switch ${checked ? "is-on" : ""}`}
-                      onClick={() => onControlChange?.(ctrl.key, !checked)}
-                    >
-                      <span className="studio-switch-thumb" />
-                    </button>
-                  </div>
-                );
-              }
-
-              return null;
-            })}
-          </div>
-        </div>
+      {/* Floating Tactile Parameters Popover (anchored directly above bottom-right Tune button) */}
+      {hasControls && (
+        <StudioParametersPopover
+          controls={controls}
+          controlValues={controlValues}
+          isOpen={controlsOpen}
+          onClose={() => setControlsOpen(false)}
+          onControlChange={onControlChange}
+          onResetControls={onResetControls}
+        />
       )}
 
       {/* Cmd+K Search Deck (mounts only when opened) */}

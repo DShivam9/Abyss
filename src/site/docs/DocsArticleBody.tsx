@@ -2,11 +2,20 @@
 
 import React from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { GITHUB_REPO_URL } from "@/lib/constants";
 import type { DocPageId } from "./docs-data";
 import { DocsStackWorkbench } from "./DocsStackWorkbench";
 import { ActionButton } from "@/site/ui/ActionButton";
 import { CodeBlock, type CodeTabOption } from "@/site/ui/CodeBlock";
+
+const DocsAgentShowcase = dynamic(
+  () => import("./DocsAgentShowcase").then((mod) => mod.DocsAgentShowcase),
+  {
+    ssr: false,
+    loading: () => <div className="docs-buddy-skeleton" aria-hidden="true" />,
+  },
+);
 
 const LICENSE_URL = "https://github.com/DShivam9/Abyss?tab=Apache-2.0-1-ov-file";
 
@@ -70,15 +79,6 @@ const GimbalStream = dynamic(
   () => import("@/components/abyss/gimbal-stream").then((m) => m.GimbalStream),
   { ssr: false },
 );`;
-
-const AGENT_REGISTRY_SNIPPET = `# List all available components and metadata
-https://abssy.vercel.app/r/index.json
-
-# Fetch a single component's full source files and peer dependencies
-https://abssy.vercel.app/r/logo-folio.json`;
-
-const AGENT_PROMPT_SNIPPET = `Install the gooey-loop component from https://abssy.vercel.app/r/gooey-loop.json
-using the shadcn CLI, then wire it into app/work/page.tsx with our project images.`;
 
 const CUSTOM_PROPS_SNIPPET = `import { GooeyLoop } from "@/components/abyss/gooey-loop";
 
@@ -279,49 +279,34 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
   if (pageId === "ai-agents") {
     return (
       <div className="docs-article">
-        <section id="how-agents-access" className="docs-block">
-          <h2 className="docs-h2">How agents access Abyss</h2>
+        <section id="one-prompt" className="docs-block">
+          <h2 className="docs-h2">One prompt, ready to ship</h2>
           <p className="docs-prose">
-            Every component is available as plain JSON so coding agents can read the catalog and
-            source files directly instead of scraping web pages:
+            Open any component, tune its controls if you want, click <strong>Copy for AI</strong>,
+            and paste into your coding agent. It installs the files, adds only the packages needed,
+            and wires the component straight into your page.
           </p>
-          <ul className="docs-list">
-            <li>
-              <strong>Full index:</strong>{" "}
-              <code className="docs-inline-code">/r/index.json</code> lists every available
-              component in the collection.
-            </li>
-            <li>
-              <strong>Component files:</strong>{" "}
-              <code className="docs-inline-code">/r/&lt;slug&gt;.json</code> includes the exact
-              source code, target folder, and peer packages.
-            </li>
-          </ul>
-          <CodeBlock filename="Registry URLs" code={AGENT_REGISTRY_SNIPPET} />
+          <DocsAgentShowcase />
         </section>
 
-        <section id="why-effortless" className="docs-block">
-          <h2 className="docs-h2">Why it feels effortless</h2>
+        <section id="make-it-yours" className="docs-block">
+          <h2 className="docs-h2">Make it yours</h2>
           <p className="docs-prose">
-            Give Cursor, Claude Code, Codex, or Antigravity a single prompt and it can pull a
-            component and adapt it to your page right away:
+            Once added, every file lives inside your project as clean TypeScript and scoped CSS
+            Modules. Tell your agent what you want changed in plain English:
           </p>
-          <CodeBlock filename="Example prompt" code={AGENT_PROMPT_SNIPPET} />
           <ul className="docs-list">
             <li>
-              <strong>Zero manual wiring:</strong> Your agent downloads the files and installs only
-              the peer packages needed.
+              <strong>Swap your content:</strong> Ask it to plug in your own images, videos, titles,
+              or CMS data.
             </li>
             <li>
-              <strong>Clean code to edit:</strong> Each component is written in small, readable
-              TypeScript files and scoped CSS Modules, making it easy for an agent to change layout,
-              motion, or colors accurately.
+              <strong>Match your brand:</strong> Change colors, typography, spacing, or container
+              sizing without fighting an external library.
             </li>
             <li>
-              <strong>Real types in your repo:</strong> With{" "}
-              <code className="docs-inline-code">types.ts</code> and{" "}
-              <code className="docs-inline-code">constants.ts</code> right in your project, your
-              agent sees every prop and swaps in your own copy or media without guessing.
+              <strong>Tune the feel:</strong> Adjust motion speed, drag weight, or hover behavior
+              directly through typed props in <code className="docs-inline-code">config.ts</code>.
             </li>
           </ul>
         </section>
@@ -330,12 +315,13 @@ export function DocsArticleBody({ pageId, onNavigate }: DocsArticleBodyProps) {
           <h2 className="docs-h2">What&apos;s available now</h2>
           <ul className="docs-list">
             <li>
-              <strong>CLI:</strong> Live today via the registry URLs, and we&apos;re continuously
-              improving the install flow.
+              <strong>Copy for AI &amp; CLI:</strong> Live on every component page today, with{" "}
+              <code className="docs-inline-code">/llms.txt</code> available if your agent browses
+              the full catalog on its own.
             </li>
             <li>
               <strong>MCP:</strong> Coming soon. A dedicated Abyss MCP server is on the way so
-              agents can browse and add components natively without raw URLs.
+              agents can search and add components natively.
             </li>
           </ul>
         </section>

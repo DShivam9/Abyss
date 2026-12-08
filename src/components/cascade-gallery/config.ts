@@ -1,17 +1,40 @@
 import type { CSSProperties } from "react";
 
 export interface CascadeGalleryProps {
+  /** Image URLs displayed on the 3D rack cards.
+   * @content
+   */
   images?: string[];
+  /** Idle forward cruising speed along the diagonal rack.
+   * @default 0.016
+   */
   ambientDriftSpeed?: number;
+  /** Multiplier for mouse wheel scrolling speed.
+   * @default 0.0065
+   */
   scrollSensitivity?: number;
+  /** Spacing between neighboring cards along the rack.
+   * @default 0.22
+   */
   stepDist?: number;
+  /** How far a card lifts upward when hovered.
+   * @default 1.75
+   */
   hoverLiftMultiplier?: number;
+  /** How strongly cards tilt forward during fast scrolling.
+   * @default 1.0
+   */
   dominoLean?: number;
+  /** Maximum device pixel ratio for the WebGL canvas, capped at 2.
+   * @default 2
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
 }
 

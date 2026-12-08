@@ -1,42 +1,64 @@
-export const meta = {
-  name: "CinemaAisle",
-  subtitle: "3D Parabolic Video Corridor",
-  description:
-    "An endless 3D cinematic corridor featuring streaming video panels along curved parabolic gallery walls with real-time video reflections across an obsidian glass runway.",
-  type: "section" as const,
-  sizing: "fullscreen" as const,
-  peerDependencies: { three: "^0.168.0" },
-  files: ["index.tsx", "config.ts", "use-cinema-aisle.ts", "scene.ts", "styles.module.css"],
-  added: "2025-06-15",
-  updates: [
-    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
-    {
-      date: "2026-11-29",
-      note: "Extracted WebGL hook, added visibilitychange video/rAF pause, ResizeObserver, scoped container layout and input, guarded loseContext, and added shaders.ts to meta.files.",
-    },
-  ],
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
   id: "79",
-  label: "Cinema Aisle",
-  filename: "components/cinema-aisle/hero.png",
-  desc: "An endless 3D cinematic corridor featuring streaming video panels along curved parabolic gallery walls with real-time video reflections across an obsidian glass runway.",
   slug: "cinema-aisle",
+  name: "CinemaAisle",
+  label: "Cinema Aisle",
+  subtitle: "3D curved video corridor",
   category: "scroll",
-  subtype: "galleries",
-  tags: ["Three.js", "WebGL", "Gallery", "3D Corridor", "Video Wall", "Reflections"],
+  interactions: ["scroll", "drag", "hover"],
+  type: "section",
+  added: "2026-09-03",
+
+  intro:
+    "An endless 3D hall lined with curved video walls and dark floor reflections. Visitors glide forward automatically or scroll to travel faster through the clips.",
+
+  goodFor: [
+    "Fashion or luxury brand sites streaming campaign reels",
+    "Film studios showcasing trailers and director cuts",
+    "Digital exhibitions featuring looping video installations",
+  ],
+  notFor: [
+    "Static text pages or low-bandwidth mobile landing pages",
+    "Projects without short, compressed looping video clips",
+  ],
+
+  peerDependencies: {
+    three: "^0.168.0",
+  },
+  dependencyNotes: {
+    three: "Renders the 3D curved video walls and dark glass floor reflections",
+  },
+
+  sizing: "fullscreen",
+  touch: "Swipe vertically to glide faster or reverse through the corridor",
+  performance: {
+    pausesOffscreen: true,
+    phoneLoad: "heavy",
+  },
+  accessibility: {
+    reducedMotion: "Stops automatic cruising while keeping manual scroll control",
+    keyboard: "Not supported yet",
+    screenReader: "Canvas visuals are decorative; provide captions or links alongside if needed",
+  },
+
+  goodToKnow: [
+    "Wrap it in a full-height container (like 100vh), or the 3D canvas will not appear.",
+    "Use short muted MP4 clips under 2 MB each so playback stays smooth.",
+  ],
+
+  howItWorks: [
+    "Arranges curved video panels along parabolic side walls with instanced geometry.",
+    "Renders inverted planar floor reflections with distance fog falloff.",
+    "Pauses all video textures and WebGL rendering when scrolled off screen or tab-hidden.",
+  ],
+
+  files: ["index.tsx", "config.ts", "use-cinema-aisle.ts", "scene.ts", "styles.module.css"],
+  filename: "components/cinema-aisle/hero.png",
   previewType: "gallery",
-  overview:
-    "An infinite 3D gallery corridor rendering streaming video panels along mathematically curved parabolic walls. Features dynamic planar video reflections over a dark obsidian glass floor, dual-mode manual scroll scrubbing alongside autonomous ambient drift, and sub-pixel depth-fog culling for fluid high-framerate rendering.",
-  techStack: ["React", "Three.js", "WebGL", "TypeScript"],
-  useCases: [
-    "Luxury brand and fashion house flagships streaming runway collections and campaign reels across an infinite interactive corridor.",
-    "Film festival and production studio portfolios showcasing cinematic trailers and behind the scenes footage with ambient glass reflections.",
-    "Digital art exhibitions and virtual galleries curating video installations with responsive scroll momentum and continuous gallery drift.",
-  ],
-  engineeringNotes: [
-    "Constructs parabolic wall curves procedurally using Three.js instanced geometry and custom video texture samplers.",
-    "Renders real-time inverted planar reflections across an obsidian floor plane with distance-attenuated fog falloff.",
-    "Integrates dual-mode camera tracking supporting continuous passive velocity cruise with tactile pointer wheel scrubbing.",
-  ],
+  tags: ["3d", "video", "corridor", "scroll", "reflections", "threejs"],
+
   controls: [
     {
       type: "slider",
@@ -46,7 +68,6 @@ export const meta = {
       min: 0.0,
       max: 10.0,
       step: 0.2,
-      description: "Controls the parabolic lateral curvature of the side corridor walls.",
     },
     {
       type: "slider",
@@ -57,7 +78,6 @@ export const meta = {
       max: 2.0,
       step: 0.1,
       unit: "x",
-      description: "Multiplies wheel and pointer drag velocity across the corridor axis.",
     },
     {
       type: "slider",
@@ -67,8 +87,6 @@ export const meta = {
       min: 0.0,
       max: 1.0,
       step: 0.05,
-      description:
-        "Adjusts the opacity and gloss intensity of the dark obsidian floor reflections.",
     },
     {
       type: "slider",
@@ -79,7 +97,6 @@ export const meta = {
       max: 5.2,
       step: 0.1,
       unit: "m",
-      description: "Sets the lateral clearance distance between the left and right video walls.",
     },
     {
       type: "slider",
@@ -89,7 +106,17 @@ export const meta = {
       min: 0.0,
       max: 4.0,
       step: 0.1,
-      description: "Determines the continuous autonomous cruising speed through the video aisle.",
+    },
+  ],
+
+  updates: [
+    {
+      date: "2026-11-29",
+      note: "Paused videos and rendering on hidden tabs and improved container resize handling.",
+    },
+    {
+      date: "2026-11-27",
+      note: "Removed shared site helpers so the component copies cleanly into any React app.",
     },
   ],
 };
