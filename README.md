@@ -3,7 +3,9 @@
 <p align="center">Interactive component library for the web</p>
 
 <p align="center">
-  <a href="https://abssy.vercel.app/">Live Site</a>
+  <a href="https://abssy.vercel.app/">Live Site</a> ·
+  <a href="https://abssy.vercel.app/collection">Collection</a> ·
+  <a href="https://abssy.vercel.app/docs">Docs</a>
 </p>
 
 ---
