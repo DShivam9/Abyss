@@ -17,22 +17,13 @@
 
 <table>
   <tr>
-    <td><a href="https://abssy.vercel.app/components/gimbal-stream"><img src="public/components/gimbal-stream/hero.webp" alt="Gimbal Stream" /></a></td>
-    <td><a href="https://abssy.vercel.app/components/erosion-map"><img src="public/components/erosion-map/hero.webp" alt="Erosion Map" /></a></td>
-    <td><a href="https://abssy.vercel.app/components/theme-toggle-redesign"><img src="public/components/theme-toggle-redesign/hero.webp" alt="Theme Toggle Redesign" /></a></td>
-    <td><a href="https://abssy.vercel.app/components/cascade-gallery"><img src="public/components/cascade-gallery/hero.webp" alt="Cascade Gallery" /></a></td>
+    <td colspan="2"><a href="https://abssy.vercel.app/components/gimbal-stream"><img src=".github/readme/gimbal-stream.webp" alt="Gimbal Stream" /></a></td>
+    <td colspan="2"><a href="https://abssy.vercel.app/components/cyclorama-matrix"><img src=".github/readme/cyclorama-matrix.webp" alt="Cyclorama Matrix" /></a></td>
+    <td colspan="2"><a href="https://abssy.vercel.app/components/polyptych-formation"><img src=".github/readme/polyptych-formation.webp" alt="Polyptych Formation" /></a></td>
   </tr>
   <tr>
-    <td><a href="https://abssy.vercel.app/components/paper-curve"><img src="public/components/paper-curve/hero.webp" alt="Paper Curve" /></a></td>
-    <td><a href="https://abssy.vercel.app/components/cursor-fall"><img src="public/components/cursor-fall/hero.webp" alt="Cursor Fall" /></a></td>
-    <td><a href="https://abssy.vercel.app/components/hover-media-stream"><img src="public/components/hover-media-stream/hero.webp" alt="Hover Media Stream" /></a></td>
-    <td><a href="https://abssy.vercel.app/components/3d-shatter-sphere"><img src="public/components/3d-shatter-sphere/hero.webp" alt="3D Shatter Sphere" /></a></td>
-  </tr>
-  <tr>
-    <td><a href="https://abssy.vercel.app/components/ripple-scramble"><img src="public/components/ripple-scramble/hero.webp" alt="Ripple Scramble" /></a></td>
-    <td><a href="https://abssy.vercel.app/components/dual-wave"><img src="public/components/dual-wave/hero.webp" alt="Twin Wave" /></a></td>
-    <td><a href="https://abssy.vercel.app/components/tracklist-gallery"><img src="public/components/tracklist-gallery/hero.webp" alt="Tracklist Gallery" /></a></td>
-    <td><a href="https://abssy.vercel.app/components/parallax-bleed"><img src="public/components/parallax-bleed/hero.webp" alt="Parallax Bleed" /></a></td>
+    <td colspan="3"><a href="https://abssy.vercel.app/components/logo-folio"><img src=".github/readme/logo-folio.webp" alt="Logo Folio" /></a></td>
+    <td colspan="3"><a href="https://abssy.vercel.app/components/theme-toggle-redesign"><img src=".github/readme/theme-toggle-redesign.webp" alt="Theme Toggle Redesign" /></a></td>
   </tr>
 </table>
 
