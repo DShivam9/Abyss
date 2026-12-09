@@ -1,121 +1,87 @@
-<h1 align="center">ABYSS</h1>
+<h1 align="center">Abyss</h1>
 
-<p align="center">Interactive component library for the web</p>
+<p align="center"><strong>Animated React components, tuned by hand.</strong></p>
 
 <p align="center">
-  <a href="https://abssy.vercel.app/">Live Site</a> ·
-  <a href="https://abssy.vercel.app/collection">Collection</a> ·
-  <a href="https://abssy.vercel.app/docs">Docs</a>
+  22 interactions built on shaders, scroll, 3D and physics.<br />
+  Tweak them live, or hand them to your agent.
 </p>
 
----
+<p align="center">
+  <a href="https://abssy.vercel.app/collection">Collection</a> ·
+  <a href="https://abssy.vercel.app/docs">Docs</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#use-it-with-your-agent">Agents</a> ·
+  <a href="https://abssy.vercel.app/releases">Releases</a>
+</p>
 
-## About
+<table>
+  <tr>
+    <td><a href="https://abssy.vercel.app/components/gimbal-stream"><img src="public/components/gimbal-stream/hero.webp" alt="Gimbal Stream" /></a></td>
+    <td><a href="https://abssy.vercel.app/components/erosion-map"><img src="public/components/erosion-map/hero.webp" alt="Erosion Map" /></a></td>
+    <td><a href="https://abssy.vercel.app/components/theme-toggle-redesign"><img src="public/components/theme-toggle-redesign/hero.webp" alt="Theme Toggle Redesign" /></a></td>
+    <td><a href="https://abssy.vercel.app/components/cascade-gallery"><img src="public/components/cascade-gallery/hero.webp" alt="Cascade Gallery" /></a></td>
+  </tr>
+  <tr>
+    <td><a href="https://abssy.vercel.app/components/paper-curve"><img src="public/components/paper-curve/hero.webp" alt="Paper Curve" /></a></td>
+    <td><a href="https://abssy.vercel.app/components/cursor-fall"><img src="public/components/cursor-fall/hero.webp" alt="Cursor Fall" /></a></td>
+    <td><a href="https://abssy.vercel.app/components/hover-media-stream"><img src="public/components/hover-media-stream/hero.webp" alt="Hover Media Stream" /></a></td>
+    <td><a href="https://abssy.vercel.app/components/3d-shatter-sphere"><img src="public/components/3d-shatter-sphere/hero.webp" alt="3D Shatter Sphere" /></a></td>
+  </tr>
+  <tr>
+    <td><a href="https://abssy.vercel.app/components/ripple-scramble"><img src="public/components/ripple-scramble/hero.webp" alt="Ripple Scramble" /></a></td>
+    <td><a href="https://abssy.vercel.app/components/dual-wave"><img src="public/components/dual-wave/hero.webp" alt="Twin Wave" /></a></td>
+    <td><a href="https://abssy.vercel.app/components/tracklist-gallery"><img src="public/components/tracklist-gallery/hero.webp" alt="Tracklist Gallery" /></a></td>
+    <td><a href="https://abssy.vercel.app/components/parallax-bleed"><img src="public/components/parallax-bleed/hero.webp" alt="Parallax Bleed" /></a></td>
+  </tr>
+</table>
 
-Abyss is an open-source collection of interactive, animated React components built for creative web projects. It focuses on visual effects that are difficult to build from scratch: GPU shaders, scroll-driven animations, 3D viewports, cursor interactions, and image galleries with depth.
+## What's inside
 
-The library currently contains **22 components**. Each component is self-contained, individually importable, and ships with a live preview, adjustable controls, and viewable source code on the website. Every interaction is built with delta-time corrected animations for display-adaptive high-refresh-rate performance and tactile physics-driven feedback.
+Every component has a live preview with settings you can tweak, and the full source to read or copy. New ones land regularly.
 
-Abyss is structured as a monorepo. The `apps/web` workspace is the website you see at [abssy.vercel.app](https://abssy.vercel.app/). The `packages/core` workspace holds every component.
+| Category    | Count | What you'll find                                                 |
+| ----------- | ----: | ---------------------------------------------------------------- |
+| Scroll      |     7 | Curved feeds, pinned reveals, photos that dissolve as you scroll |
+| Interaction |     5 | Cursor trails, physics toys, loaders and a theme switch you pull |
+| 3D          |     4 | Card carousels, photo spheres and curved grids you can drag      |
+| Gallery     |     4 | Photo walls, card reels and an audio index with artwork          |
+| Text        |     2 | Type that scrambles on click or opens into video on hover        |
 
----
+Browse all of them in the [collection](https://abssy.vercel.app/collection).
 
-## What's Inside
+## Install
 
-A few highlights from the collection:
-
-| Component               | What It Does                                                                                                                        |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `gooey-loop`            | Infinite editorial card reel where full-bleed photos show through bold letter cutouts that liquefy and drip on hover                |
-| `gimbal-stream`         | Infinite-scroll 3D gallery inside a ray-marched obsidian chamber with five gimbal-mounted card rings and liquid mercury centerpiece |
-| `cascade-gallery`       | Editorial 3D diagonal conveyor gallery with thermal emulsion reveal, lateral tab pull, and a live mechanical chronometer            |
-| `theme-toggle-redesign` | Two reimagined light/dark toggles: a 3D plunge dial with expanding screen wave, and a lamp pull cord with Verlet bead physics       |
-| `hover-media-stream`    | Typography stream with aperture-unroll video reveals and frame-synced ambient backlighting on hover                                 |
-| `erosion-map`           | Scroll-driven Perlin noise erosion that weathers images away layer by layer with glowing active edges                               |
-| `accordion-wall`        | Architectural accordion wall with dynamic physical unfolding, responsive typography, and tactile panel states                       |
-
-Browse the full collection at [abssy.vercel.app/collection](https://abssy.vercel.app/collection).
-
----
-
-## Tech Stack
-
-| Layer           | Technology                                               |
-| --------------- | -------------------------------------------------------- |
-| Framework       | Next.js 15, React 19, TypeScript                         |
-| 3D Rendering    | Three.js, React Three Fiber, Custom GLSL Shaders         |
-| Animation       | GSAP with ScrollTrigger, Framer Motion, View Transitions |
-| Scrolling       | Lenis                                                    |
-| Styling         | Tailwind CSS, CSS Modules                                |
-| Package Manager | npm workspaces (monorepo)                                |
-
----
-
-## Setup
-
-```bash
-npm install
-npm run dev
-```
-
-Requires Node.js 18+. The dev server runs at `localhost:3000`.
-
-To build for production:
+Add any component with the [shadcn](https://ui.shadcn.com/docs/cli) CLI:
 
 ```bash
-npm run build
+npx shadcn@latest add https://abssy.vercel.app/r/gimbal-stream.json
 ```
 
----
+Swap `gimbal-stream` for any component name from the [collection](https://abssy.vercel.app/collection). The files land in `components/<name>/` and any packages it needs (`three`, `gsap`, `lenis`) install with it.
 
-## Repository Layout
+Prefer to copy by hand? Open a component's page, copy the source, and paste it into your project.
 
+## Use it with your agent
+
+Every component page has a **Copy prompt for your AI** button. Paste it into Claude Code, Cursor, Codex or Antigravity and it installs and wires the component for you.
+
+Abyss also works with the shadcn MCP server, so your agent can browse and add components on its own. Add the registry to your `components.json`:
+
+```json
+{
+  "registries": {
+    "@abyss": "https://abssy.vercel.app/r/{name}.json"
+  }
+}
 ```
-abyss/
-├── apps/web/           Next.js website
-├── packages/core/      Component source code
-```
 
-Each component in `packages/core/src/components/` has its own directory containing the React component, any GLSL shaders it uses, and its type definitions.
-
-The website reads from a component registry (`apps/web/src/lib/registry/`) that maps slugs to metadata and dynamic imports. Adding a new component means adding it to this registry and placing its code in the core package.
-
----
-
-## How Components Work
-
-Every component in Abyss follows the same interface. They receive a standard props object (`VesselComponentProps`) and render inside a container that handles resizing, error boundaries, and control panels.
-
-Components are loaded via `next/dynamic` with `ssr: false` since most rely on browser APIs (WebGL, Canvas, IntersectionObserver). This means they are code-split by default and don't affect initial page load for routes that don't use them.
-
-The website provides a control panel for each component. Controls are defined as metadata in the registry (sliders, toggles, selects, color pickers) and passed to the component as props. This lets users experiment with parameters without touching code.
-
----
+Then connect your client, for example `npx shadcn@latest mcp init --client claude`, and ask for what you need.
 
 ## Contributing
 
-Contributions are accepted via pull requests.
+Ideas and fixes are welcome. Open an issue before starting a new component or a big change. Read the [contribution guide](./CONTRIBUTING.md) for setup and rules.
 
-If the change is non-trivial (new component, architectural change, dependency addition), open an issue first to discuss the approach. Small fixes and improvements can go straight to a PR.
+## License
 
-All PRs should include a clear description of what changed and why.
-
----
-
-## License and Usage
-
-Apache License 2.0. Free for personal and commercial use.
-
-You can use Abyss components in your own projects, modify them, and distribute them. If you modify the source, you must state what you changed. Attribution is appreciated but not legally required beyond what the license asks.
-
-You get a patent grant from every contributor, meaning you can use the code without worrying about patent claims from the people who wrote it.
-
-You may not re-publish the library itself as your own product.
-
-Full license text in [LICENSE](./LICENSE).
-
----
-
-<p align="center">
-  <a href="https://abssy.vercel.app/">abssy.vercel.app</a>
-</p>
+[Apache 2.0](./LICENSE). Free for personal and commercial use.
