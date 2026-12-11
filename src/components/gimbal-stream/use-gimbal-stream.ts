@@ -227,13 +227,20 @@ export function useGimbalStream({
     container.addEventListener("touchstart", onTouchStart, { passive: true });
     container.addEventListener("touchmove", onTouchMove, { passive: true });
 
+    let resizeCommitTimer: number | null = null;
     const resizeObserver = new ResizeObserver(() => {
       const next = getSize();
       containerWidth = next.width;
       containerHeight = next.height;
       camera.aspect = containerWidth / containerHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(containerWidth, containerHeight);
+      if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
+      resizeCommitTimer = window.setTimeout(() => {
+        resizeCommitTimer = null;
+        if (isDisposed) return;
+        renderer.setSize(containerWidth, containerHeight, false);
+        renderer.render(scene, camera);
+      }, 120);
     });
     resizeObserver.observe(container);
 
@@ -527,6 +534,7 @@ export function useGimbalStream({
 
     return () => {
       isDisposed = true;
+      if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
       observer.disconnect();
       resizeObserver.disconnect();
       stopLoop();

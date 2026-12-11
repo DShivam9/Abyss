@@ -16,6 +16,10 @@
   --text-secondary: #eceae5;
   --text-muted: #86857f;
 
+  /* Accent (Hang-Tag Orange) */
+  --accent: #ff5e1a;
+  --accent-ink: #080808;
+
   /* Borders */
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.18);
@@ -44,6 +48,9 @@ html[data-theme="light"] {
   --text-primary: #080808;
   --text-secondary: #1a1a1a;
   --text-muted: #6e6e6a;
+
+  --accent: #ff5e1a;
+  --accent-ink: #080808;
 
   --border-subtle: rgba(0, 0, 0, 0.08);
   --border-strong: rgba(0, 0, 0, 0.18);

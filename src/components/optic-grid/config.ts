@@ -14,32 +14,33 @@ export interface OpticImageItem {
 }
 
 export interface OpticGridProps {
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
-  /**
-   * Initial active layout mode.
+  /** Starting grid layout preset.
    * @default "contact"
    */
   defaultMode?: OpticGridMode;
 
-  /**
-   * Initial optical transition filter effect.
+  /** Optical filter preset applied mid-transition when layouts morph.
    * @default "none"
    */
   defaultFx?: OpticGridFx;
 
-  /**
-   * Initial scale percentage.
+  /** Starting grid zoom percentage.
    * @default "75"
    */
   defaultScale?: OpticGridScale;
 
-  /**
-   * Whether to display the top control header (Layout, Brand, Optics, Scale).
+  /** Show the built-in top toolbar for layout, filter, and scale controls.
    * @default true
    */
   showControls?: boolean;

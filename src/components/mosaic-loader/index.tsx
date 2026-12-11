@@ -66,7 +66,7 @@ export default function MosaicLoader({
       style={{
         position: "fixed",
         inset: 0,
-        width: "100vw",
+        width: "100%",
         height: "100vh",
         zIndex: 20,
         background: "#fafaf9",

@@ -1,63 +1,84 @@
-export const meta = {
-  // Standardized registry metadata (Section 4.1)
-  name: "AccordionWall",
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "38",
   slug: "accordion-wall",
-  description:
-    "Vertical image pillars that rise on hover and expand into a fullscreen gallery with ambient mood lighting.",
-  type: "section" as const,
-  sizing: "any" as const,
-  peerDependencies: {
-    gsap: "^3.12.5",
+  name: "AccordionWall",
+  label: "Pillar Gallery",
+  subtitle: "Rising vertical photo pillars with click-to-expand view",
+  intro:
+    "A row of tall image pillars that lift smoothly when hovered while neighboring panels peek alongside. Clicking any pillar expands it into a full-height spotlight tinted by its mood color.",
+
+  category: "gallery",
+  interactions: ["hover", "click"],
+  type: "section",
+  sizing: "contained",
+  touch: "Tap any panel on touch screens to expand it and view its full artwork and caption.",
+  tags: ["GSAP", "Gallery", "Accordion", "Hover", "Flexbox"],
+  previewType: "transition",
+  filename: "components/accordion-wall/art-01.webp",
+
+  goodFor: [
+    "Design portfolios showcasing 4 to 8 featured projects in one row",
+    "Architecture and interior studios pairing vertical imagery with spotlight views",
+    "Curated photography series with per-image background mood tinting",
+  ],
+  notFor: [
+    "Large catalogs with more than 8 items at once",
+    "Narrow mobile viewports where 8 vertical columns become too thin",
+  ],
+
+  goodToKnow: [
+    "Keep panelCount between 4 and 8 so each vertical pillar stays wide enough to read cleanly.",
+    "Click the expanded pillar again, click outside it, or press Escape to collapse back to the row.",
+    "Pass moodColor on each item to smoothly tint the background while that pillar is active.",
+  ],
+
+  performance: {
+    phoneLoad: "light",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Skips the opening stagger and snaps hover and expand states without sliding.",
+    keyboard: "Press Escape to close an expanded pillar.",
+    screenReader: "Each panel renders its title and description inside semantic elements.",
+  },
+
+  howItWorks: [
+    "Flexbox arranges 4 to 8 vertical pillars inside the stage.",
+    "Hovering triggers GSAP tweens that raise the hovered pillar and gently lift its immediate neighbors; clicking expands the pillar's height and flex share while dimming siblings and fading the stage background to the item's mood color.",
+  ],
+
+  peerDependencies: { gsap: "^3.12.5" },
+  dependencyNotes: {
+    gsap: "Animates pillar height, flex width, sibling peek offsets, and mood color fades.",
   },
   files: ["index.tsx", "config.ts", "use-accordion-motion.ts", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-07-14",
   updates: [
     {
       date: "2026-11-27",
-      note: "Made standalone by removing shared engine/meta imports.",
+      note: "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup.",
     },
     {
       date: "2026-11-29",
-      note: "Added gsap.context cleanup, prefers-reduced-motion, container-relative sizing, wired speed prop, and fixed GSAP easing.",
+      note: "Gsap.context cleanup, reduced motion, container sizing, and speed prop.",
     },
   ],
-  tags: ["GSAP", "Flexbox", "Crease Shadows"],
 
-  // Existing site fields kept until Phase 2 deletes component-details.ts
-  id: "38",
-  label: "Pillar Gallery",
-  filename: "components/accordion-wall/art-01.webp",
-  desc: "Vertical image pillars that rise on hover and expand into a towering fullscreen gallery with ambient lighting and floating typography.",
-  category: "gallery",
-  subtype: "accordion",
-  previewType: "transition" as const,
-  overview:
-    "A row of monolithic image pillars that ascend and brighten on hover, expanding into an immersive fullscreen showcase with ambient color echoes and synchronized typographic reveals.",
-  techStack: ["React", "GSAP", "Tailwind CSS"],
-  useCases: [
-    "Visual design portfolios presenting featured client projects as towering interactive pillars.",
-    "Architecture and interior design studios displaying building portfolios with seamless fullscreen expansion.",
-    "Curated photography collections and gallery retrospectives exploring artwork with ambient mood lighting.",
-  ],
-  engineeringNotes: [
-    "Executes FLIP expansion from exact pillar coordinates directly into a 91vh hero viewport.",
-    "Dynamic harmonic sibling displacement scales neighboring pillars outward with exponential damping.",
-    "Ambient color echoes extract mood hues to tint background void lighting in real time.",
-  ],
   controls: [
     {
-      type: "slider" as const,
+      type: "slider",
       key: "panelCount",
       label: "Panels",
       default: 8,
       min: 4,
       max: 8,
       step: 1,
-      description:
-        "Controls the number of active image pillars rendered across the gallery matrix.",
     },
     {
-      type: "slider" as const,
+      type: "slider",
       key: "speed",
       label: "Speed",
       default: 1.35,
@@ -65,8 +86,6 @@ export const meta = {
       max: 2.0,
       step: 0.05,
       unit: "s",
-      description:
-        "Sets the transition duration in seconds for hover ascents and fullscreen expansions.",
     },
   ],
 };

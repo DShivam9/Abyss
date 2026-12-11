@@ -1,42 +1,71 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "83",
+  slug: "paper-curve",
   name: "PaperCurve",
-  description:
-    "Photos and videos roll into view and flatten out like sheets of paper flowing across a printing press.",
-  type: "effect" as const,
-  sizing: "any" as const,
+  label: "Paper Curve",
+  subtitle: "Curved WebGL scroll feed for photos and videos",
+  intro:
+    "Photos and videos roll up from the bottom, flatten across the screen, and curl away at the top like paper on a press. Adjacent items glide past each other with smooth depth as you scroll.",
+
+  category: "scroll",
+  interactions: ["scroll"],
+  type: "section",
+  sizing: "contained",
+  touch: "Swipe vertically to drive the curved 3D paper gallery along its scroll path.",
+  tags: ["Three.js", "WebGL", "Lenis", "Gallery", "Video"],
+  previewType: "gallery",
+  bgColor: "#eae7e1",
+  filename: "components/paper-curve/hero.webp",
+
+  goodFor: [
+    "Mixed-aspect photo and video portfolios without rigid grids",
+    "Editorial stories with large visual spreads",
+    "Product showcases combining stills and short looping clips",
+  ],
+  notFor: [
+    "Interactive HTML forms or clickable UI cards inside the stream",
+    "Pages that cannot spare a WebGL post-processing pass",
+  ],
+
+  goodToKnow: [
+    "Renders inside its own scrollable container, so give the wrapper a defined height such as h-screen.",
+    "Keeps every image and video at its natural aspect ratio without cropping or stretching.",
+    "Automatically pauses video textures when they scroll out of view to save memory and battery.",
+  ],
+
+  performance: {
+    phoneLoad: "medium",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Flattens the curved shader warp and turns off smooth wheel inertia.",
+    keyboard: "Standard page scrolling with Page Up, Page Down, and Arrow keys.",
+    screenReader: "Decorative WebGL image gallery; place descriptive captions or headings nearby.",
+  },
+
+  howItWorks: [
+    "DOM layout blocks define where each photo or video sits in the scroll flow, and Three.js mirrors their exact pixel bounds onto WebGL planes.",
+    "The scene renders into an off-screen texture, then a post-processing fragment shader bends the frame based on vertical position and Lenis scroll speed.",
+  ],
+
   peerDependencies: { three: "^0.168.0", lenis: "^1.1.13" },
+  dependencyNotes: {
+    three: "Renders the media planes and the curved paper post-processing shader.",
+    lenis: "Provides smooth scroll inertia and velocity values that drive the curve bend.",
+  },
   files: ["index.tsx", "use-paper-curve.ts", "config.ts", "shaders.ts", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-09-30",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
     {
       date: "2026-11-29",
-      note: "Extracted WebGL/Lenis hook, scoped canvas to container bounds with ResizeObserver, added visibilitychange, reduced-motion flattening, dpr prop, and laptop-friendly spacing.",
+      note: "Extract webgl hook, scoped canvas, visibilitychange, loseContext, reduced motion.",
     },
   ],
-  id: "83",
-  label: "Paper Curve",
-  filename: "components/paper-curve/hero.webp",
-  desc: "Photos and videos roll into view and flatten out like sheets of paper flowing across a printing press.",
-  slug: "paper-curve",
-  category: "interaction",
-  subtype: "galleries",
-  bgColor: "#eae7e1",
-  tags: ["Three.js", "WebGL", "Gallery", "Paper Curve", "Curved Scroll", "Lenis", "Video Stream"],
-  previewType: "gallery",
-  overview:
-    "As you scroll, images and videos roll up from the bottom, softly fade into view, and flatten out across the screen. Adjacent photos glide past each other with smooth layer depth, bending more when you scroll fast and settling gently when you stop, before curling away at the top.",
-  techStack: ["React", "Three.js", "WebGL", "Lenis", "TypeScript"],
-  useCases: [
-    "Creative studios & portfolios: Mixes vertical portraits, square clips, and wide panoramas together naturally without a rigid box grid.",
-    "Editorial stories: Turns a long scroll into a tactile experience where photos gently shift in depth as you read.",
-    "Product showcases: Gives device photos and videos a physical, cinematic presence that feels alive to the touch.",
-  ],
-  engineeringNotes: [
-    "Locks every photo and video to its natural proportions so nothing stretches or distorts.",
-    "Smoothly adjusts to your screen’s native refresh rate for fluid scrolling on any display.",
-    "Automatically pauses videos when they scroll off-screen to keep the experience fast and responsive.",
-  ],
+
   controls: [
     {
       type: "slider",
@@ -46,7 +75,6 @@ export const meta = {
       min: 0.0,
       max: 1.2,
       step: 0.02,
-      description: "How much the gallery rolls like curved paper.",
     },
     {
       type: "slider",
@@ -56,7 +84,6 @@ export const meta = {
       min: 0.0,
       max: 0.3,
       step: 0.01,
-      description: "How dynamically the page bends when you scroll fast.",
     },
     {
       type: "slider",
@@ -66,7 +93,6 @@ export const meta = {
       min: 0.0,
       max: 1.0,
       step: 0.05,
-      description: "Smooth gliding depth between adjacent photos.",
     },
     {
       type: "slider",
@@ -76,7 +102,6 @@ export const meta = {
       min: 0.0,
       max: 0.8,
       step: 0.05,
-      description: "How softly media curls away as it leaves the top of the screen.",
     },
   ],
 };

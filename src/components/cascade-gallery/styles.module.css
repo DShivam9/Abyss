@@ -130,6 +130,13 @@
   will-change: transform;
 }
 
+@container (max-width: 820px) {
+  .phraseLeft,
+  .phraseRight {
+    display: none;
+  }
+}
+
 .canvas {
   position: absolute;
   inset: 0;

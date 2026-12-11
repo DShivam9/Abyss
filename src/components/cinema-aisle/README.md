@@ -1,51 +1,97 @@
+<!-- AUTO-GENERATED FROM meta.ts & config.ts. DO NOT EDIT DIRECTLY. -->
+
 # Cinema Aisle
 
-An endless 3D cinematic corridor featuring streaming video panels along curved parabolic gallery walls with real-time video reflections across an obsidian glass runway.
+> 3D curved video corridor · Category: Scroll · Interaction: Scroll, Drag, Hover · Added Sep 3, 2026 · Updated Nov 29, 2026
 
-## Installation
+An endless 3D hall lined with curved video walls and dark floor reflections. Visitors glide forward automatically or scroll to travel faster through the clips.
+
+## At a Glance
+
+| Property          | Value                                                            |
+| ----------------- | ---------------------------------------------------------------- |
+| Category          | Scroll                                                           |
+| Interaction Type  | Scroll, Drag, Hover                                              |
+| Layout Size       | Fills screen (100vh)                                             |
+| Touch Support     | Swipe vertically to glide faster or reverse through the corridor |
+| Reduced Motion    | Stops automatic cruising while keeping manual scroll control     |
+| Page Weight       | Heavy (8.7 KB gzip + three)                                      |
+| External Packages | `three` (^0.168.0)                                               |
+
+## Install
 
 ```bash
-npm install three
+npx shadcn@latest add https://abssy.vercel.app/r/cinema-aisle.json
 ```
 
-## Usage
+| Package | Version    | Why it is needed                                                   |
+| ------- | ---------- | ------------------------------------------------------------------ |
+| `three` | `^0.168.0` | Renders the 3D curved video walls and dark glass floor reflections |
+
+## Quick Usage
 
 ```tsx
-import { CinemaAisle } from "";
+import { CinemaAisle } from "@/components/cinema-aisle";
 
 export default function Example() {
   return (
-    <div className="relative w-screen h-screen bg-black">
-      <CinemaAisle
-        title="Cinema Aisle"
-        curveFlare={6.2}
-        scrollSpeed={1.0}
-        reflectionSheen={0.88}
-        corridorWidth={3.5}
-        driftSpeed={2.0}
-      />
-    </div>
+    <section style={{ height: "100vh", width: "100%" }}>
+      <CinemaAisle />
+    </section>
   );
 }
 ```
 
-## Props
+## When to Use
 
-| Prop              | Type                  | Default          | Description                                                                                |
-| :---------------- | :-------------------- | :--------------- | :----------------------------------------------------------------------------------------- |
-| `videos`          | `string[]`            | `DEFAULT_VIDEOS` | Array of video URLs to stream across the corridor panels. Defaults to 16 video clips.      |
-| `curveFlare`      | `number`              | `6.2`            | Parabolic flare curvature of the aisle walls (0.0 straight to 10.0 deep curve).            |
-| `scrollSpeed`     | `number`              | `1.0`            | Navigation scroll velocity multiplier (0.5x to 2.0x).                                      |
-| `reflectionSheen` | `number`              | `0.88`           | Obsidian floor reflection sheen opacity (0.0 void to 1.0 high-gloss satin).                |
-| `corridorWidth`   | `number`              | `3.5`            | Lateral corridor width between left and right video walls (2.4 to 5.2).                    |
-| `driftSpeed`      | `number`              | `2.0`            | Ambient auto-drift cruise velocity (0.0 paused to 4.0 fast cruise).                        |
-| `title`           | `string`              | `"Cinema Aisle"` | Optional title displayed in the cinematic font at top-center. Set to empty string to hide. |
-| `className`       | `string`              | `""`             | Optional CSS class name passed to the container element.                                   |
-| `style`           | `React.CSSProperties` | `{}`             | Optional inline styles passed to the container element.                                    |
+**Good for:**
 
-## Features
+- Fashion or luxury brand sites streaming campaign reels
+- Film studios showcasing trailers and director cuts
+- Digital exhibitions featuring looping video installations
 
-- **Parabolic Wall Curvature**: Video panels dynamically conform to a parabolic mathematical flare, creating natural optical compression into the vanishing point.
-- **Obsidian Floor Reflections**: Real-time planar video reflection geometry with distance-attenuated exponential fog falloff.
-- **Dual-Mode Navigation**: Combines autonomous ambient cruising with responsive tactile mouse wheel and drag scrub.
-- **High-Framerate Video Streaming**: Utilizes hardware-accelerated video texture uploads with adaptive pixel ratio scaling.
+**Not ideal for:**
+
+- Static text pages or low-bandwidth mobile landing pages
+- Projects without short, compressed looping video clips
+
+## Settings (Props)
+
+| Setting           | Required | Default          | Options         | What it does                                               |
+| ----------------- | -------- | ---------------- | --------------- | ---------------------------------------------------------- |
+| `className`       | No       | `""`             | `string`        | Extra CSS class added to the outer wrapper.                |
+| `style`           | No       | `{}`             | `CSSProperties` | Inline styles added to the outer wrapper.                  |
+| `dpr`             | No       | `2`              | `number`        | Pixel density cap for canvas rendering (1 to 2).           |
+| `videos`          | No       | `DEFAULT_VIDEOS` | `string[]`      | Looping MP4 video URLs displayed along the corridor walls. |
+| `curveFlare`      | No       | `6.2`            | 0 to 10         | How strongly the side walls curve outward.                 |
+| `scrollSpeed`     | No       | `1.0`            | 0.5x to 2x      | Multiplier for wheel and touch scroll speed.               |
+| `reflectionSheen` | No       | `0.88`           | 0 to 1          | Brightness of the dark glass floor reflections (0 to 1).   |
+| `corridorWidth`   | No       | `3.5`            | 2.4m to 5.2m    | Distance between the left and right video walls.           |
+| `driftSpeed`      | No       | `2.0`            | 0 to 4          | Automatic forward cruise speed when idle.                  |
+
+## Good to Know
+
+- Wrap it in a full-height container (like 100vh), or the 3D canvas will not appear.
+- Use short muted MP4 clips under 2 MB each so playback stays smooth.
+
+## Speed & Accessibility
+
+| Check            | Details                                                                      |
+| ---------------- | ---------------------------------------------------------------------------- |
+| Page weight      | Heavy (8.7 KB gzip + three)                                                  |
+| Off-screen pause | Yes, pauses automatically when scrolled away                                 |
+| Phone load       | Heavy                                                                        |
+| Reduced motion   | Stops automatic cruising while keeping manual scroll control                 |
+| Keyboard         | Not supported yet                                                            |
+| Screen reader    | Canvas visuals are decorative; provide captions or links alongside if needed |
+
+## How It Works
+
+- Arranges curved video panels along parabolic side walls with instanced geometry.
+- Renders inverted planar floor reflections with distance fog falloff.
+- Pauses all video textures and WebGL rendering when scrolled off screen or tab-hidden.
+
+## Changelog
+
+- **Nov 29, 2026:** Paused videos and rendering on hidden tabs and improved container resize handling.
+- **Nov 27, 2026:** Removed shared site helpers so the component copies cleanly into any React app.

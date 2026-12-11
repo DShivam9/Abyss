@@ -1,32 +1,25 @@
 import type { CSSProperties } from "react";
 
 export interface ThemeToggleRedesignProps {
-  /**
-   * Visual toggle variant: machined 3D plunge dial or physical hanging lamp cord.
+  /** Switch between the 3D push dial and the hanging physics lamp cord.
    * @default "dial"
    */
   variant?: "dial" | "lamp";
 
-  /**
-   * Whether acoustic sound effects play on toggle engage and release.
+  /** Play synthesized mechanical click audio on engage and release.
    * @default true
    */
   enableAudio?: boolean;
 
-  /**
-   * Optional device pixel ratio cap override for the lamp cord canvas.
-   * Defaults to Math.min(window.devicePixelRatio || 1, 2).
+  /** Maximum device pixel ratio for the lamp cord canvas, capped at 2.
+   * @default 2
    */
   dpr?: number;
 
-  /**
-   * Optional CSS class name applied to the container element.
-   */
+  /** Extra CSS class applied to the outer container. */
   className?: string;
 
-  /**
-   * Optional inline styles applied to the container element.
-   */
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
 }
 

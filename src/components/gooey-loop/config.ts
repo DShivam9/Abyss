@@ -12,49 +12,50 @@ export interface PlateItem {
 }
 
 export interface GooeyLoopProps {
+  /** Extra CSS class applied to the outer wrapper. */
   className?: string;
+  /** Inline styles applied to the outer wrapper. */
   style?: CSSProperties;
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
-  /**
-   * Title text displayed at the top center.
+  /** Heading shown at the top center of the reel.
    * @default "GOOEY LOOP"
+   * @content
    */
   title?: string;
 
-  /**
-   * Caption text displayed at the bottom center.
+  /** Caption shown at the bottom center of the reel.
    * @default "SCROLL & DRAG"
+   * @content
    */
   caption?: string;
 
-  /**
-   * Custom plate items. If not provided, defaults to all 16 editorial plates.
+  /** Custom card plates with cutout text and image URLs.
+   * @content
    */
   plates?: PlateItem[];
 
-  /**
-   * Scroll speed multiplier for wheel & virtual scroll.
-   * @default 1.8
+  /** Speed multiplier for mouse wheel and trackpad scrolling.
+   * @default 1.0
    */
   scrollSpeed?: number;
 
-  /**
-   * Inner image parallax displacement intensity.
+  /** Horizontal image drift distance in pixels as cards cross center.
    * @default 120
    */
   parallaxIntensity?: number;
 
-  /**
-   * Autonomous right-to-left glide when user is idle.
+  /** Slowly glide cards from right to left while idle.
    * @default true
    */
   autoDrift?: boolean;
 
-  /**
-   * Autonomous glide speed in pixels per second.
+  /** Idle glide velocity in pixels per second.
    * @default 55
    */
   autoDriftSpeed?: number;

@@ -1,0 +1,240 @@
+/* Per-part handcrafted SVG micro-animations (triggered by parent button hover) */
+
+.ui-anim-icon {
+  overflow: visible;
+  display: block;
+}
+
+/* 1. Copy: front & back sheets peel apart gently */
+.ui-copy-back,
+.ui-copy-front {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+button:hover:not(:disabled):not(.is-copied) .ui-copy-back {
+  transform: translate(-1.35px, -1.35px);
+}
+
+button:hover:not(:disabled):not(.is-copied) .ui-copy-front {
+  transform: translate(1.35px, 1.35px);
+}
+
+/* 2. Sparkles: pure staggered twinkle across all three stars (zero tilt) */
+.ui-sparkle-main,
+.ui-sparkle-top,
+.ui-sparkle-bottom {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+button:hover:not(:disabled):not(.is-copied) .ui-sparkle-main {
+  animation: ui-twinkle-main 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+button:hover:not(:disabled):not(.is-copied) .ui-sparkle-top {
+  animation: ui-twinkle 700ms cubic-bezier(0.22, 1, 0.36, 1) 70ms forwards;
+}
+
+button:hover:not(:disabled):not(.is-copied) .ui-sparkle-bottom {
+  animation: ui-twinkle 700ms cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+}
+
+@keyframes ui-twinkle-main {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  42% {
+    opacity: 0.65;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ui-twinkle {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.25;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 3. Download: tray stays planted; only the arrow glides down into tray */
+.ui-dl-arrow {
+  transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+button:hover:not(:disabled):not(.is-copied) .ui-dl-arrow {
+  transform: translateY(2.2px);
+}
+
+/* 4. Scroll: bottom parchment lip unrolls slightly on hover, tucks on press */
+.ui-scroll-lip {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+button:hover:not(:disabled) .ui-scroll-lip,
+a:hover .ui-scroll-lip {
+  transform: translateY(1.3px);
+}
+
+button:active:not(:disabled) .ui-scroll-lip,
+a:active .ui-scroll-lip {
+  transform: translateY(-0.5px);
+}
+
+/* 5. Braces: { and } open outward on hover and pinch inward on click */
+.ui-brace-left,
+.ui-brace-right {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+button:hover:not(:disabled) .ui-brace-left {
+  transform: translateX(-1.4px);
+}
+
+button:hover:not(:disabled) .ui-brace-right {
+  transform: translateX(1.4px);
+}
+
+button:active:not(:disabled) .ui-brace-left {
+  transform: translateX(0.6px);
+}
+
+button:active:not(:disabled) .ui-brace-right {
+  transform: translateX(-0.6px);
+}
+
+/* 6. Settings2: dual studio fader knobs glide in opposite directions */
+.ui-knob-top,
+.ui-knob-bottom {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+button:hover:not(:disabled) .ui-knob-top {
+  transform: translateX(3.5px);
+}
+
+button:hover:not(:disabled) .ui-knob-bottom {
+  transform: translateX(-3.5px);
+}
+
+button:active:not(:disabled) .ui-knob-top {
+  transform: translateX(5px);
+}
+
+button:active:not(:disabled) .ui-knob-bottom {
+  transform: translateX(-5px);
+}
+
+/* 7. External Preview: arrow launches diagonally up-right out of frame */
+.ui-ext-arrow {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+button:hover:not(:disabled) .ui-ext-arrow,
+a:hover .ui-ext-arrow {
+  transform: translate(1.8px, -1.8px);
+}
+
+button:active:not(:disabled) .ui-ext-arrow,
+a:active .ui-ext-arrow {
+  transform: translate(2.6px, -2.6px);
+}
+
+/* 8. FileDown & FolderDown: inner arrow dips smoothly into file/folder */
+.ui-file-arrow,
+.ui-folder-arrow {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+button:hover:not(:disabled):not(.is-copied):not(.is-done) .ui-file-arrow,
+button:hover:not(:disabled):not(.is-copied):not(.is-done) .ui-folder-arrow {
+  transform: translateY(1.8px);
+}
+
+button:active:not(:disabled):not(.is-copied):not(.is-done) .ui-file-arrow,
+button:active:not(:disabled):not(.is-copied):not(.is-done) .ui-folder-arrow {
+  transform: translateY(2.6px);
+}
+
+/* 9. Command (⌘): clean mechanical keycap lift on hover, press-tuck on click */
+.ui-cmd-glyph {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+button:hover:not(:disabled) .ui-cmd-glyph {
+  transform: scale(1.09);
+}
+
+button:active:not(:disabled) .ui-cmd-glyph {
+  transform: scale(0.9);
+}
+
+/* 10. Sidebar Drawer: divider + ‹ glide cleanly on open/close click (no hover drift) */
+.ui-sidebar-divider {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ui-sidebar-chevron {
+  opacity: 0;
+  transform: translateX(-3px);
+  transition:
+    opacity 200ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.ui-anim-sidebar.is-open .ui-sidebar-divider {
+  transform: translateX(1.5px);
+}
+
+.ui-anim-sidebar.is-open .ui-sidebar-chevron {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-copy-back,
+  .ui-copy-front,
+  .ui-sparkle-main,
+  .ui-sparkle-top,
+  .ui-sparkle-bottom,
+  .ui-dl-arrow,
+  .ui-scroll-lip,
+  .ui-brace-left,
+  .ui-brace-right,
+  .ui-knob-top,
+  .ui-knob-bottom,
+  .ui-ext-arrow,
+  .ui-file-arrow,
+  .ui-folder-arrow,
+  .ui-cmd-glyph,
+  .ui-sidebar-divider,
+  .ui-sidebar-chevron {
+    transition: none;
+    animation: none;
+  }
+}

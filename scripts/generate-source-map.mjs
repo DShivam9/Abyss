@@ -4,17 +4,52 @@ import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import ts from "typescript";
 
+import {
+  compileComponentMarkdown,
+  compileLlmsTxt,
+  extractPropsFromConfig,
+  measureBundleWeight,
+  readSiteUrl,
+} from "./lib/docs-compiler.mjs";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const COMPONENTS_DIR = path.join(ROOT_DIR, "src/components");
-const PUBLIC_COMPONENTS_DIR = path.join(ROOT_DIR, "public/components");
+const PUBLIC_DIR = path.join(ROOT_DIR, "public");
+const PUBLIC_COMPONENTS_DIR = path.join(PUBLIC_DIR, "components");
 const REGISTRY_DIR = path.join(ROOT_DIR, "src/lib/registry");
 const OUTPUT_DIR = path.join(REGISTRY_DIR, "sources");
 
-if (!fs.existsSync(OUTPUT_DIR)) {
+const CHECK_MODE = process.argv.includes("--check");
+const SITE_URL = readSiteUrl(ROOT_DIR);
+
+if (!CHECK_MODE && !fs.existsSync(OUTPUT_DIR)) {
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+}
+
+const driftedFiles = [];
+
+function normalizeNewlines(text) {
+  return String(text).replace(/\r\n/g, "\n");
+}
+
+function writeOrCheck(filePath, content) {
+  const next = normalizeNewlines(content);
+  const exists = fs.existsSync(filePath);
+  const current = exists ? normalizeNewlines(fs.readFileSync(filePath, "utf8")) : null;
+
+  if (CHECK_MODE) {
+    if (!exists || current !== next) {
+      driftedFiles.push(path.relative(ROOT_DIR, filePath).replace(/\\/g, "/"));
+    }
+    return;
+  }
+
+  if (current === next) return;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, next, "utf8");
 }
 
 let codeToHtml = null;
@@ -76,13 +111,20 @@ const entries = fs
 const activeSlugs = new Set(entries.map((entry) => entry.name));
 
 // Clean up stale source files for removed components
-const existingSourceFiles = fs.readdirSync(OUTPUT_DIR);
-for (const file of existingSourceFiles) {
-  if (file === ".gitkeep" || !file.endsWith(".ts")) continue;
-  const slug = file.replace(/\.ts$/, "");
-  if (!activeSlugs.has(slug)) {
-    fs.unlinkSync(path.join(OUTPUT_DIR, file));
-    console.log(`[generate-source-map] Removed stale source file: ${file}`);
+if (fs.existsSync(OUTPUT_DIR)) {
+  const existingSourceFiles = fs.readdirSync(OUTPUT_DIR);
+  for (const file of existingSourceFiles) {
+    if (file === ".gitkeep" || !file.endsWith(".ts")) continue;
+    const slug = file.replace(/\.ts$/, "");
+    if (!activeSlugs.has(slug)) {
+      const stalePath = path.join(OUTPUT_DIR, file);
+      if (CHECK_MODE) {
+        driftedFiles.push(path.relative(ROOT_DIR, stalePath).replace(/\\/g, "/"));
+      } else {
+        fs.unlinkSync(stalePath);
+        console.log(`[generate-source-map] Removed stale source file: ${file}`);
+      }
+    }
   }
 }
 
@@ -101,11 +143,7 @@ for (const entry of entries) {
   }
 
   const meta = fs.existsSync(metaPath) ? loadMeta(metaPath) : null;
-  if (meta && typeof meta === "object") {
-    discoveredComponents.push({ slug, meta });
-  }
-
-  const rawSource = fs.readFileSync(indexPath, "utf8");
+  const rawSource = normalizeNewlines(fs.readFileSync(indexPath, "utf8"));
   const highlightedHtml = await highlightCode(rawSource, "tsx");
 
   const declaredFiles =
@@ -116,10 +154,29 @@ for (const entry of entries) {
       if (!fs.existsSync(absPath)) return null;
       return {
         name: relFile.replace(/\\/g, "/"),
-        content: fs.readFileSync(absPath, "utf8").replace(/\r\n/g, "\n"),
+        content: normalizeNewlines(fs.readFileSync(absPath, "utf8")),
       };
     })
     .filter(Boolean);
+
+  const props = meta ? extractPropsFromConfig(compDir, meta) : [];
+  const bundleWeight = measureBundleWeight(bundledFiles, meta?.peerDependencies);
+
+  let markdownDocs = "";
+  if (meta && typeof meta === "object") {
+    markdownDocs = compileComponentMarkdown({
+      slug,
+      meta,
+      props,
+      bundleWeight,
+      siteUrl: SITE_URL,
+    });
+
+    writeOrCheck(path.join(compDir, "README.md"), markdownDocs);
+    writeOrCheck(path.join(PUBLIC_COMPONENTS_DIR, slug, "docs.md"), markdownDocs);
+
+    discoveredComponents.push({ slug, meta, props, bundleWeight });
+  }
 
   const filesInDir = fs.readdirSync(compDir);
   const glslFiles = filesInDir.filter((f) => f.endsWith(".glsl"));
@@ -128,7 +185,7 @@ for (const entry of entries) {
   if (glslFiles.length > 0) {
     const glslParts = glslFiles
       .map((f) => {
-        const content = fs.readFileSync(path.join(compDir, f), "utf8");
+        const content = normalizeNewlines(fs.readFileSync(path.join(compDir, f), "utf8"));
         return `// --- ${f} ---\n${content}`;
       })
       .join("\n\n");
@@ -142,9 +199,10 @@ for (const entry of entries) {
 export const source = ${JSON.stringify(rawSource)};
 export const html = ${JSON.stringify(highlightedHtml)};
 export const files = ${JSON.stringify(bundledFiles)};
+export const markdownDocs = ${JSON.stringify(markdownDocs)};
 ${glslExport}`;
 
-  fs.writeFileSync(path.join(OUTPUT_DIR, `${slug}.ts`), fileContent, "utf8");
+  writeOrCheck(path.join(OUTPUT_DIR, `${slug}.ts`), fileContent);
   generatedCount++;
 }
 
@@ -178,7 +236,7 @@ ${importEntries}
 };
 `;
 
-fs.writeFileSync(path.join(REGISTRY_DIR, "component-imports.ts"), componentImportsSource, "utf8");
+writeOrCheck(path.join(REGISTRY_DIR, "component-imports.ts"), componentImportsSource);
 
 // 2. Auto-generate src/lib/registry/generated-meta.ts
 const metaImportLines = orderedComponents
@@ -188,19 +246,17 @@ const metaImportLines = orderedComponents
   .join("\n");
 
 const orderedIdentifiers = orderedComponents
-  .map(({ slug }) => {
+  .map(({ slug, props, bundleWeight }) => {
     const id = toSafeIdentifier(slug);
-    const extra = [];
+    const mediaDefaults = [];
     if (fs.existsSync(path.join(PUBLIC_COMPONENTS_DIR, slug, "preview-poster.webp"))) {
-      extra.push(`posterSrc: "/components/${slug}/preview-poster.webp"`);
+      mediaDefaults.push(`posterSrc: "/components/${slug}/preview-poster.webp"`);
     }
     if (fs.existsSync(path.join(PUBLIC_COMPONENTS_DIR, slug, "preview.mp4"))) {
-      extra.push(`videoSrc: "/components/${slug}/preview.mp4"`);
+      mediaDefaults.push(`videoSrc: "/components/${slug}/preview.mp4"`);
     }
-    if (extra.length > 0) {
-      return `  { ${extra.join(", ")}, ...${id} },`;
-    }
-    return `  ${id},`;
+    const prefix = mediaDefaults.length > 0 ? `${mediaDefaults.join(", ")}, ` : "";
+    return `  { ${prefix}...${id}, props: ${JSON.stringify(props)}, bundleWeight: ${JSON.stringify(bundleWeight)} },`;
   })
   .join("\n");
 
@@ -218,13 +274,14 @@ export const COMPONENT_DETAILS: Record<string, ComponentDetail> = Object.fromEnt
 );
 `;
 
-fs.writeFileSync(path.join(REGISTRY_DIR, "generated-meta.ts"), generatedMetaSource, "utf8");
+writeOrCheck(path.join(REGISTRY_DIR, "generated-meta.ts"), generatedMetaSource);
 
 // 3. Auto-generate src/lib/registry/search-index.ts
 const searchItems = orderedComponents.map(({ slug, meta }) => ({
   slug: meta.slug || slug,
   label: meta.label || meta.name || slug,
-  desc: meta.desc || meta.description || "",
+  subtitle: meta.subtitle || "",
+  desc: meta.intro || "",
   tags: Array.isArray(meta.tags) ? meta.tags : [],
 }));
 
@@ -232,6 +289,7 @@ const searchIndexSource = `// AUTO-GENERATED. Do not edit. Run \`node scripts/ge
 export interface SearchIndexItem {
   slug: string;
   label: string;
+  subtitle?: string;
   desc: string;
   tags: string[];
 }
@@ -239,8 +297,28 @@ export interface SearchIndexItem {
 export const SEARCH_INDEX: SearchIndexItem[] = ${JSON.stringify(searchItems, null, 2)};
 `;
 
-fs.writeFileSync(path.join(REGISTRY_DIR, "search-index.ts"), searchIndexSource, "utf8");
+writeOrCheck(path.join(REGISTRY_DIR, "search-index.ts"), searchIndexSource);
 
-console.log(
-  `[generate-source-map] Generated ${generatedCount} source maps + component-imports.ts, generated-meta.ts, search-index.ts`,
-);
+// 4. Auto-generate public/llms.txt
+const llmsTxt = compileLlmsTxt(orderedComponents, SITE_URL);
+writeOrCheck(path.join(PUBLIC_DIR, "llms.txt"), llmsTxt);
+
+if (CHECK_MODE) {
+  if (driftedFiles.length > 0) {
+    console.error(
+      `[generate-source-map] Drift detected in ${driftedFiles.length} generated file(s):`,
+    );
+    for (const file of driftedFiles) {
+      console.error(`  - ${file}`);
+    }
+    console.error("Run `npm run generate:sources` to refresh generated docs and registry files.");
+    process.exit(1);
+  }
+  console.log(
+    `[generate-source-map] Check passed: ${generatedCount} components and all generated docs are in sync.`,
+  );
+} else {
+  console.log(
+    `[generate-source-map] Generated ${generatedCount} source maps, README.md, public docs.md, llms.txt + registry files.`,
+  );
+}

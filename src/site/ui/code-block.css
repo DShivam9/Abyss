@@ -102,7 +102,11 @@ html[data-theme="light"] .ui-code-tab.is-active {
   font-size: 13.5px;
   line-height: 1.7;
   color: var(--doc-code-ink, rgba(255, 255, 255, 0.86));
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+
+.ui-code-pre::-webkit-scrollbar {
+  display: none;
 }
 
 html[data-theme="light"] .ui-code-pre {

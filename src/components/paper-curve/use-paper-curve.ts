@@ -121,7 +121,9 @@ export function usePaperCurve({
       antialias: true,
       powerPreference: "high-performance",
     });
-    renderer.setSize(viewportWidth, viewportHeight);
+    renderer.setSize(viewportWidth, viewportHeight, false);
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
     renderer.setPixelRatio(initialDpr);
     renderer.setClearColor(0x000000, 0.0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -449,21 +451,32 @@ export function usePaperCurve({
       observer.observe(root);
     }
 
+    let resizeCommitTimer: number | null = null;
     const resizeObserver = new ResizeObserver(() => {
       const next = getContainerSize();
       viewportWidth = next.width;
       viewportHeight = next.height;
-      const currentDpr = getResolvedDpr();
-
-      renderer.setSize(viewportWidth, viewportHeight);
-      renderer.setPixelRatio(currentDpr);
-      renderTarget.setSize(
-        Math.floor(viewportWidth * currentDpr),
-        Math.floor(viewportHeight * currentDpr),
-      );
 
       updateCameraFov();
       updateCardBounds();
+
+      if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
+      resizeCommitTimer = window.setTimeout(() => {
+        resizeCommitTimer = null;
+        if (isDisposed) return;
+        const currentDpr = getResolvedDpr();
+        renderer.setSize(viewportWidth, viewportHeight, false);
+        renderer.setPixelRatio(currentDpr);
+        renderTarget.setSize(
+          Math.floor(viewportWidth * currentDpr),
+          Math.floor(viewportHeight * currentDpr),
+        );
+        renderer.setRenderTarget(renderTarget);
+        renderer.clear();
+        renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
+        renderer.render(postScene, postCamera);
+      }, 120);
     });
     resizeObserver.observe(root);
 
@@ -475,6 +488,7 @@ export function usePaperCurve({
       stopLoop();
       pauseActiveVideos();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      if (resizeCommitTimer !== null) window.clearTimeout(resizeCommitTimer);
       observer?.disconnect();
       resizeObserver.disconnect();
       window.removeEventListener("load", updateCardBounds);

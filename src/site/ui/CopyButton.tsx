@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+
+import { AnimatedCopyIcon, StrokeCheckIcon } from "./AnimatedIcons";
 
 import "./copy-button.css";
 
@@ -46,7 +47,7 @@ export function CopyButton({
         if (timerRef.current !== null) {
           window.clearTimeout(timerRef.current);
         }
-        timerRef.current = window.setTimeout(() => setCopied(false), 1600);
+        timerRef.current = window.setTimeout(() => setCopied(false), 2000);
       })
       .catch(() => setCopied(false));
   };
@@ -60,17 +61,21 @@ export function CopyButton({
       className={`ui-copy-btn ${copied ? "is-copied" : ""} ${className}`.trim()}
       aria-label={copied ? "Copied to clipboard" : (ariaLabel ?? "Copy to clipboard")}
     >
-      {copied ? (
-        <>
-          <Check className="w-3.5 h-3.5" strokeWidth={1.9} />
-          <span>{copiedLabel}</span>
-        </>
-      ) : (
-        <>
-          <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />
-          <span>{label}</span>
-        </>
-      )}
+      <span className="ui-copy-icon-slot" aria-hidden="true">
+        <span className="ui-copy-icon is-idle">
+          <AnimatedCopyIcon size={14} />
+        </span>
+        <span className="ui-copy-icon is-done">
+          <StrokeCheckIcon size={14} />
+        </span>
+      </span>
+
+      <span className="ui-roll-slot">
+        <span className="ui-roll-text is-idle">{label}</span>
+        <span className="ui-roll-text is-done" aria-hidden={!copied}>
+          {copiedLabel}
+        </span>
+      </span>
     </button>
   );
 }

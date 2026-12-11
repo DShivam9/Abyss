@@ -34,33 +34,70 @@ export interface SpreadGroup {
 }
 
 export interface PaperCurveControls {
-  // Human-friendly editorial controls
+  /** Base strength of the curved paper warp across the viewport.
+   * @default 0.65
+   */
   curvature?: number;
+  /** Extra bend added while scrolling quickly.
+   * @default 0.12
+   */
   momentumFlex?: number;
+  /** Depth offset speed between adjacent media items.
+   * @default 0.5
+   */
   depthParallax?: number;
+  /** Curl strength as media leaves the top edge of the screen.
+   * @default 0.35
+   */
   exitCurl?: number;
 
-  // Legacy aliases (optional)
+  /** @deprecated Use curvature instead. */
   baseCurve?: number;
+  /** @deprecated Internal curve distance alias. */
   distance?: number;
+  /** @deprecated Use momentumFlex instead. */
   velocityBoost?: number;
+  /** @deprecated Internal horizontal camber alias. */
   spanCamber?: number;
+  /** @deprecated Use exitCurl instead. */
   exitArc?: number;
+  /** @deprecated Internal blur intensity alias. */
   blurIntensity?: number;
+  /** @deprecated Use depthParallax instead. */
   parallaxScale?: number;
 }
 
 export interface PaperCurveProps extends PaperCurveControls {
+  /** Main heading shown at the top of the feed.
+   * @content
+   */
   title?: string;
+  /** Supporting line shown under the main heading.
+   * @content
+   */
   subtitle?: string;
+  /** Small label shown above the heading.
+   * @content
+   */
   tag?: string;
+  /** Prompt text indicating visitors can scroll.
+   * @content
+   */
   scrollCue?: string;
+  /** Ordered image and video spreads rendered along the scroll track.
+   * @content
+   */
   spreads?: SpreadGroup[];
+  /** Maximum device pixel ratio for the WebGL canvas, capped at 1.5.
+   * @default 1.5
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: React.CSSProperties;
 }
 

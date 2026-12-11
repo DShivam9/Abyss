@@ -6,13 +6,13 @@
       "name": "3d-shatter-sphere",
       "title": "ShatterSphere",
       "label": "3d Shatter Sphere",
-      "description": "Interactive 3D geometry gallery mapped across Fibonacci sphere and cuboid shells with inertia drag rotation, cursor proximity repulsion, and explosive radial shatter animations.",
-      "type": "effect",
-      "sizing": "any",
+      "description": "Arranges image tiles around a 3D sphere or cube shell. Drag to spin the structure with smooth momentum, hover to nudge nearby tiles, and click to blast the panels outward before they reassemble.",
+      "type": "section",
+      "sizing": "contained",
       "dependencies": ["three@^0.168.0"],
       "files": ["index.tsx", "use-shatter-sphere.ts", "config.ts", "scene.ts", "styles.module.css"],
-      "tags": ["3D", "Sphere", "Shatter", "Explosion", "Gallery", "WebGL"],
-      "added": "2025-06-15",
+      "tags": ["Three.js", "WebGL", "3D", "Sphere", "Gallery"],
+      "added": "2026-07-29",
       "updates": [
         {
           "date": "2026-11-27",
@@ -20,7 +20,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Extracted WebGL hook, added visibilitychange pause, ResizeObserver, fixed rebuildMeshes leak, hoisted scratch vectors, and added guarded loseContext."
+          "note": "Extract webgl hook, visibilitychange pause, ResizeObserver, fix mesh leak, loseContext."
         }
       ]
     },
@@ -28,21 +28,21 @@
       "name": "accordion-wall",
       "title": "AccordionWall",
       "label": "Pillar Gallery",
-      "description": "Vertical image pillars that rise on hover and expand into a fullscreen gallery with ambient mood lighting.",
+      "description": "A row of tall image pillars that lift smoothly when hovered while neighboring panels peek alongside. Clicking any pillar expands it into a full-height spotlight tinted by its mood color.",
       "type": "section",
-      "sizing": "any",
+      "sizing": "contained",
       "dependencies": ["gsap@^3.12.5"],
       "files": ["index.tsx", "config.ts", "use-accordion-motion.ts", "styles.module.css"],
-      "tags": ["GSAP", "Flexbox", "Crease Shadows"],
-      "added": "2025-06-15",
+      "tags": ["GSAP", "Gallery", "Accordion", "Hover", "Flexbox"],
+      "added": "2026-07-14",
       "updates": [
         {
           "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine/meta imports."
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
         },
         {
           "date": "2026-11-29",
-          "note": "Added gsap.context cleanup, prefers-reduced-motion, container-relative sizing, wired speed prop, and fixed GSAP easing."
+          "note": "Gsap.context cleanup, reduced motion, container sizing, and speed prop."
         }
       ]
     },
@@ -50,7 +50,7 @@
       "name": "cascade-gallery",
       "title": "CascadeGallery",
       "label": "Cascade Gallery",
-      "description": "Editorial 3D diagonal conveyor gallery with staged hero card expansion, tactile lateral tab pull, refractive glass shaders, and live chronometer telemetry.",
+      "description": "Streams image cards along an angled 3D rail. Scrolling tilts the stack like dominoes, hovering pulls a card upward like an index tab, and clicking brings it forward to inspect.",
       "type": "section",
       "sizing": "fullscreen",
       "dependencies": ["three@^0.168.0", "gsap@^3.12.5"],
@@ -61,17 +61,8 @@
         "scene.ts",
         "styles.module.css"
       ],
-      "tags": [
-        "Three.js",
-        "Cascade Gallery",
-        "Thermal Emulsion",
-        "Optical Glass",
-        "Editorial Conveyor",
-        "Mechanical Clock",
-        "3D WebGL",
-        "GSAP 3D Choreography"
-      ],
-      "added": "2025-06-15",
+      "tags": ["Three.js", "WebGL", "GSAP", "Gallery", "3D"],
+      "added": "2026-08-26",
       "updates": [
         {
           "date": "2026-11-27",
@@ -79,7 +70,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Extracted WebGL hook, added visibilitychange pause, ResizeObserver, container-scoped input and HUD layout, texture disposal, and guarded loseContext."
+          "note": "Extract webgl hook, visibilitychange, container HUD, ResizeObserver, loseContext."
         }
       ]
     },
@@ -87,21 +78,21 @@
       "name": "cinema-aisle",
       "title": "CinemaAisle",
       "label": "Cinema Aisle",
-      "description": "An endless 3D cinematic corridor featuring streaming video panels along curved parabolic gallery walls with real-time video reflections across an obsidian glass runway.",
+      "description": "An endless 3D hall lined with curved video walls and dark floor reflections. Visitors glide forward automatically or scroll to travel faster through the clips.",
       "type": "section",
       "sizing": "fullscreen",
       "dependencies": ["three@^0.168.0"],
       "files": ["index.tsx", "config.ts", "use-cinema-aisle.ts", "scene.ts", "styles.module.css"],
-      "tags": ["Three.js", "WebGL", "Gallery", "3D Corridor", "Video Wall", "Reflections"],
-      "added": "2025-06-15",
+      "tags": ["3d", "video", "corridor", "scroll", "reflections", "threejs"],
+      "added": "2026-09-03",
       "updates": [
         {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine and hook imports."
+          "date": "2026-11-29",
+          "note": "Paused videos and rendering on hidden tabs and improved container resize handling."
         },
         {
-          "date": "2026-11-29",
-          "note": "Extracted WebGL hook, added visibilitychange video/rAF pause, ResizeObserver, scoped container layout and input, guarded loseContext, and added shaders.ts to meta.files."
+          "date": "2026-11-27",
+          "note": "Removed shared site helpers so the component copies cleanly into any React app."
         }
       ]
     },
@@ -109,13 +100,13 @@
       "name": "counter-reel",
       "title": "CounterReel",
       "label": "Counter Reel",
-      "description": "Two opposing image columns glide at split speeds with paper-roll edges, cursor repulsion, and full-height click inspection.",
+      "description": "Two image columns glide in opposite directions at different speeds. Prints curl into depth at the top and bottom edges, nudge away from your cursor, and expand to a half-screen view when clicked.",
       "type": "section",
-      "sizing": "any",
+      "sizing": "contained",
       "dependencies": [],
       "files": ["index.tsx", "config.ts", "motion.ts", "InspectSpread.tsx", "styles.module.css"],
-      "tags": ["Split Scroll", "Dual Runway", "Window Parallax", "Infinite Loop"],
-      "added": "2025-06-15",
+      "tags": ["Split Scroll", "Dual Column", "Parallax", "Infinite Loop"],
+      "added": "2026-07-14",
       "updates": [
         {
           "date": "2026-11-27",
@@ -123,7 +114,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Fixed reduced-motion idle loop, removed duplicate default image, added captureScroll prop and container-relative column width."
+          "note": "Rename from parallax-column, fix reduced-motion loop and container sizing."
         }
       ]
     },
@@ -131,13 +122,13 @@
       "name": "cursor-fall",
       "title": "CursorFall",
       "label": "Cursor Fall",
-      "description": "Kinetic 3D image spawner plunging floating WebP and SVG cards into a deep atmospheric 3D void on cursor movement.",
+      "description": "Moving your pointer across the screen launches 3D photo and vector cards into depth. Cursor speed sets each card's throw angle and spin before gravity pulls it down into the background.",
       "type": "cursor",
       "sizing": "global",
       "dependencies": ["three@^0.168.0"],
       "files": ["index.tsx", "config.ts", "scene.ts", "styles.module.css"],
-      "tags": ["Gallery", "Cursor Spawner", "3D", "Three.js", "WebGL", "Physics"],
-      "added": "2025-06-15",
+      "tags": ["Three.js", "WebGL", "Cursor", "3D", "Physics"],
+      "added": "2026-08-09",
       "updates": [
         {
           "date": "2026-11-27",
@@ -145,7 +136,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Removed gsap/@gsap/react dependency, added wake/sleep rAF loop, visibilitychange, IO, ResizeObserver, reduced-motion, and guarded loseContext cleanup."
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
         }
       ]
     },
@@ -153,21 +144,21 @@
       "name": "cyclorama-matrix",
       "title": "CycloramaMatrix",
       "label": "Cyclorama Matrix",
-      "description": "A curved 3D grid of cards you can drag in any direction with smooth momentum.",
+      "description": "A curved 3D wall of photo and video cards that wraps around the screen. Visitors drag in any direction to pan smoothly and click any card to open it.",
       "type": "section",
       "sizing": "fullscreen",
       "dependencies": ["three@^0.168.0"],
       "files": ["index.tsx", "config.ts", "scene.ts", "shaders.ts", "styles.module.css"],
-      "tags": ["3D Amphitheater", "Curved Gallery", "WebGL", "Pan Matrix", "Momentum"],
-      "added": "2025-06-15",
+      "tags": ["3d", "curved", "gallery", "pan", "grid", "threejs"],
+      "added": "2026-09-16",
       "updates": [
         {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine and hook imports."
+          "date": "2026-11-29",
+          "note": "Paused videos and rendering on hidden tabs and improved container resize handling."
         },
         {
-          "date": "2026-11-29",
-          "note": "Added visibilitychange video/rAF pause, ResizeObserver, context-loss recovery, and guarded WebGL cleanup."
+          "date": "2026-11-27",
+          "note": "Removed shared site helpers so the component copies cleanly into any React app."
         }
       ]
     },
@@ -175,17 +166,17 @@
       "name": "dual-wave",
       "title": "DualWave",
       "label": "Twin Wave",
-      "description": "Two columns of text names gliding vertically along a wave curve, flanking a center photo that updates as items cross the equator.",
-      "type": "effect",
-      "sizing": "any",
+      "description": "Two counter-scrolling columns of names glide along a smooth wave around a centered photo. Scrolling, hovering, or clicking any name snaps it to center and updates the photo immediately.",
+      "type": "section",
+      "sizing": "contained",
       "dependencies": ["framer-motion@^11.0.0"],
       "files": ["index.tsx", "config.ts", "use-dual-wave.ts", "wave-math.ts", "styles.module.css"],
-      "tags": ["Scroll Wave", "Twin Columns", "Editorial Index", "Typography", "Framer Motion"],
-      "added": "2025-06-15",
+      "tags": ["Scroll Wave", "Typography", "Index", "Framer Motion"],
+      "added": "2026-07-16",
       "updates": [
         {
           "date": "2026-11-27",
-          "note": "Made standalone, extracted use-dual-wave and wave-math, added visibilitychange pause and exp-decay smoothing."
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
         }
       ]
     },
@@ -193,19 +184,13 @@
       "name": "erosion-map",
       "title": "ErosionMap",
       "label": "Erosion Map",
-      "description": "Full-screen photography that dissolves organically on scroll, transitioning between image layers with procedural noise and an illuminated edge contour.",
-      "type": "effect",
-      "sizing": "any",
+      "description": "Full-bleed photos dissolve into one another as you scroll using procedural wind-swept noise and a glowing edge contour. Choose between linear sweep, spiral vortex, wave, or turbulent shear patterns.",
+      "type": "background",
+      "sizing": "contained",
       "dependencies": ["gsap@^3.12.5", "@gsap/react@^2.1.1"],
       "files": ["index.tsx", "config.ts", "scene.ts"],
-      "tags": [
-        "Perlin Noise",
-        "Erosion Transition",
-        "GSAP ScrollTrigger",
-        "Canvas 2D",
-        "Image Dissolve"
-      ],
-      "added": "2025-06-15",
+      "tags": ["Canvas 2D", "Perlin Noise", "GSAP", "Scroll", "Dissolve"],
+      "added": "2026-07-15",
       "updates": [
         {
           "date": "2026-11-27",
@@ -213,7 +198,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Eliminated scroll useState re-renders, added visibilitychange and ResizeObserver, responsive canvas font size, and wired dpr prop."
+          "note": "Ref-driven scroll, visibilitychange, ResizeObserver, responsive canvas font."
         }
       ]
     },
@@ -221,29 +206,21 @@
       "name": "gimbal-stream",
       "title": "GimbalStream",
       "label": "Gimbal Stream",
-      "description": "Multi-tier 3D gimbal stream orbiting card rings around a liquid chrome core with procedural chamber patterns, cylindrical vertex curvature, and inertia-driven orbital scroll.",
+      "description": "Cards circle a glossy center sphere in tilted rings, like planets. Visitors scroll or swipe to spin the rings and hover any card to read its title.",
       "type": "section",
       "sizing": "fullscreen",
       "dependencies": ["three@^0.168.0"],
       "files": ["index.tsx", "config.ts", "use-gimbal-stream.ts", "scene.ts", "styles.module.css"],
-      "tags": [
-        "Three.js",
-        "Gimbal Stream",
-        "Obsidian Chamber",
-        "Liquid Mercury",
-        "Lenis Inertia",
-        "3D WebGL",
-        "Orrery Rings"
-      ],
-      "added": "2025-06-15",
+      "tags": ["3d", "carousel", "orbit", "cards", "threejs", "gallery"],
+      "added": "2026-08-22",
       "updates": [
         {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine and hook imports."
+          "date": "2026-11-30",
+          "note": "Paused background animation when switching browser tabs and smoothed container resizing."
         },
         {
-          "date": "2026-11-30",
-          "note": "Extracted useGimbalStream hook, added visibilitychange pause and elapsed-time accumulator, ResizeObserver, container-scoped pill, and guarded WebGL cleanup."
+          "date": "2026-11-27",
+          "note": "Removed shared site helpers so the component copies cleanly into any React app."
         }
       ]
     },
@@ -251,9 +228,9 @@
       "name": "gooey-loop",
       "title": "GooeyLoop",
       "label": "Gooey Loop",
-      "description": "An infinite horizontal card reel where photos show through bold letter cutouts that liquefy and drip on hover.",
-      "type": "effect",
-      "sizing": "any",
+      "description": "An endless horizontal reel where photos peek through bold letter cutouts. Scroll or drag to slide through the cards, and hover over a card's title to melt the cutout seam into a liquid lens.",
+      "type": "section",
+      "sizing": "contained",
       "dependencies": ["lenis@^1.1.13"],
       "files": [
         "index.tsx",
@@ -262,8 +239,8 @@
         "use-gooey-loop-engine.ts",
         "styles.module.css"
       ],
-      "tags": ["Gooey Loop", "SVG Filters", "Lenis", "Carousel", "Typography", "Masks", "Parallax"],
-      "added": "2025-06-15",
+      "tags": ["SVG Filters", "Lenis", "Carousel", "Typography", "Parallax"],
+      "added": "2026-10-09",
       "updates": [
         {
           "date": "2026-11-27",
@@ -271,7 +248,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Added responsive container-height card scaling, scoped Lenis and pointer input, ResizeObserver/IO/visibilitychange/reduced-motion gating, and added missing card-plate.tsx to meta.files."
+          "note": "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes."
         }
       ]
     },
@@ -279,13 +256,13 @@
       "name": "gravity-cursor",
       "title": "GravityCursor",
       "label": "Gravity Cursor",
-      "description": "Interactive physics-driven cursor gallery where clicking or hold-dragging stream-spawns image bodies that fall with gravity, bounce elastically on the spatial floor, and dissolve cleanly.",
+      "description": "Clicking or holding and dragging drops image cards from your pointer. Each card falls with gravity, bounces elastically off the bottom edge, and fades away cleanly, or floats freely in zero-gravity mode.",
       "type": "cursor",
       "sizing": "global",
       "dependencies": [],
       "files": ["index.tsx", "config.ts", "physics.ts"],
-      "tags": ["Cursor", "Gravity", "Physics", "Gallery", "Interactive", "Bounce"],
-      "added": "2025-06-15",
+      "tags": ["Cursor", "Gravity", "Physics", "Bounce", "Gallery"],
+      "added": "2026-07-29",
       "updates": [
         {
           "date": "2026-11-27",
@@ -293,7 +270,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Added wake/sleep physics loop, visibilitychange, ResizeObserver, wired gravity prop, and added use client directive."
+          "note": "Wake/sleep physics loop, visibilitychange, ResizeObserver, wire gravity prop."
         }
       ]
     },
@@ -301,9 +278,9 @@
       "name": "hover-media-stream",
       "title": "HoverMediaStream",
       "label": "Hover Media Stream",
-      "description": "Kinetic tactile typography stream with Moiré fine-line interference baseline, alternating aperture unroll video stages, and frame-synchronized ambient backlighting.",
+      "description": "A bold editorial list where hovering any title opens a video or image frame, expands a striped baseline underneath, and tints the background with the clip's colors.",
       "type": "section",
-      "sizing": "any",
+      "sizing": "contained",
       "dependencies": ["gsap@^3.12.5"],
       "files": [
         "index.tsx",
@@ -312,8 +289,8 @@
         "audio.ts",
         "styles.module.css"
       ],
-      "tags": ["Typography", "Hover Stream", "Video", "Moiré Baseline", "GSAP", "120fps"],
-      "added": "2025-06-15",
+      "tags": ["Typography", "Hover", "Video", "GSAP", "Audio"],
+      "added": "2026-08-20",
       "updates": [
         {
           "date": "2026-11-27",
@@ -321,7 +298,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Extracted hover engine hook with gsap.context cleanup, fixed GSAP easing strings, added reduced-motion and visibility video pause, scoped backdrop to container."
+          "note": "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes."
         }
       ]
     },
@@ -329,9 +306,9 @@
       "name": "logo-folio",
       "title": "LogoFolio",
       "label": "Logo Folio",
-      "description": "Seven marks unfurl into a curved fan, toss with spring momentum, and lift into focus with 3D spin and matte shader cards.",
+      "description": "Floating brand marks fan out across the screen with soft spring physics. Visitors toss the row, click any mark to focus it, and drag sideways to spin it in 3D.",
       "type": "section",
-      "sizing": "any",
+      "sizing": "contained",
       "dependencies": ["framer-motion@^11.5.4"],
       "files": [
         "index.tsx",
@@ -341,16 +318,16 @@
         "PlateShaderCanvas.tsx",
         "styles.module.css"
       ],
-      "tags": ["Framer Motion", "Drag", "Spring", "Showcase"],
-      "added": "2025-06-15",
+      "tags": ["framer-motion", "drag", "spring", "logos", "showcase", "3d"],
+      "added": "2026-11-27",
       "updates": [
         {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine imports."
+          "date": "2026-11-30",
+          "note": "Paused background animation on hidden tabs and improved responsive container sizing."
         },
         {
-          "date": "2026-11-30",
-          "note": "Added visibilitychange pause for idle motion and shader canvas, context-loss recovery, guarded WebGL cleanup, and container-relative sizing."
+          "date": "2026-11-27",
+          "note": "Removed shared site helpers so the component copies cleanly into any React app."
         }
       ]
     },
@@ -358,8 +335,8 @@
       "name": "mosaic-loader",
       "title": "MosaicLoader",
       "label": "Mosaic Loader",
-      "description": "A fullscreen preloader with shuffling constellation photo cards, an odometer counter, and a replay button.",
-      "type": "control",
+      "description": "A fullscreen intro loader that shuffles 18 scattered photo cards around a rolling digit counter. When progress hits 100%, the cards pull into the center and lift away to reveal your page.",
+      "type": "section",
       "sizing": "fullscreen",
       "dependencies": [],
       "files": [
@@ -369,19 +346,12 @@
         "mosaic-helpers.ts",
         "mosaic-loader.css"
       ],
-      "tags": [
-        "Mosaic Loader",
-        "Preloader",
-        "Odometer Drum",
-        "Octagram Star",
-        "Typography",
-        "Constellation Grid"
-      ],
-      "added": "2025-06-15",
+      "tags": ["Preloader", "Odometer", "Photo Cards", "Parallax"],
+      "added": "2026-09-01",
       "updates": [
         {
           "date": "2026-11-27",
-          "note": "Made standalone with container ResizeObserver, visibilitychange pause, exp-decay parallax, and scoped pointermove."
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
         }
       ]
     },
@@ -389,13 +359,13 @@
       "name": "optic-grid",
       "title": "OpticGrid",
       "label": "Optic Grid",
-      "description": "Photographic lattice with in-flight optical processing, dynamic glass scale gauges, and seamless GSAP Flip morphing.",
-      "type": "effect",
-      "sizing": "any",
+      "description": "A 30-photo grid that morphs smoothly between six layouts using GSAP Flip. Includes a scale stepper and optional mid-transition optical filter effects like bloom, halide, and cyanotype.",
+      "type": "section",
+      "sizing": "contained",
       "dependencies": ["gsap@^3.12.5"],
       "files": ["index.tsx", "use-optic-grid.ts", "config.ts", "styles.module.css"],
-      "tags": ["FLIP Layout", "Optical Filters", "Scale Stepper", "Photo Matrix", "Liquid Silk"],
-      "added": "2025-06-15",
+      "tags": ["GSAP", "FLIP Layout", "Photo Grid", "Filters", "Scale"],
+      "added": "2026-09-24",
       "updates": [
         {
           "date": "2026-11-27",
@@ -403,7 +373,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Extracted GSAP Flip hook with gsap.context cleanup, added reduced-motion support, scoped dropdown click listener, and removed broken font-face and meta re-export."
+          "note": "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes."
         }
       ]
     },
@@ -411,21 +381,13 @@
       "name": "paper-curve",
       "title": "PaperCurve",
       "label": "Paper Curve",
-      "description": "Photos and videos roll into view and flatten out like sheets of paper flowing across a printing press.",
-      "type": "effect",
-      "sizing": "any",
+      "description": "Photos and videos roll up from the bottom, flatten across the screen, and curl away at the top like paper on a press. Adjacent items glide past each other with smooth depth as you scroll.",
+      "type": "section",
+      "sizing": "contained",
       "dependencies": ["three@^0.168.0", "lenis@^1.1.13"],
       "files": ["index.tsx", "use-paper-curve.ts", "config.ts", "shaders.ts", "styles.module.css"],
-      "tags": [
-        "Three.js",
-        "WebGL",
-        "Gallery",
-        "Paper Curve",
-        "Curved Scroll",
-        "Lenis",
-        "Video Stream"
-      ],
-      "added": "2025-06-15",
+      "tags": ["Three.js", "WebGL", "Lenis", "Gallery", "Video"],
+      "added": "2026-09-30",
       "updates": [
         {
           "date": "2026-11-27",
@@ -433,7 +395,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Extracted WebGL/Lenis hook, scoped canvas to container bounds with ResizeObserver, added visibilitychange, reduced-motion flattening, dpr prop, and laptop-friendly spacing."
+          "note": "Extract webgl hook, scoped canvas, visibilitychange, loseContext, reduced motion."
         }
       ]
     },
@@ -441,9 +403,9 @@
       "name": "parallax-bleed",
       "title": "ParallaxBleed",
       "label": "Parallax Bleed",
-      "description": "Four full-bleed image sections stacked with internal parallax displacement, inertial scroll momentum, and edge blur vignettes.",
-      "type": "effect",
-      "sizing": "any",
+      "description": "Four full-bleed editorial sections stacked in a smooth scroll flow. Each photo glides inside its frame with inertial parallax while customizable optical edge vignettes soften the seams between chapters.",
+      "type": "section",
+      "sizing": "contained",
       "dependencies": [],
       "files": [
         "index.tsx",
@@ -452,12 +414,12 @@
         "blur-overlay.tsx",
         "styles.module.css"
       ],
-      "tags": ["GSAP", "ScrollTrigger", "Parallax", "Full Bleed", "Cinematic", "Physics"],
-      "added": "2025-06-15",
+      "tags": ["Parallax", "Scroll", "Full Bleed", "Blur", "Editorial"],
+      "added": "2026-07-29",
       "updates": [
         {
           "date": "2026-11-27",
-          "note": "Made standalone with wake/sleep loop, visibilitychange pause, reduced-motion handling, and tightened dt clamp."
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
         }
       ]
     },
@@ -465,19 +427,13 @@
       "name": "polyptych-formation",
       "title": "PolyptychFormation",
       "label": "Polyptych Formation",
-      "description": "Architectural hydraulic compression scroll sequence collapsing a multi-panel photographic formation into symmetric alignment.",
+      "description": "Opens with a center shutter and stacked title lines, then pins while you scroll to pull surrounding photo panels inward into a balanced multi-frame grid.",
       "type": "section",
-      "sizing": "any",
+      "sizing": "contained",
       "dependencies": ["gsap@^3.12.5", "lenis@^1.1.13"],
       "files": ["index.tsx", "use-polyptych-scroll.ts", "config.ts", "styles.module.css"],
-      "tags": [
-        "Hydraulic Scrub",
-        "Editorial Placard",
-        "Reticle Shutter",
-        "Flex Compression",
-        "Counter-Parallax"
-      ],
-      "added": "2025-06-15",
+      "tags": ["GSAP", "ScrollTrigger", "Lenis", "Photo Grid", "Pinned Scroll"],
+      "added": "2026-09-26",
       "updates": [
         {
           "date": "2026-11-27",
@@ -485,7 +441,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Extracted scroll hook, added reduced-motion/IO/visibility/ResizeObserver gating, scoped reticle to container bounds, and added lenis peerDependency."
+          "note": "Extract scroll hook, container units, reduced motion, and lenis peer dep."
         }
       ]
     },
@@ -493,9 +449,9 @@
       "name": "ripple-scramble",
       "title": "RippleScramble",
       "label": "Ripple Scramble",
-      "description": "Interactive multi-column typography where clicks trigger a radial shockwave, scrambling text into glyphs before resolving with crisp focus.",
-      "type": "effect",
-      "sizing": "any",
+      "description": "A dense wall of typography rendered on HTML5 Canvas. Clicking anywhere sends a circular wave outward that scrambles letters into symbols and lifts them slightly before resolving back into crisp text.",
+      "type": "element",
+      "sizing": "contained",
       "dependencies": [],
       "files": [
         "index.tsx",
@@ -504,8 +460,8 @@
         "use-ripple-canvas.ts",
         "styles.module.css"
       ],
-      "tags": ["Typography", "Math Glyphs", "Wave Energy", "Focus Pull", "Editorial"],
-      "added": "2025-06-15",
+      "tags": ["Typography", "Canvas 2D", "Glyphs", "Ripple", "Click"],
+      "added": "2026-08-07",
       "updates": [
         {
           "date": "2026-11-27",
@@ -513,7 +469,7 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Converted canvas loop to wake/sleep with visibilitychange and ResizeObserver, wired dpr prop, and added reduced-motion sleep."
+          "note": "Wake/sleep canvas loop, visibilitychange, ResizeObserver, dpr prop."
         }
       ]
     },
@@ -521,25 +477,17 @@
       "name": "theme-toggle-redesign",
       "title": "ThemeToggleRedesign",
       "label": "Theme Toggle Redesign",
-      "description": "A tactile light and dark mode switch with a circular wave plunge dial and a hanging lamp pull cord.",
-      "type": "control",
-      "sizing": "any",
+      "description": "Two tactile light and dark mode switches in one component: a 3D push dial that expands a circular wave across the stage, and a hanging lamp cord simulated with 28-bead Verlet physics and optional click audio.",
+      "type": "element",
+      "sizing": "contained",
       "dependencies": [],
       "files": ["index.tsx", "config.ts", "use-lamp-cord.ts", "audio.ts", "styles.module.css"],
-      "tags": [
-        "Light Dark Mode",
-        "Redesign",
-        "3D Push Dial",
-        "Lamp Pull Cord",
-        "Verlet Physics",
-        "Acoustic Audio",
-        "Haptic Touch"
-      ],
-      "added": "2025-06-15",
+      "tags": ["Theme Toggle", "Verlet Physics", "Canvas 2D", "Audio"],
+      "added": "2026-08-26",
       "updates": [
         {
           "date": "2026-11-27",
-          "note": "Made standalone with wake/sleep cord loop, container ResizeObserver, and scoped pointer listeners."
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
         }
       ]
     },
@@ -547,9 +495,9 @@
       "name": "tracklist-gallery",
       "title": "TracklistGallery",
       "label": "Tracklist Gallery",
-      "description": "Minimalist editorial audio tracklist pairing responsive scroll scrub with album artwork crossfades, synthesized acoustic notch clicks, and dynamic track palette illumination.",
+      "description": "An interactive tracklist that pairs vertical scrolling and track clicks with smooth album cover crossfades, live audio playback, subtle click ticks, and per-track background color shifts.",
       "type": "section",
-      "sizing": "any",
+      "sizing": "contained",
       "dependencies": ["gsap@^3.12.5"],
       "files": [
         "index.tsx",
@@ -558,8 +506,8 @@
         "audio.ts",
         "styles.module.css"
       ],
-      "tags": ["Gallery", "Tracklist", "Audio", "Scroll", "GSAP", "Typography"],
-      "added": "2025-06-15",
+      "tags": ["Gallery", "Audio", "Tracklist", "Scroll", "GSAP"],
+      "added": "2026-08-12",
       "updates": [
         {
           "date": "2026-11-27",
@@ -567,7 +515,7 @@
         },
         {
           "date": "2026-11-30",
-          "note": "Extracted useTracklistGallery hook, added rAF visibilitychange pause, ResizeObserver, container-scoped artwork/title sizing, and gsap.context cleanup."
+          "note": "Extract hook, add rAF visibilitychange, ResizeObserver, responsive container artwork/titles."
         }
       ]
     }

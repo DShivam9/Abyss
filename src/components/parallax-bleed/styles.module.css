@@ -77,9 +77,9 @@
   text-transform: uppercase;
   color: #ffffff;
   text-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
-  max-width: 64rem;
+  max-width: 100%;
   font-family: "Syne", sans-serif;
-  font-size: clamp(3.8rem, 12vw, 10.5rem);
+  font-size: clamp(2.4rem, 10.2cqw, 10.5rem);
   line-height: 0.88;
   letter-spacing: -0.04em;
 }

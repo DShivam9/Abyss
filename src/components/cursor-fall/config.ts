@@ -2,53 +2,50 @@ import type { CSSProperties } from "react";
 import * as THREE from "three";
 
 export interface CursorFallProps {
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
+  /** Maximum device pixel ratio for the WebGL canvas, capped at 2.
+   * @default 2
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
-  /**
-   * Array of image URLs (WebP photos & SVGs) to texture onto 3D cards.
+  /** Photo and SVG URLs textured onto spawned 3D cards.
+   * @content
    */
   images?: string[];
-  /**
-   * Distance threshold in screen pixels to trigger a new 3D image spawn.
-   * @default 65
+  /** Minimum pointer travel in pixels before spawning the next card.
+   * @default 50
    */
   spawnDistance?: number;
-  /**
-   * Minimum time interval in milliseconds between card spawns to prevent flooding.
-   * @default 140
+  /** Minimum delay in milliseconds between consecutive card spawns.
+   * @default 110
    */
   spawnInterval?: number;
-  /**
-   * 3D size scale of each spawned image card.
+  /** World-space scale of each spawned 3D card.
    * @default 2.4
    */
   imageSize?: number;
-  /**
-   * Lifespan of each spawned 3D card in seconds before fully disappearing into void.
-   * @default 3.2
+  /** Seconds each spawned card stays visible before fading out.
+   * @default 3.0
    */
   lifespan?: number;
-  /**
-   * Gravity speed pulling spawned cards down into the deep 3D void.
-   * @default 2.2
+  /** Downward gravity acceleration pulling cards through the scene.
+   * @default 2.4
    */
   fallSpeed?: number;
-  /**
-   * Dynamic 3D Camera Orbit & Parallax intensity.
+  /** Strength of subtle 3D camera shift following the pointer.
    * @default 2.8
    */
   cameraParallax?: number;
-  /**
-   * 3D tumble spin velocity of floating cards.
+  /** Rotational tumble speed applied to newly spawned cards.
    * @default 0.8
    */
   spinSpeed?: number;
-  /**
-   * Filter spawned cards to only photos or only vector shapes.
+  /** Filter spawns to only raster photos or only vector SVG shapes.
    * @default "images-only"
    */
   spawnFilter?: "images-only" | "shapes-only";

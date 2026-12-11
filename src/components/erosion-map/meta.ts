@@ -1,51 +1,76 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "43",
+  slug: "erosion-map",
   name: "ErosionMap",
-  description:
-    "Full-screen photography that dissolves organically on scroll, transitioning between image layers with procedural noise and an illuminated edge contour.",
-  type: "effect" as const,
-  sizing: "any" as const,
+  label: "Erosion Map",
+  subtitle: "Scroll-driven procedural noise dissolve between photos",
+  intro:
+    "Full-bleed photos dissolve into one another as you scroll using procedural wind-swept noise and a glowing edge contour. Choose between linear sweep, spiral vortex, wave, or turbulent shear patterns.",
+
+  category: "scroll",
+  interactions: ["scroll"],
+  type: "background",
+  sizing: "contained",
+  touch: "Swipe vertically to drive the WebGL erosion transition between scenes.",
+  tags: ["Canvas 2D", "Perlin Noise", "GSAP", "Scroll", "Dissolve"],
+  previewType: "scroll",
+  filename: "components/erosion-map/hero.webp",
+
+  goodFor: [
+    "Before-and-after redesign reveals driven by scroll progress",
+    "Full-bleed visual storytelling sections transitioning across photo chapters",
+    "Product feature walkthroughs layering visual states in one frame",
+  ],
+  notFor: [
+    "Interactive HTML elements or clickable buttons inside the dissolving layers",
+    "Very small thumbnails where fine noise contours lose detail",
+  ],
+
+  goodToKnow: [
+    "Pass your own ordered array of same-orientation photos via images for the cleanest dissolve.",
+    "Adjust windPattern and windAngle to change the direction and shape of the dissolving edge.",
+    "Renders pixel thresholding on a 2D Canvas with zero React state re-renders during scroll.",
+  ],
+
+  performance: {
+    phoneLoad: "medium",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Softens erosion turbulence and transitions cleanly between layers.",
+    keyboard: "Standard page scrolling with Page Up, Page Down, and Arrow keys.",
+    screenReader: "Decorative full-bleed WebGL backdrop; pair with accessible foreground copy.",
+  },
+
+  howItWorks: [
+    "Pre-computes multi-octave procedural noise warped by the chosen wind pattern into an offscreen height map.",
+    "As wheel or ScrollTrigger progress advances, a 2D Canvas thresholds the height map via a Uint32Array buffer to dissolve the current photo, light up the active boundary contour, and reveal the next layer beneath.",
+  ],
+
   peerDependencies: { gsap: "^3.12.5", "@gsap/react": "^2.1.1" },
+  dependencyNotes: {
+    gsap: "Drives pinned ScrollTrigger progress and smooth scroll velocity damping.",
+    "@gsap/react": "Scopes GSAP ScrollTrigger setup and automatic teardown to the React lifecycle.",
+  },
   files: ["index.tsx", "config.ts", "scene.ts"],
-  added: "2025-06-15",
+
+  added: "2026-07-15",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
     {
       date: "2026-11-29",
-      note: "Eliminated scroll useState re-renders, added visibilitychange and ResizeObserver, responsive canvas font size, and wired dpr prop.",
+      note: "Ref-driven scroll, visibilitychange, ResizeObserver, responsive canvas font.",
     },
   ],
-  id: "43",
-  label: "Erosion Map",
-  filename: "components/erosion-map/hero.webp",
-  desc: "Full-screen photography that dissolves organically on scroll, transitioning between image layers with procedural noise and an illuminated edge contour.",
-  slug: "erosion-map",
-  category: "scroll",
-  subtype: "gallery",
-  tags: ["Perlin Noise", "Erosion Transition", "GSAP ScrollTrigger", "Canvas 2D", "Image Dissolve"],
-  previewType: "scroll",
-  overview:
-    "Images dissolve into one another through an organic noise-driven transition tied to scroll progress. As you scroll, procedural noise dissolves the active slide, highlighting an illuminated accent contour before cleanly revealing the next image beneath.",
-  techStack: ["React", "GSAP", "Canvas 2D"],
-  useCases: [
-    "Dissolving between full-bleed project visuals and case study mockups on pinned scroll.",
-    "Revealing product feature walkthroughs and interface layers as visitors scroll down landing pages.",
-    "Transitioning between legacy systems and modern redesigns with an organic pixel dissolve.",
-  ],
-  engineeringNotes: [
-    "Calculates multi-octave Fractal Brownian Motion (FBM) across an offscreen grid for instant CPU thresholding.",
-    "Four wind flow patterns warp the erosion field: directional linear sweep, vortex spiral, wave crests, and turbulent shear.",
-    "Uses a Uint32Array bitwise buffer to render the illuminated edge contour along the active dissolve boundary.",
-    "Fluid momentum damping prevents jerky transition jumps during rapid or discontinuous wheel scrolling.",
-    "Pinning is managed via GSAP ScrollTrigger across a virtual runway with automatic memory cleanup on unmount.",
-  ],
+
   controls: [
     {
       type: "select",
       key: "windPattern",
       label: "Wind Pattern",
       default: "linear",
-      description:
-        "Switches the wind vector distortion between linear sweep, vortex spiral, sinusoidal wave, and turbulent shear.",
       options: [
         { label: "Linear Sweep", value: "linear" },
         { label: "Spiral Vortex", value: "vortex" },
@@ -62,7 +87,6 @@ export const meta = {
       max: 360,
       step: 5,
       unit: "°",
-      description: "Controls the primary direction that wind sweeps across the canvas.",
     },
     {
       type: "slider",
@@ -72,8 +96,6 @@ export const meta = {
       min: 0.5,
       max: 5.0,
       step: 0.1,
-      description:
-        "Stretches noise granules along the wind axis to create elongated weathering streaks.",
     },
     {
       type: "slider",
@@ -83,7 +105,6 @@ export const meta = {
       min: 0.1,
       max: 10.0,
       step: 0.1,
-      description: "Controls how heavily fluid momentum smooths out scroll velocity.",
     },
     {
       type: "slider",
@@ -93,7 +114,6 @@ export const meta = {
       min: 0.001,
       max: 0.02,
       step: 0.001,
-      description: "Sets the size of the noise cells eating through the image.",
     },
     {
       type: "slider",
@@ -103,8 +123,6 @@ export const meta = {
       min: 0,
       max: 3,
       step: 0.1,
-      description:
-        "Adjusts the brightness and width of the illuminated accent rim along the dissolve boundary.",
     },
     {
       type: "slider",
@@ -114,7 +132,6 @@ export const meta = {
       min: 1,
       max: 6,
       step: 1,
-      description: "Layers additional noise frequencies for finer textural detail.",
     },
     {
       type: "slider",
@@ -124,7 +141,6 @@ export const meta = {
       min: 0.5,
       max: 4.0,
       step: 0.1,
-      description: "Shapes the erosion rate curve from linear to exponential.",
     },
   ],
 };

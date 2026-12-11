@@ -1,41 +1,69 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "39",
+  slug: "counter-reel",
   name: "CounterReel",
-  description:
-    "Two opposing image columns glide at split speeds with paper-roll edges, cursor repulsion, and full-height click inspection.",
-  type: "section" as const,
-  sizing: "any" as const,
+  label: "Counter Reel",
+  subtitle: "Opposing image columns with edge curl and click view",
+  intro:
+    "Two image columns glide in opposite directions at different speeds. Prints curl into depth at the top and bottom edges, nudge away from your cursor, and expand to a half-screen view when clicked.",
+
+  category: "scroll",
+  interactions: ["scroll", "cursor", "click"],
+  type: "section",
+  sizing: "contained",
+  touch: "Swipe vertically to advance items and tap thumbnails or navigation controls to jump.",
+  tags: ["Split Scroll", "Dual Column", "Parallax", "Infinite Loop"],
+  previewType: "scroll",
+  filename: "components/counter-reel/hero.webp",
+
+  goodFor: [
+    "Poster and print archives with two contrasting streams",
+    "Portfolio galleries where visitors open any piece full-height",
+    "Visual case studies pairing two sets of work side by side",
+  ],
+  notFor: [
+    "Data tables or card grids that require reading order",
+    "Tiny embeds where half-screen print inspection feels cramped",
+  ],
+
+  goodToKnow: [
+    "Set captureScroll={false} when placing inside a regular scrolling page and drive motion with scrollProgress.",
+    "Pass objects with title and description in leftImages or rightImages to customize the expanded print copy.",
+    "Zero third-party dependencies; runs on plain React, CSS transforms, and requestAnimationFrame.",
+  ],
+
+  performance: {
+    phoneLoad: "light",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Pauses idle drift and simplifies the click-to-expand transition.",
+    keyboard: "Press Escape to close an expanded print view.",
+    screenReader:
+      "Displays item titles, numbers, and descriptions in readable text alongside the reel.",
+  },
+
+  howItWorks: [
+    "A single requestAnimationFrame loop advances both columns in opposite directions using cached card heights so there is no layout thrashing.",
+    "Near the top and bottom edges, each card rotates along X and recedes in Z for a curved roll look.",
+    "Moving the pointer applies spring repulsion, and clicking pauses the loop to open the selected print in a full-height overlay.",
+  ],
+
   peerDependencies: {},
+  dependencyNotes: {},
   files: ["index.tsx", "config.ts", "motion.ts", "InspectSpread.tsx", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-07-14",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },
     {
       date: "2026-11-29",
-      note: "Fixed reduced-motion idle loop, removed duplicate default image, added captureScroll prop and container-relative column width.",
+      note: "Rename from parallax-column, fix reduced-motion loop and container sizing.",
     },
   ],
-  id: "39",
-  label: "Counter Reel",
-  filename: "components/counter-reel/hero.webp",
-  desc: "Two opposing image columns glide at split speeds with paper-roll edges, cursor repulsion, and full-height click inspection.",
-  slug: "counter-reel",
-  category: "scroll",
-  subtype: "transition",
-  tags: ["Split Scroll", "Dual Runway", "Window Parallax", "Infinite Loop"],
-  previewType: "scroll",
-  overview:
-    "Two opposing columns glide in reverse at different speeds on pure black. Prints roll into depth at the top and bottom edges, push away from the cursor, and expand to a half-screen spread when clicked.",
-  techStack: ["React", "TypeScript", "CSS Modules"],
-  useCases: [
-    "Editorial portfolios showcasing poster series across two counter-scrolling columns.",
-    "Visual archives where visitors browse rapidly and open any print into a full-height view.",
-    "Case studies pairing contrasting visual studies in motion.",
-  ],
-  engineeringNotes: [
-    "All card motion runs through GPU-composited transforms and cached layout metrics with zero DOM reads inside the animation loop.",
-    "Swept-segment pointer collision pushes columns and cards away from fast mouse flicks without tunneling or following.",
-    "Clicking a print pauses the runway loop completely, fades surrounding cards out sequentially, glides the print across at exact pixel scale, and expands it via clip-path.",
-  ],
+
   controls: [
     {
       type: "slider",
@@ -46,7 +74,6 @@ export const meta = {
       max: 40,
       step: 2,
       unit: "px",
-      description: "Horizontal space between the two columns.",
     },
     {
       type: "slider",
@@ -57,7 +84,6 @@ export const meta = {
       max: 40,
       step: 2,
       unit: "px",
-      description: "Vertical space between prints.",
     },
     {
       type: "slider",
@@ -68,7 +94,6 @@ export const meta = {
       max: 1.6,
       step: 0.1,
       unit: "x",
-      description: "Strength of inner image parallax.",
     },
     {
       type: "slider",
@@ -79,7 +104,6 @@ export const meta = {
       max: 1.5,
       step: 0.1,
       unit: "x",
-      description: "Depth of the top and bottom paper-roll curl.",
     },
   ],
 };

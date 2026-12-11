@@ -29,8 +29,7 @@ export function getLayoutType(meta: ComponentDetail, slug: string) {
     (isSelfContainedScroll ||
       meta.category === "gallery" ||
       meta.category === "svg" ||
-      previewType === "gallery" ||
-      (meta.category !== "scroll" && (meta.subtype === "gallery" || meta.subtype === "ring")));
+      previewType === "gallery");
   const isTransition =
     !isText &&
     !isSelfContainedScroll &&
@@ -39,7 +38,7 @@ export function getLayoutType(meta: ComponentDetail, slug: string) {
   return { isSelfContainedScroll, isFullBleed, isText, isScroll, isGallery, isTransition };
 }
 
-const DEFAULT_BG = "#070708";
+const DEFAULT_BG = "#080808";
 
 export function getComponentBg(slug: string, meta?: ComponentDetail): string {
   if (meta?.bgColor) return meta.bgColor;

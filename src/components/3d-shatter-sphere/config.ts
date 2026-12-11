@@ -2,54 +2,50 @@ import type { CSSProperties } from "react";
 import * as THREE from "three";
 
 export interface ShatterSphereProps {
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
+  /** Maximum device pixel ratio for the WebGL canvas, capped at 2.
+   * @default 2
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
-  /**
-   * 3D Sphere/Cuboid radius (200 - 650).
+  /** Base radius of the 3D shell in pixels.
    * @default 420
    */
   sphereRadius?: number;
-  /**
-   * Radial explosion magnitude (0.5 - 3.5).
+  /** Outward impulse strength when clicking to shatter the shell.
    * @default 1.8
    */
   shatterForce?: number;
-  /**
-   * Tile scale multiplier (0.5 - 2.0).
+  /** Size multiplier for each individual image tile.
    * @default 1.05
    */
   cardScale?: number;
-  /**
-   * Idle 3D spin speed (0 - 2.5).
+  /** Continuous idle spin velocity of the 3D shell.
    * @default 0.18
    */
   autoRotateSpeed?: number;
-  /**
-   * Number of cards on 3D sphere (20 - 60).
+  /** Total number of image tiles placed on the sphere shell.
    * @default 42
    */
   itemCount?: number;
-  /**
-   * 3D Geometry variant.
+  /** 3D shell arrangement preset.
    * @default "sphere"
    */
   shapeMode?: "sphere" | "cuboid" | "cuboid-grid";
-  /**
-   * Control visibility of center text overlay.
+  /** Show the default centered headline overlay inside the stage.
    * @default true
    */
   showCenterText?: boolean;
-  /**
-   * Delay in ms to automatically shatter on mount.
+  /** Optional delay in milliseconds to auto-shatter once after mount (0 disables).
    * @default 0
    */
   autoShatterDelay?: number;
-  /**
-   * Prevent clicking from re-assembling once shattered.
+  /** Keep tiles shattered after clicking instead of toggling reassembly.
    * @default false
    */
   disableRebuildOnClick?: boolean;

@@ -53,6 +53,16 @@ export default function ReleasesPage() {
   const [filterEpoch, setFilterEpoch] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
+
+  // Pre-fill search filter when opened from a component's Changelog button (?q=...)
+  useEffect(() => {
+    const queryParam = new URLSearchParams(window.location.search).get("q");
+    if (queryParam && queryParam.trim()) {
+      const trimmed = queryParam.trim();
+      setSearchQuery(trimmed);
+      setDebouncedQuery(trimmed);
+    }
+  }, []);
   const [activeMonthKey, setActiveMonthKey] = useState<string>("");
   const [arrivedMonth, setArrivedMonth] = useState<{ key: string; token: number } | null>(null);
   const activeMonthRef = useRef<string>("");

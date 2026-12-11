@@ -424,6 +424,7 @@ export function useRippleCanvas({
 
     const resizeObserver = new ResizeObserver(() => {
       layoutTextOnCanvas();
+      renderCanvas(performance.now());
       wake();
     });
     resizeObserver.observe(container);

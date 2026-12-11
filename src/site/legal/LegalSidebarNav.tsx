@@ -2,20 +2,22 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { openCookieSettings } from "@/lib/cookie-preferences";
+import { Settings } from "lucide-react";
+
 import {
+  hadRecentPointerMovement,
   ICON_IN_FRAMES,
   ICON_OUT_FRAMES,
   LEFT_IN_FRAMES,
   LEFT_OUT_FRAMES,
   RIGHT_IN_FRAMES,
   RIGHT_OUT_FRAMES,
+  runOneShotArc,
   SINGLE_IN_FRAMES,
   SINGLE_OUT_FRAMES,
-  hadRecentPointerMovement,
-  runOneShotArc,
   useTrackPointerMovement,
 } from "@/lib/arc-hover";
+import { openCookieSettings } from "@/lib/cookie-preferences";
 
 const GITHUB_URL = "https://github.com/dshivam9/abyss";
 
@@ -216,22 +218,7 @@ const GITHUB_GLYPH = (
   </svg>
 );
 
-const SETTINGS_GLYPH = (
-  <svg
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.9"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M 12.00 2.85 C 14.01 2.85 14.12 5.31 15.42 6.07 C 16.73 6.82 18.92 5.68 19.92 7.42 C 20.93 9.17 18.85 10.49 18.85 12.00 C 18.85 13.51 20.93 14.83 19.92 16.57 C 18.92 18.32 16.73 17.18 15.43 17.93 C 14.12 18.69 14.01 21.15 12.00 21.15 C 9.99 21.15 9.88 18.69 8.58 17.93 C 7.27 17.18 5.08 18.32 4.08 16.58 C 3.07 14.83 5.15 13.51 5.15 12.00 C 5.15 10.49 3.07 9.17 4.08 7.43 C 5.08 5.68 7.27 6.82 8.57 6.07 C 9.88 5.31 9.99 2.85 12.00 2.85 Z" />
-    <circle cx="12" cy="12" r="3" />
-  </svg>
-);
+const SETTINGS_GLYPH = <Settings size={20} strokeWidth={1.85} aria-hidden="true" />;
 
 interface LegalSidebarNavProps {
   active: "terms" | "privacy" | "cookies";

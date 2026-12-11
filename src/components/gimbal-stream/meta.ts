@@ -1,58 +1,70 @@
-export const meta = {
-  name: "GimbalStream",
-  subtitle: "3D Orbital Card Carousel",
-  description:
-    "Multi-tier 3D gimbal stream orbiting card rings around a liquid chrome core with procedural chamber patterns, cylindrical vertex curvature, and inertia-driven orbital scroll.",
-  type: "section" as const,
-  sizing: "fullscreen" as const,
-  peerDependencies: { three: "^0.168.0" },
-  files: ["index.tsx", "config.ts", "use-gimbal-stream.ts", "scene.ts", "styles.module.css"],
-  added: "2025-06-15",
-  updates: [
-    { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
-    {
-      date: "2026-11-30",
-      note: "Extracted useGimbalStream hook, added visibilitychange pause and elapsed-time accumulator, ResizeObserver, container-scoped pill, and guarded WebGL cleanup.",
-    },
-  ],
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
   id: "75",
-  label: "Gimbal Stream",
-  filename: "components/gimbal-stream/hero.webp",
-  desc: "Multi-tier 3D gimbal stream orbiting card rings around a liquid chrome core with procedural chamber patterns, cylindrical vertex curvature, and inertia-driven orbital scroll.",
   slug: "gimbal-stream",
+  name: "GimbalStream",
+  label: "Gimbal Stream",
+  subtitle: "3D orbital card carousel",
   category: "3d",
-  subtype: "gallery",
-  tags: [
-    "Three.js",
-    "Gimbal Stream",
-    "Obsidian Chamber",
-    "Liquid Mercury",
-    "Lenis Inertia",
-    "3D WebGL",
-    "Orrery Rings",
+  interactions: ["scroll", "drag", "hover"],
+  type: "section",
+  added: "2026-08-22",
+
+  intro:
+    "Cards circle a glossy center sphere in tilted rings, like planets. Visitors scroll or swipe to spin the rings and hover any card to read its title.",
+
+  goodFor: [
+    "Agency home pages highlighting 10 to 24 featured projects",
+    "Festival or event lineups visitors can spin through",
+    "Product showcases grouping items around one core theme",
   ],
+  notFor: [
+    "Text-heavy articles where visitors need to read paragraphs",
+    "Lists with tiny mobile cards or dense copy",
+  ],
+
+  peerDependencies: {
+    three: "^0.168.0",
+  },
+  dependencyNotes: {
+    three: "Draws and animates the 3D rings and curved cards",
+  },
+
+  sizing: "fullscreen",
+  touch: "Swipe vertically to spin the rings and glide through cards",
+  performance: {
+    pausesOffscreen: true,
+    phoneLoad: "heavy",
+  },
+  accessibility: {
+    reducedMotion: "Stops idle ring drift while keeping scroll control active",
+    keyboard: "Not supported yet",
+    screenReader: "Announces section labels; 3D canvas visuals are decorative",
+  },
+
+  goodToKnow: [
+    "Place it inside a box with an explicit height (like 100vh), or nothing will appear.",
+    "Keep card images compressed (.webp under 200 KB) so spinning stays smooth on phones.",
+  ],
+
+  howItWorks: [
+    "Bends flat card meshes along each ring radius inside a lightweight vertex shader.",
+    "Applies exponential frame-rate-independent damping to wheel and touch drag velocity.",
+    "Pauses the WebGL render loop automatically when scrolled away or when the tab is hidden.",
+  ],
+
+  files: ["index.tsx", "config.ts", "use-gimbal-stream.ts", "scene.ts", "styles.module.css"],
+  filename: "components/gimbal-stream/hero.webp",
   previewType: "gallery",
-  overview:
-    "Multi-tiered 3D gimbal carousel orbiting curved media cards around a liquid mercury centerpiece. Independent ring inclinations and rotational speeds respond to scroll inertia and pointer drag, with cylindrical vertex shaders bending cards along concentric orbital paths.",
-  techStack: ["React", "Three.js", "WebGL", "TypeScript"],
-  useCases: [
-    "Creative agency showcase hubs displaying multidisciplinary case studies across independent concentric orbital rings.",
-    "Music festival and event roster pages where visitors explore headliner lineups on rotating 3D planetary tracks.",
-    "High-tech product ecosystem portals visualizing connected software tools and hardware devices around a central core.",
-  ],
-  engineeringNotes: [
-    "Injects custom vertex shader chunks to dynamically bend flat card geometries along cylindrical orbital radii.",
-    "Drives independent multi-ring rotation with counter-rotating inclinations and smooth inertia damping on wheel input.",
-    "Computes raycast intersections against curved card meshes to position a responsive satin glass tooltip overlay.",
-  ],
+  tags: ["3d", "carousel", "orbit", "cards", "threejs", "gallery"],
+
   controls: [
     {
       type: "select",
       key: "gridVariant",
-      label: "Chamber Pattern",
+      label: "Background Pattern",
       default: "plus",
-      description:
-        "Switches the background chamber pattern between Swiss plus marks, ghost lines, and hexagonal honeycomb.",
       options: [
         { label: "Swiss Plus (+)", value: "plus" },
         { label: "Ghost Grid", value: "ghost" },
@@ -67,7 +79,6 @@ export const meta = {
       min: 0.0,
       max: 0.5,
       step: 0.01,
-      description: "Sets the continuous autonomous orbital velocity of the gimbal rings when idle.",
     },
     {
       type: "slider",
@@ -77,8 +88,6 @@ export const meta = {
       min: 0.001,
       max: 0.02,
       step: 0.0005,
-      description:
-        "Adjusts rotational acceleration responsiveness when scrolling through the orbital streams.",
     },
     {
       type: "slider",
@@ -88,8 +97,6 @@ export const meta = {
       min: 0.0,
       max: 15.0,
       step: 0.5,
-      description:
-        "Controls the cylindrical curvature strength applied to cards along their orbital ring path.",
     },
     {
       type: "slider",
@@ -99,27 +106,35 @@ export const meta = {
       min: 0.5,
       max: 6.0,
       step: 0.1,
-      description: "Adjusts the luminance and specular bloom of the central liquid chrome core.",
     },
     {
       type: "slider",
       key: "waveBrightness",
-      label: "Nebula Wave Brightness",
+      label: "Wave Brightness",
       default: 1.0,
       min: 0.3,
       max: 2.5,
       step: 0.05,
-      description: "Tunes the ambient background wave illumination intensity.",
     },
     {
       type: "slider",
       key: "waveSpeed",
-      label: "Nebula Wave Speed",
+      label: "Wave Speed",
       default: 1.0,
       min: 0.2,
       max: 3.5,
       step: 0.1,
-      description: "Regulates the procedural wave cycle frequency inside the chamber.",
+    },
+  ],
+
+  updates: [
+    {
+      date: "2026-11-30",
+      note: "Paused background animation when switching browser tabs and smoothed container resizing.",
+    },
+    {
+      date: "2026-11-27",
+      note: "Removed shared site helpers so the component copies cleanly into any React app.",
     },
   ],
 };

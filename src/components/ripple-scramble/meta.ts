@@ -1,49 +1,75 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "65",
+  slug: "ripple-scramble",
   name: "RippleScramble",
-  description:
-    "Interactive multi-column typography where clicks trigger a radial shockwave, scrambling text into glyphs before resolving with crisp focus.",
-  type: "effect" as const,
-  sizing: "any" as const,
+  label: "Ripple Scramble",
+  subtitle: "Canvas text field with click shockwave glyph scramble",
+  intro:
+    "A dense wall of typography rendered on HTML5 Canvas. Clicking anywhere sends a circular wave outward that scrambles letters into symbols and lifts them slightly before resolving back into crisp text.",
+
+  category: "text",
+  interactions: ["click", "cursor"],
+  type: "element",
+  sizing: "contained",
+  touch: "Tap any word or headline on touch devices to trigger the character scramble ripple.",
+  tags: ["Typography", "Canvas 2D", "Glyphs", "Ripple", "Click"],
+  previewType: "text",
+  filename: "components/ripple-scramble/hero.webp",
+
+  goodFor: [
+    "Brand manifesto pages and about sections with interactive text backgrounds",
+    "Developer tool or security product hero backdrops",
+    "Playful 404 screens that react to every click and pointer pass",
+  ],
+  notFor: [
+    "Selectable or copyable article text (rendered onto a Canvas element)",
+    "Content that screen readers must read word-for-word",
+  ],
+
+  goodToKnow: [
+    "Choose from four visual presets via variant: classic, editorial, matrix, or nebula.",
+    "The canvas loop sleeps completely at rest and wakes only while a wave or cursor wake is active.",
+    "Zero external dependencies; runs purely on React and HTML5 Canvas 2D.",
+  ],
+
+  performance: {
+    phoneLoad: "light",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion:
+      "Renders the static typography field cleanly without wave motion or glyph scrambling.",
+    keyboard: "Interactive triggers remain Tab-focusable and activate with Enter or Space.",
+    screenReader:
+      "Maintains the full original text in an accessible label while visual letters scramble.",
+  },
+
+  howItWorks: [
+    "On mount and resize, the hook lays out every character's exact pixel coordinates into a flat array on a high-DPI 2D Canvas.",
+    "Clicking adds an expanding circle to the active wave list; characters inside the wave ring swap temporarily to preset glyphs and lift vertically, then decode back as the ring passes.",
+  ],
+
   peerDependencies: {},
+  dependencyNotes: {},
   files: ["index.tsx", "config.ts", "helpers.ts", "use-ripple-canvas.ts", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-08-07",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine imports." },
     {
       date: "2026-11-29",
-      note: "Converted canvas loop to wake/sleep with visibilitychange and ResizeObserver, wired dpr prop, and added reduced-motion sleep.",
+      note: "Wake/sleep canvas loop, visibilitychange, ResizeObserver, dpr prop.",
     },
   ],
-  id: "65",
-  label: "Ripple Scramble",
-  filename: "components/ripple-scramble/hero.webp",
-  desc: "Interactive multi-column typography where clicks trigger a radial shockwave, scrambling text into glyphs before resolving with crisp focus.",
-  slug: "ripple-scramble",
-  category: "text",
-  subtype: "text-wave",
-  tags: ["Typography", "Math Glyphs", "Wave Energy", "Focus Pull", "Editorial"],
-  previewType: "text",
-  overview:
-    "Clicking anywhere on the canvas propels an expanding circular shockwave across the typographic grid. Characters caught in the wake scramble into high-contrast glyphs, lift vertically, and settle back into place.",
-  techStack: ["React", "Canvas 2D", "TypeScript"],
-  useCases: [
-    "Interactive agency about pages and manifestos that reward clicks with fluid typographic ripples.",
-    "Hero backgrounds for developer tools, cryptography platforms, and high-tech product launches.",
-    "Creative 404 error screens and brand statement pages that turn static text into an interactive playground.",
-  ],
-  engineeringNotes: [
-    "Renders thousands of characters on an offscreen Canvas 2D buffer with sub-pixel coordinate tracking.",
-    "Radial distance fields calculate wave front impact and decay dynamically on a 60fps animation loop.",
-    "Pre-computes glyph lookups and character node arrays to eliminate garbage collection overhead.",
-  ],
+
   controls: [
     {
       type: "select",
       key: "variant",
       label: "Acoustic Variant",
       default: "classic",
-      description:
-        "Switches the color palette and glyph character set between classic, editorial, matrix, and nebula.",
       options: [
         { label: "Classic", value: "classic" },
         { label: "Editorial", value: "editorial" },
@@ -60,7 +86,6 @@ export const meta = {
       max: 28,
       step: 1,
       unit: "px",
-      description: "Controls the base font size for the typographic canvas grid in pixels.",
     },
     {
       type: "slider",
@@ -70,7 +95,6 @@ export const meta = {
       min: 0.1,
       max: 0.8,
       step: 0.02,
-      description: "Sets the resting text field opacity before wave disturbances pass through.",
     },
     {
       type: "slider",
@@ -81,8 +105,6 @@ export const meta = {
       max: 2000,
       step: 50,
       unit: "px/s",
-      description:
-        "Controls the radial expansion velocity of the shockwave across the screen in pixels per second.",
     },
     {
       type: "slider",
@@ -93,8 +115,6 @@ export const meta = {
       max: 800,
       step: 20,
       unit: "ms",
-      description:
-        "Sets how long characters scramble and lift before settling back into readable text.",
     },
     {
       type: "slider",
@@ -105,7 +125,6 @@ export const meta = {
       max: 2.2,
       step: 0.05,
       unit: "x",
-      description: "Adjusts the vertical line height multiplier between rows of text.",
     },
   ],
 };

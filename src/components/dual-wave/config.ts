@@ -7,20 +7,53 @@ export interface DualWaveItem {
 }
 
 export interface DualWaveProps {
+  /** Directory entries with id, display name, and preview image URL.
+   * @content
+   */
   items?: DualWaveItem[];
   imageSrc?: string;
+  /** External normalized scroll progress from 0 to 1.
+   * @default 0
+   */
   scrollProgress?: number;
+  /** Expand layout spacing for fullscreen viewport display.
+   * @default false
+   */
   isFullscreen?: boolean;
+  /** CSS font-family string used for the curved column names. */
   fontFamily?: string;
+  /** Horizontal wave push distance in pixels.
+   * @default 55
+   */
   amplitude?: number;
+  /** Vertical gap in pixels between consecutive names.
+   * @default 72
+   */
   spacing?: number;
+  /** Maximum edge blur in pixels near the top and bottom of the column.
+   * @default 2.5
+   */
   maxBlur?: number;
+  /** Maximum tilt angle in degrees as names travel along the wave.
+   * @default 7.0
+   */
   maxRotation?: number;
+  /** Smoothing factor controlling how quickly scroll glides to rest.
+   * @default 0.08
+   */
   scrollDamping?: number;
+  /** Curve geometry preset for the flanking name columns.
+   * @default "barrel"
+   */
   wavePattern?: "barrel" | "horizon";
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
+   */
   dpr?: number;
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
 }
 

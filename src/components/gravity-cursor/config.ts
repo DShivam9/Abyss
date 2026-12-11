@@ -1,44 +1,43 @@
 import type { CSSProperties } from "react";
 
 export interface GravityCursorProps {
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
+   */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
-  /**
-   * Gravitational acceleration magnitude (px/frame^2).
-   * @default 0.55
+  /** Downward gravity acceleration per frame in normal mode.
+   * @default 0.28
    */
   gravity?: number;
-  /**
-   * Elasticity coefficient (0.1 - 0.95).
+  /** Floor bounce elasticity from 0.1 to 0.95.
    * @default 0.62
    */
   bounceDamping?: number;
-  /**
-   * Image box width in px (120 - 520).
+  /** Width in pixels of each spawned image card.
    * @default 220
    */
   imageSize?: number;
-  /**
-   * Zero-gravity mode flag.
-   * @default false
+  /** Legacy boolean flag for zero-gravity mode.
+   * @deprecated Use gravityMode="zero-gravity" instead.
    */
   zeroGravity?: boolean;
-  /**
-   * Gravity physics variant.
+  /** Switch between downward floor-bounce gravity and floating zero-gravity drift.
    * @default "normal"
    */
   gravityMode?: "normal" | "zero-gravity";
-  /**
-   * Mouse interaction mode.
+  /** Spawn cards by clicking and dragging or automatically on cursor movement.
    * @default "hold-drag"
    */
   interactionMode?: "hold-drag" | "cursor-trail";
-  /**
-   * Optional custom image URLs to drop instead of default shapes.
+  /** Custom image URLs dropped by the cursor instead of the built-in cards.
+   * @content
    */
   images?: string[];
 }

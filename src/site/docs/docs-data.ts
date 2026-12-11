@@ -58,10 +58,10 @@ export const DOC_PAGES: DocPageDef[] = [
     id: "ai-agents",
     group: "Get Started",
     title: "AI Agents",
-    subtitle: "Let your coding agent fetch, install, and customize Abyss components directly.",
+    subtitle: "Copy one prompt and let your coding agent install and customize any component.",
     toc: [
-      { id: "how-agents-access", label: "How agents access Abyss" },
-      { id: "why-effortless", label: "Why it feels effortless" },
+      { id: "one-prompt", label: "One prompt, ready to ship" },
+      { id: "make-it-yours", label: "Make it yours" },
       { id: "whats-available", label: "What's available now" },
     ],
   },

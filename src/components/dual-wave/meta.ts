@@ -1,72 +1,93 @@
-export const meta = {
-  // Standardized registry metadata (Section 4.1)
-  name: "DualWave",
-  subtitle: "Dual-Column Scroll Wave Index",
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "44",
   slug: "dual-wave",
-  description:
-    "Two columns of text names gliding vertically along a wave curve, flanking a center photo that updates as items cross the equator.",
-  type: "effect" as const,
-  sizing: "any" as const,
+  name: "DualWave",
+  label: "Twin Wave",
+  subtitle: "Two curved name columns flanking a live center photo",
+  intro:
+    "Two counter-scrolling columns of names glide along a smooth wave around a centered photo. Scrolling, hovering, or clicking any name snaps it to center and updates the photo immediately.",
+
+  category: "scroll",
+  interactions: ["scroll", "click", "hover"],
+  type: "section",
+  sizing: "contained",
+  touch: "Swipe vertically to scroll the mirrored wave columns and tap any title to jump.",
+  tags: ["Scroll Wave", "Typography", "Index", "Framer Motion"],
+  previewType: "scroll",
+  filename: "components/dual-wave/hero.webp",
+
+  goodFor: [
+    "Team rosters and studio directories with instant portrait previews",
+    "Film credits or festival lineups pairing names with photography",
+    "Editorial project indexes where visitors scrub or click to preview",
+  ],
+  notFor: [
+    "Long multi-sentence descriptions that do not fit on a single short line",
+    "Very narrow mobile widgets where three columns cannot sit side by side",
+  ],
+
+  goodToKnow: [
+    "Switch between cylindrical barrel and perspective horizon curves via wavePattern.",
+    "Clicking any name in either column smoothly scrolls it into the center focus line.",
+    "Uses modulo wrapping so the list loops infinitely without duplicating DOM nodes.",
+  ],
+
+  performance: {
+    phoneLoad: "light",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Skips the opening spin and settles scroll jumps quickly.",
+    keyboard: "Standard page scrolling with Page Up, Page Down, and Arrow keys.",
+    screenReader: "All list items and image labels stay in standard DOM markup for screen readers.",
+  },
+
+  howItWorks: [
+    "Wheel and touch events drive a damped virtual scroll offset shared across two opposing columns.",
+    "A wake/sleep loop computes each item's horizontal curve, tilt, and edge blur from its vertical distance to center, while Framer Motion crossfades the center photo whenever the centered item changes.",
+  ],
+
   peerDependencies: {
     "framer-motion": "^11.0.0",
   },
+  dependencyNotes: {
+    "framer-motion":
+      "Crossfades and animates the active center photo when the focused item changes.",
+  },
   files: ["index.tsx", "config.ts", "use-dual-wave.ts", "wave-math.ts", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-07-16",
   updates: [
     {
       date: "2026-11-27",
-      note: "Made standalone, extracted use-dual-wave and wave-math, added visibilitychange pause and exp-decay smoothing.",
+      note: "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup.",
     },
   ],
-  tags: ["Scroll Wave", "Twin Columns", "Editorial Index", "Typography", "Framer Motion"],
 
-  // Existing site fields kept until Phase 2 deletes component-details.ts
-  id: "44",
-  label: "Twin Wave",
-  filename: "components/dual-wave/hero.webp",
-  desc: "Two columns of text names gliding vertically along a wave curve, flanking a center photo that updates as items cross the screen equator.",
-  category: "scroll",
-  subtype: "index",
-  previewType: "scroll" as const,
-  overview:
-    "Two columns of text names wrap around a center photo. Scrolling glides the names vertically along a smooth wave curve, tilting and softening as they travel. Whichever name crosses the center line instantly updates the photo.",
-  techStack: ["React", "Framer Motion", "Lenis"],
-  useCases: [
-    "Team rosters and company directories with instant photo previews.",
-    "Film and production call sheets pairing crew member rosters with on-set still photography.",
-    "Music tracklists and festival lineups linking artist names to photos.",
-  ],
-  engineeringNotes: [
-    "The two text columns run in opposite directions with subtle counter-lag to create natural visual balance.",
-    "Each name calculates its horizontal curve, tilt angle, and blur based on how close it is to the center.",
-    "Items wrap continuously using modulo math, allowing the list to loop infinitely without duplicate DOM elements.",
-    "The center photo applies a subtle velocity squeeze and cursor drift during quick scroll movements.",
-    "Supports two wave shapes: cylindrical barrel curve and horizon perspective.",
-  ],
   controls: [
     {
-      type: "select" as const,
+      type: "select",
       key: "wavePattern",
       label: "Wave Pattern",
       default: "barrel",
-      description: "Switches between cylindrical barrel curve and horizon perspective.",
       options: [
         { label: "Barrel", value: "barrel" },
         { label: "Horizon", value: "horizon" },
       ],
     },
     {
-      type: "slider" as const,
+      type: "slider",
       key: "scrollDamping",
       label: "Scroll Damping",
       default: 0.08,
       min: 0.01,
       max: 0.3,
       step: 0.005,
-      description: "Controls how smoothly the scroll glides to a stop.",
     },
     {
-      type: "slider" as const,
+      type: "slider",
       key: "spacing",
       label: "Text Spacing",
       default: 72,
@@ -74,10 +95,9 @@ export const meta = {
       max: 150,
       step: 1,
       unit: "px",
-      description: "Vertical spacing between text items in each column.",
     },
     {
-      type: "slider" as const,
+      type: "slider",
       key: "maxBlur",
       label: "Progressive Blur",
       default: 2.5,
@@ -85,10 +105,9 @@ export const meta = {
       max: 10,
       step: 0.1,
       unit: "px",
-      description: "Maximum blur applied to names as they move toward the top and bottom edges.",
     },
     {
-      type: "slider" as const,
+      type: "slider",
       key: "amplitude",
       label: "Wave Amplitude",
       default: 55,
@@ -96,10 +115,9 @@ export const meta = {
       max: 200,
       step: 1,
       unit: "px",
-      description: "How far the wave pushes text names horizontally across the screen.",
     },
     {
-      type: "slider" as const,
+      type: "slider",
       key: "maxRotation",
       label: "Tilt Angle",
       default: 7.0,
@@ -107,7 +125,6 @@ export const meta = {
       max: 30,
       step: 0.1,
       unit: "°",
-      description: "Maximum tilt angle applied to names as they curve along the wave.",
     },
   ],
 };

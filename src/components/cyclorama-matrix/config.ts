@@ -13,19 +13,30 @@ export interface AssetMetadata {
 }
 
 export interface CycloramaMatrixProps {
+  /** Image and video items displayed across the curved grid. @content */
   media?: MediaDef[];
+  /** Titles and labels paired with each media item. @content */
   metadata?: AssetMetadata[];
+  /** Horizontal curve radius wrapping the wall around the viewer. @default 14.0 */
   radiusX?: number;
+  /** Vertical curve radius bending top and bottom rows inward. @default 7.0 */
   radiusY?: number;
+  /** Resting camera distance from the curved wall. @default 11.2 */
   baseCamZ?: number;
+  /** Pulled-back camera distance while dragging. @default 14.2 */
   zoomCamZ?: number;
+  /** How quickly drag momentum slows to a stop. @default 4.8 */
   friction?: number;
+  /** Pixel density cap for canvas rendering (1 to 2). @default 2 */
   dpr?: number;
   imageSrc?: string;
   onLifecycleChange?: (state: "idle" | "discovery" | "buildUp" | "peak" | "recovery") => void;
   onControlChange?: (key: string, value: number | boolean | string) => void;
+  /** Extra CSS class added to the outer wrapper. */
   className?: string;
+  /** Inline styles added to the outer wrapper. */
   style?: CSSProperties;
+  /** Callback fired when a visitor clicks a card. */
   onCardClick?: (index: number, meta: AssetMetadata) => void;
 }
 

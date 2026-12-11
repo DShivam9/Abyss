@@ -5,6 +5,7 @@
   "scripts": {
     "prepare": "husky",
     "generate:sources": "node scripts/generate-source-map.mjs",
+    "docs:check": "node scripts/generate-source-map.mjs --check",
     "registry:build": "node scripts/build-registry.js",
     "new:component": "node scripts/generate-component.js",
     "validate": "node scripts/validate-components.js",

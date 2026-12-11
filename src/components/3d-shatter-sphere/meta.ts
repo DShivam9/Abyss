@@ -1,49 +1,76 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "62",
+  slug: "3d-shatter-sphere",
   name: "ShatterSphere",
-  description:
-    "Interactive 3D geometry gallery mapped across Fibonacci sphere and cuboid shells with inertia drag rotation, cursor proximity repulsion, and explosive radial shatter animations.",
-  type: "effect" as const,
-  sizing: "any" as const,
+  label: "3d Shatter Sphere",
+  subtitle: "Draggable 3D photo sphere that shatters on click",
+  intro:
+    "Arranges image tiles around a 3D sphere or cube shell. Drag to spin the structure with smooth momentum, hover to nudge nearby tiles, and click to blast the panels outward before they reassemble.",
+
+  category: "3d",
+  interactions: ["drag", "cursor"],
+  type: "section",
+  sizing: "contained",
+  touch:
+    "Touch and drag across the sphere to shatter and scatter shards; works on phones and tablets.",
+  tags: ["Three.js", "WebGL", "3D", "Sphere", "Gallery"],
+  previewType: "gallery",
+  filename: "components/3d-shatter-sphere/hero.webp",
+
+  goodFor: [
+    "Agency hero sections showcasing a globe of client work",
+    "Product pages needing an interactive 360-degree exploded view",
+    "Creative studio galleries with tactile drag-and-shatter play",
+  ],
+  notFor: [
+    "Catalogs where visitors need to read text labels on every tile",
+    "Low-power pages that already run multiple WebGL canvases",
+  ],
+
+  goodToKnow: [
+    'Switch shell geometry with shapeMode="sphere", "cuboid", or "cuboid-grid".',
+    "Set showCenterText={false} to hide the default centered overlay headline.",
+    "Short clicks trigger shatter and reassemble, while dragging rotates the 3D shell smoothly.",
+  ],
+
+  performance: {
+    phoneLoad: "medium",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Stops automatic idle spinning and softens radial shatter displacement.",
+    keyboard: "Decorative pointer canvas; no keyboard controls required.",
+    screenReader: "Decorative 3D canvas; add an accessible heading or summary beside the stage.",
+  },
+
+  howItWorks: [
+    "Three.js distributes image planes across a Fibonacci spiral sphere or cube grid.",
+    "Pointer drag updates rotational velocity with friction damping, proximity checks push hovered tiles gently outward, and a click applies radial explosion velocities along each tile's surface normal before spring math pulls them back.",
+  ],
+
   peerDependencies: { three: "^0.168.0" },
+  dependencyNotes: {
+    three: "Renders the 3D WebGL tile shell, perspective camera, and shatter physics.",
+  },
   files: ["index.tsx", "use-shatter-sphere.ts", "config.ts", "scene.ts", "styles.module.css"],
-  added: "2025-06-15",
+
+  added: "2026-07-29",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
     {
       date: "2026-11-29",
-      note: "Extracted WebGL hook, added visibilitychange pause, ResizeObserver, fixed rebuildMeshes leak, hoisted scratch vectors, and added guarded loseContext.",
+      note: "Extract webgl hook, visibilitychange pause, ResizeObserver, fix mesh leak, loseContext.",
     },
   ],
-  id: "62",
-  label: "3d Shatter Sphere",
-  filename: "components/3d-shatter-sphere/hero.webp",
-  desc: "Interactive 3D geometry gallery mapped across Fibonacci sphere and cuboid shells with inertia drag rotation, cursor proximity repulsion, and explosive radial shatter animations.",
-  slug: "3d-shatter-sphere",
-  category: "gallery",
-  subtype: "3d-interactive",
-  tags: ["3D", "Sphere", "Shatter", "Explosion", "Gallery", "WebGL"],
-  previewType: "gallery",
-  overview:
-    "Fibonacci-distributed 3D gallery where image panels form an orbiting spherical or cuboid shell. Users can drag to rotate the volume in 3D perspective, explore hovering tile reactions, and click to trigger a radial explosion shattering panels outward into deep space before reassembling.",
-  techStack: ["React", "Three.js", "WebGL", "TypeScript"],
-  useCases: [
-    "Agency portfolio landing heroes where visitors drag an interactive globe of client work and shatter it to explore project tiles.",
-    "Product showcase environments displaying 360-degree component explode views and modular feature highlights.",
-    "Creative developer and design engineering websites turning static media libraries into an explosive 3D interactive playground.",
-  ],
-  engineeringNotes: [
-    "Maps card matrices across spherical surfaces using golden spiral Fibonacci lattices for mathematically uniform spatial distribution.",
-    "Calculates explosive kinematic velocities along outward normal vectors with physics-based drag and spring reassembly.",
-    "Reuses shared BufferGeometry instances and batches texture updates to sustain 60fps across high card counts.",
-  ],
+
   controls: [
     {
       type: "select",
       key: "shapeMode",
       label: "3d Geometry Shape",
       default: "sphere",
-      description:
-        "Toggles between a Fibonacci spherical shell, a 6-face cuboid monolith, and a 24-panel cuboid grid.",
       options: [
         { label: "3D Sphere Shell", value: "sphere" },
         { label: "3D Cube Monolith (6 Faces)", value: "cuboid" },
@@ -59,7 +86,6 @@ export const meta = {
       max: 650,
       step: 10,
       unit: "px",
-      description: "Sets the base radial dimension of the 3D structure in pixels.",
     },
     {
       type: "slider",
@@ -69,8 +95,6 @@ export const meta = {
       min: 0.5,
       max: 3.5,
       step: 0.1,
-      description:
-        "Multiplies the explosion impulse velocity sending panels outward during click interactions.",
     },
     {
       type: "slider",
@@ -80,7 +104,6 @@ export const meta = {
       min: 0.5,
       max: 2.0,
       step: 0.05,
-      description: "Adjusts the individual dimensions and footprint of each image panel.",
     },
     {
       type: "slider",
@@ -90,7 +113,6 @@ export const meta = {
       min: 20,
       max: 60,
       step: 2,
-      description: "Sets the total number of cards distributed across the spherical lattice.",
       dependsOn: { key: "shapeMode", value: "sphere" },
     },
     {
@@ -101,7 +123,6 @@ export const meta = {
       min: 0,
       max: 2.5,
       step: 0.02,
-      description: "Controls the continuous idle tumble rotation velocity of the 3D volume.",
     },
   ],
 };

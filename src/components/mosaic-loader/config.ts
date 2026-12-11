@@ -12,13 +12,31 @@ export interface MosaicSlotPosition {
 }
 
 export interface MosaicLoaderProps {
+  /** Image URLs shuffled across the 18 scattered loader cards.
+   * @content
+   */
   images?: string[];
+  /** Total length of the loading sequence in milliseconds before the implosion reveal.
+   * @default 6200
+   */
   duration?: number;
+  /** Delay in milliseconds before the cards and counter start animating.
+   * @default 800
+   */
   startDelay?: number;
+  /** Callback fired once the full loading and reveal sequence finishes. */
   onComplete?: () => void;
+  /** Show the replay button after the loader completes.
+   * @default true
+   */
   showReplay?: boolean;
+  /** Unused device pixel ratio prop kept for studio compatibility.
+   * @internal
+   */
   dpr?: number;
+  /** Extra CSS class applied to the outer container. */
   className?: string;
+  /** Inline styles applied to the outer container. */
   style?: CSSProperties;
 }
 

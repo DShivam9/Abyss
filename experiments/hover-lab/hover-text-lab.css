@@ -1,0 +1,303 @@
+/* Standalone Liquid Arc Hybrid Experiment — zero edits to production ArcHoverLink */
+
+.hover-lab-page {
+  min-height: 100vh;
+  padding: 112px clamp(20px, 4vw, 48px) 84px;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: var(--font-soehne, var(--font-sans, sans-serif));
+}
+
+html[data-theme="light"] .hover-lab-page {
+  background: #f4f4f6;
+  color: #0c0c0c;
+}
+
+.hover-lab-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hover-lab-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hover-lab-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.hover-lab-subtitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+html[data-theme="light"] .hover-lab-subtitle {
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.hover-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .hover-lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hover-lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 26px;
+  border-radius: 16px;
+  background: #121212;
+  min-width: 0;
+}
+
+html[data-theme="light"] .hover-lab-card {
+  background: #ffffff;
+}
+
+.hover-lab-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hover-lab-card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .hover-lab-card-title {
+  color: #0c0c0c;
+}
+
+.hover-lab-card-desc {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+html[data-theme="light"] .hover-lab-card-desc {
+  color: rgba(0, 0, 0, 0.54);
+}
+
+.hover-lab-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hover-lab-section-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+html[data-theme="light"] .hover-lab-section-label {
+  color: rgba(0, 0, 0, 0.42);
+}
+
+/* Mock Navbar Strip with Gooey Pill */
+.hover-lab-nav-strip {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 11px;
+  background: #171717;
+  width: fit-content;
+}
+
+html[data-theme="light"] .hover-lab-nav-strip {
+  background: #f3f3f1;
+}
+
+.hover-lab-nav-pill {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: 34px;
+  border-radius: 7px;
+  background: #242424;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="light"] .hover-lab-nav-pill {
+  background: #e4e3df;
+}
+
+.hover-lab-nav-item {
+  position: relative;
+  z-index: 1;
+  height: 34px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.68);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 450;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.28s ease;
+}
+
+.hover-lab-nav-item:hover {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .hover-lab-nav-item {
+  color: rgba(0, 0, 0, 0.58);
+}
+
+html[data-theme="light"] .hover-lab-nav-item:hover {
+  color: #080808;
+}
+
+/* Drawer / Footer Link List */
+.hover-lab-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.hover-lab-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  margin-left: -11px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    color 0.28s ease,
+    background-color 0.22s ease;
+}
+
+.hover-lab-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+html[data-theme="light"] .hover-lab-link {
+  color: rgba(0, 0, 0, 0.66);
+}
+
+html[data-theme="light"] .hover-lab-link:hover {
+  color: #080808;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Matte CTA Buttons */
+.hover-lab-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hover-lab-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 9px;
+  background: #1b1b1b;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.24s ease;
+}
+
+.hover-lab-cta-btn:hover {
+  background: #232323;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .hover-lab-cta-btn {
+  background: #ecebe7;
+  color: #111111;
+}
+
+html[data-theme="light"] .hover-lab-cta-btn:hover {
+  background: #e2e1dc;
+  color: #000000;
+}
+
+.hover-lab-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.44);
+}
+
+html[data-theme="light"] .hover-lab-count {
+  color: rgba(0, 0, 0, 0.44);
+}
+
+/* ── Liquid Arc Hybrid (Per-Character Curved Bezier + S-Curve Wave) ── */
+.liquid-arc-stage {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+  overflow: hidden;
+  padding: 3px 6px;
+  margin: -3px -6px;
+}
+
+.liquid-arc-cell {
+  position: relative;
+  display: inline-grid;
+  align-items: center;
+}
+
+.liquid-arc-char {
+  grid-area: 1 / 1;
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.liquid-arc-char.is-in {
+  opacity: 0;
+}

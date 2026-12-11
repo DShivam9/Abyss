@@ -11,14 +11,12 @@ import {
   getInitialControlValues,
   type ControlValues,
 } from "@/site/showcase/ComponentStage";
-import { ControlsDrawer } from "@/site/showcase/ControlsDrawer";
 import { ShowcaseChrome } from "@/site/showcase/ShowcaseChrome";
 
 import "@/site/showcase/showcase.css";
 
 export default function ShowcasePageClient({ slug }: { slug: string }) {
   const { Component, meta } = getComponent(slug);
-  const [controlsOpen, setControlsOpen] = useState(false);
 
   const componentControls = useMemo(() => meta?.controls || [], [meta]);
   const initialValues = useMemo(() => getInitialControlValues(meta), [meta]);
@@ -43,9 +41,10 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
       <ShowcaseChrome
         component={meta}
         bgColor={bgColor}
+        controls={componentControls}
         controlValues={controlValues}
-        onToggleControls={() => setControlsOpen((prev) => !prev)}
-        controlsOpen={controlsOpen}
+        onControlChange={handleControlChange}
+        onResetControls={handleReset}
       >
         <ComponentStage
           slug={slug}
@@ -54,17 +53,6 @@ export default function ShowcasePageClient({ slug }: { slug: string }) {
           controlValues={controlValues}
           onControlChange={handleControlChange}
         />
-
-        <div className="showcase-chrome-layer">
-          <ControlsDrawer
-            controls={componentControls}
-            values={controlValues}
-            onChange={handleControlChange}
-            onReset={handleReset}
-            isOpen={controlsOpen}
-            onClose={() => setControlsOpen(false)}
-          />
-        </div>
       </ShowcaseChrome>
     </PerformanceProvider>
   );

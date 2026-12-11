@@ -1,10 +1,60 @@
-export const meta = {
+import type { ComponentMeta } from "@/types/meta";
+
+export const meta: ComponentMeta = {
+  id: "84",
+  slug: "gooey-loop",
   name: "GooeyLoop",
-  description:
-    "An infinite horizontal card reel where photos show through bold letter cutouts that liquefy and drip on hover.",
-  type: "effect" as const,
-  sizing: "any" as const,
+  label: "Gooey Loop",
+  subtitle: "Horizontal card reel with melting SVG letter cutouts",
+  intro:
+    "An endless horizontal reel where photos peek through bold letter cutouts. Scroll or drag to slide through the cards, and hover over a card's title to melt the cutout seam into a liquid lens.",
+
+  category: "gallery",
+  interactions: ["scroll", "drag", "hover"],
+  type: "section",
+  sizing: "contained",
+  touch: "Swipe across the strip to glide through cards; metaball hover effects skip on touch.",
+  tags: ["SVG Filters", "Lenis", "Carousel", "Typography", "Parallax"],
+  previewType: "gallery",
+  bgColor: "#faf9f7",
+  filename: "components/gooey-loop/image-01.webp",
+
+  goodFor: [
+    "Fashion lookbooks pairing bold titles with full-bleed photos",
+    "Studio portfolios showing client work in an endless strip",
+    "Product teaser strips with oversized typographic masks",
+  ],
+  notFor: [
+    "Pages where users need to read small paragraphs inside cards",
+    "Low-power devices if displaying dozens of active SVG filters at once",
+  ],
+
+  goodToKnow: [
+    "Cards scale automatically to fit the container height down to a minimum ratio of 0.52.",
+    "SVG Gaussian blur filters run per card when hovered, then reset to zero blur at rest.",
+    "Supports both mouse wheel scrolling via Lenis and click-or-touch horizontal dragging.",
+  ],
+
+  performance: {
+    phoneLoad: "medium",
+    pausesOffscreen: true,
+  },
+  accessibility: {
+    reducedMotion: "Disables automatic drift and skips the opening intro glide.",
+    keyboard:
+      "Standard page scrolling advances the strip; links inside cards remain Tab-focusable.",
+    screenReader: "Card titles and image alt text remain readable in the DOM.",
+  },
+
+  howItWorks: [
+    "Three copies of the card list sit on a single track wrapped with modulo math so dragging or scrolling never hits a wall.",
+    "Each card has an inline SVG mask with feGaussianBlur and feColorMatrix filters; moving the cursor over the text strip activates metaball circles that merge and drip across the cutout.",
+  ],
+
   peerDependencies: { lenis: "^1.1.13" },
+  dependencyNotes: {
+    lenis: "Smooths mouse wheel and trackpad scrolling along the horizontal reel.",
+  },
   files: [
     "index.tsx",
     "card-plate.tsx",
@@ -12,37 +62,16 @@ export const meta = {
     "use-gooey-loop-engine.ts",
     "styles.module.css",
   ],
-  added: "2025-06-15",
+
+  added: "2026-10-09",
   updates: [
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
     {
       date: "2026-11-29",
-      note: "Added responsive container-height card scaling, scoped Lenis and pointer input, ResizeObserver/IO/visibilitychange/reduced-motion gating, and added missing card-plate.tsx to meta.files.",
+      note: "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes.",
     },
   ],
-  id: "84",
-  label: "Gooey Loop",
-  filename: "components/gooey-loop/image-01.webp",
-  desc: "An infinite horizontal card reel where photos show through bold letter cutouts that liquefy and drip on hover.",
-  slug: "gooey-loop",
-  category: "interaction",
-  subtype: "galleries",
-  bgColor: "#faf9f7",
-  tags: ["Gooey Loop", "SVG Filters", "Lenis", "Carousel", "Typography", "Masks", "Parallax"],
-  previewType: "gallery",
-  overview:
-    "A horizontal card reel where photos show through bold letter cutouts. Dragging or scrolling slides through the cards with a subtle parallax drift inside each frame. Moving your cursor over the text liquefies the cutout seam into a gooey lens that stretches and drips across the photo.",
-  techStack: ["React", "TypeScript", "SVG Filters", "Lenis", "CSS Modules"],
-  useCases: [
-    "Fashion lookbooks displaying collection photography through bold editorial headers.",
-    "Design studio portfolios presenting client work in an endless horizontal reel.",
-    "Release announcement pages where product teasers peek through large typographic masks.",
-  ],
-  engineeringNotes: [
-    "Each card contains its own SVG filter with feGaussianBlur and feColorMatrix, keeping gooey edge blending scoped to the local card mask.",
-    "Cards repeat across three identical sets with modulo coordinate wrapping, so scrolling and dragging never hit a boundary.",
-    "Hover and parallax math uses track layout offsets instead of getBoundingClientRect, preventing layout reflows during rapid scroll.",
-  ],
+
   controls: [
     {
       type: "slider",
@@ -53,7 +82,6 @@ export const meta = {
       max: 3.0,
       step: 0.1,
       unit: "x",
-      description: "Scroll speed multiplier for wheel and trackpad gestures.",
     },
     {
       type: "slider",
@@ -64,14 +92,12 @@ export const meta = {
       max: 180,
       step: 5,
       unit: "px",
-      description: "Horizontal photo drift distance when cards pass the center of the screen.",
     },
     {
       type: "toggle",
       key: "autoDrift",
       label: "Auto Drift",
       default: true,
-      description: "Autonomous right-to-left glide when user is idle.",
     },
     {
       type: "slider",
@@ -82,7 +108,6 @@ export const meta = {
       max: 150,
       step: 5,
       unit: "px/s",
-      description: "Auto-drift glide velocity from right to left.",
     },
   ],
 };

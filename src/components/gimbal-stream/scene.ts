@@ -366,7 +366,9 @@ export function setupGimbalScene(
     powerPreference: "high-performance",
     precision: isLow ? "mediump" : "highp",
   });
-  renderer.setSize(width, height);
+  renderer.setSize(width, height, false);
+  canvas.style.width = "100%";
+  canvas.style.height = "100%";
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
