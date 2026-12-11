@@ -97,6 +97,73 @@ html[data-theme="light"] .releases-page {
   display: none;
 }
 
+/* Standout Milestone Plate (v1.0 Part I / Part II) */
+.release-row.is-milestone {
+  margin: 10px 0 18px;
+  padding: 24px 26px 26px;
+  border-radius: 14px;
+  background: #0b0b0b;
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.release-row.is-milestone::before {
+  display: none;
+}
+
+.releases-month-entries > .release-row.is-milestone:first-child {
+  margin-top: 6px;
+  padding-top: 22px;
+}
+
+.release-row.is-milestone + .release-row:not(.is-milestone)::before {
+  display: none;
+}
+
+.release-milestone-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #080808;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.release-milestone-phase {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+}
+
+html[data-theme="light"] .release-row.is-milestone {
+  background: #fafaf9;
+  border-color: rgba(8, 8, 8, 0.04);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.025);
+}
+
+html[data-theme="light"] .release-milestone-pill {
+  background: #080808;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .release-milestone-phase {
+  background: rgba(8, 8, 8, 0.06);
+  color: rgba(8, 8, 8, 0.72);
+}
+
 /* Off-screen month containment for 1,000+ log scalability */
 .releases-month-section {
   content-visibility: auto;

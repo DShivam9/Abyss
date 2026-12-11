@@ -21,23 +21,30 @@ interface ReleaseLogItemProps {
 
 export function splitItems(items: string[]): {
   improvements: string[];
+  performance: string[];
   fixes: string[];
 } {
   const fixes: string[] = [];
+  const performance: string[] = [];
   const improvements: string[] = [];
 
   const fixKeywords =
     /^(fix|fixed|resolve|resolved|patch|patched|prevent|prevented|correct|corrected|eliminate|eliminated|address|addressed|clean.*prevent|avoid|repair|restore|restored)|(\b(bug|crash|memory leak|leak|flicker|stutter|regression|issue|freeze|glitch|broken|drift)\b)/i;
 
+  const perfKeywords =
+    /^(optimized|accelerated|lazy-loaded|reduced|replaced heavy)|(\b(60fps|gpu|raf-batched|zero-dependency|lightweight|lazy loading|memoization)\b)/i;
+
   for (const item of items) {
     if (fixKeywords.test(item)) {
       fixes.push(item);
+    } else if (perfKeywords.test(item)) {
+      performance.push(item);
     } else {
       improvements.push(item);
     }
   }
 
-  return { improvements, fixes };
+  return { improvements, performance, fixes };
 }
 
 export function LogChevron({ isOpen, size = 15 }: { isOpen: boolean; size?: number }) {
@@ -187,17 +194,20 @@ function LogBulletSection({ label, items, isOpen, onToggle }: LogBulletSectionPr
 }
 
 export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: ReleaseLogItemProps) {
-  const { improvements, fixes } = splitItems(entry.items || []);
+  const { improvements, performance, fixes } = splitItems(entry.items || []);
+  const isMilestone = Boolean(entry.milestone);
 
-  // Log summary visible by default; bullet lists collapsed by default for a calm timeline
+  // Milestone entries auto-expand all sections so key releases stand out immediately
   const [isLogOpen, setIsLogOpen] = useState(true);
-  const [isImprovementsOpen, setIsImprovementsOpen] = useState(false);
-  const [isFixesOpen, setIsFixesOpen] = useState(false);
+  const [isImprovementsOpen, setIsImprovementsOpen] = useState(isMilestone);
+  const [isPerformanceOpen, setIsPerformanceOpen] = useState(isMilestone);
+  const [isFixesOpen, setIsFixesOpen] = useState(isMilestone);
 
   useEffect(() => {
     if (!expandCommand) return;
     setIsLogOpen(expandCommand.open);
     setIsImprovementsOpen(expandCommand.open);
+    setIsPerformanceOpen(expandCommand.open);
     setIsFixesOpen(expandCommand.open);
   }, [expandCommand]);
 
@@ -205,10 +215,13 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
 
   return (
     <article
-      className="release-row py-8 md:py-9"
+      className={`release-row ${isMilestone ? "is-milestone" : "py-8 md:py-9"}`}
       style={{ "--row-idx": staggerIndex } as React.CSSProperties}
     >
-      <div className="flex items-center gap-3 text-[12.5px] tabular-nums select-none">
+      <div className="flex flex-wrap items-center gap-2.5 text-[12.5px] tabular-nums select-none">
+        {entry.milestone && (
+          <span className="release-milestone-pill">{entry.milestone.version}</span>
+        )}
         <time dateTime={entry.date} className="text-[var(--rel-muted)]">
           {formatShortReleaseDate(entry.date)}
         </time>
@@ -216,6 +229,9 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
           <ReleaseKindAsterisk />
           <span>{kind.label}</span>
         </span>
+        {entry.milestone?.phase && (
+          <span className="release-milestone-phase">{entry.milestone.phase}</span>
+        )}
       </div>
 
       <button
@@ -223,16 +239,16 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
         onClick={() => setIsLogOpen((prev) => !prev)}
         aria-expanded={isLogOpen}
         aria-label={isLogOpen ? `Minimize ${entry.title}` : `Expand ${entry.title}`}
-        className="mt-2 w-full flex items-center justify-between gap-6 py-0.5 -my-0.5 -mx-2 px-2 text-left group cursor-pointer select-none"
+        className="mt-2.5 w-full flex items-center justify-between gap-6 py-0.5 -my-0.5 -mx-2 px-2 text-left group cursor-pointer select-none"
       >
         <h3
-          className="text-[19px] md:text-[20px] font-medium text-[var(--rel-title)] tracking-[-0.01em] leading-snug group-hover:opacity-85 transition-opacity duration-150"
+          className={`${isMilestone ? "text-[22px] md:text-[24px]" : "text-[19px] md:text-[20px]"} font-medium text-[var(--rel-title)] tracking-[-0.015em] leading-snug group-hover:opacity-85 transition-opacity duration-150`}
           style={{ fontFamily: "var(--font-newblack, sans-serif)" }}
         >
           {entry.title}
         </h3>
 
-        <span className="w-8 h-8 -mr-1.5 flex items-center justify-center text-[var(--rel-muted)] group-hover:text-[var(--rel-title)] group-active:scale-90 transition-[color,transform] duration-150 shrink-0">
+        <span className="w-8 h-8 -mr-1.5 flex items-center justify-center text-[var(--rel-muted)] group-hover:text-[var(--rel-title)] transition-colors duration-150 shrink-0">
           <LogChevron isOpen={isLogOpen} size={15} />
         </span>
       </button>
@@ -248,13 +264,20 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
             </p>
           )}
 
-          {(improvements.length > 0 || fixes.length > 0) && (
+          {(improvements.length > 0 || performance.length > 0 || fixes.length > 0) && (
             <div className={`${entry.summary ? "mt-4" : ""} space-y-2.5`}>
               <LogBulletSection
                 label="Improvements"
                 items={improvements}
                 isOpen={isImprovementsOpen}
                 onToggle={() => setIsImprovementsOpen((prev) => !prev)}
+              />
+
+              <LogBulletSection
+                label="Performance"
+                items={performance}
+                isOpen={isPerformanceOpen}
+                onToggle={() => setIsPerformanceOpen((prev) => !prev)}
               />
 
               <LogBulletSection

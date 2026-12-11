@@ -12,12 +12,18 @@
 export type ReleaseTag =
   "COMPONENT" | "IMPROVEMENT" | "FIX" | "MAJOR" | "ADDITION" | "REMOVAL" | "MINOR";
 
+export interface ReleaseMilestone {
+  version: string;
+  phase: string;
+}
+
 export interface ReleaseEntry {
   id: string;
   date: string;
   displayDate: string;
   tag?: ReleaseTag;
   tags?: ReleaseTag[];
+  milestone?: ReleaseMilestone;
   title: string;
   summary: string;
   commitHash?: string;
@@ -29,6 +35,56 @@ export interface ReleaseEntry {
 }
 
 export const RELEASES_DATA: ReleaseEntry[] = [
+  {
+    id: "commit-48",
+    date: "2026-12-09",
+    displayDate: "Dec 9, 2026 • Branch Preview",
+    tags: ["IMPROVEMENT", "MAJOR"],
+    milestone: {
+      version: "v1.0",
+      phase: "Part II · Home Page Next",
+    },
+    title: "Abyss v1.0 · Part II — Docs, AI & Controls",
+    summary:
+      "Completed the docs pipeline, interactive AI agent showcase, milled hardware parameter controls, animated icon suite, and 60fps performance overhaul. Home page redesign is the final remaining piece for v1.0.",
+    items: [
+      "Rebuilt live parameters popover with milled hardware faders, spring physics, and rolling numbers",
+      "Redesigned top-right showcase dock with animated icons and ticket-stamp active state",
+      "Added one-click .zip source bundle download and drag-to-dismiss code plate notch",
+      "Rebuilt component info sheet with quick-start guide, prop reference, and .md export",
+      "Unified all 22 component docs, READMEs, and /llms.txt from a single source",
+      "Added interactive AI agent showcase on /docs with direct Claude and ChatGPT launch",
+      "Added full prefers-reduced-motion support across split stage, faders, icons, and AI buddy",
+      "Optimized live parameter faders to pure GPU transforms with rAF-batched WebGL updates",
+      "Optimized /docs AI buddy to 60fps with CSS-var eyes, memoization, and lazy loading",
+      "Added zero-dependency client-side .zip bundler for instant source downloads",
+      "Fixed AI buddy idle-lock sticking when cursor rested over tool buttons",
+      "Fixed metadata validation and enforced zero-drift docs checks across all 22 components",
+    ],
+  },
+  {
+    id: "commit-47",
+    date: "2026-12-08",
+    displayDate: "Dec 8, 2026 • Branch Preview",
+    tags: ["IMPROVEMENT", "MAJOR"],
+    milestone: {
+      version: "v1.0",
+      phase: "Part I · Studio & Collection",
+    },
+    title: "Abyss v1.0 · Part I — Collection & Showcase Studio",
+    summary:
+      "Rebuilt the collection page, 50/50 split-stage showcase, sliding code plate, mechanical left navigator, and site-wide chrome across light and dark themes.",
+    items: [
+      "Redesigned Collection page with floating bottom filter dock and ambient fluid shader",
+      "Rebuilt component showcase with velvety 50/50 split stage and sliding code plate",
+      "Rebuilt left navigator drawer with mechanical louver ticks and edge-to-edge scroll",
+      "Added full light and dark theme parity across showcase, drawers, and code plate",
+      "Refined navbar command dock, cookie modal, legal sidebar, and releases popover styling",
+      "Replaced heavy hover previews with GPU louver waves and lightweight cursor video previews",
+      "Fixed 3D and scroll component resizing during split-stage transitions across showcase",
+      "Fixed collection interaction filtering to read directly from component metadata",
+    ],
+  },
   {
     id: "commit-46",
     date: "2026-12-07",
