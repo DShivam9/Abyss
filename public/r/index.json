@@ -5,8 +5,8 @@
     {
       "name": "3d-shatter-sphere",
       "title": "ShatterSphere",
-      "label": "3d Shatter Sphere",
-      "description": "Arranges image tiles around a 3D sphere or cube shell. Drag to spin the structure with smooth momentum, hover to nudge nearby tiles, and click to blast the panels outward before they reassemble.",
+      "label": "Orbital Atlas",
+      "description": "Pairs a full unclipped 3D photo globe supported by razor-thin interior latitude and meridian outlines with an asymmetric editorial hero rail. Rotates smoothly along a tilted axis and responds to gimbal-lock-free trackball drag.",
       "type": "section",
       "sizing": "contained",
       "dependencies": ["three@^0.168.0"],
@@ -21,28 +21,10 @@
         {
           "date": "2026-11-29",
           "note": "Extract webgl hook, visibilitychange pause, ResizeObserver, fix mesh leak, loseContext."
-        }
-      ]
-    },
-    {
-      "name": "accordion-wall",
-      "title": "AccordionWall",
-      "label": "Pillar Gallery",
-      "description": "A row of tall image pillars that lift smoothly when hovered while neighboring panels peek alongside. Clicking any pillar expands it into a full-height spotlight tinted by its mood color.",
-      "type": "section",
-      "sizing": "contained",
-      "dependencies": ["gsap@^3.12.5"],
-      "files": ["index.tsx", "config.ts", "use-accordion-motion.ts", "styles.module.css"],
-      "tags": ["GSAP", "Gallery", "Accordion", "Hover", "Flexbox"],
-      "added": "2026-07-14",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
         },
         {
-          "date": "2026-11-29",
-          "note": "Gsap.context cleanup, reduced motion, container sizing, and speed prop."
+          "date": "2026-12-14",
+          "note": "Reworked into an asymmetric editorial hero with full unclipped 76-tile sphere, inner armillary outlines, and tilted quaternion trackball drag."
         }
       ]
     },
@@ -420,6 +402,28 @@
         {
           "date": "2026-11-27",
           "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
+        }
+      ]
+    },
+    {
+      "name": "plaque-spine",
+      "title": "PlaqueSpine",
+      "label": "Plaque Spine",
+      "description": "Full-viewport editorial spine shelf where hovering glides bold vertical titles apart to reveal an inset photograph sculpted with four concave circular corner scoops.",
+      "type": "section",
+      "sizing": "contained",
+      "dependencies": [],
+      "files": ["index.tsx", "config.ts", "use-plaque-shelf.ts", "styles.module.css"],
+      "tags": ["Accordion", "Editorial", "Minimal", "Gallery", "ClipPath"],
+      "added": "2026-07-14",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
+        },
+        {
+          "date": "2026-12-14",
+          "note": "Rebuilt as Plaque Spine: full-screen vertical-spine shelf with concave 4-corner circular scoop cutout, silky power3.out hover glide, and clean vertical mobile layout."
         }
       ]
     },

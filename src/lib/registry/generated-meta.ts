@@ -1,6 +1,5 @@
 // AUTO-GENERATED. Do not edit. Run `node scripts/generate-source-map.mjs` to regenerate.
 import { meta as _3dShatterSphere } from "@/components/3d-shatter-sphere/meta";
-import { meta as accordionWall } from "@/components/accordion-wall/meta";
 import { meta as cascadeGallery } from "@/components/cascade-gallery/meta";
 import { meta as cinemaAisle } from "@/components/cinema-aisle/meta";
 import { meta as counterReel } from "@/components/counter-reel/meta";
@@ -17,6 +16,7 @@ import { meta as mosaicLoader } from "@/components/mosaic-loader/meta";
 import { meta as opticGrid } from "@/components/optic-grid/meta";
 import { meta as paperCurve } from "@/components/paper-curve/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
+import { meta as plaqueSpine } from "@/components/plaque-spine/meta";
 import { meta as polyptychFormation } from "@/components/polyptych-formation/meta";
 import { meta as rippleScramble } from "@/components/ripple-scramble/meta";
 import { meta as themeToggleRedesign } from "@/components/theme-toggle-redesign/meta";
@@ -1577,44 +1577,43 @@ const ORDERED_DETAILS = [
     bundleWeight: { componentGzipKb: 14.5, label: "light", heavyPeers: [] },
   },
   {
-    ...accordionWall,
+    ...plaqueSpine,
     props: [
       {
         key: "items",
         required: false,
-        typeLabel: "AccordionWallItem[]",
-        description: "Pillar items with title, image URL, and optional background mood color.",
+        typeLabel: "PlaqueSpineItem[]",
+        description: "Curated editorial plates rendered along the full-screen spine shelf.",
         isContent: true,
       },
       {
-        key: "watermarkText",
+        key: "defaultActiveIndex",
         required: false,
-        typeLabel: "string",
-        description: "Subtle prompt text shown above the row of pillars.",
-        defaultValue: '"Hover to Unveil • Click to Expand"',
-        isContent: true,
+        typeLabel: "number",
+        description: "Initial active spine index on mount.",
+        defaultValue: "0",
       },
       {
         key: "panelCount",
         required: false,
         typeLabel: "number",
-        description: "Number of visible image pillars across the row (4 to 8).",
-        optionsLabel: "4 to 8",
-        defaultValue: "8",
+        description: "Number of vertical spines across the full viewport (6 to 15).",
+        optionsLabel: "6 to 15",
+        defaultValue: "15",
       },
       {
         key: "speed",
         required: false,
         typeLabel: "number",
-        description: "Transition duration in seconds for hover lifts and click expansions.",
-        optionsLabel: "0.5s to 2s",
-        defaultValue: "1.35",
+        description: "Base glide duration in seconds when sweeping across spines.",
+        optionsLabel: "0.45s to 1.6s",
+        defaultValue: "0.94",
       },
       {
-        key: "onExpand",
+        key: "onSelect",
         required: false,
-        typeLabel: "(index: number | null) => void",
-        description: "Callback fired with the expanded pillar index, or null when closed.",
+        typeLabel: "(index: number) => void",
+        description: "Callback fired whenever the active spine changes.",
       },
       {
         key: "className",
@@ -1630,7 +1629,7 @@ const ORDERED_DETAILS = [
         description: "Inline styles applied to the outer container.",
       },
     ],
-    bundleWeight: { componentGzipKb: 5.3, label: "medium", heavyPeers: [] },
+    bundleWeight: { componentGzipKb: 6.4, label: "light", heavyPeers: [] },
   },
 ] as ComponentDetail[];
 

@@ -241,7 +241,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "counter-reel",
       "parallax-bleed",
       "mosaic-loader",
-      "accordion-wall",
+      "plaque-spine",
       "cursor-fall",
     ],
     items: [
@@ -509,7 +509,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT", "MAJOR", "REMOVAL"],
     title: "Reworked Pillar Gallery",
     summary: "Replaced old accordion wall with a new vertical pillar gallery and fullscreen view.",
-    affectedSlugs: ["accordion-wall"],
+    affectedSlugs: ["plaque-spine"],
     items: [
       "Replaced old accordion wall with Pillar Gallery and 8 curated artworks",
       "Click any pillar to expand into a full-height gallery view",

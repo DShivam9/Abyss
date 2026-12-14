@@ -1,8 +1,9 @@
 // AUTO-GENERATED. Do not edit. Run `node scripts/generate-source-map.mjs` to regenerate.
 "use client";
 
-import dynamic from "next/dynamic";
 import React from "react";
+import dynamic from "next/dynamic";
+
 import type { ShowcaseComponentProps } from "@/lib/engine/types";
 import { StageLoadingFallback } from "@/site/showcase/StageLoadingFallback";
 
@@ -91,7 +92,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "accordion-wall": dynamic(() => import("@/components/accordion-wall"), {
+  "plaque-spine": dynamic(() => import("@/components/plaque-spine"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

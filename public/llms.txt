@@ -94,7 +94,7 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/counter-reel/docs.md
   - Registry: https://abssy.vercel.app/r/counter-reel.json
   - Summary: Two image columns glide in opposite directions at different speeds. Prints curl into depth at the top and bottom edges, nudge away from your cursor, and expand to a half-screen view when clicked.
-- **Pillar Gallery** (Rising vertical photo pillars with click-to-expand view)
-  - Docs: https://abssy.vercel.app/components/accordion-wall/docs.md
-  - Registry: https://abssy.vercel.app/r/accordion-wall.json
-  - Summary: A row of tall image pillars that lift smoothly when hovered while neighboring panels peek alongside. Clicking any pillar expands it into a full-height spotlight tinted by its mood color.
+- **Plaque Spine** (Full-screen vertical-spine accordion with concave 4-corner plaque cutout and silky hover glide)
+  - Docs: https://abssy.vercel.app/components/plaque-spine/docs.md
+  - Registry: https://abssy.vercel.app/r/plaque-spine.json
+  - Summary: Full-viewport editorial spine shelf where hovering glides bold vertical titles apart to reveal an inset photograph sculpted with four concave circular corner scoops.

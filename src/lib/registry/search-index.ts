@@ -156,10 +156,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["Split Scroll", "Dual Column", "Parallax", "Infinite Loop"],
   },
   {
-    slug: "accordion-wall",
-    label: "Pillar Gallery",
-    subtitle: "Rising vertical photo pillars with click-to-expand view",
-    desc: "A row of tall image pillars that lift smoothly when hovered while neighboring panels peek alongside. Clicking any pillar expands it into a full-height spotlight tinted by its mood color.",
-    tags: ["GSAP", "Gallery", "Accordion", "Hover", "Flexbox"],
+    slug: "plaque-spine",
+    label: "Plaque Spine",
+    subtitle:
+      "Full-screen vertical-spine accordion with concave 4-corner plaque cutout and silky hover glide",
+    desc: "Full-viewport editorial spine shelf where hovering glides bold vertical titles apart to reveal an inset photograph sculpted with four concave circular corner scoops.",
+    tags: ["Accordion", "Editorial", "Minimal", "Gallery", "ClipPath"],
   },
 ];
