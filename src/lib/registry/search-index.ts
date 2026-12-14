@@ -115,9 +115,9 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
   },
   {
     slug: "3d-shatter-sphere",
-    label: "3d Shatter Sphere",
-    subtitle: "Draggable 3D photo sphere that shatters on click",
-    desc: "Arranges image tiles around a 3D sphere or cube shell. Drag to spin the structure with smooth momentum, hover to nudge nearby tiles, and click to blast the panels outward before they reassemble.",
+    label: "Orbital Atlas",
+    subtitle: "Asymmetric 3D photo globe with depth-faded armillary outlines and orbital select",
+    desc: "Pairs a full unclipped 3D photo globe supported by razor-thin interior latitude and meridian outlines with an asymmetric editorial hero rail. Rotates smoothly along a tilted axis and responds to gimbal-lock-free trackball drag.",
     tags: ["Three.js", "WebGL", "3D", "Sphere", "Gallery"],
   },
   {

@@ -44,6 +44,7 @@ export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
 
   const [mode, setMode] = useState<"closed" | "menu" | "search">("closed");
   const [activeTab, setActiveTab] = useState<NavDrawerTab>("collection");
+  const [tabDirection, setTabDirection] = useState<"forward" | "backward" | "none">("none");
   const [hoveredNavId, setHoveredNavId] = useState<NavBarId | null>(null);
   const [drawerViewportHeight, setDrawerViewportHeight] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
@@ -54,6 +55,7 @@ export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
   modeRef.current = mode;
 
   const leaveTimerRef = useRef<number | null>(null);
+  const tabSwitchTimerRef = useRef<number | null>(null);
   const navTabRefs = useRef<Record<NavBarId, HTMLElement | null>>({
     collection: null,
     releases: null,
@@ -240,6 +242,10 @@ export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
       window.clearTimeout(leaveTimerRef.current);
       leaveTimerRef.current = null;
     }
+    if (tabSwitchTimerRef.current !== null) {
+      window.clearTimeout(tabSwitchTimerRef.current);
+      tabSwitchTimerRef.current = null;
+    }
   }, []);
 
   const openDrawerTab = useCallback(
@@ -247,10 +253,25 @@ export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
       cancelDrawerClose();
       moveNavPill(tab);
       setHoveredNavId(tab);
-      setActiveTab(tab);
+      if (mode === "menu") {
+        // Brief hover-intent debounce prevents thrashing during rapid tab sweeps
+        tabSwitchTimerRef.current = window.setTimeout(() => {
+          tabSwitchTimerRef.current = null;
+          setActiveTab((prev) => {
+            if (prev === tab) return prev;
+            const prevIdx = NAV_TABS.findIndex((t) => t.id === prev);
+            const nextIdx = NAV_TABS.findIndex((t) => t.id === tab);
+            setTabDirection(nextIdx >= prevIdx ? "forward" : "backward");
+            return tab;
+          });
+        }, 55);
+      } else {
+        setTabDirection("none");
+        setActiveTab(tab);
+      }
       setMode((prev) => (prev === "search" ? prev : "menu"));
     },
-    [cancelDrawerClose, moveNavPill],
+    [cancelDrawerClose, mode, moveNavPill],
   );
 
   const scheduleDrawerClose = useCallback(() => {
@@ -589,6 +610,7 @@ export function DockNavbar({ searchOnly = false }: DockNavbarProps = {}) {
                 <div className="site-nav-drawer-inner">
                   <div
                     className="drawer-panels-viewport"
+                    data-direction={tabDirection}
                     style={
                       drawerViewportHeight ? { height: `${drawerViewportHeight}px` } : undefined
                     }

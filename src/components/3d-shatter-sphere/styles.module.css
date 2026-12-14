@@ -1,11 +1,17 @@
 .wrapper {
+  --stage-bg: #070708;
+  --stage-fg: #f4f4f5;
+
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 480px;
-  background-color: #050507;
+  min-height: 320px;
+  container-type: size;
+  container-name: atlas;
+  background-color: var(--stage-bg);
   overflow: hidden;
   user-select: none;
+  touch-action: none;
   cursor: grab;
 }
 
@@ -19,4 +25,164 @@
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.previewStage {
+  position: absolute;
+  left: clamp(24px, 5cqw, 84px);
+  bottom: clamp(148px, 24cqh, 240px);
+  width: min(280px, 22cqw, 36cqh);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.previewStageVisible {
+  clip-path: inset(0 0 0 0);
+}
+
+.previewImageUnderlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.previewImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: previewWipeIn 0.82s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+@keyframes previewWipeIn {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.06);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.editorialColumn {
+  position: absolute;
+  left: clamp(24px, 5cqw, 84px);
+  bottom: clamp(24px, 6cqh, 68px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.posterTitle {
+  position: relative;
+}
+
+.headlineText {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--stage-fg);
+  font-size: clamp(2rem, min(5.4cqw, 8.2cqh), 5.25rem);
+  font-weight: 400;
+  letter-spacing: -0.038em;
+  line-height: 0.94;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lineMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.linePrimary {
+  display: block;
+  animation: lineReveal 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.lineOffset {
+  display: block;
+  padding-left: 0.6em;
+  animation: lineReveal 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.17s both;
+}
+
+.headlineIntro .linePrimary {
+  animation-delay: 0.78s;
+}
+
+.headlineIntro .lineOffset {
+  animation-delay: 0.88s;
+}
+
+@keyframes lineReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 110%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@container atlas (max-width: 960px) {
+  .previewStage {
+    left: clamp(20px, 4cqw, 36px);
+    bottom: clamp(118px, 21cqh, 172px);
+    width: clamp(112px, 22cqw, 176px);
+  }
+
+  .editorialColumn {
+    left: clamp(20px, 4cqw, 36px);
+    bottom: clamp(20px, 4.5cqh, 38px);
+  }
+
+  .headlineText {
+    font-size: clamp(1.85rem, min(6.2cqw, 7cqh), 3.1rem);
+  }
+}
+
+@container atlas (max-height: 620px) {
+  .previewStage {
+    bottom: clamp(104px, 24cqh, 152px);
+    width: min(176px, 20cqw, 34cqh);
+  }
+
+  .editorialColumn {
+    bottom: clamp(18px, 4.5cqh, 34px);
+  }
+
+  .headlineText {
+    font-size: clamp(1.75rem, min(4.8cqw, 7.6cqh), 3.1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .previewStage {
+    opacity: 0;
+  }
+
+  .previewStageVisible {
+    opacity: 1;
+  }
+
+  .previewStage,
+  .previewImage,
+  .linePrimary,
+  .lineOffset {
+    transition: opacity 0.15s linear;
+    animation: none;
+    clip-path: none;
+    transform: none;
+  }
 }
