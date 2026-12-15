@@ -95,8 +95,8 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
   {
     slug: "tracklist-gallery",
     label: "Tracklist Gallery",
-    subtitle: "Scrollable audio index with artwork crossfades",
-    desc: "An interactive tracklist that pairs vertical scrolling and track clicks with smooth album cover crossfades, live audio playback, subtle click ticks, and per-track background color shifts.",
+    subtitle: "Radial vertical track dial with hover-focus artwork preview",
+    desc: "A minimal listening room pairing a center-top album cover with a tight bottom hemisphere of vertical radial track titles that dim the stage on hover, live-preview artwork, and crossfade audio without gaps.",
     tags: ["Gallery", "Audio", "Tracklist", "Scroll", "GSAP"],
   },
   {

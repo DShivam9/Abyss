@@ -58,10 +58,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/hover-media-stream/docs.md
   - Registry: https://abssy.vercel.app/r/hover-media-stream.json
   - Summary: A bold editorial list where hovering any title opens a video or image frame, expands a striped baseline underneath, and tints the background with the clip's colors.
-- **Tracklist Gallery** (Scrollable audio index with artwork crossfades)
+- **Tracklist Gallery** (Radial vertical track dial with hover-focus artwork preview)
   - Docs: https://abssy.vercel.app/components/tracklist-gallery/docs.md
   - Registry: https://abssy.vercel.app/r/tracklist-gallery.json
-  - Summary: An interactive tracklist that pairs vertical scrolling and track clicks with smooth album cover crossfades, live audio playback, subtle click ticks, and per-track background color shifts.
+  - Summary: A minimal listening room pairing a center-top album cover with a tight bottom hemisphere of vertical radial track titles that dim the stage on hover, live-preview artwork, and crossfade audio without gaps.
 - **Cursor Fall** (3D cursor trail spawning tumbling image and shape cards)
   - Docs: https://abssy.vercel.app/components/cursor-fall/docs.md
   - Registry: https://abssy.vercel.app/r/cursor-fall.json

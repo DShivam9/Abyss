@@ -54,8 +54,18 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "Abyss v1.0 · Part III — Component Reworks & Polish",
     summary:
       "Ongoing v1.0 upgrade pass reworking and elevating existing components with studio-grade motion, zero-reflow performance, and refined site polish.",
-    affectedSlugs: ["hover-shelf", "3d-shatter-sphere"],
+    affectedSlugs: ["tracklist-gallery", "hover-shelf", "3d-shatter-sphere"],
     sections: [
+      {
+        label: "Tracklist Gallery",
+        slug: "tracklist-gallery",
+        items: [
+          "Rebuilt layout into a center-top artwork stage above a bottom hemisphere vertical track dial",
+          "Added dual-deck cosine crossfades, 15s peak-hook previews with Full Song toggle, and reactive 36-bar waveform scrubber",
+          "Added 8-bar micro-fader volume control, velocity-aware mechanical scroll haptic ratchet, and smooth hover-focus stage dim",
+          "Added 15-second idle sanctuary mode that retracts the dial and glides artwork to center until pointer or wheel wake",
+        ],
+      },
       {
         label: "Hover Shelf",
         slug: "hover-shelf",
@@ -82,6 +92,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       },
     ],
     items: [
+      "Tracklist Gallery: Rebuilt into a bottom hemisphere vertical track dial with gapless dual-deck crossfades, reactive waveform scrubber, micro-fader volume, haptic ratchet, and idle sanctuary mode",
       "Hover Shelf: Reworked Accordion Wall with concave 4-corner portraits, critically-damped spring glides, 3-beat load, and live controls",
       "Orbital Atlas: Reworked 3D Shatter Sphere with calm globe glides, dual-layer photo wipes, and masked monograph stage",
       "Site & Docs: Added React Built-in dependency badge with icon, polished Dock Navbar, and updated README previews",
