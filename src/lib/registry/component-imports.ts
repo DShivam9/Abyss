@@ -92,7 +92,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "plaque-spine": dynamic(() => import("@/components/plaque-spine"), {
+  "hover-shelf": dynamic(() => import("@/components/hover-shelf"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

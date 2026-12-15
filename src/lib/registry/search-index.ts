@@ -156,11 +156,10 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["Split Scroll", "Dual Column", "Parallax", "Infinite Loop"],
   },
   {
-    slug: "plaque-spine",
-    label: "Plaque Spine",
-    subtitle:
-      "Full-screen vertical-spine accordion with concave 4-corner plaque cutout and silky hover glide",
-    desc: "Full-viewport editorial spine shelf where hovering glides bold vertical titles apart to reveal an inset photograph sculpted with four concave circular corner scoops.",
+    slug: "hover-shelf",
+    label: "Hover Shelf",
+    subtitle: "Full-screen vertical hover shelf with concave 4-corner portrait reveal",
+    desc: "Full-viewport vertical hover shelf where sweeping across bold titles glides strips apart to reveal a sculpted 4-corner portrait cutout with zero layout reflow.",
     tags: ["Accordion", "Editorial", "Minimal", "Gallery", "ClipPath"],
   },
 ];

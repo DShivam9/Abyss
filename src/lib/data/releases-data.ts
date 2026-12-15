@@ -17,6 +17,12 @@ export interface ReleaseMilestone {
   phase: string;
 }
 
+export interface ReleaseSection {
+  label: string;
+  slug?: string;
+  items: string[];
+}
+
 export interface ReleaseEntry {
   id: string;
   date: string;
@@ -28,6 +34,7 @@ export interface ReleaseEntry {
   summary: string;
   commitHash?: string;
   items: string[];
+  sections?: ReleaseSection[];
   affectedSlugs?: string[];
   videoSrc?: string;
   breaking?: boolean;
@@ -35,6 +42,51 @@ export interface ReleaseEntry {
 }
 
 export const RELEASES_DATA: ReleaseEntry[] = [
+  {
+    id: "commit-49",
+    date: "2026-12-15",
+    displayDate: "Dec 15, 2026 • Branch Preview",
+    tags: ["IMPROVEMENT", "MAJOR"],
+    milestone: {
+      version: "v1.0",
+      phase: "Part III · Component Upgrades",
+    },
+    title: "Abyss v1.0 · Part III — Component Reworks & Polish",
+    summary:
+      "Ongoing v1.0 upgrade pass reworking and elevating existing components with studio-grade motion, zero-reflow performance, and refined site polish.",
+    affectedSlugs: ["hover-shelf", "3d-shatter-sphere"],
+    sections: [
+      {
+        label: "Hover Shelf",
+        slug: "hover-shelf",
+        items: [
+          "Reworked Accordion Wall into Hover Shelf with 4-corner concave portrait cutouts and GPU translate3d glides",
+          "Added critically-damped spring hover sweeps, spring-synced title waves, and subtle ambient image parallax",
+          "Added 3-beat easeInOutQuart page-load choreography and live Plate Width, Corner Scoop, and Parallax controls",
+        ],
+      },
+      {
+        label: "Orbital Atlas",
+        slug: "3d-shatter-sphere",
+        items: [
+          "Reworked 3D Shatter Sphere into Orbital Atlas with calm easeInOutQuart globe selection glides",
+          "Added dual-layer photo wipe, masked monograph stage, and zero-stall debounced WebGL container resize",
+        ],
+      },
+      {
+        label: "Site & Docs",
+        items: [
+          "Updated component info sheet to display a proper React Built-in badge and icon for zero-dependency components",
+          "Polished Dock Navbar interactions and refreshed repository README with animated component previews",
+        ],
+      },
+    ],
+    items: [
+      "Hover Shelf: Reworked Accordion Wall with concave 4-corner portraits, critically-damped spring glides, 3-beat load, and live controls",
+      "Orbital Atlas: Reworked 3D Shatter Sphere with calm globe glides, dual-layer photo wipes, and masked monograph stage",
+      "Site & Docs: Added React Built-in dependency badge with icon, polished Dock Navbar, and updated README previews",
+    ],
+  },
   {
     id: "commit-48",
     date: "2026-12-09",
@@ -241,7 +293,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "counter-reel",
       "parallax-bleed",
       "mosaic-loader",
-      "plaque-spine",
+      "hover-shelf",
       "cursor-fall",
     ],
     items: [
@@ -509,7 +561,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT", "MAJOR", "REMOVAL"],
     title: "Reworked Pillar Gallery",
     summary: "Replaced old accordion wall with a new vertical pillar gallery and fullscreen view.",
-    affectedSlugs: ["plaque-spine"],
+    affectedSlugs: ["hover-shelf"],
     items: [
       "Replaced old accordion wall with Pillar Gallery and 8 curated artworks",
       "Click any pillar to expand into a full-height gallery view",

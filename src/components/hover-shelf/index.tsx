@@ -3,22 +3,24 @@
 import React, { useEffect, useMemo, useRef, type CSSProperties } from "react";
 
 import {
-  DEFAULT_PANEL_COUNT,
-  DEFAULT_PLAQUE_ITEMS,
+  DEFAULT_CORNER_CUT,
+  DEFAULT_IMAGE_WIDTH,
+  DEFAULT_PARALLAX,
+  DEFAULT_SHELF_ITEMS,
   DEFAULT_SPEED,
-  MAX_PANEL_COUNT,
-  MIN_PANEL_COUNT,
-  type PlaqueSpineItem,
-  type PlaqueSpineProps,
+  type HoverShelfItem,
+  type HoverShelfProps,
 } from "./config";
-import { usePlaqueShelf } from "./use-plaque-shelf";
+import { useHoverShelf } from "./use-hover-shelf";
 
 import styles from "./styles.module.css";
 
-export const PlaqueSpine: React.FC<PlaqueSpineProps> = ({
+export const HoverShelf: React.FC<HoverShelfProps> = ({
   items,
   defaultActiveIndex = 0,
-  panelCount = DEFAULT_PANEL_COUNT,
+  imageWidth = DEFAULT_IMAGE_WIDTH,
+  cornerCut = DEFAULT_CORNER_CUT,
+  parallax = DEFAULT_PARALLAX,
   speed = DEFAULT_SPEED,
   onSelect,
   className = "",
@@ -28,34 +30,51 @@ export const PlaqueSpine: React.FC<PlaqueSpineProps> = ({
   const shelfRef = useRef<HTMLDivElement>(null);
   const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const revealRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const imageRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const titleRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const tickRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
-  const visibleItems: PlaqueSpineItem[] = useMemo(() => {
-    const clampedCount = Math.max(MIN_PANEL_COUNT, Math.min(MAX_PANEL_COUNT, panelCount));
-    const source = items && items.length > 0 ? items : DEFAULT_PLAQUE_ITEMS;
-    return source.slice(0, clampedCount);
-  }, [items, panelCount]);
+  const visibleItems: HoverShelfItem[] = useMemo(() => {
+    return items && items.length > 0 ? items : DEFAULT_SHELF_ITEMS;
+  }, [items]);
 
-  // Keep ref arrays aligned with visible spine count
+  // Keep ref arrays aligned with visible strip count
   useEffect(() => {
     slotRefs.current = slotRefs.current.slice(0, visibleItems.length);
     revealRefs.current = revealRefs.current.slice(0, visibleItems.length);
+    imageRefs.current = imageRefs.current.slice(0, visibleItems.length);
+    titleRefs.current = titleRefs.current.slice(0, visibleItems.length);
+    tickRefs.current = tickRefs.current.slice(0, visibleItems.length);
   }, [visibleItems.length]);
 
-  const { activeIndex, metrics, activateSlot, handleSpineHover, handleShelfKeyDown } =
-    usePlaqueShelf({
-      itemCount: visibleItems.length,
-      defaultActiveIndex,
-      speed,
-      containerRef,
-      shelfRef,
-      slotRefs,
-      revealRefs,
-      onSelect,
-    });
+  const {
+    activeIndex,
+    metrics,
+    activateSlot,
+    handleSpineHover,
+    handleStagePointerMove,
+    handleStagePointerLeave,
+    handleShelfKeyDown,
+  } = useHoverShelf({
+    itemCount: visibleItems.length,
+    defaultActiveIndex,
+    imageWidth,
+    parallax,
+    speed,
+    containerRef,
+    shelfRef,
+    slotRefs,
+    revealRefs,
+    imageRefs,
+    titleRefs,
+    tickRefs,
+    onSelect,
+  });
 
   const hasMeasured = metrics.slotWidth > 0;
+  const resolvedScoop = metrics.isMobile ? Math.min(cornerCut, 20) : Math.max(0, cornerCut);
   const stageStyle = {
-    "--scoop": `${metrics.scoopRadius}px`,
+    "--scoop": `${resolvedScoop}px`,
     ...style,
   } as CSSProperties;
 
@@ -66,15 +85,19 @@ export const PlaqueSpine: React.FC<PlaqueSpineProps> = ({
       style={stageStyle}
       data-ready={hasMeasured}
       data-mobile={metrics.isMobile}
+      data-overflow={metrics.isOverflowing}
+      onPointerMove={handleStagePointerMove}
+      onPointerLeave={handleStagePointerLeave}
     >
       <div ref={shelfRef} className={styles.shelf} onKeyDown={handleShelfKeyDown}>
         {visibleItems.map((item, idx) => {
           const isActive = idx === activeIndex;
           const indexLabel = item.id || String(idx + 1).padStart(2, "0");
 
-          const slotStyle: CSSProperties = metrics.isMobile
-            ? {}
+          const slotStyle: CSSProperties & { "--slot-index": number } = metrics.isMobile
+            ? { "--slot-index": idx }
             : {
+                "--slot-index": idx,
                 zIndex: idx + 1,
                 width: hasMeasured ? `${metrics.slotWidth}px` : "100%",
               };
@@ -99,7 +122,21 @@ export const PlaqueSpine: React.FC<PlaqueSpineProps> = ({
                 aria-label={`${indexLabel} ${item.title}`}
                 onClick={() => activateSlot(idx)}
               >
-                <span className={styles.spineTitle}>{item.title}</span>
+                <span
+                  ref={(el) => {
+                    titleRefs.current[idx] = el;
+                  }}
+                  className={styles.titleMask}
+                >
+                  <span className={styles.spineTitle}>{item.title}</span>
+                </span>
+                <span
+                  ref={(el) => {
+                    tickRefs.current[idx] = el;
+                  }}
+                  className={styles.activeTick}
+                  aria-hidden="true"
+                />
               </button>
 
               <div className={styles.platePocket} aria-hidden={!isActive}>
@@ -111,6 +148,9 @@ export const PlaqueSpine: React.FC<PlaqueSpineProps> = ({
                 >
                   <div className={styles.platePlaque}>
                     <img
+                      ref={(el) => {
+                        imageRefs.current[idx] = el;
+                      }}
                       src={item.image}
                       alt={item.title}
                       className={styles.plateImage}
@@ -128,4 +168,4 @@ export const PlaqueSpine: React.FC<PlaqueSpineProps> = ({
   );
 };
 
-export default PlaqueSpine;
+export default HoverShelf;

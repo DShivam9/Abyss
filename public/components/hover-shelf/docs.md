@@ -1,10 +1,10 @@
 <!-- AUTO-GENERATED FROM meta.ts & config.ts. DO NOT EDIT DIRECTLY. -->
 
-# Plaque Spine
+# Hover Shelf
 
-> Full-screen vertical-spine accordion with concave 4-corner plaque cutout and silky hover glide · Category: Gallery · Interaction: Hover, Click · Added Jul 14, 2026 · Updated Dec 14, 2026
+> Full-screen vertical hover shelf with concave 4-corner portrait reveal · Category: Gallery · Interaction: Hover, Click · Added Jul 14, 2026 · Updated Dec 15, 2026
 
-Full-viewport editorial spine shelf where hovering glides bold vertical titles apart to reveal an inset photograph sculpted with four concave circular corner scoops.
+Full-viewport vertical hover shelf where sweeping across bold titles glides strips apart to reveal a sculpted 4-corner portrait cutout with zero layout reflow.
 
 ## At a Glance
 
@@ -15,13 +15,13 @@ Full-viewport editorial spine shelf where hovering glides bold vertical titles a
 | Layout Size       | Fits inside its container                                                                |
 | Touch Support     | Tap any spine to expand its concave-cut plaque. Converts to a vertical list below 620px. |
 | Reduced Motion    | Snaps active slot width and plaque image scale cleanly without travel.                   |
-| Page Weight       | Light (6.4 KB gzip)                                                                      |
+| Page Weight       | Light (9.2 KB gzip)                                                                      |
 | External Packages | None (React only)                                                                        |
 
 ## Install
 
 ```bash
-npx shadcn@latest add https://abssy.vercel.app/r/plaque-spine.json
+npx shadcn@latest add https://abssy.vercel.app/r/hover-shelf.json
 ```
 
 No extra packages needed.
@@ -29,12 +29,12 @@ No extra packages needed.
 ## Quick Usage
 
 ```tsx
-import { PlaqueSpine } from "@/components/plaque-spine";
+import { HoverShelf } from "@/components/hover-shelf";
 
 export default function Example() {
   return (
     <section style={{ minHeight: "480px", width: "100%" }}>
-      <PlaqueSpine />
+      <HoverShelf />
     </section>
   );
 }
@@ -55,15 +55,17 @@ export default function Example() {
 
 ## Settings (Props)
 
-| Setting              | Required | Default | Options                   | What it does                                                         |
-| -------------------- | -------- | ------- | ------------------------- | -------------------------------------------------------------------- |
-| `items`              | No       | —       | `PlaqueSpineItem[]`       | Curated editorial plates rendered along the full-screen spine shelf. |
-| `defaultActiveIndex` | No       | `0`     | `number`                  | Initial active spine index on mount.                                 |
-| `panelCount`         | No       | `15`    | 6 to 15                   | Number of vertical spines across the full viewport (6 to 15).        |
-| `speed`              | No       | `0.94`  | 0.45s to 1.6s             | Base glide duration in seconds when sweeping across spines.          |
-| `onSelect`           | No       | —       | `(index: number) => void` | Callback fired whenever the active spine changes.                    |
-| `className`          | No       | `""`    | `string`                  | Extra CSS class applied to the outer container.                      |
-| `style`              | No       | —       | `CSSProperties`           | Inline styles applied to the outer container.                        |
+| Setting              | Required | Default | Options                   | What it does                                                                    |
+| -------------------- | -------- | ------- | ------------------------- | ------------------------------------------------------------------------------- |
+| `items`              | No       | —       | `HoverShelfItem[]`        | Curated editorial plates rendered along the full-screen shelf.                  |
+| `defaultActiveIndex` | No       | `0`     | `number`                  | Initial active strip index on mount.                                            |
+| `imageWidth`         | No       | `380`   | 240px to 560px            | Target portrait width in pixels for the open image frame (240 to 560).          |
+| `cornerCut`          | No       | `28`    | 0px to 48px               | Concave 4-corner scoop radius in pixels (0 for sharp rectangle, up to 48).      |
+| `parallax`           | No       | `8`     | 0px to 18px               | Subtle ambient pointer parallax travel in pixels on the active image (0 to 18). |
+| `speed`              | No       | `0.94`  | `number`                  | Base glide duration in seconds when sweeping across strips.                     |
+| `onSelect`           | No       | —       | `(index: number) => void` | Callback fired whenever the active strip changes.                               |
+| `className`          | No       | `""`    | `string`                  | Extra CSS class applied to the outer container.                                 |
+| `style`              | No       | —       | `CSSProperties`           | Inline styles applied to the outer container.                                   |
 
 ## Good to Know
 
@@ -75,7 +77,7 @@ export default function Example() {
 
 | Check            | Details                                                                           |
 | ---------------- | --------------------------------------------------------------------------------- |
-| Page weight      | Light (6.4 KB gzip)                                                               |
+| Page weight      | Light (9.2 KB gzip)                                                               |
 | Off-screen pause | Yes, pauses automatically when scrolled away                                      |
 | Phone load       | Light                                                                             |
 | Reduced motion   | Snaps active slot width and plaque image scale cleanly without travel.            |
@@ -89,5 +91,5 @@ export default function Example() {
 
 ## Changelog
 
-- **Dec 14, 2026:** Rebuilt as Plaque Spine: full-screen vertical-spine shelf with concave 4-corner circular scoop cutout, silky power3.out hover glide, and clean vertical mobile layout.
+- **Dec 15, 2026:** Rebuilt as Hover Shelf: GPU-composited vertical hover shelf with 4-corner concave portrait cutout, 3-beat page-load choreography, and Plate Width, Corner Scoop, and Shelf Side controls.
 - **Nov 27, 2026:** Refactored for standalone use, reduced motion support, and clean lifecycle cleanup.

@@ -94,7 +94,7 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/counter-reel/docs.md
   - Registry: https://abssy.vercel.app/r/counter-reel.json
   - Summary: Two image columns glide in opposite directions at different speeds. Prints curl into depth at the top and bottom edges, nudge away from your cursor, and expand to a half-screen view when clicked.
-- **Plaque Spine** (Full-screen vertical-spine accordion with concave 4-corner plaque cutout and silky hover glide)
-  - Docs: https://abssy.vercel.app/components/plaque-spine/docs.md
-  - Registry: https://abssy.vercel.app/r/plaque-spine.json
-  - Summary: Full-viewport editorial spine shelf where hovering glides bold vertical titles apart to reveal an inset photograph sculpted with four concave circular corner scoops.
+- **Hover Shelf** (Full-screen vertical hover shelf with concave 4-corner portrait reveal)
+  - Docs: https://abssy.vercel.app/components/hover-shelf/docs.md
+  - Registry: https://abssy.vercel.app/r/hover-shelf.json
+  - Summary: Full-viewport vertical hover shelf where sweeping across bold titles glides strips apart to reveal a sculpted 4-corner portrait cutout with zero layout reflow.

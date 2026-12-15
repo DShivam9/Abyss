@@ -11,12 +11,12 @@ import { meta as gimbalStream } from "@/components/gimbal-stream/meta";
 import { meta as gooeyLoop } from "@/components/gooey-loop/meta";
 import { meta as gravityCursor } from "@/components/gravity-cursor/meta";
 import { meta as hoverMediaStream } from "@/components/hover-media-stream/meta";
+import { meta as hoverShelf } from "@/components/hover-shelf/meta";
 import { meta as logoFolio } from "@/components/logo-folio/meta";
 import { meta as mosaicLoader } from "@/components/mosaic-loader/meta";
 import { meta as opticGrid } from "@/components/optic-grid/meta";
 import { meta as paperCurve } from "@/components/paper-curve/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
-import { meta as plaqueSpine } from "@/components/plaque-spine/meta";
 import { meta as polyptychFormation } from "@/components/polyptych-formation/meta";
 import { meta as rippleScramble } from "@/components/ripple-scramble/meta";
 import { meta as themeToggleRedesign } from "@/components/theme-toggle-redesign/meta";
@@ -1577,43 +1577,59 @@ const ORDERED_DETAILS = [
     bundleWeight: { componentGzipKb: 14.5, label: "light", heavyPeers: [] },
   },
   {
-    ...plaqueSpine,
+    ...hoverShelf,
     props: [
       {
         key: "items",
         required: false,
-        typeLabel: "PlaqueSpineItem[]",
-        description: "Curated editorial plates rendered along the full-screen spine shelf.",
+        typeLabel: "HoverShelfItem[]",
+        description: "Curated editorial plates rendered along the full-screen shelf.",
         isContent: true,
       },
       {
         key: "defaultActiveIndex",
         required: false,
         typeLabel: "number",
-        description: "Initial active spine index on mount.",
+        description: "Initial active strip index on mount.",
         defaultValue: "0",
       },
       {
-        key: "panelCount",
+        key: "imageWidth",
         required: false,
         typeLabel: "number",
-        description: "Number of vertical spines across the full viewport (6 to 15).",
-        optionsLabel: "6 to 15",
-        defaultValue: "15",
+        description: "Target portrait width in pixels for the open image frame (240 to 560).",
+        optionsLabel: "240px to 560px",
+        defaultValue: "380",
+      },
+      {
+        key: "cornerCut",
+        required: false,
+        typeLabel: "number",
+        description: "Concave 4-corner scoop radius in pixels (0 for sharp rectangle, up to 48).",
+        optionsLabel: "0px to 48px",
+        defaultValue: "28",
+      },
+      {
+        key: "parallax",
+        required: false,
+        typeLabel: "number",
+        description:
+          "Subtle ambient pointer parallax travel in pixels on the active image (0 to 18).",
+        optionsLabel: "0px to 18px",
+        defaultValue: "8",
       },
       {
         key: "speed",
         required: false,
         typeLabel: "number",
-        description: "Base glide duration in seconds when sweeping across spines.",
-        optionsLabel: "0.45s to 1.6s",
+        description: "Base glide duration in seconds when sweeping across strips.",
         defaultValue: "0.94",
       },
       {
         key: "onSelect",
         required: false,
         typeLabel: "(index: number) => void",
-        description: "Callback fired whenever the active spine changes.",
+        description: "Callback fired whenever the active strip changes.",
       },
       {
         key: "className",
@@ -1629,7 +1645,7 @@ const ORDERED_DETAILS = [
         description: "Inline styles applied to the outer container.",
       },
     ],
-    bundleWeight: { componentGzipKb: 6.4, label: "light", heavyPeers: [] },
+    bundleWeight: { componentGzipKb: 9.2, label: "light", heavyPeers: [] },
   },
 ] as ComponentDetail[];
 

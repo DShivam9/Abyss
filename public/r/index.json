@@ -285,6 +285,28 @@
       ]
     },
     {
+      "name": "hover-shelf",
+      "title": "HoverShelf",
+      "label": "Hover Shelf",
+      "description": "Full-viewport vertical hover shelf where sweeping across bold titles glides strips apart to reveal a sculpted 4-corner portrait cutout with zero layout reflow.",
+      "type": "section",
+      "sizing": "contained",
+      "dependencies": [],
+      "files": ["index.tsx", "config.ts", "use-hover-shelf.ts", "styles.module.css"],
+      "tags": ["Accordion", "Editorial", "Minimal", "Gallery", "ClipPath"],
+      "added": "2026-07-14",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "Rebuilt as Hover Shelf: GPU-composited vertical hover shelf with 4-corner concave portrait cutout, 3-beat page-load choreography, and Plate Width, Corner Scoop, and Shelf Side controls."
+        }
+      ]
+    },
+    {
       "name": "logo-folio",
       "title": "LogoFolio",
       "label": "Logo Folio",
@@ -402,28 +424,6 @@
         {
           "date": "2026-11-27",
           "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
-        }
-      ]
-    },
-    {
-      "name": "plaque-spine",
-      "title": "PlaqueSpine",
-      "label": "Plaque Spine",
-      "description": "Full-viewport editorial spine shelf where hovering glides bold vertical titles apart to reveal an inset photograph sculpted with four concave circular corner scoops.",
-      "type": "section",
-      "sizing": "contained",
-      "dependencies": [],
-      "files": ["index.tsx", "config.ts", "use-plaque-shelf.ts", "styles.module.css"],
-      "tags": ["Accordion", "Editorial", "Minimal", "Gallery", "ClipPath"],
-      "added": "2026-07-14",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
-        },
-        {
-          "date": "2026-12-14",
-          "note": "Rebuilt as Plaque Spine: full-screen vertical-spine shelf with concave 4-corner circular scoop cutout, silky power3.out hover glide, and clean vertical mobile layout."
         }
       ]
     },

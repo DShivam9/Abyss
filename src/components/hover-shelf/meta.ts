@@ -2,13 +2,12 @@ import type { ComponentMeta } from "@/types/meta";
 
 export const meta: ComponentMeta = {
   id: "38",
-  slug: "plaque-spine",
-  name: "PlaqueSpine",
-  label: "Plaque Spine",
-  subtitle:
-    "Full-screen vertical-spine accordion with concave 4-corner plaque cutout and silky hover glide",
+  slug: "hover-shelf",
+  name: "HoverShelf",
+  label: "Hover Shelf",
+  subtitle: "Full-screen vertical hover shelf with concave 4-corner portrait reveal",
   intro:
-    "Full-viewport editorial spine shelf where hovering glides bold vertical titles apart to reveal an inset photograph sculpted with four concave circular corner scoops.",
+    "Full-viewport vertical hover shelf where sweeping across bold titles glides strips apart to reveal a sculpted 4-corner portrait cutout with zero layout reflow.",
 
   category: "gallery",
   interactions: ["hover", "click"],
@@ -17,7 +16,7 @@ export const meta: ComponentMeta = {
   touch: "Tap any spine to expand its concave-cut plaque. Converts to a vertical list below 620px.",
   tags: ["Accordion", "Editorial", "Minimal", "Gallery", "ClipPath"],
   previewType: "transition",
-  filename: "components/plaque-spine/plate-01.webp",
+  filename: "components/hover-shelf/plate-01.webp",
 
   goodFor: [
     "Full-viewport creative portfolios and exhibition archives showcasing 6 to 15 signature works",
@@ -52,7 +51,7 @@ export const meta: ComponentMeta = {
 
   peerDependencies: {},
   dependencyNotes: {},
-  files: ["index.tsx", "config.ts", "use-plaque-shelf.ts", "styles.module.css"],
+  files: ["index.tsx", "config.ts", "use-hover-shelf.ts", "styles.module.css"],
 
   added: "2026-07-14",
   updates: [
@@ -61,30 +60,41 @@ export const meta: ComponentMeta = {
       note: "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup.",
     },
     {
-      date: "2026-12-14",
-      note: "Rebuilt as Plaque Spine: full-screen vertical-spine shelf with concave 4-corner circular scoop cutout, silky power3.out hover glide, and clean vertical mobile layout.",
+      date: "2026-12-15",
+      note: "Rebuilt as Hover Shelf: GPU-composited vertical hover shelf with 4-corner concave portrait cutout, 3-beat page-load choreography, and Plate Width, Corner Scoop, and Shelf Side controls.",
     },
   ],
 
   controls: [
     {
       type: "slider",
-      key: "panelCount",
-      label: "Spines",
-      default: 15,
-      min: 6,
-      max: 15,
-      step: 1,
+      key: "imageWidth",
+      label: "Plate Width",
+      default: 380,
+      min: 240,
+      max: 560,
+      step: 10,
+      unit: "px",
     },
     {
       type: "slider",
-      key: "speed",
-      label: "Glide Speed",
-      default: 0.94,
-      min: 0.45,
-      max: 1.6,
-      step: 0.05,
-      unit: "s",
+      key: "cornerCut",
+      label: "Corner Scoop",
+      default: 28,
+      min: 0,
+      max: 48,
+      step: 2,
+      unit: "px",
+    },
+    {
+      type: "slider",
+      key: "parallax",
+      label: "Parallax",
+      default: 8,
+      min: 0,
+      max: 18,
+      step: 2,
+      unit: "px",
     },
   ],
 };

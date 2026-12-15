@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 import type { ReleaseEntry } from "@/lib/data/releases-data";
@@ -123,40 +124,52 @@ function AccordionDisclosure({ isOpen, children }: { isOpen: boolean; children: 
 
 interface LogBulletSectionProps {
   label: string;
+  slug?: string;
   items: string[];
   isOpen: boolean;
   onToggle: () => void;
 }
 
-function LogBulletSection({ label, items, isOpen, onToggle }: LogBulletSectionProps) {
+function LogBulletSection({ label, slug, items, isOpen, onToggle }: LogBulletSectionProps) {
   const prefersReduced = useReducedMotion();
 
   if (items.length === 0) return null;
 
   return (
     <div>
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        className="w-full flex items-center justify-between gap-4 py-1 -mx-3 px-3 text-left group cursor-pointer select-none"
-      >
-        <span
-          className="inline-flex items-baseline gap-2 text-[13.5px] font-medium text-[var(--rel-group-label)] group-hover:text-[var(--rel-title)] transition-colors duration-150"
-          style={{ fontFamily: "var(--font-soehne, sans-serif)" }}
+      <div className="flex items-center justify-between gap-4 -mx-3 px-3">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          className="flex-1 flex items-center justify-between gap-4 py-1 text-left group cursor-pointer select-none"
         >
-          <span className="text-[var(--rel-group-muted)] select-none" aria-hidden="true">
-            –
+          <span
+            className="inline-flex items-baseline gap-2 text-[13.5px] font-medium text-[var(--rel-group-label)] group-hover:text-[var(--rel-title)] transition-colors duration-150"
+            style={{ fontFamily: "var(--font-soehne, sans-serif)" }}
+          >
+            <span className="text-[var(--rel-group-muted)] select-none" aria-hidden="true">
+              –
+            </span>
+            <span>{label}</span>
+            <span className="text-xs font-normal tabular-nums text-[var(--rel-group-muted)]">
+              ({items.length})
+            </span>
           </span>
-          <span>{label}</span>
-          <span className="text-xs font-normal tabular-nums text-[var(--rel-group-muted)]">
-            ({items.length})
+          <span className="w-10 h-7 -mr-1.5 flex items-center justify-center text-[var(--rel-muted)] group-hover:text-[var(--rel-title)] group-active:scale-90 transition-[color,transform] duration-150 shrink-0">
+            <LogChevron isOpen={isOpen} size={13} />
           </span>
-        </span>
-        <span className="w-10 h-7 -mr-1.5 flex items-center justify-center text-[var(--rel-muted)] group-hover:text-[var(--rel-title)] group-active:scale-90 transition-[color,transform] duration-150 shrink-0">
-          <LogChevron isOpen={isOpen} size={13} />
-        </span>
-      </button>
+        </button>
+
+        {slug && (
+          <Link
+            href={`/components/${slug}`}
+            className="text-xs font-mono text-[var(--rel-muted)] hover:text-[var(--rel-title)] transition-colors duration-150 shrink-0"
+          >
+            View
+          </Link>
+        )}
+      </div>
 
       <AccordionDisclosure isOpen={isOpen}>
         <ul className="space-y-2 pl-4 pt-2 pb-1 max-w-2xl">
@@ -194,6 +207,8 @@ function LogBulletSection({ label, items, isOpen, onToggle }: LogBulletSectionPr
 }
 
 export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: ReleaseLogItemProps) {
+  const customSections = entry.sections ?? [];
+  const hasCustomSections = customSections.length > 0;
   const { improvements, performance, fixes } = splitItems(entry.items || []);
   const isMilestone = Boolean(entry.milestone);
 
@@ -202,6 +217,9 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
   const [isImprovementsOpen, setIsImprovementsOpen] = useState(isMilestone);
   const [isPerformanceOpen, setIsPerformanceOpen] = useState(isMilestone);
   const [isFixesOpen, setIsFixesOpen] = useState(isMilestone);
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(customSections.map((section) => [section.label, isMilestone])),
+  );
 
   useEffect(() => {
     if (!expandCommand) return;
@@ -209,6 +227,13 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
     setIsImprovementsOpen(expandCommand.open);
     setIsPerformanceOpen(expandCommand.open);
     setIsFixesOpen(expandCommand.open);
+    setOpenSections((prev) => {
+      const next: Record<string, boolean> = {};
+      for (const key of Object.keys(prev)) {
+        next[key] = expandCommand.open;
+      }
+      return next;
+    });
   }, [expandCommand]);
 
   const kind = getReleaseKind(entry);
@@ -264,29 +289,49 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
             </p>
           )}
 
-          {(improvements.length > 0 || performance.length > 0 || fixes.length > 0) && (
+          {hasCustomSections ? (
             <div className={`${entry.summary ? "mt-4" : ""} space-y-2.5`}>
-              <LogBulletSection
-                label="Improvements"
-                items={improvements}
-                isOpen={isImprovementsOpen}
-                onToggle={() => setIsImprovementsOpen((prev) => !prev)}
-              />
-
-              <LogBulletSection
-                label="Performance"
-                items={performance}
-                isOpen={isPerformanceOpen}
-                onToggle={() => setIsPerformanceOpen((prev) => !prev)}
-              />
-
-              <LogBulletSection
-                label="Fixes"
-                items={fixes}
-                isOpen={isFixesOpen}
-                onToggle={() => setIsFixesOpen((prev) => !prev)}
-              />
+              {customSections.map((section) => (
+                <LogBulletSection
+                  key={section.label}
+                  label={section.label}
+                  slug={section.slug}
+                  items={section.items}
+                  isOpen={openSections[section.label] ?? isMilestone}
+                  onToggle={() =>
+                    setOpenSections((prev) => ({
+                      ...prev,
+                      [section.label]: !(prev[section.label] ?? isMilestone),
+                    }))
+                  }
+                />
+              ))}
             </div>
+          ) : (
+            (improvements.length > 0 || performance.length > 0 || fixes.length > 0) && (
+              <div className={`${entry.summary ? "mt-4" : ""} space-y-2.5`}>
+                <LogBulletSection
+                  label="Improvements"
+                  items={improvements}
+                  isOpen={isImprovementsOpen}
+                  onToggle={() => setIsImprovementsOpen((prev) => !prev)}
+                />
+
+                <LogBulletSection
+                  label="Performance"
+                  items={performance}
+                  isOpen={isPerformanceOpen}
+                  onToggle={() => setIsPerformanceOpen((prev) => !prev)}
+                />
+
+                <LogBulletSection
+                  label="Fixes"
+                  items={fixes}
+                  isOpen={isFixesOpen}
+                  onToggle={() => setIsFixesOpen((prev) => !prev)}
+                />
+              </div>
+            )
           )}
         </div>
       </AccordionDisclosure>
