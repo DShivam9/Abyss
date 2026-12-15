@@ -58,10 +58,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/hover-media-stream/docs.md
   - Registry: https://abssy.vercel.app/r/hover-media-stream.json
   - Summary: A bold editorial list where hovering any title opens a video or image frame, expands a striped baseline underneath, and tints the background with the clip's colors.
-- **Tracklist Gallery** (Scrollable audio index with artwork crossfades)
+- **Tracklist Gallery** (Radial vertical track dial with hover-focus artwork preview)
   - Docs: https://abssy.vercel.app/components/tracklist-gallery/docs.md
   - Registry: https://abssy.vercel.app/r/tracklist-gallery.json
-  - Summary: An interactive tracklist that pairs vertical scrolling and track clicks with smooth album cover crossfades, live audio playback, subtle click ticks, and per-track background color shifts.
+  - Summary: A minimal listening room pairing a center-top album cover with a tight bottom hemisphere of vertical radial track titles that dim the stage on hover, live-preview artwork, and crossfade audio without gaps.
 - **Cursor Fall** (3D cursor trail spawning tumbling image and shape cards)
   - Docs: https://abssy.vercel.app/components/cursor-fall/docs.md
   - Registry: https://abssy.vercel.app/r/cursor-fall.json
@@ -70,10 +70,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/ripple-scramble/docs.md
   - Registry: https://abssy.vercel.app/r/ripple-scramble.json
   - Summary: A dense wall of typography rendered on HTML5 Canvas. Clicking anywhere sends a circular wave outward that scrambles letters into symbols and lifts them slightly before resolving back into crisp text.
-- **3d Shatter Sphere** (Draggable 3D photo sphere that shatters on click)
+- **Orbital Atlas** (Asymmetric 3D photo globe with depth-faded armillary outlines and orbital select)
   - Docs: https://abssy.vercel.app/components/3d-shatter-sphere/docs.md
   - Registry: https://abssy.vercel.app/r/3d-shatter-sphere.json
-  - Summary: Arranges image tiles around a 3D sphere or cube shell. Drag to spin the structure with smooth momentum, hover to nudge nearby tiles, and click to blast the panels outward before they reassemble.
+  - Summary: Pairs a full unclipped 3D photo globe supported by razor-thin interior latitude and meridian outlines with an asymmetric editorial hero rail. Rotates smoothly along a tilted axis and responds to gimbal-lock-free trackball drag.
 - **Gravity Cursor** (Click-and-drag cursor spawner with floor bounce physics)
   - Docs: https://abssy.vercel.app/components/gravity-cursor/docs.md
   - Registry: https://abssy.vercel.app/r/gravity-cursor.json
@@ -94,7 +94,7 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/counter-reel/docs.md
   - Registry: https://abssy.vercel.app/r/counter-reel.json
   - Summary: Two image columns glide in opposite directions at different speeds. Prints curl into depth at the top and bottom edges, nudge away from your cursor, and expand to a half-screen view when clicked.
-- **Pillar Gallery** (Rising vertical photo pillars with click-to-expand view)
-  - Docs: https://abssy.vercel.app/components/accordion-wall/docs.md
-  - Registry: https://abssy.vercel.app/r/accordion-wall.json
-  - Summary: A row of tall image pillars that lift smoothly when hovered while neighboring panels peek alongside. Clicking any pillar expands it into a full-height spotlight tinted by its mood color.
+- **Hover Shelf** (Full-screen vertical hover shelf with concave 4-corner portrait reveal)
+  - Docs: https://abssy.vercel.app/components/hover-shelf/docs.md
+  - Registry: https://abssy.vercel.app/r/hover-shelf.json
+  - Summary: Full-viewport vertical hover shelf where sweeping across bold titles glides strips apart to reveal a sculpted 4-corner portrait cutout with zero layout reflow.

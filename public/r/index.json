@@ -5,8 +5,8 @@
     {
       "name": "3d-shatter-sphere",
       "title": "ShatterSphere",
-      "label": "3d Shatter Sphere",
-      "description": "Arranges image tiles around a 3D sphere or cube shell. Drag to spin the structure with smooth momentum, hover to nudge nearby tiles, and click to blast the panels outward before they reassemble.",
+      "label": "Orbital Atlas",
+      "description": "Pairs a full unclipped 3D photo globe supported by razor-thin interior latitude and meridian outlines with an asymmetric editorial hero rail. Rotates smoothly along a tilted axis and responds to gimbal-lock-free trackball drag.",
       "type": "section",
       "sizing": "contained",
       "dependencies": ["three@^0.168.0"],
@@ -21,28 +21,10 @@
         {
           "date": "2026-11-29",
           "note": "Extract webgl hook, visibilitychange pause, ResizeObserver, fix mesh leak, loseContext."
-        }
-      ]
-    },
-    {
-      "name": "accordion-wall",
-      "title": "AccordionWall",
-      "label": "Pillar Gallery",
-      "description": "A row of tall image pillars that lift smoothly when hovered while neighboring panels peek alongside. Clicking any pillar expands it into a full-height spotlight tinted by its mood color.",
-      "type": "section",
-      "sizing": "contained",
-      "dependencies": ["gsap@^3.12.5"],
-      "files": ["index.tsx", "config.ts", "use-accordion-motion.ts", "styles.module.css"],
-      "tags": ["GSAP", "Gallery", "Accordion", "Hover", "Flexbox"],
-      "added": "2026-07-14",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
         },
         {
-          "date": "2026-11-29",
-          "note": "Gsap.context cleanup, reduced motion, container sizing, and speed prop."
+          "date": "2026-12-14",
+          "note": "Reworked into an asymmetric editorial hero with full unclipped 76-tile sphere, inner armillary outlines, and tilted quaternion trackball drag."
         }
       ]
     },
@@ -303,6 +285,28 @@
       ]
     },
     {
+      "name": "hover-shelf",
+      "title": "HoverShelf",
+      "label": "Hover Shelf",
+      "description": "Full-viewport vertical hover shelf where sweeping across bold titles glides strips apart to reveal a sculpted 4-corner portrait cutout with zero layout reflow.",
+      "type": "section",
+      "sizing": "contained",
+      "dependencies": [],
+      "files": ["index.tsx", "config.ts", "use-hover-shelf.ts", "styles.module.css"],
+      "tags": ["Accordion", "Editorial", "Minimal", "Gallery", "ClipPath"],
+      "added": "2026-07-14",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "Rebuilt as Hover Shelf: GPU-composited vertical hover shelf with 4-corner concave portrait cutout, 3-beat page-load choreography, and Plate Width, Corner Scoop, and Shelf Side controls."
+        }
+      ]
+    },
+    {
       "name": "logo-folio",
       "title": "LogoFolio",
       "label": "Logo Folio",
@@ -495,7 +499,7 @@
       "name": "tracklist-gallery",
       "title": "TracklistGallery",
       "label": "Tracklist Gallery",
-      "description": "An interactive tracklist that pairs vertical scrolling and track clicks with smooth album cover crossfades, live audio playback, subtle click ticks, and per-track background color shifts.",
+      "description": "A minimal listening room pairing a center-top album cover with a tight bottom hemisphere of vertical radial track titles that dim the stage on hover, live-preview artwork, and crossfade audio without gaps.",
       "type": "section",
       "sizing": "contained",
       "dependencies": ["gsap@^3.12.5"],
@@ -516,6 +520,10 @@
         {
           "date": "2026-11-30",
           "note": "Extract hook, add rAF visibilitychange, ResizeObserver, responsive container artwork/titles."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "Rebuilt as a bottom hemisphere vertical track dial with hover-focus preview, reactive waveform scrubber, micro-fader volume, idle sanctuary mode, velocity-aware haptic ratchet, and gapless dual-deck crossfades."
         }
       ]
     }

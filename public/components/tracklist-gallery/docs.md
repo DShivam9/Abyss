@@ -2,21 +2,21 @@
 
 # Tracklist Gallery
 
-> Scrollable audio index with artwork crossfades · Category: Gallery · Interaction: Scroll, Click · Added Aug 12, 2026 · Updated Nov 30, 2026
+> Radial vertical track dial with hover-focus artwork preview · Category: Gallery · Interaction: Scroll, Drag, Click · Added Aug 12, 2026 · Updated Dec 15, 2026
 
-An interactive tracklist that pairs vertical scrolling and track clicks with smooth album cover crossfades, live audio playback, subtle click ticks, and per-track background color shifts.
+A minimal listening room pairing a center-top album cover with a tight bottom hemisphere of vertical radial track titles that dim the stage on hover, live-preview artwork, and crossfade audio without gaps.
 
 ## At a Glance
 
-| Property          | Value                                                                            |
-| ----------------- | -------------------------------------------------------------------------------- |
-| Category          | Gallery                                                                          |
-| Interaction Type  | Scroll, Click                                                                    |
-| Layout Size       | Fits inside its container                                                        |
-| Touch Support     | Swipe vertically to scrub through tracks and tap any row to highlight its cover. |
-| Reduced Motion    | Reduces scroll inertia and shortens artwork transition timing.                   |
-| Page Weight       | Medium (6.8 KB gzip)                                                             |
-| External Packages | `gsap` (^3.12.5)                                                                 |
+| Property          | Value                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------- |
+| Category          | Gallery                                                                                                         |
+| Interaction Type  | Scroll, Drag, Click                                                                                             |
+| Layout Size       | Fits inside its container                                                                                       |
+| Touch Support     | Drag horizontally across the hemisphere dial, tap any track on the arc to center it, or scrub the waveform bar. |
+| Reduced Motion    | Instant track and cover swaps with no dial travel.                                                              |
+| Page Weight       | Medium (23.4 KB gzip)                                                                                           |
+| External Packages | `gsap` (^3.12.5)                                                                                                |
 
 ## Install
 
@@ -24,9 +24,9 @@ An interactive tracklist that pairs vertical scrolling and track clicks with smo
 npx shadcn@latest add https://abssy.vercel.app/r/tracklist-gallery.json
 ```
 
-| Package | Version   | Why it is needed                                                                  |
-| ------- | --------- | --------------------------------------------------------------------------------- |
-| `gsap`  | `^3.12.5` | Handles artwork crossfades, track title transitions, and background color shifts. |
+| Package | Version   | Why it is needed                                                                         |
+| ------- | --------- | ---------------------------------------------------------------------------------------- |
+| `gsap`  | `^3.12.5` | Drives smooth artwork and ambient light crossfades alongside per-track base tone shifts. |
 
 ## Quick Usage
 
@@ -46,50 +46,53 @@ export default function Example() {
 
 **Good for:**
 
-- Record label and artist discography pages with audio previews
-- Podcast or soundtrack showcases pairing artwork with chapter scrubbing
-- Sound design portfolios letting visitors scroll through audio reels
+- Record label and composer discography pages with live audio previews
+- Soundtrack or podcast showcases pairing album sleeves with tactile chapter scrubbing
+- Sound design portfolios letting visitors browse reels with zero audio gaps
 
 **Not ideal for:**
 
-- Silent image galleries that do not need an audio player
-- Tiny embeds where side-by-side artwork and large track titles cannot breathe
+- Silent image galleries that do not need audio playback
+- Compact sidebar widgets where artwork and display track titles cannot breathe
 
 ## Settings (Props)
 
-| Setting              | Required | Default | Options         | What it does                                                                  |
-| -------------------- | -------- | ------- | --------------- | ----------------------------------------------------------------------------- |
-| `className`          | No       | `""`    | `string`        | Extra CSS class applied to the outer container.                               |
-| `style`              | No       | —       | `CSSProperties` | Inline styles applied to the outer container.                                 |
-| `tracks`             | No       | `[]`    | `TrackItem[]`   | Track items with title, artist, cover image URL, and optional audio file URL. |
-| `scrubSmoothness`    | No       | `0.8`   | 0.1s to 2s      | Scroll inertia smoothing duration in seconds.                                 |
-| `titleSize`          | No       | `72`    | 36px to 120px   | Font size in pixels for the active track title.                               |
-| `artworkCrossfade`   | No       | `0.5`   | 0.1s to 1.5s    | Crossfade duration in seconds between album covers.                           |
-| `itemScrollDistance` | No       | `400`   | 200px to 800px  | Virtual scroll distance in pixels required to advance one track.              |
+| Setting             | Required | Default | Options                                     | What it does                                                                            |
+| ------------------- | -------- | ------- | ------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `tracks`            | No       | `[]`    | `TrackItem[]`                               | Track items with title, artist, cover image URL, and optional audio file URL.           |
+| `scrubWeight`       | No       | `0.18`  | 0.08s to 0.4s                               | Dial damping time constant in seconds (higher feels heavier and silkier).               |
+| `crossfadeDuration` | No       | `2.4`   | 0.8s to 4s                                  | Duration in seconds for the overlapping audio crossfade between tracks.                 |
+| `fullTrack`         | No       | `false` | true, false                                 | Play the full song instead of auto-advancing after previewDuration.                     |
+| `previewDuration`   | No       | `15`    | 10s to 25s                                  | Preview snippet length in seconds before auto-transitioning to the next track (10-25s). |
+| `hapticTick`        | No       | `true`  | true, false                                 | Enables the synthesized mechanical detent click when crossing track boundaries.         |
+| `onTrackChange`     | No       | —       | `(track: TrackItem, index: number) => void` | Called whenever the active playing track changes.                                       |
+| `className`         | No       | `""`    | `string`                                    | Extra CSS class applied to the outer container.                                         |
+| `style`             | No       | —       | `CSSProperties`                             | Inline styles applied to the outer container.                                           |
 
 ## Good to Know
 
-- Audio playback starts after the visitor's first click, tap, or keypress per browser autoplay rules.
-- Clicking any track jumps straight to it, and clicking the progress bar seeks within the current song.
-- Give the wrapper an explicit height such as h-screen so internal scroll scrubbing works cleanly.
+- Uses a dual-deck equal-power crossfade engine so jumping between tracks blends smoothly with zero silence gap or blip.
+- Audio unlocks automatically on the visitor's first pointer, wheel, or keyboard gesture per browser autoplay rules.
+- Supports mouse wheel, pointer drag with flick inertia, click-to-jump, ArrowUp/ArrowDown, and Space to play or pause.
 
 ## Speed & Accessibility
 
-| Check            | Details                                                         |
-| ---------------- | --------------------------------------------------------------- |
-| Page weight      | Medium (6.8 KB gzip)                                            |
-| Off-screen pause | Yes, pauses automatically when scrolled away                    |
-| Phone load       | Light                                                           |
-| Reduced motion   | Reduces scroll inertia and shortens artwork transition timing.  |
-| Keyboard         | Standard page scrolling with Tab-focusable track rows.          |
-| Screen reader    | Track titles, artists, and durations stay in readable DOM rows. |
+| Check            | Details                                                  |
+| ---------------- | -------------------------------------------------------- |
+| Page weight      | Medium (23.4 KB gzip)                                    |
+| Off-screen pause | Yes, pauses automatically when scrolled away             |
+| Phone load       | Light                                                    |
+| Reduced motion   | Instant track and cover swaps with no dial travel.       |
+| Keyboard         | Arrows step tracks, Space plays/pauses, Tab focuses.     |
+| Screen reader    | Semantic track dial with labeled Play, Volume, and Seek. |
 
 ## How It Works
 
-- Wheel and touch events accumulate a virtual scroll position that eases smoothly toward the active track index.
-- Crossing a track boundary triggers a short synthesized Web Audio tick, crossfades the album artwork with GSAP, shifts the background color to match the track palette, and cues the matching audio file.
+- Wheel, horizontal drag, click, and arrow keys rotate a dormant frame-rate-independent hemisphere dial that positions track titles radially along a bottom arc.
+- Crossing a track detent triggers a bandpass-filtered Web Audio click, fades the center-top artwork cleanly over the vibrant solid color shift, and blends Deck A and Deck B along a cos/sin equal-power curve.
 
 ## Changelog
 
+- **Dec 15, 2026:** Rebuilt as a bottom hemisphere vertical track dial with hover-focus preview, reactive waveform scrubber, micro-fader volume, idle sanctuary mode, velocity-aware haptic ratchet, and gapless dual-deck crossfades.
 - **Nov 30, 2026:** Extract hook, add rAF visibilitychange, ResizeObserver, responsive container artwork/titles.
 - **Nov 27, 2026:** Made standalone by removing shared engine and hook imports.

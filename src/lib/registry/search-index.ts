@@ -95,8 +95,8 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
   {
     slug: "tracklist-gallery",
     label: "Tracklist Gallery",
-    subtitle: "Scrollable audio index with artwork crossfades",
-    desc: "An interactive tracklist that pairs vertical scrolling and track clicks with smooth album cover crossfades, live audio playback, subtle click ticks, and per-track background color shifts.",
+    subtitle: "Radial vertical track dial with hover-focus artwork preview",
+    desc: "A minimal listening room pairing a center-top album cover with a tight bottom hemisphere of vertical radial track titles that dim the stage on hover, live-preview artwork, and crossfade audio without gaps.",
     tags: ["Gallery", "Audio", "Tracklist", "Scroll", "GSAP"],
   },
   {
@@ -115,9 +115,9 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
   },
   {
     slug: "3d-shatter-sphere",
-    label: "3d Shatter Sphere",
-    subtitle: "Draggable 3D photo sphere that shatters on click",
-    desc: "Arranges image tiles around a 3D sphere or cube shell. Drag to spin the structure with smooth momentum, hover to nudge nearby tiles, and click to blast the panels outward before they reassemble.",
+    label: "Orbital Atlas",
+    subtitle: "Asymmetric 3D photo globe with depth-faded armillary outlines and orbital select",
+    desc: "Pairs a full unclipped 3D photo globe supported by razor-thin interior latitude and meridian outlines with an asymmetric editorial hero rail. Rotates smoothly along a tilted axis and responds to gimbal-lock-free trackball drag.",
     tags: ["Three.js", "WebGL", "3D", "Sphere", "Gallery"],
   },
   {
@@ -156,10 +156,10 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["Split Scroll", "Dual Column", "Parallax", "Infinite Loop"],
   },
   {
-    slug: "accordion-wall",
-    label: "Pillar Gallery",
-    subtitle: "Rising vertical photo pillars with click-to-expand view",
-    desc: "A row of tall image pillars that lift smoothly when hovered while neighboring panels peek alongside. Clicking any pillar expands it into a full-height spotlight tinted by its mood color.",
-    tags: ["GSAP", "Gallery", "Accordion", "Hover", "Flexbox"],
+    slug: "hover-shelf",
+    label: "Hover Shelf",
+    subtitle: "Full-screen vertical hover shelf with concave 4-corner portrait reveal",
+    desc: "Full-viewport vertical hover shelf where sweeping across bold titles glides strips apart to reveal a sculpted 4-corner portrait cutout with zero layout reflow.",
+    tags: ["Accordion", "Editorial", "Minimal", "Gallery", "ClipPath"],
   },
 ];

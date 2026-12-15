@@ -21,14 +21,17 @@ graphify-out/
 MEMORY.md
 skills-lock.json
 
-# Local audio assets ignored for tracklist-gallery
-public/components/tracklist-gallery/*.mp3
+# Heavy component media hosted on Cloudflare R2 (`npm run media:sync`)
+public/components/**/*.mp4
+public/components/**/*.webp
+public/components/**/*.mp3
+public/components/**/*.jpg
+public/components/**/*.jpeg
+public/components/**/*.gif
+public/components/**/*.png
 
 # Ignore prototype HTML pages
 public/*.html
-
-# Ignored converted video webp files
-public/components/cyclorama-matrix/video-*.webp
 
 # Auto-generated source maps for code panel
 src/lib/registry/sources/*.ts

@@ -340,7 +340,48 @@ export function SpecimenInfoSheet({
             })}
           </ul>
         ) : (
-          <p className="info-lead">Zero external dependencies. Uses standard React only.</p>
+          <ul className="info-spec-list">
+            <li className="info-spec-item">
+              <a
+                href={getTechUrl("react")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="info-spec-link"
+              >
+                <div className="info-spec-head">
+                  <span className="info-pkg-inline is-mono">
+                    {(() => {
+                      const reactIcon = getTechIcon("react");
+                      return reactIcon ? (
+                        <img
+                          src={reactIcon.darkSrc}
+                          alt=""
+                          width={16}
+                          height={16}
+                          className="info-tech-icon"
+                          aria-hidden="true"
+                        />
+                      ) : null;
+                    })()}
+                    <span>React</span>
+                  </span>
+                  <span className="info-leader" aria-hidden="true" />
+                  <span className="info-spec-right">
+                    <span className="info-spec-version">Built-in</span>
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.8}
+                      className="info-spec-arrow"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
+                <p className="info-spec-sub has-icon-indent">
+                  Zero extra packages required. Runs on standard React and CSS.
+                </p>
+              </a>
+            </li>
+          </ul>
         )}
       </section>
 
