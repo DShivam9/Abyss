@@ -17,10 +17,13 @@ const COLLECTION_CATEGORIES: readonly { id: string; label: string }[] = [
 
 const ALL_COMPONENTS = Object.values(COMPONENT_DETAILS);
 const LATEST_COMPONENT = ALL_COMPONENTS[0];
-const LATEST_POSTER_SRC = LATEST_COMPONENT
-  ? (LATEST_COMPONENT.posterSrc ?? LATEST_COMPONENT.filename).startsWith("/")
-    ? (LATEST_COMPONENT.posterSrc ?? LATEST_COMPONENT.filename)
-    : `/${LATEST_COMPONENT.posterSrc ?? LATEST_COMPONENT.filename}`
+const LATEST_POSTER_RAW = LATEST_COMPONENT
+  ? (LATEST_COMPONENT.posterSrc ?? LATEST_COMPONENT.filename)
+  : "";
+const LATEST_POSTER_SRC = LATEST_POSTER_RAW
+  ? LATEST_POSTER_RAW.startsWith("http") || LATEST_POSTER_RAW.startsWith("/")
+    ? LATEST_POSTER_RAW
+    : `/${LATEST_POSTER_RAW}`
   : "";
 
 interface DockCollectionPanelProps {

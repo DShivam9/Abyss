@@ -52,7 +52,8 @@ export const CollectionCard = React.memo(function CollectionCard({
   const loopTimerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
 
-  const imageSrc = filename.startsWith("/") ? filename : `/${filename}`;
+  const imageSrc =
+    filename.startsWith("http") || filename.startsWith("/") ? filename : `/${filename}`;
 
   const clearPendingTimers = () => {
     if (intentTimerRef.current !== null) {

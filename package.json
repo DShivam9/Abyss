@@ -9,6 +9,7 @@
     "registry:build": "node scripts/build-registry.js",
     "new:component": "node scripts/generate-component.js",
     "validate": "node scripts/validate-components.js",
+    "media:sync": "node scripts/sync-media.mjs",
     "dev": "node scripts/generate-source-map.mjs && next dev",
     "build": "node scripts/generate-source-map.mjs && node scripts/build-registry.js && next build",
     "start": "next start",

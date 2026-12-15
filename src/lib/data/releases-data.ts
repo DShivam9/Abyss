@@ -86,6 +86,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       {
         label: "Site & Docs",
         items: [
+          "Moved showcase media to dedicated edge CDN delivery for faster loads and leaner builds",
           "Updated component info sheet to display a proper React Built-in badge and icon for zero-dependency components",
           "Polished Dock Navbar interactions and refreshed repository README with animated component previews",
         ],
@@ -95,7 +96,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "Tracklist Gallery: Rebuilt into a bottom hemisphere vertical track dial with gapless dual-deck crossfades, reactive waveform scrubber, micro-fader volume, haptic ratchet, and idle sanctuary mode",
       "Hover Shelf: Reworked Accordion Wall with concave 4-corner portraits, critically-damped spring glides, 3-beat load, and live controls",
       "Orbital Atlas: Reworked 3D Shatter Sphere with calm globe glides, dual-layer photo wipes, and masked monograph stage",
-      "Site & Docs: Added React Built-in dependency badge with icon, polished Dock Navbar, and updated README previews",
+      "Site & Docs: Switched showcase media to edge CDN delivery, added React Built-in dependency badge, polished Dock Navbar, and updated README previews",
     ],
   },
   {

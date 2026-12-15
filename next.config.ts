@@ -5,6 +5,14 @@ const withAnalyzer = withBundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 });
 
+const MEDIA_BASE_URL = (
+  process.env.NEXT_PUBLIC_MEDIA_URL || "https://pub-b2f0f60e3b9d480b93546548ebce63ca.r2.dev"
+).replace(/\/+$/, "");
+
+const MEDIA_HOSTNAME = new URL(MEDIA_BASE_URL).hostname;
+const USE_REMOTE_MEDIA =
+  Boolean(process.env.NEXT_PUBLIC_MEDIA_URL) || process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
   distDir: process.env.NODE_ENV === "production" ? ".next" : ".next-dev",
   experimental: {
@@ -25,6 +33,10 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: MEDIA_HOSTNAME,
       },
     ],
   },
@@ -77,6 +89,15 @@ const nextConfig: NextConfig = {
         destination: "/preview/cursor-fall",
         permanent: true,
       },
+      ...(USE_REMOTE_MEDIA
+        ? [
+            {
+              source: "/components/:path*.:ext(mp4|webp|mp3|jpg|jpeg|gif|png)",
+              destination: `${MEDIA_BASE_URL}/components/:path*.:ext`,
+              permanent: false,
+            },
+          ]
+        : []),
     ];
   },
   async headers() {
@@ -91,9 +112,9 @@ const nextConfig: NextConfig = {
               "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://va.vercel-scripts.com",
               "style-src 'self' 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com",
               "font-src 'self' https://cdn.fontshare.com https://fonts.gstatic.com data:",
-              "img-src 'self' data: blob: https://images.unsplash.com",
-              "media-src 'self' data: blob:",
-              "connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com",
+              `img-src 'self' data: blob: https://images.unsplash.com ${MEDIA_BASE_URL}`,
+              `media-src 'self' data: blob: ${MEDIA_BASE_URL}`,
+              `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com ${MEDIA_BASE_URL}`,
               "frame-ancestors 'none'",
               "base-uri 'self'",
               "form-action 'self'",

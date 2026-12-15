@@ -245,14 +245,34 @@ const metaImportLines = orderedComponents
   )
   .join("\n");
 
+const mediaManifestPath = path.join(PUBLIC_COMPONENTS_DIR, "media-manifest.json");
+let mediaManifestFiles = {};
+if (fs.existsSync(mediaManifestPath)) {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(mediaManifestPath, "utf8"));
+    if (parsed && typeof parsed.files === "object" && parsed.files !== null) {
+      mediaManifestFiles = parsed.files;
+    }
+  } catch {
+    mediaManifestFiles = {};
+  }
+}
+
+function hasComponentMedia(slug, fileName) {
+  return (
+    fs.existsSync(path.join(PUBLIC_COMPONENTS_DIR, slug, fileName)) ||
+    Boolean(mediaManifestFiles[`components/${slug}/${fileName}`])
+  );
+}
+
 const orderedIdentifiers = orderedComponents
   .map(({ slug, props, bundleWeight }) => {
     const id = toSafeIdentifier(slug);
     const mediaDefaults = [];
-    if (fs.existsSync(path.join(PUBLIC_COMPONENTS_DIR, slug, "preview-poster.webp"))) {
+    if (hasComponentMedia(slug, "preview-poster.webp")) {
       mediaDefaults.push(`posterSrc: "/components/${slug}/preview-poster.webp"`);
     }
-    if (fs.existsSync(path.join(PUBLIC_COMPONENTS_DIR, slug, "preview.mp4"))) {
+    if (hasComponentMedia(slug, "preview.mp4")) {
       mediaDefaults.push(`videoSrc: "/components/${slug}/preview.mp4"`);
     }
     const prefix = mediaDefaults.length > 0 ? `${mediaDefaults.join(", ")}, ` : "";
@@ -265,9 +285,24 @@ import type { ComponentDetail } from "./types";
 
 ${metaImportLines}
 
-const ORDERED_DETAILS = [
+const MEDIA_BASE = (process.env.NEXT_PUBLIC_MEDIA_URL || "").replace(/\\/+$/, "");
+
+function resolveMediaPath(src?: string): string | undefined {
+  if (!src || !MEDIA_BASE || src.startsWith("http")) return src;
+  const normalized = src.startsWith("/") ? src : \`/\${src}\`;
+  return normalized.startsWith("/components/") ? \`\${MEDIA_BASE}\${normalized}\` : src;
+}
+
+const ORDERED_DETAILS = (
+  [
 ${orderedIdentifiers}
-] as ComponentDetail[];
+  ] as ComponentDetail[]
+).map((detail) => ({
+  ...detail,
+  filename: resolveMediaPath(detail.filename) ?? detail.filename,
+  posterSrc: resolveMediaPath(detail.posterSrc),
+  videoSrc: resolveMediaPath(detail.videoSrc),
+}));
 
 export const COMPONENT_DETAILS: Record<string, ComponentDetail> = Object.fromEntries(
   ORDERED_DETAILS.map((detail) => [detail.slug, detail]),
