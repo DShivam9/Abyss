@@ -7,7 +7,7 @@ export const SELF_CONTAINED_SCROLL = new Set([
   "mosaic-loader",
   "cinema-aisle",
   "cyclorama-matrix",
-  "paper-curve",
+  "linen-scroll",
   "gooey-loop",
   "logo-folio",
 ]);

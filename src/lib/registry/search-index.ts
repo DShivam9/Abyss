@@ -23,11 +23,12 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["SVG Filters", "Lenis", "Carousel", "Typography", "Parallax"],
   },
   {
-    slug: "paper-curve",
-    label: "Paper Curve",
-    subtitle: "Curved WebGL scroll feed for photos and videos",
-    desc: "Photos and videos roll up from the bottom, flatten across the screen, and curl away at the top like paper on a press. Adjacent items glide past each other with smooth depth as you scroll.",
-    tags: ["Three.js", "WebGL", "Lenis", "Gallery", "Video"],
+    slug: "linen-scroll",
+    label: "Linen Scroll",
+    subtitle:
+      "Curved linen exhibition scroll feed with velvety idle swells and tabletop cloth folds",
+    desc: "Centered editorial photo and video plates glide along varied diagonal axes with axis-matched cylindrical curvature, weighted scroll exhale, smooth velvety idle waves, and compression-buckled tabletop cloth folds under the pointer.",
+    tags: ["Three.js", "WebGL", "Lenis", "Editorial", "Gallery", "Video"],
   },
   {
     slug: "polyptych-formation",

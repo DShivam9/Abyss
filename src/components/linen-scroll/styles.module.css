@@ -1,0 +1,200 @@
+.root {
+  --stage-bg: #ebe7df;
+  --stage-fg: #141311;
+  --stage-muted: #645d53;
+  --margin-inline: clamp(28px, 4.4cqw, 68px);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  container-type: size;
+  overflow: hidden;
+  background-color: var(--stage-bg);
+  color: var(--stage-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.scrollViewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  z-index: 1;
+}
+
+.scrollViewport::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Minimal museum-label footer — symmetric margins, crisp single-baseline alignment */
+.posterFooter {
+  position: absolute;
+  left: var(--margin-inline);
+  right: calc(var(--margin-inline) + 40px);
+  bottom: clamp(24px, 3.4cqh, 40px);
+  z-index: 20;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: clamp(16px, 3cqw, 48px);
+  pointer-events: none;
+}
+
+.posterTitleBlock {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.6cqw, 22px);
+  min-width: 0;
+}
+
+.counterMask {
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.indexCounter {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--stage-muted);
+  white-space: nowrap;
+  animation: baselineRise 960ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+}
+
+.indexCurrent {
+  color: var(--stage-fg);
+}
+
+.indexDivider {
+  margin: 0 0.4em;
+  opacity: 0.5;
+}
+
+.titleMask {
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.activeTitle {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.05cqw, 1.95rem);
+  font-weight: 400;
+  letter-spacing: -0.024em;
+  line-height: 1.05;
+  color: var(--stage-fg);
+  animation: baselineRise 1020ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+}
+
+.captionMask {
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.activeCaption {
+  margin: 0;
+  text-align: right;
+  font-size: clamp(0.75rem, 0.9cqw, 0.875rem);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--stage-muted);
+  animation: baselineRise 1060ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+@keyframes baselineRise {
+  from {
+    transform: translate3d(0, 118%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Centered exhibition stage — generous vertical breathing gap between plates */
+.streamContainer {
+  width: 100%;
+  padding-inline: clamp(28px, 6cqw, 96px);
+  display: flex;
+  flex-direction: column;
+  gap: 42cqh;
+  position: relative;
+  z-index: 1;
+}
+
+.spreadSection {
+  width: 100%;
+  min-height: 100cqh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 3.6cqh, 44px) 0 clamp(68px, 9.5cqh, 110px);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mediaSlot {
+  display: block;
+  width: min(100%, min(74cqw, 960px), calc(74cqh * var(--plate-aspect, 1)));
+  aspect-ratio: var(--plate-aspect, 1);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@container (max-width: 760px) {
+  .posterFooter {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .activeCaption {
+    text-align: left;
+  }
+
+  .streamContainer {
+    padding-inline: 20px;
+    gap: 28cqh;
+  }
+
+  .spreadSection {
+    min-height: 92cqh;
+    padding: clamp(44px, 7cqh, 72px) 0 clamp(96px, 14cqh, 130px);
+  }
+
+  .mediaSlot {
+    width: min(100%, calc(60cqh * var(--plate-aspect, 1)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indexCounter,
+  .activeTitle,
+  .activeCaption {
+    animation: none;
+  }
+}

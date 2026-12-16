@@ -44,8 +44,8 @@ export interface ReleaseEntry {
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
     id: "commit-49",
-    date: "2026-12-15",
-    displayDate: "Dec 15, 2026 • Branch Preview",
+    date: "2026-12-16",
+    displayDate: "Dec 16, 2026 • Branch Preview",
     tags: ["IMPROVEMENT", "MAJOR"],
     milestone: {
       version: "v1.0",
@@ -54,8 +54,18 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "Abyss v1.0 · Part III — Component Reworks & Polish",
     summary:
       "Ongoing v1.0 upgrade pass reworking and elevating existing components with studio-grade motion, zero-reflow performance, and refined site polish.",
-    affectedSlugs: ["tracklist-gallery", "hover-shelf", "3d-shatter-sphere"],
+    affectedSlugs: ["linen-scroll", "tracklist-gallery", "hover-shelf", "3d-shatter-sphere"],
     sections: [
+      {
+        label: "Linen Scroll",
+        slug: "linen-scroll",
+        items: [
+          "Reworked Paper Curve into Linen Scroll with centered solo exhibition plates and baseline museum captions",
+          "Added varied diagonal scroll glides with axis-matched cylindrical curvature, weighted exhale, and curved glide-in entry",
+          "Added velvety idle waves that crossfade off on scroll and compression-buckled tabletop cloth folds under the pointer",
+          "Replaced media with upscaled WebP stills and sharpened muted MP4 clips rendered on a single-pass WebGL stage",
+        ],
+      },
       {
         label: "Tracklist Gallery",
         slug: "tracklist-gallery",
@@ -93,6 +103,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       },
     ],
     items: [
+      "Linen Scroll: Reworked Paper Curve into an exhibition linen scroll feed with diagonal cylindrical curvature, curved glide-in entry, velvety idle waves, and tabletop cloth folds",
       "Tracklist Gallery: Rebuilt into a bottom hemisphere vertical track dial with gapless dual-deck crossfades, reactive waveform scrubber, micro-fader volume, haptic ratchet, and idle sanctuary mode",
       "Hover Shelf: Reworked Accordion Wall with concave 4-corner portraits, critically-damped spring glides, 3-beat load, and live controls",
       "Orbital Atlas: Reworked 3D Shatter Sphere with calm globe glides, dual-layer photo wipes, and masked monograph stage",
@@ -245,7 +256,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "gimbal-stream",
       "gravity-cursor",
       "mosaic-loader",
-      "paper-curve",
+      "linen-scroll",
       "parallax-bleed",
       "counter-reel",
       "ripple-scramble",
@@ -267,7 +278,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "Polished Paper Curve Component",
     summary:
       "Refined scroll fluidity, added smooth entry and exit fades, and balanced depth motion across media.",
-    affectedSlugs: ["paper-curve"],
+    affectedSlugs: ["linen-scroll"],
     items: [
       "Smooth fade transitions as media enters and exits the viewport",
       "Balanced multi-layer depth glide between adjacent photos and videos",
@@ -283,7 +294,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "New in the collection: Paper Curve",
     summary:
       "Added Paper Curve, a vertical media runway that curves and unbends like paper off a press as you scroll.",
-    affectedSlugs: ["paper-curve"],
+    affectedSlugs: ["linen-scroll"],
     items: [
       "Interactive 3D paper scroll runway for mixed-media collections",
       "Velocity-responsive curvature that flexes dynamically with scroll speed",
