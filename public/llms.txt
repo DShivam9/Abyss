@@ -26,10 +26,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/polyptych-formation/docs.md
   - Registry: https://abssy.vercel.app/r/polyptych-formation.json
   - Summary: Opens with a center shutter and stacked title lines, then pins while you scroll to pull surrounding photo panels inward into a balanced multi-frame grid.
-- **Optic Grid** (Photo grid with FLIP layout morphing and optical filters)
-  - Docs: https://abssy.vercel.app/components/optic-grid/docs.md
-  - Registry: https://abssy.vercel.app/r/optic-grid.json
-  - Summary: A 30-photo grid that morphs smoothly between six layouts using GSAP Flip. Includes a scale stepper and optional mid-transition optical filter effects like bloom, halide, and cyanotype.
+- **Morph Grid** (Scale-Morphing Editorial Grid & Center-Gather Cluster)
+  - Docs: https://abssy.vercel.app/components/morph-grid/docs.md
+  - Registry: https://abssy.vercel.app/r/morph-grid.json
+  - Summary: An editorial photo grid that morphs fluidly across five magnification stops (50% to 150%) with split-axis curved GPU arcs, volume-preserving optical stretch, selectable transition filters (Pixel Bloom, Anamorphic), aperture-trim hover, and a click-to-gather sculptural focus cluster.
 - **Cyclorama Matrix** (3D curved pan grid)
   - Docs: https://abssy.vercel.app/components/cyclorama-matrix/docs.md
   - Registry: https://abssy.vercel.app/r/cyclorama-matrix.json

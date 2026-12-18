@@ -24,7 +24,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "optic-grid": dynamic(() => import("@/components/optic-grid"), {
+  "morph-grid": dynamic(() => import("@/components/morph-grid"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

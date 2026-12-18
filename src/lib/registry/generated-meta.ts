@@ -14,8 +14,8 @@ import { meta as hoverMediaStream } from "@/components/hover-media-stream/meta";
 import { meta as hoverShelf } from "@/components/hover-shelf/meta";
 import { meta as linenScroll } from "@/components/linen-scroll/meta";
 import { meta as logoFolio } from "@/components/logo-folio/meta";
+import { meta as morphGrid } from "@/components/morph-grid/meta";
 import { meta as mosaicLoader } from "@/components/mosaic-loader/meta";
-import { meta as opticGrid } from "@/components/optic-grid/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
 import { meta as polyptychFormation } from "@/components/polyptych-formation/meta";
 import { meta as rippleScramble } from "@/components/ripple-scramble/meta";
@@ -272,8 +272,37 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 5.9, label: "medium", heavyPeers: [] },
     },
     {
-      ...opticGrid,
+      ...morphGrid,
       props: [
+        {
+          key: "items",
+          required: false,
+          typeLabel: "MorphGridItem[]",
+          description:
+            "Collection of editorial plates rendered in the morphing grid. Defaults to 22 curated images.",
+          defaultValue: "DEFAULT_MORPH_ITEMS",
+        },
+        {
+          key: "defaultScale",
+          required: false,
+          typeLabel: "MorphGridScale",
+          description: "Starting magnification stop.",
+          defaultValue: '"50"',
+        },
+        {
+          key: "defaultFilter",
+          required: false,
+          typeLabel: "MorphGridFilter",
+          description: "Starting optical transition filter applied during scale and gather morphs.",
+          defaultValue: '"pixel-bloom"',
+        },
+        {
+          key: "showControls",
+          required: false,
+          typeLabel: "boolean",
+          description: "Show the bottom-right monochrome segmented scale and filter rail.",
+          defaultValue: "true",
+        },
         {
           key: "className",
           required: false,
@@ -287,36 +316,8 @@ const ORDERED_DETAILS = (
           typeLabel: "CSSProperties",
           description: "Inline styles applied to the outer container.",
         },
-        {
-          key: "defaultMode",
-          required: false,
-          typeLabel: "OpticGridMode",
-          description: "Starting grid layout preset.",
-          defaultValue: '"contact"',
-        },
-        {
-          key: "defaultFx",
-          required: false,
-          typeLabel: "OpticGridFx",
-          description: "Optical filter preset applied mid-transition when layouts morph.",
-          defaultValue: '"none"',
-        },
-        {
-          key: "defaultScale",
-          required: false,
-          typeLabel: "OpticGridScale",
-          description: "Starting grid zoom percentage.",
-          defaultValue: '"75"',
-        },
-        {
-          key: "showControls",
-          required: false,
-          typeLabel: "boolean",
-          description: "Show the built-in top toolbar for layout, filter, and scale controls.",
-          defaultValue: "true",
-        },
       ],
-      bundleWeight: { componentGzipKb: 7.7, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 14.7, label: "medium", heavyPeers: [] },
     },
     {
       posterSrc: "/components/cyclorama-matrix/preview-poster.webp",
