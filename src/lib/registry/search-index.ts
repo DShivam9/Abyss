@@ -115,11 +115,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["Typography", "Canvas 2D", "Glyphs", "Ripple", "Click"],
   },
   {
-    slug: "3d-shatter-sphere",
-    label: "Orbital Atlas",
-    subtitle: "Asymmetric 3D photo globe with depth-faded armillary outlines and orbital select",
-    desc: "Pairs a full unclipped 3D photo globe supported by razor-thin interior latitude and meridian outlines with an asymmetric editorial hero rail. Rotates smoothly along a tilted axis and responds to gimbal-lock-free trackball drag.",
-    tags: ["Three.js", "WebGL", "3D", "Sphere", "Gallery"],
+    slug: "sphere-gallery",
+    label: "Sphere Gallery",
+    subtitle: "3D interior photo sphere",
+    desc: "An interactive dark 3D sphere of curved photos that visitors drag to orbit and explore from the inside. Hover cards to highlight them, click any photo to bring it forward in full focus, and step through neighbors with the arrows.",
+    tags: ["Three.js", "WebGL", "Shader", "3D", "Sphere", "Gallery"],
   },
   {
     slug: "gravity-cursor",

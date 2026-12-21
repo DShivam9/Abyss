@@ -122,6 +122,12 @@ function TactileSlider({ label, min, max, step, value, unit, onChange }: Tactile
 
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     if (reducedMotion) {
+      if (pendingValRef.current !== null && pendingValRef.current !== lastEmittedRef.current) {
+        const nextVal = pendingValRef.current;
+        pendingValRef.current = null;
+        lastEmittedRef.current = nextVal;
+        onChangeRef.current(nextVal);
+      }
       sp.ratio = sp.target;
       sp.vRatio = 0;
       sp.needleScaleY = sp.targetNeedleScaleY;
@@ -131,7 +137,7 @@ function TactileSlider({ label, min, max, step, value, unit, onChange }: Tactile
     }
 
     const tick = (now: number) => {
-      const dt = Math.min((now - sp.lastTs) / 1000, 0.035);
+      const dt = Math.max(0, Math.min((now - sp.lastTs) / 1000, 0.035));
       sp.lastTs = now;
 
       // Flush at most 1 React state update per frame while scrubbing
@@ -200,7 +206,10 @@ function TactileSlider({ label, min, max, step, value, unit, onChange }: Tactile
   useEffect(() => {
     const sp = springRef.current;
     return () => {
-      if (sp.rafId) window.cancelAnimationFrame(sp.rafId);
+      if (sp.rafId) {
+        window.cancelAnimationFrame(sp.rafId);
+        sp.rafId = 0;
+      }
     };
   }, []);
 
@@ -238,6 +247,7 @@ function TactileSlider({ label, min, max, step, value, unit, onChange }: Tactile
     const onUp = () => {
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
       isDraggingRef.current = false;
       setIsDragging(false);
 
@@ -251,6 +261,7 @@ function TactileSlider({ label, min, max, step, value, unit, onChange }: Tactile
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("pointercancel", onUp, { passive: true });
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -318,6 +329,7 @@ export function StudioParametersPopover({
       aria-label="Component parameters"
       aria-hidden={!isOpen}
       onClick={(e) => e.stopPropagation()}
+      onPointerDown={(e) => e.stopPropagation()}
       onWheel={(e) => e.stopPropagation()}
     >
       <div className="studio-popover-head">

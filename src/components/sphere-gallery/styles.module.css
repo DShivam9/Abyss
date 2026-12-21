@@ -1,0 +1,207 @@
+.wrapper {
+  --stage-bg: #060608;
+  --stage-fg: #f4f4f6;
+  --stage-muted: rgba(244, 244, 246, 0.52);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  container-type: size;
+  container-name: sphere-gallery;
+  background-color: var(--stage-bg);
+  color: var(--stage-fg);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  cursor: default;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrapper[data-inside="true"][data-selected="false"] {
+  cursor: grab;
+}
+
+.wrapper[data-inside="true"][data-selected="false"]:active {
+  cursor: grabbing;
+}
+
+.wrapper[data-selected="true"] {
+  cursor: pointer;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Centered editorial title — blends organically with live sphere colors via difference mode */
+.domeHeader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transform: translate3d(-50%, -46%, 0);
+  will-change: opacity, transform;
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wrapper[data-inside="true"][data-title-blocked="false"] .domeHeader {
+  opacity: 1;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.wrapper[data-title-blocked="true"] .domeHeader {
+  opacity: 0;
+  transform: translate3d(-50%, -54%, 0);
+  transition-duration: 0.45s;
+}
+
+.headlineText {
+  margin: 0;
+  color: rgba(232, 232, 236, 0.88);
+  font-family: var(--font-display, Georgia, "Times New Roman", serif);
+  font-size: clamp(2rem, min(3.8cqw, 5.2cqh), 3.4rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  white-space: nowrap;
+}
+
+.microHint {
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(224, 224, 230, 0.62);
+  opacity: 0;
+  transform: translate3d(0, 4px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+
+.wrapper[data-inside="true"][data-selected="false"][data-interacted="false"] .microHint {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Minimalist architectural hairline arrows (zero circle pills; elongating stem + gliding head on hover) */
+.navArrow {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  height: 52px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--stage-fg);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transform: translate3d(0, -50%, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navArrow[data-visible="true"] {
+  opacity: 0.62;
+  pointer-events: auto;
+}
+
+.navArrowPrev {
+  left: clamp(18px, 3.6cqw, 52px);
+}
+
+.navArrowNext {
+  right: clamp(18px, 3.6cqw, 52px);
+}
+
+.arrowGlyph {
+  display: inline-flex;
+  align-items: center;
+}
+
+.arrowStem {
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navArrowPrev .arrowStem {
+  transform-origin: right center;
+  margin-left: -3px;
+}
+
+.navArrowNext .arrowStem {
+  transform-origin: left center;
+  margin-right: -3px;
+}
+
+.arrowHead {
+  width: 10px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navArrow[data-visible="true"]:hover,
+.navArrow[data-visible="true"]:focus-visible {
+  opacity: 1;
+}
+
+.navArrowPrev[data-visible="true"]:hover .arrowStem,
+.navArrowPrev[data-visible="true"]:focus-visible .arrowStem {
+  transform: scaleX(1.48);
+}
+
+.navArrowPrev[data-visible="true"]:hover .arrowHead,
+.navArrowPrev[data-visible="true"]:focus-visible .arrowHead {
+  transform: translate3d(-10px, 0, 0);
+}
+
+.navArrowNext[data-visible="true"]:hover .arrowStem,
+.navArrowNext[data-visible="true"]:focus-visible .arrowStem {
+  transform: scaleX(1.48);
+}
+
+.navArrowNext[data-visible="true"]:hover .arrowHead,
+.navArrowNext[data-visible="true"]:focus-visible .arrowHead {
+  transform: translate3d(10px, 0, 0);
+}
+
+.navArrow:focus-visible {
+  outline: 1px solid rgba(244, 244, 246, 0.45);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .domeHeader,
+  .microHint,
+  .navArrow,
+  .arrowStem,
+  .arrowHead {
+    transition: none;
+  }
+}
