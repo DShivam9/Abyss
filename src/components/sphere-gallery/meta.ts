@@ -17,7 +17,7 @@ export const meta: ComponentMeta = {
   tags: ["Three.js", "WebGL", "Shader", "3D", "Sphere", "Gallery"],
   previewType: "gallery",
   bgColor: "#060608",
-  filename: "components/sphere-gallery/hero.webp",
+  filename: "components/sphere-gallery/image-12.webp",
 
   goodFor: [
     "Portfolio or studio heroes showcasing 12 to 24 visual works",
