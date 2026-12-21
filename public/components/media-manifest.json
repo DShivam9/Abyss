@@ -1010,6 +1010,38 @@
       "size": 91532,
       "sha256": "5a1614800ef81f74"
     },
+    "components/linen-scroll/hero.webp": {
+      "size": 146594,
+      "sha256": "28bc04e1b9f5b042"
+    },
+    "components/linen-scroll/image-01.webp": {
+      "size": 295938,
+      "sha256": "404f19864bc6080a"
+    },
+    "components/linen-scroll/image-02.webp": {
+      "size": 259060,
+      "sha256": "6ee77b0ad91933e7"
+    },
+    "components/linen-scroll/image-03.webp": {
+      "size": 390702,
+      "sha256": "d37338d3df4c6b48"
+    },
+    "components/linen-scroll/image-04.webp": {
+      "size": 54096,
+      "sha256": "87827753e91ba1c6"
+    },
+    "components/linen-scroll/video-01.mp4": {
+      "size": 11267371,
+      "sha256": "2270bb756cdf6dbc"
+    },
+    "components/linen-scroll/video-02.mp4": {
+      "size": 3781280,
+      "sha256": "0bb563bd1797b2b6"
+    },
+    "components/linen-scroll/video-03.mp4": {
+      "size": 9993962,
+      "sha256": "cced5766ae8c7133"
+    },
     "components/logo-folio/hero.webp": {
       "size": 49750,
       "sha256": "43d3e6f0b8045efb"
@@ -1261,114 +1293,6 @@
     "components/optic-grid/image-30.webp": {
       "size": 34054,
       "sha256": "f571818a39a32cdc"
-    },
-    "components/paper-curve/hero.webp": {
-      "size": 794018,
-      "sha256": "c2e5d1d6e51cd0a5"
-    },
-    "components/paper-curve/image-01.webp": {
-      "size": 794018,
-      "sha256": "c2e5d1d6e51cd0a5"
-    },
-    "components/paper-curve/image-02.webp": {
-      "size": 162960,
-      "sha256": "64613ac25f480a65"
-    },
-    "components/paper-curve/image-03.webp": {
-      "size": 233522,
-      "sha256": "834a0e880b661625"
-    },
-    "components/paper-curve/image-04.webp": {
-      "size": 299368,
-      "sha256": "1c1c4f1fdc5645ad"
-    },
-    "components/paper-curve/image-05.webp": {
-      "size": 12304,
-      "sha256": "65740106266ef660"
-    },
-    "components/paper-curve/image-06.webp": {
-      "size": 38926,
-      "sha256": "efcfa2891c537ac0"
-    },
-    "components/paper-curve/image-07.webp": {
-      "size": 207560,
-      "sha256": "5338e377c96480a5"
-    },
-    "components/paper-curve/image-08.webp": {
-      "size": 222808,
-      "sha256": "1c5853368da19861"
-    },
-    "components/paper-curve/image-09.webp": {
-      "size": 84972,
-      "sha256": "b920abca64a9ff82"
-    },
-    "components/paper-curve/image-10.webp": {
-      "size": 257032,
-      "sha256": "8f84b12b66852d65"
-    },
-    "components/paper-curve/image-11.webp": {
-      "size": 72672,
-      "sha256": "4ce1ac3a6f238ba6"
-    },
-    "components/paper-curve/image-12.webp": {
-      "size": 146200,
-      "sha256": "75fc7f69804f4b69"
-    },
-    "components/paper-curve/image-13.webp": {
-      "size": 397246,
-      "sha256": "d80fa6cfcc8920e9"
-    },
-    "components/paper-curve/image-14.webp": {
-      "size": 467438,
-      "sha256": "9f830facd1b896c1"
-    },
-    "components/paper-curve/image-15.webp": {
-      "size": 567916,
-      "sha256": "771566ce566039ff"
-    },
-    "components/paper-curve/image-16.webp": {
-      "size": 219404,
-      "sha256": "5b8344af5d269313"
-    },
-    "components/paper-curve/image-17.webp": {
-      "size": 134604,
-      "sha256": "8c6841e907e6c93a"
-    },
-    "components/paper-curve/image-18.webp": {
-      "size": 57782,
-      "sha256": "a0b0fe560802c579"
-    },
-    "components/paper-curve/image-19.webp": {
-      "size": 93014,
-      "sha256": "c9eeb47b803191ac"
-    },
-    "components/paper-curve/image-20.webp": {
-      "size": 126972,
-      "sha256": "c2abb813c9253ce1"
-    },
-    "components/paper-curve/video-01.mp4": {
-      "size": 1946030,
-      "sha256": "aaf6256a1584bba9"
-    },
-    "components/paper-curve/video-02.mp4": {
-      "size": 105576,
-      "sha256": "6f25c2b3d5330d91"
-    },
-    "components/paper-curve/video-03.mp4": {
-      "size": 514570,
-      "sha256": "1f88478085d436aa"
-    },
-    "components/paper-curve/video-04.mp4": {
-      "size": 365883,
-      "sha256": "f23976e04da503c9"
-    },
-    "components/paper-curve/video-05.mp4": {
-      "size": 1209379,
-      "sha256": "1324ce8d48debcf8"
-    },
-    "components/paper-curve/video-06.mp4": {
-      "size": 35066,
-      "sha256": "0447300eb84241b5"
     },
     "components/parallax-bleed/hero.webp": {
       "size": 197750,

@@ -16,7 +16,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "paper-curve": dynamic(() => import("@/components/paper-curve"), {
+  "linen-scroll": dynamic(() => import("@/components/linen-scroll"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

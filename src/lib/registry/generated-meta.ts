@@ -12,10 +12,10 @@ import { meta as gooeyLoop } from "@/components/gooey-loop/meta";
 import { meta as gravityCursor } from "@/components/gravity-cursor/meta";
 import { meta as hoverMediaStream } from "@/components/hover-media-stream/meta";
 import { meta as hoverShelf } from "@/components/hover-shelf/meta";
+import { meta as linenScroll } from "@/components/linen-scroll/meta";
 import { meta as logoFolio } from "@/components/logo-folio/meta";
 import { meta as mosaicLoader } from "@/components/mosaic-loader/meta";
 import { meta as opticGrid } from "@/components/optic-grid/meta";
-import { meta as paperCurve } from "@/components/paper-curve/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
 import { meta as polyptychFormation } from "@/components/polyptych-formation/meta";
 import { meta as rippleScramble } from "@/components/ripple-scramble/meta";
@@ -158,42 +158,47 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 9.9, label: "medium", heavyPeers: [] },
     },
     {
-      ...paperCurve,
+      ...linenScroll,
       props: [
         {
-          key: "title",
+          key: "clothIntensity",
           required: false,
-          typeLabel: "string",
-          description: "Main heading shown at the top of the feed.",
-          defaultValue: '"PAPER CURVE"',
-          isContent: true,
+          typeLabel: "number",
+          description:
+            "Strength of the tabletop cloth folds and velvety idle swells across each plate.",
+          optionsLabel: "0 to 1.8",
+          defaultValue: "1.0",
         },
         {
-          key: "subtitle",
+          key: "momentumFlex",
           required: false,
-          typeLabel: "string",
-          description: "Supporting line shown under the main heading.",
-          isContent: true,
+          typeLabel: "number",
+          description: "Scroll momentum linen belly and weighted exhale settle strength.",
+          optionsLabel: "0 to 0.6",
+          defaultValue: "0.26",
         },
         {
-          key: "tag",
+          key: "depthParallax",
           required: false,
-          typeLabel: "string",
-          description: "Small label shown above the heading.",
-          isContent: true,
+          typeLabel: "number",
+          description: "Vertical scroll parallax depth travel as plates glide through the stage.",
+          optionsLabel: "0 to 1",
+          defaultValue: "0.55",
         },
         {
-          key: "scrollCue",
+          key: "curvature",
           required: false,
-          typeLabel: "string",
-          description: "Prompt text indicating visitors can scroll.",
-          isContent: true,
+          typeLabel: "number",
+          description: "Directional cylindrical linen curve strength as plates enter and exit.",
+          optionsLabel: "0 to 1",
+          defaultValue: "0.4",
         },
         {
           key: "spreads",
           required: false,
-          typeLabel: "SpreadGroup[]",
-          description: "Ordered image and video spreads rendered along the scroll track.",
+          typeLabel: "LinenSpread[]",
+          description:
+            "Ordered solo editorial plates rendered along the centered exhibition stage.",
           defaultValue: "DEFAULT_SPREADS",
           isContent: true,
         },
@@ -201,8 +206,8 @@ const ORDERED_DETAILS = (
           key: "dpr",
           required: false,
           typeLabel: "number",
-          description: "Maximum device pixel ratio for the WebGL canvas, capped at 1.5.",
-          defaultValue: "1.5",
+          description: "Maximum device pixel ratio for the WebGL canvas, capped at 1.75.",
+          defaultValue: "1.75",
         },
         {
           key: "className",
@@ -217,40 +222,8 @@ const ORDERED_DETAILS = (
           typeLabel: "CSSProperties",
           description: "Inline styles applied to the outer container.",
         },
-        {
-          key: "curvature",
-          required: false,
-          typeLabel: "number",
-          description: "Base strength of the curved paper warp across the viewport.",
-          optionsLabel: "0 to 1.2",
-          defaultValue: "0.65",
-        },
-        {
-          key: "momentumFlex",
-          required: false,
-          typeLabel: "number",
-          description: "Extra bend added while scrolling quickly.",
-          optionsLabel: "0 to 0.3",
-          defaultValue: "0.12",
-        },
-        {
-          key: "depthParallax",
-          required: false,
-          typeLabel: "number",
-          description: "Depth offset speed between adjacent media items.",
-          optionsLabel: "0 to 1",
-          defaultValue: "0.5",
-        },
-        {
-          key: "exitCurl",
-          required: false,
-          typeLabel: "number",
-          description: "Curl strength as media leaves the top edge of the screen.",
-          optionsLabel: "0 to 0.8",
-          defaultValue: "0.35",
-        },
       ],
-      bundleWeight: { componentGzipKb: 10.3, label: "heavy", heavyPeers: ["three"] },
+      bundleWeight: { componentGzipKb: 13.3, label: "heavy", heavyPeers: ["three"] },
     },
     {
       posterSrc: "/components/polyptych-formation/preview-poster.webp",
