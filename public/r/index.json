@@ -362,6 +362,32 @@
       ]
     },
     {
+      "name": "morph-grid",
+      "title": "MorphGrid",
+      "label": "Morph Grid",
+      "description": "An editorial photo grid that morphs fluidly across five magnification stops (50% to 150%) with split-axis curved GPU arcs, volume-preserving optical stretch, selectable transition filters (Pixel Bloom, Anamorphic), aperture-trim hover, and a click-to-gather sculptural focus cluster.",
+      "type": "section",
+      "sizing": "contained",
+      "dependencies": ["gsap@^3.12.5"],
+      "files": ["index.tsx", "use-morph-grid.ts", "config.ts", "styles.module.css"],
+      "tags": ["GSAP", "FLIP Layout", "Editorial Grid", "Center Gather", "Optical Stretch"],
+      "added": "2026-09-24",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Made standalone by removing shared engine imports."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes."
+        },
+        {
+          "date": "2026-12-18",
+          "note": "Reworked Optic Grid into Morph Grid with centered 50% contact-strip default, single-seed shutter emergence, distance-coupled split-axis FLIP arcs, pure GPU bell-curve transition filters, aperture-trim hover, and scale-unified center-gather cluster."
+        }
+      ]
+    },
+    {
       "name": "mosaic-loader",
       "title": "MosaicLoader",
       "label": "Mosaic Loader",
@@ -382,28 +408,6 @@
         {
           "date": "2026-11-27",
           "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
-        }
-      ]
-    },
-    {
-      "name": "optic-grid",
-      "title": "OpticGrid",
-      "label": "Optic Grid",
-      "description": "A 30-photo grid that morphs smoothly between six layouts using GSAP Flip. Includes a scale stepper and optional mid-transition optical filter effects like bloom, halide, and cyanotype.",
-      "type": "section",
-      "sizing": "contained",
-      "dependencies": ["gsap@^3.12.5"],
-      "files": ["index.tsx", "use-optic-grid.ts", "config.ts", "styles.module.css"],
-      "tags": ["GSAP", "FLIP Layout", "Photo Grid", "Filters", "Scale"],
-      "added": "2026-09-24",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine imports."
-        },
-        {
-          "date": "2026-11-29",
-          "note": "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes."
         }
       ]
     },

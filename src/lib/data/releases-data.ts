@@ -44,8 +44,8 @@ export interface ReleaseEntry {
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
     id: "commit-49",
-    date: "2026-12-16",
-    displayDate: "Dec 16, 2026 • Branch Preview",
+    date: "2026-12-18",
+    displayDate: "Dec 18, 2026 • Branch Preview",
     tags: ["IMPROVEMENT", "MAJOR"],
     milestone: {
       version: "v1.0",
@@ -54,8 +54,24 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "Abyss v1.0 · Part III — Component Reworks & Polish",
     summary:
       "Ongoing v1.0 upgrade pass reworking and elevating existing components with studio-grade motion, zero-reflow performance, and refined site polish.",
-    affectedSlugs: ["linen-scroll", "tracklist-gallery", "hover-shelf", "3d-shatter-sphere"],
+    affectedSlugs: [
+      "morph-grid",
+      "linen-scroll",
+      "tracklist-gallery",
+      "hover-shelf",
+      "3d-shatter-sphere",
+    ],
     sections: [
+      {
+        label: "Morph Grid",
+        slug: "morph-grid",
+        items: [
+          "Renamed Optic Grid to Morph Grid with centered 50% default contact-strip layout and 22 exhibition plates",
+          "Added single-seed shutter page-load choreography with staggered multi-velocity curved GPU emergence",
+          "Rebuilt 50%–150% scale morphs with distance-coupled settle timing, optical stretch, and GPU bell-curve filters",
+          "Unified click-to-gather hero and surrounding crowd proportions smoothly across all five magnification stops",
+        ],
+      },
       {
         label: "Linen Scroll",
         slug: "linen-scroll",
@@ -103,6 +119,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       },
     ],
     items: [
+      "Morph Grid: Reworked Optic Grid into a centered 50% contact-strip gallery with single-seed shutter emergence, distance-coupled FLIP morphs, GPU bell-curve filters, and scale-unified click-to-gather focus",
       "Linen Scroll: Reworked Paper Curve into an exhibition linen scroll feed with diagonal cylindrical curvature, curved glide-in entry, velvety idle waves, and tabletop cloth folds",
       "Tracklist Gallery: Rebuilt into a bottom hemisphere vertical track dial with gapless dual-deck crossfades, reactive waveform scrubber, micro-fader volume, haptic ratchet, and idle sanctuary mode",
       "Hover Shelf: Reworked Accordion Wall with concave 4-corner portraits, critically-damped spring glides, 3-beat load, and live controls",

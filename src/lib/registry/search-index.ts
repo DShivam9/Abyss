@@ -38,11 +38,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["GSAP", "ScrollTrigger", "Lenis", "Photo Grid", "Pinned Scroll"],
   },
   {
-    slug: "optic-grid",
-    label: "Optic Grid",
-    subtitle: "Photo grid with FLIP layout morphing and optical filters",
-    desc: "A 30-photo grid that morphs smoothly between six layouts using GSAP Flip. Includes a scale stepper and optional mid-transition optical filter effects like bloom, halide, and cyanotype.",
-    tags: ["GSAP", "FLIP Layout", "Photo Grid", "Filters", "Scale"],
+    slug: "morph-grid",
+    label: "Morph Grid",
+    subtitle: "Scale-Morphing Editorial Grid & Center-Gather Cluster",
+    desc: "An editorial photo grid that morphs fluidly across five magnification stops (50% to 150%) with split-axis curved GPU arcs, volume-preserving optical stretch, selectable transition filters (Pixel Bloom, Anamorphic), aperture-trim hover, and a click-to-gather sculptural focus cluster.",
+    tags: ["GSAP", "FLIP Layout", "Editorial Grid", "Center Gather", "Optical Stretch"],
   },
   {
     slug: "cyclorama-matrix",
