@@ -8,16 +8,18 @@ const LINE_TWO_WORDS = ["built", "for", "React."] as const;
 
 interface CollectionHeroIntroProps {
   totalCount: number;
+  skipIntro?: boolean;
 }
 
 export const CollectionHeroIntro = React.memo(function CollectionHeroIntro({
   totalCount,
+  skipIntro = false,
 }: CollectionHeroIntroProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
-    if (!root) return;
+    if (!root || skipIntro) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
@@ -94,7 +96,7 @@ export const CollectionHeroIntro = React.memo(function CollectionHeroIntro({
     }, root);
 
     return () => ctx.revert();
-  }, []);
+  }, [skipIntro]);
 
   const renderWords = (words: readonly string[], lineKey: string) =>
     words.map((word, idx) => (

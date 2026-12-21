@@ -2,9 +2,14 @@
 
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ReactLenis, useLenis, type LenisRef } from "lenis/react";
+
+import {
+  clearCollectionReturnSnapshot,
+  peekCollectionReturnSnapshot,
+} from "@/site/collection/collection-return-state";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -28,6 +33,32 @@ function LenisScrollTriggerSync() {
 
   useEffect(() => {
     if (!lenis) return;
+
+    const returnSnapshot = pathname === "/collection" ? peekCollectionReturnSnapshot() : null;
+
+    if (pathname !== "/collection") {
+      clearCollectionReturnSnapshot();
+    }
+
+    if (returnSnapshot) {
+      // Restore saved collection scroll position immediately without resetting to top
+      lenis.resize();
+      lenis.scrollTo(returnSnapshot.scrollY, { immediate: true, force: true });
+      ScrollTrigger.refresh();
+
+      let rafTwo = 0;
+      const rafOne = requestAnimationFrame(() => {
+        rafTwo = requestAnimationFrame(() => {
+          clearCollectionReturnSnapshot();
+        });
+      });
+
+      return () => {
+        cancelAnimationFrame(rafOne);
+        cancelAnimationFrame(rafTwo);
+      };
+    }
+
     lenis.scrollTo(0, { immediate: true, force: true });
     lenis.resize();
     ScrollTrigger.refresh();

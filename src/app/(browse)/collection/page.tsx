@@ -14,6 +14,12 @@ import gsap from "gsap";
 
 import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
 import { AmbientFluidCanvas, type AmbientBackdrop } from "@/site/collection/AmbientFluidCanvas";
+import {
+  clearCollectionReturnSnapshot,
+  peekCollectionReturnSnapshot,
+  saveCollectionReturnSnapshot,
+  type CollectionReturnSnapshot,
+} from "@/site/collection/collection-return-state";
 import { CollectionCard } from "@/site/collection/CollectionCard";
 import {
   CollectionDock,
@@ -82,12 +88,27 @@ function CollectionContent() {
   const resolvedUrlCategory =
     urlCategory && urlCategory !== "all" && urlCategory in CATEGORY_LABELS ? urlCategory : "all";
 
-  const [activeCategory, setActiveCategory] = useState<string>(resolvedUrlCategory);
-  const [activeTrigger, setActiveTrigger] = useState<CollectionTrigger>("all");
-  const [sortBy, setSortBy] = useState<CollectionSort>("latest");
-  const [viewMode, setViewMode] = useState<CollectionView>("grid");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [backdrop, setBackdrop] = useState<AmbientBackdrop>("beams");
+  // Read saved return state once per mount without clearing synchronously (Strict Mode safe)
+  const returnSnapshotRef = useRef<CollectionReturnSnapshot | null | undefined>(undefined);
+  if (returnSnapshotRef.current === undefined) {
+    returnSnapshotRef.current = peekCollectionReturnSnapshot();
+  }
+  const restoredSnapshot = returnSnapshotRef.current;
+
+  const [activeCategory, setActiveCategory] = useState<string>(
+    () => restoredSnapshot?.activeCategory ?? resolvedUrlCategory,
+  );
+  const [activeTrigger, setActiveTrigger] = useState<CollectionTrigger>(
+    () => restoredSnapshot?.activeTrigger ?? "all",
+  );
+  const [sortBy, setSortBy] = useState<CollectionSort>(() => restoredSnapshot?.sortBy ?? "latest");
+  const [viewMode, setViewMode] = useState<CollectionView>(
+    () => restoredSnapshot?.viewMode ?? "grid",
+  );
+  const [searchQuery, setSearchQuery] = useState(() => restoredSnapshot?.searchQuery ?? "");
+  const [backdrop, setBackdrop] = useState<AmbientBackdrop>(
+    () => restoredSnapshot?.backdrop ?? "beams",
+  );
 
   const handleToggleBackdrop = useCallback(() => {
     setBackdrop((prev) =>
@@ -124,8 +145,56 @@ function CollectionContent() {
     };
   }, []);
 
+  // Save scroll position and filter state right before navigating into a component page
+  const handleGridClickCapture = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      const anchor = target?.closest<HTMLAnchorElement>("a[href^='/components/']");
+      if (!anchor) return;
+
+      saveCollectionReturnSnapshot({
+        scrollY: window.scrollY,
+        activeCategory,
+        activeTrigger,
+        sortBy,
+        viewMode,
+        searchQuery,
+        backdrop,
+      });
+    },
+    [activeCategory, activeTrigger, sortBy, viewMode, searchQuery, backdrop],
+  );
+
+  // Restore saved scroll position before first paint (Lenis clears snapshot once synced; clear here only if reduced-motion disables Lenis)
+  useLayoutEffect(() => {
+    const snapshot = returnSnapshotRef.current;
+    if (!snapshot) return;
+
+    window.scrollTo(0, snapshot.scrollY);
+
+    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    if (!prefersReduced) return;
+
+    let rafTwo = 0;
+    const rafOne = requestAnimationFrame(() => {
+      window.scrollTo(0, snapshot.scrollY);
+      rafTwo = requestAnimationFrame(() => {
+        clearCollectionReturnSnapshot();
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(rafOne);
+      cancelAnimationFrame(rafTwo);
+    };
+  }, []);
+
   // Restrained cinema mount for above-fold cards and bottom dock (synced with hero roll-up)
   useLayoutEffect(() => {
+    if (returnSnapshotRef.current) return;
     const shellEl = shellRef.current;
     const gridEl = gridRef.current;
     if (!shellEl || !gridEl) return;
@@ -355,7 +424,10 @@ function CollectionContent() {
 
       <div ref={shellRef} className="collection-shell">
         <header className="collection-intro">
-          <CollectionHeroIntro totalCount={ALL_COMPONENTS.length} />
+          <CollectionHeroIntro
+            totalCount={ALL_COMPONENTS.length}
+            skipIntro={Boolean(restoredSnapshot)}
+          />
         </header>
 
         <main
@@ -364,6 +436,7 @@ function CollectionContent() {
           data-view={viewMode}
           aria-label="Component collection"
           hidden={visibleCount === 0}
+          onClickCapture={handleGridClickCapture}
           onMouseLeave={handleListLeave}
         >
           {orderedComponents.map((comp, index) => (
