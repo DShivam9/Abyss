@@ -14,6 +14,9 @@ const VIDEO_FADE_OUT_MS = 500;
 const LOOP_FADE_LEAD_SECONDS = 0.52;
 const LOOP_RESTART_DELAY_MS = 460;
 
+// Track posters decoded this session so SPA back navigation avoids a 320ms fade-in flash
+const LOADED_POSTER_SRCS = new Set<string>();
+
 export interface CollectionCardProps {
   slug: string;
   title: string;
@@ -39,7 +42,10 @@ export const CollectionCard = React.memo(function CollectionCard({
   view = "grid",
   onListHover,
 }: CollectionCardProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const imageSrc =
+    filename.startsWith("http") || filename.startsWith("/") ? filename : `/${filename}`;
+
+  const [isLoaded, setIsLoaded] = useState(() => LOADED_POSTER_SRCS.has(imageSrc));
   const [shouldMountVideo, setShouldMountVideo] = useState(false);
   const [isVideoVisible, setIsVideoVisible] = useState(false);
 
@@ -51,9 +57,6 @@ export const CollectionCard = React.memo(function CollectionCard({
   const unmountTimerRef = useRef<number | null>(null);
   const loopTimerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
-
-  const imageSrc =
-    filename.startsWith("http") || filename.startsWith("/") ? filename : `/${filename}`;
 
   const clearPendingTimers = () => {
     if (intentTimerRef.current !== null) {
@@ -258,7 +261,10 @@ export const CollectionCard = React.memo(function CollectionCard({
           sizes={sizes}
           priority={priority}
           className={`collection-card-poster ${isLoaded ? "is-loaded" : ""}`}
-          onLoad={() => setIsLoaded(true)}
+          onLoad={() => {
+            LOADED_POSTER_SRCS.add(imageSrc);
+            setIsLoaded(true);
+          }}
         />
 
         {videoSrc && shouldMountVideo && (

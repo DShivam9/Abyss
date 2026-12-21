@@ -5,11 +5,12 @@
  * even when binaries are gitignored on Vercel.
  *
  * Usage:
- *   npm run media:sync                       # Upload new/changed + prune deleted
+ *   npm run media:sync                       # Upload new/changed files to R2
+ *   npm run media:sync -- --pull             # Download missing local files from R2
+ *   npm run media:sync -- --prune            # Also delete R2 files removed locally
  *   npm run media:sync -- --slug hover-shelf # Sync one component only
  *   npm run media:sync -- --dry-run          # Preview changes without uploading
  *   npm run media:sync -- --force            # Re-upload all matching files
- *   npm run media:sync -- --no-prune         # Skip deleting removed files from R2
  */
 import { execFile } from "node:child_process";
 import crypto from "node:crypto";
@@ -48,7 +49,8 @@ const MAX_RETRIES = 2;
 const args = process.argv.slice(2);
 const isDryRun = args.includes("--dry-run");
 const isForce = args.includes("--force");
-const noPrune = args.includes("--no-prune");
+const isPull = args.includes("--pull");
+const shouldPrune = args.includes("--prune");
 const slugIdx = args.indexOf("--slug");
 const onlySlug = slugIdx !== -1 ? args[slugIdx + 1] : null;
 
@@ -184,10 +186,49 @@ async function runPool(items, worker) {
   return errors;
 }
 
+async function pullMissing(manifest, keyPrefix) {
+  const keys = Object.keys(manifest.files).filter((key) => key.startsWith(keyPrefix));
+  const toDownload = keys.filter((key) => isForce || !fs.existsSync(path.join(PUBLIC_DIR, key)));
+
+  console.log(
+    `[media:sync] Pull from ${manifest.publicUrl} | Manifest: ${keys.length} | Download: ${toDownload.length}`,
+  );
+  if (isDryRun || toDownload.length === 0) return;
+
+  let done = 0;
+  const errors = await runPool(toDownload, async (key) => {
+    const res = await fetch(`${manifest.publicUrl}/${key}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const outPath = path.join(PUBLIC_DIR, key);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, Buffer.from(await res.arrayBuffer()));
+    done++;
+    if (done === 1 || done % 25 === 0 || done === toDownload.length) {
+      console.log(`[media:sync] Downloaded ${done}/${toDownload.length}...`);
+    }
+  });
+
+  if (errors.length > 0) {
+    console.error(`[media:sync] Pull finished with ${errors.length} errors.`);
+    for (const { item, err } of errors.slice(0, 5)) {
+      console.error(`  - ${item}: ${err.message}`);
+    }
+    process.exit(1);
+  }
+  console.log(`[media:sync] Pull complete (${done} files restored locally).`);
+}
+
 async function main() {
   const manifest = loadManifest();
   manifest.bucket = DEFAULT_BUCKET;
   manifest.publicUrl = DEFAULT_PUBLIC_URL;
+
+  const keyPrefix = onlySlug ? `components/${onlySlug}/` : "components/";
+
+  if (isPull) {
+    await pullMissing(manifest, keyPrefix);
+    return;
+  }
 
   const scanRoot = onlySlug ? path.join(COMPONENTS_DIR, onlySlug) : COMPONENTS_DIR;
   if (!fs.existsSync(scanRoot)) {
@@ -207,12 +248,11 @@ async function main() {
     }
   }
 
-  const keyPrefix = onlySlug ? `components/${onlySlug}/` : "components/";
-  const toDelete = noPrune
-    ? []
-    : Object.keys(manifest.files).filter(
+  const toDelete = shouldPrune
+    ? Object.keys(manifest.files).filter(
         (key) => key.startsWith(keyPrefix) && !localKeySet.has(key),
-      );
+      )
+    : [];
 
   const uploadMB = (toUpload.reduce((sum, f) => sum + f.size, 0) / (1024 * 1024)).toFixed(2);
   console.log(

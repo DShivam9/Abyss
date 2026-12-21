@@ -42,6 +42,9 @@ interface Vec3 {
 
 const ENTRANCE_DURATION_MS = 4000;
 
+// Module-scoped so the travel entrance plays once per session (resets on real page reload)
+let hasPlayedBuddyEntrance = false;
+
 function buildEntranceWaypoints(
   homeX: number,
   homeY: number,
@@ -385,8 +388,8 @@ export function useAgentBuddy({
       cachedArenaW = arenaRef.current?.clientWidth || 440;
     };
 
-    // 5-second cinematic full-viewport 3D wandering entrance on mount (skipped for reduced motion)
-    if (!reducedMotion && !entranceRef.current.started) {
+    // 4-second cinematic full-viewport 3D wandering entrance once per session (skipped for reduced motion)
+    if (!reducedMotion && !hasPlayedBuddyEntrance && !entranceRef.current.started) {
       const rect = buddy.getBoundingClientRect();
       const homeX = rect.left + rect.width * 0.5;
       const homeY = rect.top + rect.height * 0.5;
@@ -854,6 +857,10 @@ export function useAgentBuddy({
       const ent = entranceRef.current;
       if (ent.active) {
         const elapsed = now - ent.startAt;
+        // Mark played after initial frame so React Strict Mode double-mount still runs entrance once
+        if (elapsed > 150) {
+          hasPlayedBuddyEntrance = true;
+        }
         const rawT = Math.max(0, Math.min(1, elapsed / ENTRANCE_DURATION_MS));
         // Smooth deceleration into landing without ever stalling mid-flight
         const pathU = 1 - Math.pow(1 - rawT, 1.5);
@@ -1370,6 +1377,7 @@ export function useAgentBuddy({
     lastActivityRef.current = now;
     const s = springRef.current;
     if (entranceRef.current.active) {
+      hasPlayedBuddyEntrance = true;
       entranceRef.current.active = false;
       entranceRef.current.zScale = 1;
       entranceRef.current.opacity = 1;
@@ -1441,6 +1449,7 @@ export function useAgentBuddy({
     (nextMood: BuddyMood, nextCaption: string, spinImpulse: number) => {
       const now = performance.now();
       if (entranceRef.current.active) {
+        hasPlayedBuddyEntrance = true;
         entranceRef.current.active = false;
         entranceRef.current.zScale = 1;
         entranceRef.current.opacity = 1;
