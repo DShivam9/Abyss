@@ -68,7 +68,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "3d-shatter-sphere": dynamic(() => import("@/components/3d-shatter-sphere"), {
+  "sphere-gallery": dynamic(() => import("@/components/sphere-gallery"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

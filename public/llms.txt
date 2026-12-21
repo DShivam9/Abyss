@@ -70,10 +70,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/ripple-scramble/docs.md
   - Registry: https://abssy.vercel.app/r/ripple-scramble.json
   - Summary: A dense wall of typography rendered on HTML5 Canvas. Clicking anywhere sends a circular wave outward that scrambles letters into symbols and lifts them slightly before resolving back into crisp text.
-- **Orbital Atlas** (Asymmetric 3D photo globe with depth-faded armillary outlines and orbital select)
-  - Docs: https://abssy.vercel.app/components/3d-shatter-sphere/docs.md
-  - Registry: https://abssy.vercel.app/r/3d-shatter-sphere.json
-  - Summary: Pairs a full unclipped 3D photo globe supported by razor-thin interior latitude and meridian outlines with an asymmetric editorial hero rail. Rotates smoothly along a tilted axis and responds to gimbal-lock-free trackball drag.
+- **Sphere Gallery** (3D interior photo sphere)
+  - Docs: https://abssy.vercel.app/components/sphere-gallery/docs.md
+  - Registry: https://abssy.vercel.app/r/sphere-gallery.json
+  - Summary: An interactive dark 3D sphere of curved photos that visitors drag to orbit and explore from the inside. Hover cards to highlight them, click any photo to bring it forward in full focus, and step through neighbors with the arrows.
 - **Gravity Cursor** (Click-and-drag cursor spawner with floor bounce physics)
   - Docs: https://abssy.vercel.app/components/gravity-cursor/docs.md
   - Registry: https://abssy.vercel.app/r/gravity-cursor.json

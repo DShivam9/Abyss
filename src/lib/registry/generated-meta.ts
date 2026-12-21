@@ -1,5 +1,4 @@
 // AUTO-GENERATED. Do not edit. Run `node scripts/generate-source-map.mjs` to regenerate.
-import { meta as _3dShatterSphere } from "@/components/3d-shatter-sphere/meta";
 import { meta as cascadeGallery } from "@/components/cascade-gallery/meta";
 import { meta as cinemaAisle } from "@/components/cinema-aisle/meta";
 import { meta as counterReel } from "@/components/counter-reel/meta";
@@ -19,6 +18,7 @@ import { meta as mosaicLoader } from "@/components/mosaic-loader/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
 import { meta as polyptychFormation } from "@/components/polyptych-formation/meta";
 import { meta as rippleScramble } from "@/components/ripple-scramble/meta";
+import { meta as sphereGallery } from "@/components/sphere-gallery/meta";
 import { meta as themeToggleRedesign } from "@/components/theme-toggle-redesign/meta";
 import { meta as tracklistGallery } from "@/components/tracklist-gallery/meta";
 
@@ -317,7 +317,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 14.7, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 14.6, label: "medium", heavyPeers: [] },
     },
     {
       posterSrc: "/components/cyclorama-matrix/preview-poster.webp",
@@ -1055,100 +1055,89 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 8.1, label: "light", heavyPeers: [] },
     },
     {
-      ..._3dShatterSphere,
+      ...sphereGallery,
       props: [
-        {
-          key: "variant",
-          required: false,
-          typeLabel: "OrbitalAtlasVariant",
-          description:
-            "Visual mode: curved photography atlas with armillary outlines, or pure clustered emoji globe.",
-          optionsLabel: "atlas, emoji",
-          defaultValue: '"atlas"',
-        },
         {
           key: "images",
           required: false,
-          typeLabel: "(string | AtlasItem)[]",
-          description:
-            "Custom list of image URLs (or `{ src, title }` items) rendered on the globe.",
+          typeLabel: "(string | SphereGalleryItem)[]",
+          description: "Image URLs or `{ src, title }` items shown on the sphere.",
+          isContent: true,
         },
         {
           key: "headline",
           required: false,
           typeLabel: "string",
-          description: "Default display title shown when no photograph is selected.",
-          defaultValue: '"Orbital Atlas"',
+          description: "Centered title shown inside the sphere (empty string hides it).",
+          defaultValue: '"Sphere Gallery"',
+          isContent: true,
         },
         {
-          key: "domeRadius",
+          key: "lensBlur",
           required: false,
           typeLabel: "number",
-          description: "Radius of the 3D photo sphere in world units.",
-          optionsLabel: "380px to 640px",
-          defaultValue: "520",
-        },
-        {
-          key: "autoRotateSpeed",
-          required: false,
-          typeLabel: "number",
-          description: "Gentle continuous tilted-axis rotation speed (radians/sec, 0 disables).",
-          optionsLabel: "0 to 0.25",
-          defaultValue: "0.05",
+          description: "Strength of the curved edge lens blur (0 disables).",
+          optionsLabel: "0 to 1.25",
+          defaultValue: "0.85",
         },
         {
           key: "dragSensitivity",
           required: false,
           typeLabel: "number",
-          description: "Multiplier for pointer drag sensitivity.",
-          optionsLabel: "0.4 to 1.6",
+          description: "Pointer drag sensitivity multiplier.",
+          optionsLabel: "0.4 to 1.8",
           defaultValue: "1",
         },
         {
-          key: "outlineOpacity",
+          key: "parallaxStrength",
           required: false,
           typeLabel: "number",
-          description: "Visibility of the inner armillary outlines in Photo Atlas mode (0 hides).",
-          optionsLabel: "0 to 1",
-          defaultValue: "0.55",
+          description: "Pointer hover parallax strength multiplier.",
+          optionsLabel: "0 to 1.8",
+          defaultValue: "1",
         },
         {
-          key: "emojiScale",
+          key: "autoRotateSpeed",
           required: false,
           typeLabel: "number",
-          description: "Size multiplier for the Apple smiley sprites in Emoji Cluster mode.",
-          optionsLabel: "0.6 to 1.5",
-          defaultValue: "1",
+          description: "Gentle idle spin speed in radians per second (0 disables).",
+          optionsLabel: "0 to 0.08",
+          defaultValue: "0.016",
         },
         {
           key: "dpr",
           required: false,
           typeLabel: "number",
-          description: "Maximum device pixel ratio for the WebGL canvas, capped at 2.",
+          description: "Maximum canvas pixel ratio, capped at 2.",
           defaultValue: "2",
         },
         {
           key: "className",
           required: false,
           typeLabel: "string",
-          description: "Extra CSS class applied to the outer container.",
+          description: "Extra CSS class applied to the outer wrapper.",
           defaultValue: '""',
         },
         {
           key: "style",
           required: false,
           typeLabel: "CSSProperties",
-          description: "Inline styles applied to the outer container.",
+          description: "Inline styles applied to the outer wrapper.",
         },
         {
           key: "onSelectIndex",
           required: false,
           typeLabel: "(index: number | null) => void",
-          description:
-            "Callback fired when a visitor selects or deselects a photograph on the globe.",
+          description: "Called when a photo is selected or closed.",
+        },
+        {
+          key: "onReady",
+          required: false,
+          typeLabel: "() => void",
+          description: "Called once WebGL shaders and textures are ready.",
         },
       ],
-      bundleWeight: { componentGzipKb: 15.5, label: "heavy", heavyPeers: ["three"] },
+      bundleWeight: { componentGzipKb: 19.1, label: "heavy", heavyPeers: ["three"] },
     },
     {
       ...gravityCursor,

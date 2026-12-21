@@ -44,8 +44,8 @@ export interface ReleaseEntry {
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
     id: "commit-49",
-    date: "2026-12-18",
-    displayDate: "Dec 18, 2026 • Branch Preview",
+    date: "2026-12-21",
+    displayDate: "Dec 21, 2026 • Branch Preview",
     tags: ["IMPROVEMENT", "MAJOR"],
     milestone: {
       version: "v1.0",
@@ -55,11 +55,11 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     summary:
       "Ongoing v1.0 upgrade pass reworking and elevating existing components with studio-grade motion, zero-reflow performance, and refined site polish.",
     affectedSlugs: [
+      "sphere-gallery",
       "morph-grid",
       "linen-scroll",
       "tracklist-gallery",
       "hover-shelf",
-      "3d-shatter-sphere",
     ],
     sections: [
       {
@@ -102,11 +102,13 @@ export const RELEASES_DATA: ReleaseEntry[] = [
         ],
       },
       {
-        label: "Orbital Atlas",
-        slug: "3d-shatter-sphere",
+        label: "Sphere Gallery",
+        slug: "sphere-gallery",
         items: [
-          "Reworked 3D Shatter Sphere into Orbital Atlas with calm easeInOutQuart globe selection glides",
-          "Added dual-layer photo wipe, masked monograph stage, and zero-stall debounced WebGL container resize",
+          "Renamed 3D Shatter Sphere to Sphere Gallery with 72 connected obsidian cards and 19 native-aspect WebP photos",
+          "Added 5-second spin-down plunge with shell-locked optics and blend-mode display title revealed inside the dome",
+          "Added Orbital Spiral Fresnel rim bleed with inward iris-crawl eclipse, straight-forward 3D unbend select, and velvety reverse close",
+          "Added calm full-gallery darkroom slide stepping, hairline arrows, 4 damped live controls, and zero-stutter GPU/raycast fast paths",
         ],
       },
       {
@@ -123,7 +125,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "Linen Scroll: Reworked Paper Curve into an exhibition linen scroll feed with diagonal cylindrical curvature, curved glide-in entry, velvety idle waves, and tabletop cloth folds",
       "Tracklist Gallery: Rebuilt into a bottom hemisphere vertical track dial with gapless dual-deck crossfades, reactive waveform scrubber, micro-fader volume, haptic ratchet, and idle sanctuary mode",
       "Hover Shelf: Reworked Accordion Wall with concave 4-corner portraits, critically-damped spring glides, 3-beat load, and live controls",
-      "Orbital Atlas: Reworked 3D Shatter Sphere with calm globe glides, dual-layer photo wipes, and masked monograph stage",
+      "Sphere Gallery: Rebuilt into a 72-plate obsidian dome with 5s spin-down plunge, Orbital Spiral Fresnel optics, inward iris-crawl 3D unbend select, calm full-gallery stepping, and 4 live controls",
       "Site & Docs: Switched showcase media to edge CDN delivery, added React Built-in dependency badge, polished Dock Navbar, and updated README previews",
     ],
   },
@@ -264,7 +266,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     summary:
       "Components now pause animations when scrolled out of view and release graphics memory cleanly during page transitions.",
     affectedSlugs: [
-      "3d-shatter-sphere",
+      "sphere-gallery",
       "cascade-gallery",
       "cinema-aisle",
       "cyclorama-matrix",
@@ -461,7 +463,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "Polished Dual Wave & Asset Cleanup",
     summary:
       "Synchronized Dual Wave reel physics, updated gallery assets, and purged obsolete legacy components.",
-    affectedSlugs: ["dual-wave", "3d-shatter-sphere"],
+    affectedSlugs: ["dual-wave", "sphere-gallery"],
     items: [
       "Synchronized Dual Wave column alignment for simultaneous center-focus illumination",
       "Added smooth shutter entrance transition and animated center card reveals",
@@ -717,7 +719,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: 3D Shatter Sphere",
     summary: "Interactive hero section with 3D rolling typography and shatter globe.",
-    affectedSlugs: ["3d-shatter-sphere"],
+    affectedSlugs: ["sphere-gallery"],
     items: [
       "Interactive 3D globe that shatters into floating tiles on click",
       "Rolling 3D headline typography with smooth mouse tilt",
@@ -877,7 +879,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Cuboid & Monolith 3D",
     summary: "New 3D Cuboid and Monolith geometry variations for 3D Shatter.",
-    affectedSlugs: ["3d-shatter-sphere"],
+    affectedSlugs: ["sphere-gallery"],
     items: [
       "Interactive 3D Cuboid and Monolith shape variations",
       "Updated HUD overlay styling and responsive scaling",

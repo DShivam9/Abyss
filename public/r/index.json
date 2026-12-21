@@ -3,32 +3,6 @@
   "name": "abyss",
   "items": [
     {
-      "name": "3d-shatter-sphere",
-      "title": "ShatterSphere",
-      "label": "Orbital Atlas",
-      "description": "Pairs a full unclipped 3D photo globe supported by razor-thin interior latitude and meridian outlines with an asymmetric editorial hero rail. Rotates smoothly along a tilted axis and responds to gimbal-lock-free trackball drag.",
-      "type": "section",
-      "sizing": "contained",
-      "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "use-shatter-sphere.ts", "config.ts", "scene.ts", "styles.module.css"],
-      "tags": ["Three.js", "WebGL", "3D", "Sphere", "Gallery"],
-      "added": "2026-07-29",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine and hook imports."
-        },
-        {
-          "date": "2026-11-29",
-          "note": "Extract webgl hook, visibilitychange pause, ResizeObserver, fix mesh leak, loseContext."
-        },
-        {
-          "date": "2026-12-14",
-          "note": "Reworked into an asymmetric editorial hero with full unclipped 76-tile sphere, inner armillary outlines, and tilted quaternion trackball drag."
-        }
-      ]
-    },
-    {
       "name": "cascade-gallery",
       "title": "CascadeGallery",
       "label": "Cascade Gallery",
@@ -482,6 +456,32 @@
         {
           "date": "2026-11-29",
           "note": "Wake/sleep canvas loop, visibilitychange, ResizeObserver, dpr prop."
+        }
+      ]
+    },
+    {
+      "name": "sphere-gallery",
+      "title": "SphereGallery",
+      "label": "Sphere Gallery",
+      "description": "An interactive dark 3D sphere of curved photos that visitors drag to orbit and explore from the inside. Hover cards to highlight them, click any photo to bring it forward in full focus, and step through neighbors with the arrows.",
+      "type": "section",
+      "sizing": "contained",
+      "dependencies": ["three@^0.168.0"],
+      "files": ["index.tsx", "use-sphere-gallery.ts", "config.ts", "scene.ts", "styles.module.css"],
+      "tags": ["Three.js", "WebGL", "Shader", "3D", "Sphere", "Gallery"],
+      "added": "2026-07-29",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Made standalone by removing shared engine and hook imports."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Paused off-screen rendering, added smooth resize handling, and cleaned up GPU memory."
+        },
+        {
+          "date": "2026-12-21",
+          "note": "Renamed to Sphere Gallery with native-aspect cards, spiral edge optics, in-sphere focus, and four live sliders."
         }
       ]
     },

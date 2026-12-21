@@ -2,210 +2,6 @@
   "bucket": "componentsmedia",
   "publicUrl": "https://pub-b2f0f60e3b9d480b93546548ebce63ca.r2.dev",
   "files": {
-    "components/3d-shatter-sphere/emoji-01.png": {
-      "size": 6276,
-      "sha256": "fb4d598fdfd9d757"
-    },
-    "components/3d-shatter-sphere/emoji-02.png": {
-      "size": 6368,
-      "sha256": "b9bfcb408112b4b2"
-    },
-    "components/3d-shatter-sphere/emoji-03.png": {
-      "size": 7193,
-      "sha256": "eaf1cd2489e6fb1a"
-    },
-    "components/3d-shatter-sphere/emoji-04.png": {
-      "size": 7189,
-      "sha256": "d35c5bc62f06dd52"
-    },
-    "components/3d-shatter-sphere/emoji-05.png": {
-      "size": 6098,
-      "sha256": "cd3522a0b31bd593"
-    },
-    "components/3d-shatter-sphere/emoji-06.png": {
-      "size": 6172,
-      "sha256": "a4725b3453f22982"
-    },
-    "components/3d-shatter-sphere/emoji-07.png": {
-      "size": 7552,
-      "sha256": "ce2b7effd3a4bdb9"
-    },
-    "components/3d-shatter-sphere/emoji-08.png": {
-      "size": 7224,
-      "sha256": "f9a4ec5888d0f1a4"
-    },
-    "components/3d-shatter-sphere/emoji-09.png": {
-      "size": 6499,
-      "sha256": "5207f8fdc8d511ab"
-    },
-    "components/3d-shatter-sphere/emoji-10.png": {
-      "size": 7633,
-      "sha256": "01bb550b0b5c66ff"
-    },
-    "components/3d-shatter-sphere/emoji-11.png": {
-      "size": 6640,
-      "sha256": "7ba75a3decc3ff67"
-    },
-    "components/3d-shatter-sphere/emoji-12.png": {
-      "size": 6301,
-      "sha256": "fb81f14da4bb1dff"
-    },
-    "components/3d-shatter-sphere/emoji-13.png": {
-      "size": 6818,
-      "sha256": "25f2933ad3123a3e"
-    },
-    "components/3d-shatter-sphere/emoji-14.png": {
-      "size": 7443,
-      "sha256": "efeee3645e353792"
-    },
-    "components/3d-shatter-sphere/emoji-15.png": {
-      "size": 7077,
-      "sha256": "0ffbe8d7e1f6475d"
-    },
-    "components/3d-shatter-sphere/emoji-16.png": {
-      "size": 7409,
-      "sha256": "6689d76ff292248a"
-    },
-    "components/3d-shatter-sphere/emoji-17.png": {
-      "size": 6832,
-      "sha256": "aed515d93749ccaa"
-    },
-    "components/3d-shatter-sphere/emoji-18.png": {
-      "size": 6432,
-      "sha256": "b996fff9a7c89dce"
-    },
-    "components/3d-shatter-sphere/emoji-19.png": {
-      "size": 6126,
-      "sha256": "73861b194051aa79"
-    },
-    "components/3d-shatter-sphere/emoji-20.png": {
-      "size": 6255,
-      "sha256": "4167bc918a9def87"
-    },
-    "components/3d-shatter-sphere/emoji-21.png": {
-      "size": 6814,
-      "sha256": "9b15794e8ca521e6"
-    },
-    "components/3d-shatter-sphere/emoji-22.png": {
-      "size": 6072,
-      "sha256": "32d9a6c7209b44a0"
-    },
-    "components/3d-shatter-sphere/emoji-23.png": {
-      "size": 7055,
-      "sha256": "0b8c357ffc3f20cb"
-    },
-    "components/3d-shatter-sphere/emoji-24.png": {
-      "size": 8777,
-      "sha256": "81944f8f0239c70e"
-    },
-    "components/3d-shatter-sphere/emoji-25.png": {
-      "size": 8106,
-      "sha256": "1135faa86dc197c1"
-    },
-    "components/3d-shatter-sphere/emoji-26.png": {
-      "size": 6542,
-      "sha256": "42e37a0274f60d7c"
-    },
-    "components/3d-shatter-sphere/emoji-27.png": {
-      "size": 7001,
-      "sha256": "507e4b999b26dac6"
-    },
-    "components/3d-shatter-sphere/emoji-28.png": {
-      "size": 7186,
-      "sha256": "8f53ff5d0f485707"
-    },
-    "components/3d-shatter-sphere/hero.webp": {
-      "size": 38294,
-      "sha256": "f4fa3305d30b9d4f"
-    },
-    "components/3d-shatter-sphere/image-01.webp": {
-      "size": 108586,
-      "sha256": "f4e52f3fbffea77a"
-    },
-    "components/3d-shatter-sphere/image-02.webp": {
-      "size": 81472,
-      "sha256": "88f3dcf0061e0ab2"
-    },
-    "components/3d-shatter-sphere/image-03.webp": {
-      "size": 56444,
-      "sha256": "8ed084cf084cdc41"
-    },
-    "components/3d-shatter-sphere/image-04.webp": {
-      "size": 322120,
-      "sha256": "ff4111135d1d5a51"
-    },
-    "components/3d-shatter-sphere/image-05.webp": {
-      "size": 287768,
-      "sha256": "8098a72310654dc8"
-    },
-    "components/3d-shatter-sphere/image-06.webp": {
-      "size": 88896,
-      "sha256": "0ae52f1cf8cb8985"
-    },
-    "components/3d-shatter-sphere/image-07.webp": {
-      "size": 30212,
-      "sha256": "a6430b6ca242deb6"
-    },
-    "components/3d-shatter-sphere/image-08.webp": {
-      "size": 227166,
-      "sha256": "695f8c44e22f2daa"
-    },
-    "components/3d-shatter-sphere/image-09.webp": {
-      "size": 139248,
-      "sha256": "82a350ce20c968b0"
-    },
-    "components/3d-shatter-sphere/image-10.webp": {
-      "size": 33134,
-      "sha256": "1b7b39da2f8df246"
-    },
-    "components/3d-shatter-sphere/image-11.webp": {
-      "size": 131418,
-      "sha256": "706d1ecaae8d787e"
-    },
-    "components/3d-shatter-sphere/image-12.webp": {
-      "size": 14306,
-      "sha256": "0614b049768c6e54"
-    },
-    "components/3d-shatter-sphere/image-13.webp": {
-      "size": 112430,
-      "sha256": "572551387fc0a063"
-    },
-    "components/3d-shatter-sphere/image-14.webp": {
-      "size": 10734,
-      "sha256": "e4a5effdf0331891"
-    },
-    "components/3d-shatter-sphere/image-15.webp": {
-      "size": 135688,
-      "sha256": "031da32bc0fca4ba"
-    },
-    "components/3d-shatter-sphere/image-16.webp": {
-      "size": 39948,
-      "sha256": "a072e05df9e6e81f"
-    },
-    "components/3d-shatter-sphere/image-17.webp": {
-      "size": 52750,
-      "sha256": "b785921577a7ed2e"
-    },
-    "components/3d-shatter-sphere/image-18.webp": {
-      "size": 176132,
-      "sha256": "4cd248e6cce01c79"
-    },
-    "components/3d-shatter-sphere/image-19.webp": {
-      "size": 187524,
-      "sha256": "3c60fd352f77bf38"
-    },
-    "components/3d-shatter-sphere/image-20.webp": {
-      "size": 17936,
-      "sha256": "2ccec4251d1b063b"
-    },
-    "components/3d-shatter-sphere/image-21.webp": {
-      "size": 52014,
-      "sha256": "811fdad38395c393"
-    },
-    "components/3d-shatter-sphere/image-22.webp": {
-      "size": 25256,
-      "sha256": "1f16636917ccd456"
-    },
     "components/cascade-gallery/hero.webp": {
       "size": 74606,
       "sha256": "8228728a08b84d28"
@@ -1050,6 +846,94 @@
       "size": 2912913,
       "sha256": "4689ca99a71b3ee3"
     },
+    "components/morph-grid/cloud-cube-upscaled.png": {
+      "size": 372280,
+      "sha256": "080232afdd90f448"
+    },
+    "components/morph-grid/flame-crowned-noir-guardian.png": {
+      "size": 1811443,
+      "sha256": "39bf2dae509ad350"
+    },
+    "components/morph-grid/flower-upscaled.png": {
+      "size": 557508,
+      "sha256": "0f0ca80a4e9956db"
+    },
+    "components/morph-grid/halftone-star-portrait.png": {
+      "size": 2299082,
+      "sha256": "b81944e8f0a533a4"
+    },
+    "components/morph-grid/horse-portrait-upscaled.png": {
+      "size": 2617209,
+      "sha256": "67b07478f62658bd"
+    },
+    "components/morph-grid/knight-reaching-through-the-light.png": {
+      "size": 2279502,
+      "sha256": "54bd0fa40892e6d1"
+    },
+    "components/morph-grid/koi-fish-upscaled.png": {
+      "size": 769978,
+      "sha256": "057adedabcb4ccc4"
+    },
+    "components/morph-grid/lamb-upscaled.png": {
+      "size": 1567561,
+      "sha256": "a605e3723c540e88"
+    },
+    "components/morph-grid/luminous-green-hooded-gradient-form.png": {
+      "size": 1348775,
+      "sha256": "2c3dbfb54fab6661"
+    },
+    "components/morph-grid/mischievous-orange-haired-anime-rebel.png": {
+      "size": 1537718,
+      "sha256": "661036ae32ea22e2"
+    },
+    "components/morph-grid/paul-atreides-upscaled.png": {
+      "size": 1581774,
+      "sha256": "6293c7c51376b648"
+    },
+    "components/morph-grid/silver-supercar-racing-on-track.png": {
+      "size": 2408744,
+      "sha256": "7d23fad1bdc54924"
+    },
+    "components/morph-grid/snarling-white-tiger-portrait.png": {
+      "size": 3277303,
+      "sha256": "d56da32237a998b9"
+    },
+    "components/morph-grid/spiky-haired-warrior-s-massive-blade-swing.png": {
+      "size": 1430951,
+      "sha256": "f9ecc53485bd9663"
+    },
+    "components/morph-grid/surreal-art-upscaled.png": {
+      "size": 3637892,
+      "sha256": "2e7dd99cd8736ab0"
+    },
+    "components/morph-grid/surreal-landscape-upscaled.png": {
+      "size": 4812786,
+      "sha256": "a7541d7cc6741be9"
+    },
+    "components/morph-grid/tiger-eyes-in-striped-detail.png": {
+      "size": 3833178,
+      "sha256": "a8d1f512fc2866cc"
+    },
+    "components/morph-grid/unimpressed-cougar-close-up.png": {
+      "size": 2462289,
+      "sha256": "1b2f1a82a8dcd157"
+    },
+    "components/morph-grid/watchful-eye-above-the-clouds.png": {
+      "size": 2662332,
+      "sha256": "27122a1c7e53a4b3"
+    },
+    "components/morph-grid/white-lamborghini-countach-in-a-daisy-field.png": {
+      "size": 2223953,
+      "sha256": "d0eeb1892d284dd2"
+    },
+    "components/morph-grid/winking-halftone-tabby-with-red-starburst.png": {
+      "size": 2555660,
+      "sha256": "dabfefd12ef11b13"
+    },
+    "components/morph-grid/worn-metal-mask-portrait.png": {
+      "size": 1409186,
+      "sha256": "0ad602518292b249"
+    },
     "components/mosaic-loader/editorial-01.webp": {
       "size": 53628,
       "sha256": "d4e73fbfd738713c"
@@ -1174,126 +1058,6 @@
       "size": 365058,
       "sha256": "652a6afa18e870ad"
     },
-    "components/optic-grid/image-01.webp": {
-      "size": 27708,
-      "sha256": "0eb749c1750957a9"
-    },
-    "components/optic-grid/image-02.webp": {
-      "size": 85326,
-      "sha256": "dea3a20c2c352cef"
-    },
-    "components/optic-grid/image-03.webp": {
-      "size": 71114,
-      "sha256": "5b9bee75c96d659a"
-    },
-    "components/optic-grid/image-04.webp": {
-      "size": 63468,
-      "sha256": "ca43d61505f9d071"
-    },
-    "components/optic-grid/image-05.webp": {
-      "size": 73996,
-      "sha256": "ef86b5aaf45b667b"
-    },
-    "components/optic-grid/image-06.webp": {
-      "size": 204988,
-      "sha256": "5749acc4dcbb7b14"
-    },
-    "components/optic-grid/image-07.webp": {
-      "size": 189576,
-      "sha256": "8534e13917751b61"
-    },
-    "components/optic-grid/image-08.webp": {
-      "size": 212372,
-      "sha256": "326937a146ce185f"
-    },
-    "components/optic-grid/image-09.webp": {
-      "size": 93966,
-      "sha256": "302335eb674e6545"
-    },
-    "components/optic-grid/image-10.webp": {
-      "size": 617878,
-      "sha256": "c2853730aea20bfa"
-    },
-    "components/optic-grid/image-11.webp": {
-      "size": 292780,
-      "sha256": "1df248baf818c2ea"
-    },
-    "components/optic-grid/image-12.webp": {
-      "size": 133000,
-      "sha256": "58ad134b7129bb0a"
-    },
-    "components/optic-grid/image-13.webp": {
-      "size": 133740,
-      "sha256": "c454d02cdcaf9ad8"
-    },
-    "components/optic-grid/image-14.webp": {
-      "size": 189528,
-      "sha256": "07b8bdaff328ad05"
-    },
-    "components/optic-grid/image-15.webp": {
-      "size": 184984,
-      "sha256": "da04775e8a433a14"
-    },
-    "components/optic-grid/image-16.webp": {
-      "size": 41888,
-      "sha256": "cd26eed92976bac9"
-    },
-    "components/optic-grid/image-17.webp": {
-      "size": 166332,
-      "sha256": "cae82924d8e129d4"
-    },
-    "components/optic-grid/image-18.webp": {
-      "size": 81038,
-      "sha256": "9b7c64b1dc04def7"
-    },
-    "components/optic-grid/image-19.webp": {
-      "size": 95600,
-      "sha256": "cfb64e508850ab2b"
-    },
-    "components/optic-grid/image-20.webp": {
-      "size": 37168,
-      "sha256": "48dbcda6be740d88"
-    },
-    "components/optic-grid/image-21.webp": {
-      "size": 50486,
-      "sha256": "8d33ae540f11cd02"
-    },
-    "components/optic-grid/image-22.webp": {
-      "size": 41634,
-      "sha256": "8185d92f2df6f9c7"
-    },
-    "components/optic-grid/image-23.webp": {
-      "size": 244004,
-      "sha256": "18b31320a6fd9db0"
-    },
-    "components/optic-grid/image-24.webp": {
-      "size": 41770,
-      "sha256": "688c0db8713b3997"
-    },
-    "components/optic-grid/image-25.webp": {
-      "size": 99368,
-      "sha256": "5720bec761ef3b0b"
-    },
-    "components/optic-grid/image-26.webp": {
-      "size": 64780,
-      "sha256": "8f228e4634dc2e5d"
-    },
-    "components/optic-grid/image-27.webp": {
-      "size": 50046,
-      "sha256": "5dbb5934b6c5b141"
-    },
-    "components/optic-grid/image-28.webp": {
-      "size": 188536,
-      "sha256": "647f3a1f80648be5"
-    },
-    "components/optic-grid/image-29.webp": {
-      "size": 95082,
-      "sha256": "3f424bd50cdfaed2"
-    },
-    "components/optic-grid/image-30.webp": {
-      "size": 34054,
-      "sha256": "f571818a39a32cdc"
-    },
     "components/parallax-bleed/hero.webp": {
       "size": 197750,
       "sha256": "5dba9b76482106fe"
@@ -1365,6 +1129,82 @@
     "components/ripple-scramble/hero.webp": {
       "size": 114056,
       "sha256": "4fb6c5579788ae00"
+    },
+    "components/sphere-gallery/image-01.webp": {
+      "size": 326302,
+      "sha256": "534082bbab845504"
+    },
+    "components/sphere-gallery/image-02.webp": {
+      "size": 96620,
+      "sha256": "3204ab1e6d96bdde"
+    },
+    "components/sphere-gallery/image-03.webp": {
+      "size": 241676,
+      "sha256": "70e70af74c94f554"
+    },
+    "components/sphere-gallery/image-04.webp": {
+      "size": 290554,
+      "sha256": "b8dfc97d5c6e3d38"
+    },
+    "components/sphere-gallery/image-05.webp": {
+      "size": 37728,
+      "sha256": "0c5ccd9ec6a91b99"
+    },
+    "components/sphere-gallery/image-06.webp": {
+      "size": 675624,
+      "sha256": "f10434372bee58e0"
+    },
+    "components/sphere-gallery/image-07.webp": {
+      "size": 80668,
+      "sha256": "13cc014348432efd"
+    },
+    "components/sphere-gallery/image-08.webp": {
+      "size": 87580,
+      "sha256": "b7d04e364ae3ab6b"
+    },
+    "components/sphere-gallery/image-09.webp": {
+      "size": 119632,
+      "sha256": "1ac0d7e4c70b7101"
+    },
+    "components/sphere-gallery/image-10.webp": {
+      "size": 276772,
+      "sha256": "f2d96fd7d9118018"
+    },
+    "components/sphere-gallery/image-11.webp": {
+      "size": 85584,
+      "sha256": "880020aea56c30df"
+    },
+    "components/sphere-gallery/image-12.webp": {
+      "size": 259326,
+      "sha256": "f841e0dd104834be"
+    },
+    "components/sphere-gallery/image-13.webp": {
+      "size": 74890,
+      "sha256": "bb42e7e15a0975bb"
+    },
+    "components/sphere-gallery/image-14.webp": {
+      "size": 116514,
+      "sha256": "0ce9c992aa3cc22f"
+    },
+    "components/sphere-gallery/image-15.webp": {
+      "size": 48660,
+      "sha256": "0253509637172c90"
+    },
+    "components/sphere-gallery/image-16.webp": {
+      "size": 32418,
+      "sha256": "36ccd827155809f7"
+    },
+    "components/sphere-gallery/image-17.webp": {
+      "size": 287768,
+      "sha256": "8098a72310654dc8"
+    },
+    "components/sphere-gallery/image-18.webp": {
+      "size": 227166,
+      "sha256": "695f8c44e22f2daa"
+    },
+    "components/sphere-gallery/image-19.webp": {
+      "size": 52014,
+      "sha256": "811fdad38395c393"
     },
     "components/theme-toggle-redesign/hero.webp": {
       "size": 195962,
