@@ -20,6 +20,7 @@ export function computeCenterImageWidth(containerWidth: number, isFullscreen: bo
 }
 
 export interface WaveFrameParams {
+  now: number;
   entranceElapsedMs: number;
   containerWidth: number;
   containerHeight: number;
@@ -50,6 +51,7 @@ export interface WaveFrameResult {
 
 export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
   const {
+    now,
     entranceElapsedMs,
     containerWidth,
     containerHeight,

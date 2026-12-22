@@ -318,6 +318,7 @@ export function useDualWave({
       smoothMouseRef.current.y += (mouseTargetRef.current.y - smoothMouseRef.current.y) * mouseDamp;
 
       const { closestIdx, minCenterDistance, entranceProgress } = applyWaveFrame({
+        now,
         entranceElapsedMs: entranceElapsedMsRef.current,
         containerWidth: config.dimensions.width,
         containerHeight: config.dimensions.height,
