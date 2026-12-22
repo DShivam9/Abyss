@@ -48,11 +48,6 @@ export default function Example() {
 - Portfolio galleries where visitors open any piece full-height
 - Visual case studies pairing two sets of work side by side
 
-**Not ideal for:**
-
-- Data tables or card grids that require reading order
-- Tiny embeds where half-screen print inspection feels cramped
-
 ## Settings (Props)
 
 | Setting             | Required | Default | Options             | What it does                                                     |

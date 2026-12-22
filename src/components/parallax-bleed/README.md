@@ -48,11 +48,6 @@ export default function Example() {
 - Hardware or physical product showcases using full-bleed imagery
 - Editorial case studies transitioning smoothly across four visual beats
 
-**Not ideal for:**
-
-- Dense text articles or multi-column documentation pages
-- Small inline cards where full-bleed parallax feels cramped
-
 ## Settings (Props)
 
 | Setting             | Required | Default                  | Options                                | What it does                                                                      |

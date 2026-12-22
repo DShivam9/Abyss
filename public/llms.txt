@@ -34,10 +34,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/cyclorama-matrix/docs.md
   - Registry: https://abssy.vercel.app/r/cyclorama-matrix.json
   - Summary: A curved 3D wall of photo and video cards that wraps around the screen. Visitors drag in any direction to pan smoothly and click any card to open it.
-- **Cinema Aisle** (3D curved video corridor)
-  - Docs: https://abssy.vercel.app/components/cinema-aisle/docs.md
-  - Registry: https://abssy.vercel.app/r/cinema-aisle.json
-  - Summary: An endless 3D hall lined with curved video walls and dark floor reflections. Visitors glide forward automatically or scroll to travel faster through the clips.
+- **Dark Mirror Aisle** (3D flooded video corridor)
+  - Docs: https://abssy.vercel.app/components/dark-mirror-aisle/docs.md
+  - Registry: https://abssy.vercel.app/r/dark-mirror-aisle.json
+  - Summary: A flooded 3D screening hall lined with curved video walls over a living obsidian liquid floor. Scroll to glide through the panoramic funnel, sweep or click the dark water to send wakes and luminous ripples across reflections, or click any film to bring it to center stage.
 - **Mosaic Loader** (Fullscreen photo preloader with odometer counter)
   - Docs: https://abssy.vercel.app/components/mosaic-loader/docs.md
   - Registry: https://abssy.vercel.app/r/mosaic-loader.json

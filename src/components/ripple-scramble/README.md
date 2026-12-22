@@ -48,11 +48,6 @@ export default function Example() {
 - Developer tool or security product hero backdrops
 - Playful 404 screens that react to every click and pointer pass
 
-**Not ideal for:**
-
-- Selectable or copyable article text (rendered onto a Canvas element)
-- Content that screen readers must read word-for-word
-
 ## Settings (Props)
 
 | Setting            | Required | Default     | Options                            | What it does                                                   |

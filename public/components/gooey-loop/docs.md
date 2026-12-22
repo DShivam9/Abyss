@@ -50,11 +50,6 @@ export default function Example() {
 - Studio portfolios showing client work in an endless strip
 - Product teaser strips with oversized typographic masks
 
-**Not ideal for:**
-
-- Pages where users need to read small paragraphs inside cards
-- Low-power devices if displaying dozens of active SVG filters at once
-
 ## Settings (Props)
 
 | Setting             | Required | Default           | Options           | What it does                                                     |

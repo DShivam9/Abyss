@@ -50,11 +50,6 @@ export default function Example() {
 - Film credits or festival lineups pairing names with photography
 - Editorial project indexes where visitors scrub or click to preview
 
-**Not ideal for:**
-
-- Long multi-sentence descriptions that do not fit on a single short line
-- Very narrow mobile widgets where three columns cannot sit side by side
-
 ## Settings (Props)
 
 | Setting          | Required | Default    | Options          | What it does                                                       |

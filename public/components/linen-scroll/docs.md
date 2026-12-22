@@ -51,11 +51,6 @@ export default function Example() {
 - Architecture, fashion, and studio monographs combining stills and ambient clips
 - Long-form visual essays that need tactile depth without heavy page chrome
 
-**Not ideal for:**
-
-- Interactive HTML forms or clickable UI buttons rendered directly over plates
-- Pages that cannot spare a WebGL canvas context
-
 ## Settings (Props)
 
 | Setting          | Required | Default           | Options         | What it does                                                                    |

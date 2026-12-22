@@ -51,11 +51,6 @@ export default function Example() {
 - Full-bleed visual storytelling sections transitioning across photo chapters
 - Product feature walkthroughs layering visual states in one frame
 
-**Not ideal for:**
-
-- Interactive HTML elements or clickable buttons inside the dissolving layers
-- Very small thumbnails where fine noise contours lose detail
-
 ## Settings (Props)
 
 | Setting          | Required | Default    | Options                         | What it does                                                                 |

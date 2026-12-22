@@ -51,11 +51,6 @@ export default function Example() {
 - Studio portfolios with many project stills to scan
 - Photo series where visitors click into a single frame
 
-**Not ideal for:**
-
-- Text-heavy case studies or long reading layouts
-- Compact sidebars or narrow multi-column grids
-
 ## Settings (Props)
 
 | Setting               | Required | Default          | Options          | What it does                                                  |

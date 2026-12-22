@@ -50,11 +50,6 @@ export default function Example() {
 - Studio portfolios with tactile focus clustering without darkened modal overlays
 - Visual lookbooks where smooth layout morphing and photography own the entire stage
 
-**Not ideal for:**
-
-- Card layouts requiring long captions, pricing, or inline forms
-- Tiny sidebar widgets without horizontal breathing room
-
 ## Settings (Props)
 
 | Setting         | Required | Default               | Options           | What it does                                                                                 |

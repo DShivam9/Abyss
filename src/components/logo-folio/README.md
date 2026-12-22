@@ -50,11 +50,6 @@ export default function Example() {
 - Product pages highlighting 5 to 9 core emblems or badges
 - Portfolios pairing tactile inspection with a short detail card
 
-**Not ideal for:**
-
-- Large logo walls with more than 12 items
-- Text-heavy feature tables or dense comparison grids
-
 ## Settings (Props)
 
 | Setting        | Required | Default                  | Options                                | What it does                                                      |
