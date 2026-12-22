@@ -48,11 +48,6 @@ export default function Example() {
 - Interactive hero or footer micro-moments with physical feedback
 - Design showcases demonstrating Canvas physics and Web Audio clicks
 
-**Not ideal for:**
-
-- Compact navigation bars that only fit a 24px icon button
-- Silent enterprise dashboards where playful sound effects are unwanted
-
 ## Settings (Props)
 
 | Setting       | Required | Default  | Options         | What it does                                                       |

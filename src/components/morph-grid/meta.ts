@@ -17,16 +17,12 @@ export const meta: ComponentMeta = {
     "Tap any percentage stop (50% to 150%) to morph editorial layouts; tap any photo to center it while surrounding plates gather tightly around it.",
   tags: ["GSAP", "FLIP Layout", "Editorial Grid", "Center Gather", "Optical Stretch"],
   previewType: "gallery",
-  filename: "components/morph-grid/flame-crowned-noir-guardian.png",
+  filename: "components/morph-grid/flame-crowned-noir-guardian.webp",
 
   goodFor: [
     "Editorial photo archives shifting between dense contact sheets, connected galleries, and bold diptych spreads",
     "Studio portfolios with tactile focus clustering without darkened modal overlays",
     "Visual lookbooks where smooth layout morphing and photography own the entire stage",
-  ],
-  notFor: [
-    "Card layouts requiring long captions, pricing, or inline forms",
-    "Tiny sidebar widgets without horizontal breathing room",
   ],
 
   goodToKnow: [

@@ -52,11 +52,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["3d", "curved", "gallery", "pan", "grid", "threejs"],
   },
   {
-    slug: "cinema-aisle",
-    label: "Cinema Aisle",
-    subtitle: "3D curved video corridor",
-    desc: "An endless 3D hall lined with curved video walls and dark floor reflections. Visitors glide forward automatically or scroll to travel faster through the clips.",
-    tags: ["3d", "video", "corridor", "scroll", "reflections", "threejs"],
+    slug: "dark-mirror-aisle",
+    label: "Dark Mirror Aisle",
+    subtitle: "3D flooded video corridor",
+    desc: "A flooded 3D screening hall lined with curved video walls over a living obsidian liquid floor. Scroll to glide through the panoramic funnel, sweep or click the dark water to send wakes and luminous ripples across reflections, or click any film to bring it to center stage.",
+    tags: ["3d", "video", "corridor", "scroll", "water", "reflections", "threejs"],
   },
   {
     slug: "mosaic-loader",

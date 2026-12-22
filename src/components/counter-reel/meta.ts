@@ -23,10 +23,6 @@ export const meta: ComponentMeta = {
     "Portfolio galleries where visitors open any piece full-height",
     "Visual case studies pairing two sets of work side by side",
   ],
-  notFor: [
-    "Data tables or card grids that require reading order",
-    "Tiny embeds where half-screen print inspection feels cramped",
-  ],
 
   goodToKnow: [
     "Set captureScroll={false} when placing inside a regular scrolling page and drive motion with scrollProgress.",

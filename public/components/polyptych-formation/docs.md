@@ -51,11 +51,6 @@ export default function Example() {
 - Long-form editorial stories with a dramatic visual chapter break
 - Case studies revealing supporting work around a finished centerpiece
 
-**Not ideal for:**
-
-- Short pages without enough vertical room for a pinned scroll track
-- Interactive galleries where visitors need to click individual images
-
 ## Settings (Props)
 
 | Setting      | Required | Default                   | Options           | What it does                                                                                                  |

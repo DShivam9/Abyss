@@ -196,8 +196,9 @@ function TactileSlider({ label, min, max, step, value, unit, onChange }: Tactile
   }, []);
 
   useEffect(() => {
-    // Never fight pointer drag with quantized prop round-trips
+    // Never fight pointer drag with quantized prop round-trips; clear stale pending edits on external reset
     if (isDraggingRef.current) return;
+    pendingValRef.current = null;
     springRef.current.target = targetRatio;
     kickSpring();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -326,20 +327,20 @@ export function StudioParametersPopover({
     <div
       className={`studio-controls-popover ${isOpen ? "is-open" : ""}`}
       role="dialog"
-      aria-label="Component parameters"
+      aria-label="Component tuning"
       aria-hidden={!isOpen}
       onClick={(e) => e.stopPropagation()}
       onPointerDown={(e) => e.stopPropagation()}
       onWheel={(e) => e.stopPropagation()}
     >
       <div className="studio-popover-head">
-        <span className="studio-section-label">Parameters</span>
+        <span className="studio-section-label">Tuning</span>
         <div className="studio-popover-actions">
           <button
             type="button"
             className="studio-popover-icon-btn"
             onClick={() => onResetControls?.()}
-            aria-label="Reset parameters"
+            aria-label="Reset tuning"
             title="Reset defaults"
           >
             <RotateCcw size={12} strokeWidth={1.9} aria-hidden="true" />
@@ -348,7 +349,7 @@ export function StudioParametersPopover({
             type="button"
             className="studio-popover-icon-btn"
             onClick={onClose}
-            aria-label="Close parameters"
+            aria-label="Close tuning"
             title="Close (ESC)"
           >
             <X size={13} strokeWidth={1.9} aria-hidden="true" />

@@ -55,6 +55,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     summary:
       "Ongoing v1.0 upgrade pass reworking and elevating existing components with studio-grade motion, zero-reflow performance, and refined site polish.",
     affectedSlugs: [
+      "dark-mirror-aisle",
       "sphere-gallery",
       "morph-grid",
       "linen-scroll",
@@ -65,10 +66,21 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       {
         label: "Site & Docs",
         items: [
-          "Added hover chunk prefetching on Collection cards and Navigator drawer for seamless showcase loads",
-          "Removed competing showcase wrapper fades and gated component page-load intros across 6 components for zero frame jumps",
-          "Moved showcase media to dedicated edge CDN delivery and refreshed README with animated previews",
-          "Refined milestone changelog cards with smoother borders, silkier open/close motion, and React Built-in badges",
+          "Added hover prefetching on Collection cards and Navigator drawer for faster showcase loads",
+          "Smoothed page-load transitions across showcase components with zero frame jumps",
+          "Moved showcase media to edge CDN delivery with faster, lighter image and video assets",
+          "Renamed Parameters popover to Tuning with smooth animated reset across controls",
+          "Simplified component info sheets and upgraded Good for bullets to crisp checkmarks",
+        ],
+      },
+      {
+        label: "Dark Mirror Aisle",
+        slug: "dark-mirror-aisle",
+        items: [
+          "Renamed Cinema Aisle to Dark Mirror Aisle with deeper framing, curved front walls, and mixed image + video support",
+          "Upgraded the floor to living obsidian liquid with live reflections, pointer wakes, and luminous click ripples",
+          "Added waterline emergence on load, click-to-center inspection rail with natural aspect ratios, and domino submergence exit",
+          "Improved playback smoothness and off-screen pausing for lighter GPU usage",
         ],
       },
       {
@@ -269,7 +281,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     affectedSlugs: [
       "sphere-gallery",
       "cascade-gallery",
-      "cinema-aisle",
+      "dark-mirror-aisle",
       "cyclorama-matrix",
       "dual-wave",
       "erosion-map",
@@ -396,7 +408,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     affectedSlugs: [
       "cascade-gallery",
       "tracklist-gallery",
-      "cinema-aisle",
+      "dark-mirror-aisle",
       "mosaic-loader",
       "theme-toggle-redesign",
     ],
@@ -416,7 +428,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "Adaptive Performance & Hardware Scaling",
     summary:
       "Introduced dynamic GPU tier detection, refresh-rate normalization, and automatic canvas fidelity scaling across all showcases.",
-    affectedSlugs: ["gimbal-stream", "cyclorama-matrix", "cinema-aisle", "dual-wave"],
+    affectedSlugs: ["gimbal-stream", "cyclorama-matrix", "dark-mirror-aisle", "dual-wave"],
     items: [
       "Dynamic GPU hardware profiling with automatic DPR and fidelity scaling",
       "Continuous frame rate monitoring with seamless tier recovery and downgrade",
@@ -496,7 +508,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "New in the collection: Cinema Aisle",
     summary:
       "Introduced Cinema Aisle, an infinite 3D video corridor with real-time floor reflections and interactive controls.",
-    affectedSlugs: ["cinema-aisle"],
+    affectedSlugs: ["dark-mirror-aisle"],
     items: [
       "Added 3D video corridor with curved gallery walls and continuous scrolling",
       "Real-time video floor reflections across an obsidian glass runway",

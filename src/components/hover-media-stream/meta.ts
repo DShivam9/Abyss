@@ -23,10 +23,6 @@ export const meta: ComponentMeta = {
     "Portfolio project lists pairing large titles with live video reels",
     "Production studio rosters showing motion teasers without leaving the page",
   ],
-  notFor: [
-    "Touch-only mobile pages where hover gestures are not available",
-    "Long lists with dozens of heavy unoptimized video files",
-  ],
 
   goodToKnow: [
     "Set enableAudio={false} to mute the short Web Audio click on row hover.",

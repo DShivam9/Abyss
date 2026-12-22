@@ -44,11 +44,6 @@ export default function Example() {
 - Product launch pages letting visitors toss visual cards across the stage
 - Interactive brand playgrounds with zero external library overhead
 
-**Not ideal for:**
-
-- Forms or dense UI panels where click-dragging selects text or buttons
-- Static editorial articles where falling images cover reading copy
-
 ## Settings (Props)
 
 | Setting           | Required | Default       | Options                 | What it does                                                                  |

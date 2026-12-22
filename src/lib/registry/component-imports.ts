@@ -14,7 +14,7 @@ const COMPONENT_LOADERS: Record<string, () => Promise<unknown>> = {
   "polyptych-formation": () => import("@/components/polyptych-formation"),
   "morph-grid": () => import("@/components/morph-grid"),
   "cyclorama-matrix": () => import("@/components/cyclorama-matrix"),
-  "cinema-aisle": () => import("@/components/cinema-aisle"),
+  "dark-mirror-aisle": () => import("@/components/dark-mirror-aisle"),
   "mosaic-loader": () => import("@/components/mosaic-loader"),
   "theme-toggle-redesign": () => import("@/components/theme-toggle-redesign"),
   "cascade-gallery": () => import("@/components/cascade-gallery"),
@@ -70,7 +70,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "cinema-aisle": dynamic(() => import("@/components/cinema-aisle"), {
+  "dark-mirror-aisle": dynamic(() => import("@/components/dark-mirror-aisle"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

@@ -48,11 +48,6 @@ export default function Example() {
 - Creative studio portfolios introducing visual work before the hero
 - Exhibition sites where a short timed prelude sets the mood
 
-**Not ideal for:**
-
-- Repeat-visit web apps or dashboards where preloaders slow users down
-- Small inline cards or narrow sidebar containers
-
 ## Settings (Props)
 
 | Setting      | Required | Default          | Options           | What it does                                                                      |

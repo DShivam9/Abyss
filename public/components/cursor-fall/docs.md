@@ -46,11 +46,6 @@ export default function Example() {
 - Studio splash screens showing quick visual snapshots on cursor flick
 - Landing pages layering playful 3D media behind minimal typography
 
-**Not ideal for:**
-
-- Dense reading pages where falling visuals distract from copy
-- Touch-only mobile pages without a hovering pointer
-
 ## Settings (Props)
 
 | Setting          | Required | Default         | Options                  | What it does                                                    |

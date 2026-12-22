@@ -23,10 +23,6 @@ export const meta: ComponentMeta = {
     "Full-bleed visual storytelling sections transitioning across photo chapters",
     "Product feature walkthroughs layering visual states in one frame",
   ],
-  notFor: [
-    "Interactive HTML elements or clickable buttons inside the dissolving layers",
-    "Very small thumbnails where fine noise contours lose detail",
-  ],
 
   goodToKnow: [
     "Pass your own ordered array of same-orientation photos via images for the cleanest dissolve.",

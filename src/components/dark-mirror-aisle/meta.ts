@@ -2,44 +2,42 @@ import type { ComponentMeta } from "@/types/meta";
 
 export const meta: ComponentMeta = {
   id: "79",
-  slug: "cinema-aisle",
-  name: "CinemaAisle",
-  label: "Cinema Aisle",
-  subtitle: "3D curved video corridor",
+  slug: "dark-mirror-aisle",
+  name: "DarkMirrorAisle",
+  label: "Dark Mirror Aisle",
+  subtitle: "3D flooded video corridor",
   category: "scroll",
-  interactions: ["scroll", "drag", "hover"],
+  interactions: ["scroll", "hover", "click"],
   type: "section",
   added: "2026-09-03",
 
   intro:
-    "An endless 3D hall lined with curved video walls and dark floor reflections. Visitors glide forward automatically or scroll to travel faster through the clips.",
+    "A flooded 3D screening hall lined with curved video walls over a living obsidian liquid floor. Scroll to glide through the panoramic funnel, sweep or click the dark water to send wakes and luminous ripples across reflections, or click any film to bring it to center stage.",
 
   goodFor: [
     "Fashion or luxury brand sites streaming campaign reels",
     "Film studios showcasing trailers and director cuts",
     "Digital exhibitions featuring looping video installations",
   ],
-  notFor: [
-    "Static text pages or low-bandwidth mobile landing pages",
-    "Projects without short, compressed looping video clips",
-  ],
 
   peerDependencies: {
     three: "^0.168.0",
   },
   dependencyNotes: {
-    three: "Renders the 3D curved video walls and dark glass floor reflections",
+    three:
+      "Renders the curved video corridor, planar FBO mirror reflections, and GPU shallow-water simulation",
   },
 
   sizing: "fullscreen",
-  touch: "Swipe vertically to glide faster or reverse through the corridor",
+  touch:
+    "Scroll with wheel to glide through the corridor; tap any clip to inspect on the water rail",
   performance: {
     pausesOffscreen: true,
     phoneLoad: "heavy",
   },
   accessibility: {
-    reducedMotion: "Stops automatic cruising while keeping manual scroll control",
-    keyboard: "Not supported yet",
+    reducedMotion: "Skips buoyant load rise, pauses auto-drift, and calms water motion",
+    keyboard: "ArrowLeft and ArrowRight step clips in Select Mode; Escape exits back to the aisle",
     screenReader: "Canvas visuals are decorative; provide captions or links alongside if needed",
   },
 
@@ -49,15 +47,16 @@ export const meta: ComponentMeta = {
   ],
 
   howItWorks: [
-    "Arranges curved video panels along parabolic side walls with instanced geometry.",
-    "Renders inverted planar floor reflections with distance fog falloff.",
-    "Pauses all video textures and WebGL rendering when scrolled off screen or tab-hidden.",
+    "Renders shared-geometry curved video walls with cover-UV aspect lock and contrast-adaptive micro-sharpening.",
+    "Projects a live planar reflection FBO onto a 2-layer obsidian water shader driven by a 192x192 GPU ping-pong wave simulation.",
+    "Clicking a clip runs a 3-beat theater blackout into a horizontal click-to-center rail, exiting via a staggered domino-leaf submergence.",
+    "Automatically gates off-screen video decoders and pauses WebGL rendering when scrolled out of view or tab-hidden.",
   ],
 
-  files: ["index.tsx", "config.ts", "use-cinema-aisle.ts", "scene.ts", "styles.module.css"],
-  filename: "components/cinema-aisle/hero.png",
+  files: ["index.tsx", "config.ts", "use-dark-mirror-aisle.ts", "scene.ts", "styles.module.css"],
+  filename: "components/dark-mirror-aisle/hero.webp",
   previewType: "gallery",
-  tags: ["3d", "video", "corridor", "scroll", "reflections", "threejs"],
+  tags: ["3d", "video", "corridor", "scroll", "water", "reflections", "threejs"],
 
   controls: [
     {
@@ -110,6 +109,10 @@ export const meta: ComponentMeta = {
   ],
 
   updates: [
+    {
+      date: "2026-12-22",
+      note: "Upgraded to true planar FBO liquid water with GPU shallow-water wakes, corridor-wide luminous click ripples, buoyant waterline load, click-to-center hero rail, domino-leaf exit, and H.264 decoder gating.",
+    },
     {
       date: "2026-11-29",
       note: "Paused videos and rendering on hidden tabs and improved container resize handling.",

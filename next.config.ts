@@ -89,12 +89,22 @@ const nextConfig: NextConfig = {
         destination: "/preview/cursor-fall",
         permanent: true,
       },
+      {
+        source: "/components/cinema-aisle",
+        destination: "/components/dark-mirror-aisle",
+        permanent: true,
+      },
+      {
+        source: "/preview/cinema-aisle",
+        destination: "/preview/dark-mirror-aisle",
+        permanent: true,
+      },
       ...(USE_REMOTE_MEDIA
         ? [
             {
               source: "/components/:path*.:ext(mp4|webp|mp3|jpg|jpeg|gif|png)",
               destination: `${MEDIA_BASE_URL}/components/:path*.:ext`,
-              permanent: false,
+              permanent: true,
             },
           ]
         : []),

@@ -50,11 +50,6 @@ export default function Example() {
 - Photography archives where every image keeps its original shape
 - Full-height gallery sections with interactive drag and focus
 
-**Not ideal for:**
-
-- Text-heavy catalogs, product cards, or comparison tables
-- Pages already running several WebGL canvases at once
-
 ## Settings (Props)
 
 | Setting            | Required | Default            | Options                           | What it does                                                    |

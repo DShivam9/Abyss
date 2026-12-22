@@ -1,9 +1,9 @@
 // AUTO-GENERATED. Do not edit. Run `node scripts/generate-source-map.mjs` to regenerate.
 import { meta as cascadeGallery } from "@/components/cascade-gallery/meta";
-import { meta as cinemaAisle } from "@/components/cinema-aisle/meta";
 import { meta as counterReel } from "@/components/counter-reel/meta";
 import { meta as cursorFall } from "@/components/cursor-fall/meta";
 import { meta as cycloramaMatrix } from "@/components/cyclorama-matrix/meta";
+import { meta as darkMirrorAisle } from "@/components/dark-mirror-aisle/meta";
 import { meta as dualWave } from "@/components/dual-wave/meta";
 import { meta as erosionMap } from "@/components/erosion-map/meta";
 import { meta as gimbalStream } from "@/components/gimbal-stream/meta";
@@ -408,7 +408,7 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 11.2, label: "heavy", heavyPeers: ["three"] },
     },
     {
-      ...cinemaAisle,
+      ...darkMirrorAisle,
       props: [
         {
           key: "className",
@@ -428,8 +428,8 @@ const ORDERED_DETAILS = (
           key: "dpr",
           required: false,
           typeLabel: "number",
-          description: "Pixel density cap for canvas rendering (1 to 2).",
-          defaultValue: "2",
+          description: "Pixel density cap for canvas rendering (1 to 1.75).",
+          defaultValue: "1.75",
         },
         {
           key: "videos",
@@ -443,7 +443,7 @@ const ORDERED_DETAILS = (
           key: "curveFlare",
           required: false,
           typeLabel: "number",
-          description: "How strongly the side walls curve outward.",
+          description: "How strongly the front corridor walls curve outward around the lens.",
           optionsLabel: "0 to 10",
           defaultValue: "6.2",
         },
@@ -451,7 +451,7 @@ const ORDERED_DETAILS = (
           key: "scrollSpeed",
           required: false,
           typeLabel: "number",
-          description: "Multiplier for wheel and touch scroll speed.",
+          description: "Multiplier for wheel scroll speed through the corridor.",
           optionsLabel: "0.5x to 2x",
           defaultValue: "1.0",
         },
@@ -459,7 +459,7 @@ const ORDERED_DETAILS = (
           key: "reflectionSheen",
           required: false,
           typeLabel: "number",
-          description: "Brightness of the dark glass floor reflections (0 to 1).",
+          description: "Reflectivity strength of the dark liquid floor (0 to 1).",
           optionsLabel: "0 to 1",
           defaultValue: "0.88",
         },
@@ -467,7 +467,7 @@ const ORDERED_DETAILS = (
           key: "corridorWidth",
           required: false,
           typeLabel: "number",
-          description: "Distance between the left and right video walls.",
+          description: "Distance between the left and right video walls in world units.",
           optionsLabel: "2.4m to 5.2m",
           defaultValue: "3.5",
         },
@@ -480,7 +480,7 @@ const ORDERED_DETAILS = (
           defaultValue: "2.0",
         },
       ],
-      bundleWeight: { componentGzipKb: 8.8, label: "heavy", heavyPeers: ["three"] },
+      bundleWeight: { componentGzipKb: 26, label: "heavy", heavyPeers: ["three"] },
     },
     {
       ...mosaicLoader,

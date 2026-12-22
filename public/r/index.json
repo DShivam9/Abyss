@@ -31,28 +31,6 @@
       ]
     },
     {
-      "name": "cinema-aisle",
-      "title": "CinemaAisle",
-      "label": "Cinema Aisle",
-      "description": "An endless 3D hall lined with curved video walls and dark floor reflections. Visitors glide forward automatically or scroll to travel faster through the clips.",
-      "type": "section",
-      "sizing": "fullscreen",
-      "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "config.ts", "use-cinema-aisle.ts", "scene.ts", "styles.module.css"],
-      "tags": ["3d", "video", "corridor", "scroll", "reflections", "threejs"],
-      "added": "2026-09-03",
-      "updates": [
-        {
-          "date": "2026-11-29",
-          "note": "Paused videos and rendering on hidden tabs and improved container resize handling."
-        },
-        {
-          "date": "2026-11-27",
-          "note": "Removed shared site helpers so the component copies cleanly into any React app."
-        }
-      ]
-    },
-    {
       "name": "counter-reel",
       "title": "CounterReel",
       "label": "Counter Reel",
@@ -108,6 +86,38 @@
       "tags": ["3d", "curved", "gallery", "pan", "grid", "threejs"],
       "added": "2026-09-16",
       "updates": [
+        {
+          "date": "2026-11-29",
+          "note": "Paused videos and rendering on hidden tabs and improved container resize handling."
+        },
+        {
+          "date": "2026-11-27",
+          "note": "Removed shared site helpers so the component copies cleanly into any React app."
+        }
+      ]
+    },
+    {
+      "name": "dark-mirror-aisle",
+      "title": "DarkMirrorAisle",
+      "label": "Dark Mirror Aisle",
+      "description": "A flooded 3D screening hall lined with curved video walls over a living obsidian liquid floor. Scroll to glide through the panoramic funnel, sweep or click the dark water to send wakes and luminous ripples across reflections, or click any film to bring it to center stage.",
+      "type": "section",
+      "sizing": "fullscreen",
+      "dependencies": ["three@^0.168.0"],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "use-dark-mirror-aisle.ts",
+        "scene.ts",
+        "styles.module.css"
+      ],
+      "tags": ["3d", "video", "corridor", "scroll", "water", "reflections", "threejs"],
+      "added": "2026-09-03",
+      "updates": [
+        {
+          "date": "2026-12-22",
+          "note": "Upgraded to true planar FBO liquid water with GPU shallow-water wakes, corridor-wide luminous click ripples, buoyant waterline load, click-to-center hero rail, domino-leaf exit, and H.264 decoder gating."
+        },
         {
           "date": "2026-11-29",
           "note": "Paused videos and rendering on hidden tabs and improved container resize handling."

@@ -102,7 +102,6 @@ export function SpecimenInfoSheet({
   const weight = formatWeightSummary(component.bundleWeight);
 
   const goodFor = Array.isArray(component.goodFor) ? component.goodFor : [];
-  const notFor = Array.isArray(component.notFor) ? component.notFor : [];
   const howItWorks = Array.isArray(component.howItWorks) ? component.howItWorks : [];
 
   const sortedUpdates = Array.isArray(component.updates)
@@ -393,34 +392,34 @@ export function SpecimenInfoSheet({
         agentPrompt={agentPrompt}
       />
 
-      {/* 7. Good for / Not for */}
-      {(goodFor.length > 0 || notFor.length > 0) && (
-        <section className="info-section" aria-label="Good for and not for">
-          <div className={`info-fit-grid ${notFor.length > 0 ? "has-both" : ""}`}>
-            {goodFor.length > 0 && (
-              <div className="info-fit-col">
-                <h2 className="info-heading">Good for</h2>
-                <ul className="info-list">
-                  {goodFor.map((item) => (
-                    <li key={item} className="info-list-item">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {notFor.length > 0 && (
-              <div className="info-fit-col">
-                <h2 className="info-heading">Not for</h2>
-                <ul className="info-list is-not-for">
-                  {notFor.map((item) => (
-                    <li key={item} className="info-list-item">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+      {/* 7. Good for */}
+      {goodFor.length > 0 && (
+        <section className="info-section" aria-label="Good for">
+          <div className="info-fit-col">
+            <h2 className="info-heading">Good for</h2>
+            <ul className="info-list is-good-for">
+              {goodFor.map((item) => (
+                <li key={item} className="info-list-item">
+                  <svg
+                    className="info-good-for-icon"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8.5L6.4 11.8L13.2 4.5"
+                      stroke="currentColor"
+                      strokeWidth="1.65"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

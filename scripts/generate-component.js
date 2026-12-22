@@ -111,8 +111,6 @@ export const meta: ComponentMeta = {
   goodFor: [
     "TODO: Real page scenario where this component fits well",
   ],
-  // TODO: 1-3 honest limits (<= 12 words each)
-  notFor: [],
 
   peerDependencies: {},
   dependencyNotes: {},

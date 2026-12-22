@@ -50,11 +50,6 @@ export default function Example() {
 - Film or photography catalogs visitors can pan freely
 - Music releases combining album art and short looping clips
 
-**Not ideal for:**
-
-- Long-form reading layouts or text-first landing pages
-- Small inline widgets without full-screen breathing room
-
 ## Settings (Props)
 
 | Setting       | Required | Default              | Options                                        | What it does                                                 |

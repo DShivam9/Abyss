@@ -50,11 +50,6 @@ export default function Example() {
 - Portfolio project lists pairing large titles with live video reels
 - Production studio rosters showing motion teasers without leaving the page
 
-**Not ideal for:**
-
-- Touch-only mobile pages where hover gestures are not available
-- Long lists with dozens of heavy unoptimized video files
-
 ## Settings (Props)
 
 | Setting             | Required | Default         | Options             | What it does                                                               |

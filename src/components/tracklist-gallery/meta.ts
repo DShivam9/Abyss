@@ -25,10 +25,6 @@ export const meta: ComponentMeta = {
     "Soundtrack or podcast showcases pairing album sleeves with tactile chapter scrubbing",
     "Sound design portfolios letting visitors browse reels with zero audio gaps",
   ],
-  notFor: [
-    "Silent image galleries that do not need audio playback",
-    "Compact sidebar widgets where artwork and display track titles cannot breathe",
-  ],
 
   goodToKnow: [
     "Uses a dual-deck equal-power crossfade engine so jumping between tracks blends smoothly with zero silence gap or blip.",

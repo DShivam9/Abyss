@@ -48,11 +48,6 @@ export default function Example() {
 - Editorial lookbooks pairing oversized vertical spine titles with sculpted concave-corner plates
 - Interactive hero shelves requiring silky, unhurried hover sweeps and clean mobile fallback
 
-**Not ideal for:**
-
-- Catalogs with more than 15 items in one horizontal shelf
-- Layouts requiring multi-paragraph descriptions inside each expanded slot
-
 ## Settings (Props)
 
 | Setting              | Required | Default | Options                   | What it does                                                                    |

@@ -50,11 +50,6 @@ export default function Example() {
 - Festival or event lineups visitors can spin through
 - Product showcases grouping items around one core theme
 
-**Not ideal for:**
-
-- Text-heavy articles where visitors need to read paragraphs
-- Lists with tiny mobile cards or dense copy
-
 ## Settings (Props)
 
 | Setting              | Required | Default  | Options          | What it does                                       |

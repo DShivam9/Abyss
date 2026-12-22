@@ -23,10 +23,6 @@ export const meta: ComponentMeta = {
     "Studio splash screens showing quick visual snapshots on cursor flick",
     "Landing pages layering playful 3D media behind minimal typography",
   ],
-  notFor: [
-    "Dense reading pages where falling visuals distract from copy",
-    "Touch-only mobile pages without a hovering pointer",
-  ],
 
   goodToKnow: [
     'Switch between photos and colored vector marks using spawnFilter="images-only" or "shapes-only".',
