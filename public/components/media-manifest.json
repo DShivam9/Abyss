@@ -102,133 +102,61 @@
       "size": 128122,
       "sha256": "04f4bc1566095d55"
     },
-    "components/cinema-aisle/clip-01.mp4": {
-      "size": 2954008,
-      "sha256": "4b2d6ed26769b5c0"
-    },
-    "components/cinema-aisle/clip-02.mp4": {
-      "size": 1531898,
-      "sha256": "07a83091019860fa"
-    },
-    "components/cinema-aisle/clip-03.mp4": {
-      "size": 651129,
-      "sha256": "faf0e66499073208"
-    },
-    "components/cinema-aisle/clip-04.mp4": {
-      "size": 5467001,
-      "sha256": "f9a0986f6ea0d4f0"
-    },
-    "components/cinema-aisle/clip-05.mp4": {
-      "size": 2344200,
-      "sha256": "a17317b0a2141586"
-    },
-    "components/cinema-aisle/clip-06.mp4": {
-      "size": 2019820,
-      "sha256": "af36103b90d0feaf"
-    },
-    "components/cinema-aisle/clip-07.mp4": {
-      "size": 1309316,
-      "sha256": "2490685f4c2fe6a7"
-    },
-    "components/cinema-aisle/clip-08.mp4": {
-      "size": 4417572,
-      "sha256": "d349c6536ab16047"
-    },
-    "components/cinema-aisle/clip-09.mp4": {
-      "size": 578808,
-      "sha256": "35d66e0113f9b271"
-    },
-    "components/cinema-aisle/clip-10.mp4": {
-      "size": 1103205,
-      "sha256": "2b613f2b78218a95"
-    },
-    "components/cinema-aisle/clip-11.mp4": {
-      "size": 1589781,
-      "sha256": "d81e4d3a53f8184a"
-    },
-    "components/cinema-aisle/clip-12.mp4": {
-      "size": 660010,
-      "sha256": "f8dfb9c2d69158c2"
-    },
-    "components/cinema-aisle/clip-13.mp4": {
-      "size": 854069,
-      "sha256": "b44d5af4e12ae3d2"
-    },
-    "components/cinema-aisle/clip-14.mp4": {
-      "size": 3334760,
-      "sha256": "50950082237dac26"
-    },
-    "components/cinema-aisle/clip-15.mp4": {
-      "size": 1436406,
-      "sha256": "d3cf631948ea8cd6"
-    },
-    "components/cinema-aisle/clip-16.mp4": {
-      "size": 786411,
-      "sha256": "6ae54a180eaf2387"
-    },
-    "components/cinema-aisle/hero.png": {
-      "size": 1110520,
-      "sha256": "6e9f27bfdc2bba08"
-    },
-    "components/cinema-aisle/temp-hero.png": {
-      "size": 1110520,
-      "sha256": "6e9f27bfdc2bba08"
-    },
     "components/counter-reel/hero.webp": {
-      "size": 548028,
-      "sha256": "313679449141a7d1"
+      "size": 238612,
+      "sha256": "f0b19697b2b394ed"
     },
     "components/counter-reel/left-01.webp": {
-      "size": 548028,
-      "sha256": "313679449141a7d1"
+      "size": 238612,
+      "sha256": "f0b19697b2b394ed"
     },
     "components/counter-reel/left-02.webp": {
-      "size": 278348,
-      "sha256": "a738ca92259bd89e"
+      "size": 120400,
+      "sha256": "0064d1af6890b52f"
     },
     "components/counter-reel/left-03.webp": {
-      "size": 1093172,
-      "sha256": "ae2ef9125bc33278"
+      "size": 441702,
+      "sha256": "418aca8ee8bbc691"
     },
     "components/counter-reel/left-04.webp": {
-      "size": 1159686,
-      "sha256": "d2e6087d9113733f"
+      "size": 565150,
+      "sha256": "bd1654be82af420b"
     },
     "components/counter-reel/left-05.webp": {
-      "size": 197622,
-      "sha256": "fa8b7c72b0800a72"
+      "size": 41944,
+      "sha256": "bccd466add60d25d"
     },
     "components/counter-reel/left-06.webp": {
-      "size": 186694,
-      "sha256": "17aac35744fea067"
+      "size": 54312,
+      "sha256": "47dfd2afc7e7640b"
     },
     "components/counter-reel/left-07.webp": {
-      "size": 649982,
-      "sha256": "36c7f0d7bfa6d70f"
+      "size": 217810,
+      "sha256": "24302d5dbc96b30d"
     },
     "components/counter-reel/right-01.webp": {
-      "size": 620178,
-      "sha256": "95652a18f4f05a96"
+      "size": 205720,
+      "sha256": "85e1ffc126def1c9"
     },
     "components/counter-reel/right-02.webp": {
-      "size": 498686,
-      "sha256": "8f5239abbaa3c7ea"
+      "size": 129334,
+      "sha256": "295e3cf2b572cfc9"
     },
     "components/counter-reel/right-03.webp": {
-      "size": 1123474,
-      "sha256": "6596837dbbb4a58d"
+      "size": 316594,
+      "sha256": "e8f8a0377c91a566"
     },
     "components/counter-reel/right-04.webp": {
-      "size": 1718284,
-      "sha256": "6850df47800c3227"
+      "size": 472830,
+      "sha256": "02fd2bc0485c7594"
     },
     "components/counter-reel/right-05.webp": {
-      "size": 621990,
-      "sha256": "36a1c88cbb8ac76c"
+      "size": 191862,
+      "sha256": "e0d61a8a7f909ed9"
     },
     "components/counter-reel/right-06.webp": {
-      "size": 134902,
-      "sha256": "d7978863918126ee"
+      "size": 32362,
+      "sha256": "cc06c959ec464d25"
     },
     "components/cursor-fall/card-01.webp": {
       "size": 70444,
@@ -323,8 +251,8 @@
       "sha256": "ab455af4c54d2b62"
     },
     "components/cyclorama-matrix/preview.mp4": {
-      "size": 10150132,
-      "sha256": "d6b2a6fc6ea30c36"
+      "size": 3885846,
+      "sha256": "742dc7528808e107"
     },
     "components/cyclorama-matrix/video-01.mp4": {
       "size": 703368,
@@ -339,20 +267,20 @@
       "sha256": "cd390f1dd0e0be54"
     },
     "components/cyclorama-matrix/video-04.mp4": {
-      "size": 2389246,
-      "sha256": "291d0b75f0ef7d9c"
+      "size": 1939079,
+      "sha256": "7b9cc80ac8675804"
     },
     "components/cyclorama-matrix/video-05.mp4": {
-      "size": 2758453,
-      "sha256": "1d1c67abdb268bab"
+      "size": 1131760,
+      "sha256": "d81e0b2cfeefd3c8"
     },
     "components/cyclorama-matrix/video-06.mp4": {
       "size": 1524021,
       "sha256": "3f389fd42e663181"
     },
     "components/cyclorama-matrix/video-07.mp4": {
-      "size": 2426217,
-      "sha256": "51a91f6d324c236a"
+      "size": 1885985,
+      "sha256": "d95646c3ff0ff95b"
     },
     "components/cyclorama-matrix/video-08.mp4": {
       "size": 1776723,
@@ -367,8 +295,8 @@
       "sha256": "ccaa08c056bfa7db"
     },
     "components/cyclorama-matrix/video-11.mp4": {
-      "size": 3618868,
-      "sha256": "329a2b97428612d6"
+      "size": 3025413,
+      "sha256": "690a7271e1946f3a"
     },
     "components/cyclorama-matrix/video-12.mp4": {
       "size": 357186,
@@ -377,6 +305,110 @@
     "components/cyclorama-matrix/video-13.mp4": {
       "size": 371534,
       "sha256": "71d97981ffa6f701"
+    },
+    "components/dark-mirror-aisle/clip-01.mp4": {
+      "size": 2954008,
+      "sha256": "4b2d6ed26769b5c0"
+    },
+    "components/dark-mirror-aisle/clip-02.mp4": {
+      "size": 1531898,
+      "sha256": "07a83091019860fa"
+    },
+    "components/dark-mirror-aisle/clip-03.mp4": {
+      "size": 651129,
+      "sha256": "faf0e66499073208"
+    },
+    "components/dark-mirror-aisle/clip-04.mp4": {
+      "size": 5467001,
+      "sha256": "f9a0986f6ea0d4f0"
+    },
+    "components/dark-mirror-aisle/clip-05.mp4": {
+      "size": 2344200,
+      "sha256": "a17317b0a2141586"
+    },
+    "components/dark-mirror-aisle/clip-06.mp4": {
+      "size": 2019820,
+      "sha256": "af36103b90d0feaf"
+    },
+    "components/dark-mirror-aisle/clip-07.mp4": {
+      "size": 1309316,
+      "sha256": "2490685f4c2fe6a7"
+    },
+    "components/dark-mirror-aisle/clip-08.mp4": {
+      "size": 4417572,
+      "sha256": "d349c6536ab16047"
+    },
+    "components/dark-mirror-aisle/clip-09.mp4": {
+      "size": 578808,
+      "sha256": "35d66e0113f9b271"
+    },
+    "components/dark-mirror-aisle/clip-10.mp4": {
+      "size": 1103205,
+      "sha256": "2b613f2b78218a95"
+    },
+    "components/dark-mirror-aisle/clip-11.mp4": {
+      "size": 1589781,
+      "sha256": "d81e4d3a53f8184a"
+    },
+    "components/dark-mirror-aisle/clip-12.mp4": {
+      "size": 660010,
+      "sha256": "f8dfb9c2d69158c2"
+    },
+    "components/dark-mirror-aisle/clip-13.mp4": {
+      "size": 854069,
+      "sha256": "b44d5af4e12ae3d2"
+    },
+    "components/dark-mirror-aisle/clip-14.mp4": {
+      "size": 3334760,
+      "sha256": "50950082237dac26"
+    },
+    "components/dark-mirror-aisle/clip-15.mp4": {
+      "size": 1436406,
+      "sha256": "d3cf631948ea8cd6"
+    },
+    "components/dark-mirror-aisle/clip-16.mp4": {
+      "size": 786411,
+      "sha256": "6ae54a180eaf2387"
+    },
+    "components/dark-mirror-aisle/clip-17.mp4": {
+      "size": 395576,
+      "sha256": "80c363698e4bec4e"
+    },
+    "components/dark-mirror-aisle/clip-18.mp4": {
+      "size": 787746,
+      "sha256": "b4d1fef968027ee6"
+    },
+    "components/dark-mirror-aisle/clip-19.mp4": {
+      "size": 1719594,
+      "sha256": "8ce6149ecb89d0c9"
+    },
+    "components/dark-mirror-aisle/hero.webp": {
+      "size": 72764,
+      "sha256": "63cb53375dc01200"
+    },
+    "components/dark-mirror-aisle/still-01.webp": {
+      "size": 270312,
+      "sha256": "0d7423a27f58d29c"
+    },
+    "components/dark-mirror-aisle/still-02.webp": {
+      "size": 10828,
+      "sha256": "bf9942275e0b56c1"
+    },
+    "components/dark-mirror-aisle/still-03.webp": {
+      "size": 39158,
+      "sha256": "f1d25313bd2c6610"
+    },
+    "components/dark-mirror-aisle/still-04.webp": {
+      "size": 11204,
+      "sha256": "f332cac6d0f3b6ae"
+    },
+    "components/dark-mirror-aisle/still-05.webp": {
+      "size": 52812,
+      "sha256": "a7c91b4e3b5ca877"
+    },
+    "components/dark-mirror-aisle/still-06.webp": {
+      "size": 202098,
+      "sha256": "999b55aae9b3f348"
     },
     "components/dual-wave/hero.webp": {
       "size": 42342,
@@ -719,16 +751,16 @@
       "sha256": "9dff10583afd9c92"
     },
     "components/hover-media-stream/cosmos_1039988699.mp4": {
-      "size": 9091860,
-      "sha256": "b34d7a2d9827e62a"
+      "size": 1110772,
+      "sha256": "09658f58e254396f"
     },
     "components/hover-media-stream/cosmos_1880828127.mp4": {
       "size": 242835,
       "sha256": "6aaff9debce86397"
     },
     "components/hover-media-stream/cosmos_1982547553.mp4": {
-      "size": 3614877,
-      "sha256": "f30346e9bb2a5e1f"
+      "size": 464660,
+      "sha256": "fbf104c96be77f24"
     },
     "components/hover-media-stream/cosmos_282803736.mp4": {
       "size": 890984,
@@ -739,12 +771,12 @@
       "sha256": "a134db8c8eae3f6e"
     },
     "components/hover-media-stream/cosmos_616389415.mp4": {
-      "size": 2543583,
-      "sha256": "47a9dd0458686a1c"
+      "size": 1349505,
+      "sha256": "e92a70a8f2696ad2"
     },
     "components/hover-media-stream/hero.webp": {
-      "size": 702412,
-      "sha256": "c0f0f3a4c38b81ea"
+      "size": 55744,
+      "sha256": "e9e05c58050496a0"
     },
     "components/hover-shelf/plate-01.webp": {
       "size": 32566,
@@ -827,16 +859,16 @@
       "sha256": "87827753e91ba1c6"
     },
     "components/linen-scroll/video-01.mp4": {
-      "size": 11267371,
-      "sha256": "2270bb756cdf6dbc"
+      "size": 6430929,
+      "sha256": "97465bcf3ba6cb82"
     },
     "components/linen-scroll/video-02.mp4": {
-      "size": 3781280,
-      "sha256": "0bb563bd1797b2b6"
+      "size": 2277064,
+      "sha256": "09db5007199c3e96"
     },
     "components/linen-scroll/video-03.mp4": {
-      "size": 9993962,
-      "sha256": "cced5766ae8c7133"
+      "size": 5756214,
+      "sha256": "fc485c5175e8c6f6"
     },
     "components/logo-folio/hero.webp": {
       "size": 49750,
@@ -846,93 +878,93 @@
       "size": 2912913,
       "sha256": "4689ca99a71b3ee3"
     },
-    "components/morph-grid/cloud-cube-upscaled.png": {
-      "size": 372280,
-      "sha256": "080232afdd90f448"
+    "components/morph-grid/cloud-cube-upscaled.webp": {
+      "size": 21256,
+      "sha256": "cdf53131f4a12fbb"
     },
-    "components/morph-grid/flame-crowned-noir-guardian.png": {
-      "size": 1811443,
-      "sha256": "39bf2dae509ad350"
+    "components/morph-grid/flame-crowned-noir-guardian.webp": {
+      "size": 210118,
+      "sha256": "a12ef4f31bfdf9eb"
     },
-    "components/morph-grid/flower-upscaled.png": {
-      "size": 557508,
-      "sha256": "0f0ca80a4e9956db"
+    "components/morph-grid/flower-upscaled.webp": {
+      "size": 22150,
+      "sha256": "f14e28ac731a8410"
     },
-    "components/morph-grid/halftone-star-portrait.png": {
-      "size": 2299082,
-      "sha256": "b81944e8f0a533a4"
+    "components/morph-grid/halftone-star-portrait.webp": {
+      "size": 193072,
+      "sha256": "f33e135db1a96c4e"
     },
-    "components/morph-grid/horse-portrait-upscaled.png": {
-      "size": 2617209,
-      "sha256": "67b07478f62658bd"
+    "components/morph-grid/horse-portrait-upscaled.webp": {
+      "size": 152874,
+      "sha256": "9dcce6067df62fef"
     },
-    "components/morph-grid/knight-reaching-through-the-light.png": {
-      "size": 2279502,
-      "sha256": "54bd0fa40892e6d1"
+    "components/morph-grid/knight-reaching-through-the-light.webp": {
+      "size": 120668,
+      "sha256": "8e4c53a5c6117bbd"
     },
-    "components/morph-grid/koi-fish-upscaled.png": {
-      "size": 769978,
-      "sha256": "057adedabcb4ccc4"
+    "components/morph-grid/koi-fish-upscaled.webp": {
+      "size": 35144,
+      "sha256": "46b38620eb02d3cb"
     },
-    "components/morph-grid/lamb-upscaled.png": {
-      "size": 1567561,
-      "sha256": "a605e3723c540e88"
+    "components/morph-grid/lamb-upscaled.webp": {
+      "size": 63904,
+      "sha256": "79b6cb29b48b808f"
     },
-    "components/morph-grid/luminous-green-hooded-gradient-form.png": {
-      "size": 1348775,
-      "sha256": "2c3dbfb54fab6661"
+    "components/morph-grid/luminous-green-hooded-gradient-form.webp": {
+      "size": 20446,
+      "sha256": "4e5fb97c411daedd"
     },
-    "components/morph-grid/mischievous-orange-haired-anime-rebel.png": {
-      "size": 1537718,
-      "sha256": "661036ae32ea22e2"
+    "components/morph-grid/mischievous-orange-haired-anime-rebel.webp": {
+      "size": 102996,
+      "sha256": "69d70e770b46b480"
     },
-    "components/morph-grid/paul-atreides-upscaled.png": {
-      "size": 1581774,
-      "sha256": "6293c7c51376b648"
+    "components/morph-grid/paul-atreides-upscaled.webp": {
+      "size": 75044,
+      "sha256": "9cbb88dc4a5c6a2b"
     },
-    "components/morph-grid/silver-supercar-racing-on-track.png": {
-      "size": 2408744,
-      "sha256": "7d23fad1bdc54924"
+    "components/morph-grid/silver-supercar-racing-on-track.webp": {
+      "size": 118308,
+      "sha256": "9a4e4bd098665363"
     },
-    "components/morph-grid/snarling-white-tiger-portrait.png": {
-      "size": 3277303,
-      "sha256": "d56da32237a998b9"
+    "components/morph-grid/snarling-white-tiger-portrait.webp": {
+      "size": 288302,
+      "sha256": "78d92fc1744d891c"
     },
-    "components/morph-grid/spiky-haired-warrior-s-massive-blade-swing.png": {
-      "size": 1430951,
-      "sha256": "f9ecc53485bd9663"
+    "components/morph-grid/spiky-haired-warrior-s-massive-blade-swing.webp": {
+      "size": 91706,
+      "sha256": "9a95ce1e4acccfa7"
     },
-    "components/morph-grid/surreal-art-upscaled.png": {
-      "size": 3637892,
-      "sha256": "2e7dd99cd8736ab0"
+    "components/morph-grid/surreal-art-upscaled.webp": {
+      "size": 274022,
+      "sha256": "6e0091beac2cc8a7"
     },
-    "components/morph-grid/surreal-landscape-upscaled.png": {
-      "size": 4812786,
-      "sha256": "a7541d7cc6741be9"
+    "components/morph-grid/surreal-landscape-upscaled.webp": {
+      "size": 191996,
+      "sha256": "2bb95d9417497486"
     },
-    "components/morph-grid/tiger-eyes-in-striped-detail.png": {
-      "size": 3833178,
-      "sha256": "a8d1f512fc2866cc"
+    "components/morph-grid/tiger-eyes-in-striped-detail.webp": {
+      "size": 369338,
+      "sha256": "fe0746713533a66e"
     },
-    "components/morph-grid/unimpressed-cougar-close-up.png": {
-      "size": 2462289,
-      "sha256": "1b2f1a82a8dcd157"
+    "components/morph-grid/unimpressed-cougar-close-up.webp": {
+      "size": 160160,
+      "sha256": "ff02b759caed0aa4"
     },
-    "components/morph-grid/watchful-eye-above-the-clouds.png": {
-      "size": 2662332,
-      "sha256": "27122a1c7e53a4b3"
+    "components/morph-grid/watchful-eye-above-the-clouds.webp": {
+      "size": 198796,
+      "sha256": "81b633a8eee0bcad"
     },
-    "components/morph-grid/white-lamborghini-countach-in-a-daisy-field.png": {
-      "size": 2223953,
-      "sha256": "d0eeb1892d284dd2"
+    "components/morph-grid/white-lamborghini-countach-in-a-daisy-field.webp": {
+      "size": 162754,
+      "sha256": "3a7ee33bec3d2282"
     },
-    "components/morph-grid/winking-halftone-tabby-with-red-starburst.png": {
-      "size": 2555660,
-      "sha256": "dabfefd12ef11b13"
+    "components/morph-grid/winking-halftone-tabby-with-red-starburst.webp": {
+      "size": 335916,
+      "sha256": "0809d639419e4140"
     },
-    "components/morph-grid/worn-metal-mask-portrait.png": {
-      "size": 1409186,
-      "sha256": "0ad602518292b249"
+    "components/morph-grid/worn-metal-mask-portrait.webp": {
+      "size": 49706,
+      "sha256": "f23119e7a5a5227e"
     },
     "components/mosaic-loader/editorial-01.webp": {
       "size": 53628,
@@ -1078,33 +1110,17 @@
       "size": 783600,
       "sha256": "dc6445b30fd1d7fe"
     },
-    "components/polyptych-formation/julia-coimbra-8yTS2n9Ss8Q-unsplash.jpg": {
-      "size": 2177725,
-      "sha256": "5598e048961dd400"
-    },
     "components/polyptych-formation/julia-coimbra-8yTS2n9Ss8Q-unsplash.webp": {
-      "size": 572216,
-      "sha256": "0665eee19e172ebf"
-    },
-    "components/polyptych-formation/karthik-sreenivas-QxaYSF9Jots-unsplash.jpg": {
-      "size": 15742701,
-      "sha256": "5a5149bca62f389e"
+      "size": 108946,
+      "sha256": "738ff59758dffa5b"
     },
     "components/polyptych-formation/karthik-sreenivas-QxaYSF9Jots-unsplash.webp": {
-      "size": 1552352,
-      "sha256": "b64e1a124903e5ef"
-    },
-    "components/polyptych-formation/monoswita-palchowdhury-2LLBykb92EM-unsplash.jpg": {
-      "size": 1977496,
-      "sha256": "1b9c5a12705b6480"
+      "size": 527448,
+      "sha256": "565a3d684182e117"
     },
     "components/polyptych-formation/monoswita-palchowdhury-2LLBykb92EM-unsplash.webp": {
       "size": 324434,
       "sha256": "1fc7afdba7ca5eb4"
-    },
-    "components/polyptych-formation/navjot-singh-yGs9a6G5P34-unsplash.jpg": {
-      "size": 423251,
-      "sha256": "600efef963cca48b"
     },
     "components/polyptych-formation/navjot-singh-yGs9a6G5P34-unsplash.webp": {
       "size": 158426,
@@ -1115,16 +1131,12 @@
       "sha256": "1f21c6be392e872a"
     },
     "components/polyptych-formation/preview.mp4": {
-      "size": 7563233,
-      "sha256": "933e19a22ce78f51"
-    },
-    "components/polyptych-formation/rubenimages-p-1Lj8CknZA-unsplash.jpg": {
-      "size": 3530650,
-      "sha256": "3b01a51e3525f946"
+      "size": 3477214,
+      "sha256": "eb3e446284c1c460"
     },
     "components/polyptych-formation/rubenimages-p-1Lj8CknZA-unsplash.webp": {
-      "size": 806002,
-      "sha256": "b5e24a5fc3990906"
+      "size": 72490,
+      "sha256": "ccb9ffad9dd31943"
     },
     "components/ripple-scramble/hero.webp": {
       "size": 114056,

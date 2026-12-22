@@ -42,7 +42,7 @@ const MIME_BY_EXT = {
   ".png": "image/png",
 };
 
-const CACHE_CONTROL = "public, max-age=3600";
+const CACHE_CONTROL = "public, max-age=2592000, stale-while-revalidate=86400";
 const CONCURRENCY = 8;
 const MAX_RETRIES = 2;
 

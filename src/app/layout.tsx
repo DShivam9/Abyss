@@ -7,6 +7,10 @@ import "./globals.css";
 import { CookieSettingsLoader } from "@/site/layout/cookies/CookieSettingsLoader";
 import { TelemetryGate } from "@/site/providers/TelemetryGate";
 
+const MEDIA_ORIGIN = (
+  process.env.NEXT_PUBLIC_MEDIA_URL || "https://pub-b2f0f60e3b9d480b93546548ebce63ca.r2.dev"
+).replace(/\/+$/, "");
+
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
@@ -113,6 +117,8 @@ export default function RootLayout({
       className={`${soehne.variable} ${neueMachina.variable} ${newBlack.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <link rel="preconnect" href={MEDIA_ORIGIN} crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href={MEDIA_ORIGIN} />
         <script
           dangerouslySetInnerHTML={{
             __html: `
