@@ -2,12 +2,12 @@
 
 import { useRef } from "react";
 
-import { DEFAULT_VIDEOS, type CinemaAisleProps } from "./config";
-import { useCinemaAisle } from "./use-cinema-aisle";
+import { DEFAULT_VIDEOS, type DarkMirrorAisleProps } from "./config";
+import { useDarkMirrorAisle } from "./use-dark-mirror-aisle";
 
 import styles from "./styles.module.css";
 
-export function CinemaAisle({
+export function DarkMirrorAisle({
   videos = DEFAULT_VIDEOS,
   curveFlare = 6.2,
   scrollSpeed = 1.0,
@@ -17,10 +17,10 @@ export function CinemaAisle({
   dpr,
   className = "",
   style = {},
-}: CinemaAisleProps) {
+}: DarkMirrorAisleProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useCinemaAisle({
+  useDarkMirrorAisle({
     containerRef,
     videos,
     curveFlare,
@@ -36,4 +36,4 @@ export function CinemaAisle({
   );
 }
 
-export default CinemaAisle;
+export default DarkMirrorAisle;
