@@ -163,15 +163,20 @@ export function usePolyptychScroll({
     });
     resizeObserver.observe(root);
 
+    let cancelIntroGate: (() => void) | null = null;
+
     const ctx = gsap.context(() => {
       const tops = root.querySelectorAll<HTMLElement>(`.${styles.segmentTop}`);
       const bots = root.querySelectorAll<HTMLElement>(`.${styles.segmentBot}`);
       const lineTexts = root.querySelectorAll<HTMLElement>(`.${styles.lineText}`);
       const stripBgs = root.querySelectorAll<HTMLElement>(`.${styles.stripBg}`);
 
-      // Section 1: Vertical reticle convergence + placard reveal
+      // Section 1: Vertical reticle convergence + placard reveal (gated on fonts + 2 settle frames)
       if (tops.length >= 5 && bots.length >= 5) {
-        const introTimeline = gsap.timeline({ delay: POLYPTYCH_MOTION.INTRO_DELAY });
+        const introTimeline = gsap.timeline({
+          delay: POLYPTYCH_MOTION.INTRO_DELAY,
+          paused: true,
+        });
 
         introTimeline.to(
           [tops[0], bots[0], tops[4], bots[4]],
@@ -224,6 +229,40 @@ export function usePolyptychScroll({
           },
           "<+=0.1",
         );
+
+        let isCancelled = false;
+        let rafOuter = 0;
+        let rafInner = 0;
+        let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+        const fontsReady =
+          typeof document !== "undefined" && document.fonts?.ready
+            ? document.fonts.ready.then(() => undefined).catch(() => undefined)
+            : Promise.resolve();
+
+        Promise.race([
+          fontsReady,
+          new Promise<void>((resolve) => {
+            timeoutId = setTimeout(resolve, 700);
+          }),
+        ]).then(() => {
+          if (isCancelled) return;
+          rafOuter = requestAnimationFrame(() => {
+            if (isCancelled) return;
+            rafInner = requestAnimationFrame(() => {
+              if (!isCancelled) {
+                introTimeline.play();
+              }
+            });
+          });
+        });
+
+        cancelIntroGate = () => {
+          isCancelled = true;
+          if (timeoutId !== null) clearTimeout(timeoutId);
+          if (rafOuter) cancelAnimationFrame(rafOuter);
+          if (rafInner) cancelAnimationFrame(rafInner);
+        };
       }
 
       // Section 1: Intro dialogue drifts upward on scroll
@@ -368,6 +407,7 @@ export function usePolyptychScroll({
     }, root);
 
     return () => {
+      cancelIntroGate?.();
       stopTicker();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       intersectionObserver?.disconnect();

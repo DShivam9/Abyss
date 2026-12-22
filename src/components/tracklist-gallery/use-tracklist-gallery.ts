@@ -17,6 +17,14 @@ import {
   DEFAULT_STAGE_BG,
   DRAG_CLICK_THRESHOLD_PX,
   DRAG_FLICK_INERTIA,
+  ENTRANCE_ARC_DELAY_SECONDS,
+  ENTRANCE_ARC_DURATION_SECONDS,
+  ENTRANCE_ARTWORK_DELAY_SECONDS,
+  ENTRANCE_ARTWORK_DURATION_SECONDS,
+  ENTRANCE_DOME_DELAY_SECONDS,
+  ENTRANCE_DOME_DURATION_SECONDS,
+  ENTRANCE_IMAGE_SCALE_DURATION_SECONDS,
+  ENTRANCE_READY_TIMEOUT_MS,
   FAN_APEX_LIFT_PX,
   FAN_BASE_SCALE_BOOST,
   FAN_RADIUS_EXPAND_RATIO,
@@ -158,7 +166,7 @@ export function useTracklistGallery({
   const isScrubbingRef = useRef<boolean>(false);
   const wakeWaveformRef = useRef<(() => void) | null>(null);
   const isSelectGlideRef = useRef<boolean>(false);
-  const introUnfurlRef = useRef<number>(1);
+  const introUnfurlRef = useRef<number>(0);
   const idleRetractRef = useRef<number>(0);
   const isIdleRef = useRef<boolean>(false);
   const hasMountedIdleRef = useRef<boolean>(false);
@@ -184,7 +192,7 @@ export function useTracklistGallery({
 
   const reducedMotionRef = useRef<boolean>(false);
 
-  // Defer preloading secondary covers until after the entrance animation finishes so page load stays 120Hz.
+  // Defer preloading secondary covers until after the ceremonial entrance settles so page load stays 120Hz.
   useEffect(() => {
     if (typeof window === "undefined") return;
     const preloaded: HTMLImageElement[] = [];
@@ -195,7 +203,7 @@ export function useTracklistGallery({
         img.decode?.().catch(() => {});
         preloaded.push(img);
       }
-    }, 1500);
+    }, 2400);
     return () => {
       clearTimeout(timer);
       preloaded.length = 0;
@@ -510,74 +518,6 @@ export function useTracklistGallery({
     setIsFullTrack(fullTrack);
     engineRef.current?.setFullTrackMode(fullTrack);
   }, [fullTrack]);
-
-  // Unified silky entrance choreography: artwork settles, arc blooms & glides into lock on GSAP's ticker directly.
-  useEffect(() => {
-    const artworkStage = artworkStageRef.current;
-    const planeA = artworkPlaneARef.current;
-    const dome = domeIndicatorRef.current;
-
-    if (reducedMotionRef.current) {
-      introUnfurlRef.current = 1;
-      renderArcNowRef.current?.();
-      return;
-    }
-
-    introUnfurlRef.current = 0;
-    renderArcNowRef.current?.();
-    const unfurlProxy = { progress: 0 };
-    const tl = gsap.timeline();
-
-    if (artworkStage) {
-      tl.fromTo(
-        artworkStage,
-        { opacity: 0, y: 16, force3D: true },
-        { opacity: 1, y: 0, duration: 1.0, ease: "expo.out", force3D: true },
-        0.04,
-      );
-    }
-    if (planeA) {
-      tl.fromTo(
-        planeA,
-        { scale: 1.05, force3D: true },
-        { scale: 1, duration: 1.1, ease: "expo.out", force3D: true },
-        0.04,
-      );
-    }
-
-    // Drive hemisphere layout directly from GSAP ticker (zero rAF double-scheduling stutter).
-    tl.to(
-      unfurlProxy,
-      {
-        progress: 1,
-        duration: 1.15,
-        ease: "expo.out",
-        onUpdate: () => {
-          introUnfurlRef.current = unfurlProxy.progress;
-          renderArcNowRef.current?.();
-        },
-        onComplete: () => {
-          introUnfurlRef.current = 1;
-          renderArcNowRef.current?.();
-        },
-      },
-      0.1,
-    );
-
-    if (dome) {
-      tl.fromTo(
-        dome,
-        { opacity: 0, y: 10, scale: 0.9, force3D: true },
-        { opacity: 1, y: 0, scale: 1, duration: 0.82, ease: "expo.out", force3D: true },
-        0.38,
-      );
-    }
-
-    return () => {
-      tl.kill();
-      introUnfurlRef.current = 1;
-    };
-  }, [artworkStageRef, artworkPlaneARef, domeIndicatorRef]);
 
   // Enter serene idle listening mode after 15s of no cursor/scroll/key input; wake immediately on activity.
   useEffect(() => {
@@ -1221,6 +1161,165 @@ export function useTracklistGallery({
       viewport.removeEventListener("pointercancel", handlePointerUp);
     };
   }, [containerRef, hemisphereViewportRef, tracklistRef, ringLength]);
+
+  // Gate ceremonial entrance on cover decode, font readiness, and 2 clean frames so load never drops frames.
+  useEffect(() => {
+    const artworkStage = artworkStageRef.current;
+    const planeA = artworkPlaneARef.current;
+    const dome = domeIndicatorRef.current;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    reducedMotionRef.current = prefersReduced;
+
+    if (prefersReduced) {
+      introUnfurlRef.current = 1;
+      renderArcNowRef.current?.();
+      if (artworkStage) gsap.set(artworkStage, { opacity: 1, y: 0, force3D: true });
+      if (planeA) gsap.set(planeA, { scale: 1, force3D: true });
+      if (dome) gsap.set(dome, { xPercent: -50, opacity: 1, y: 0, scale: 1, force3D: true });
+      return;
+    }
+
+    introUnfurlRef.current = 0;
+    renderArcNowRef.current?.();
+    if (artworkStage) gsap.set(artworkStage, { opacity: 0, y: 22, force3D: true });
+    if (planeA) gsap.set(planeA, { scale: 1.07, force3D: true });
+    if (dome) gsap.set(dome, { xPercent: -50, opacity: 0, y: 12, scale: 0.92, force3D: true });
+
+    let isCancelled = false;
+    let rafOuter = 0;
+    let rafInner = 0;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+    let tl: gsap.core.Timeline | null = null;
+
+    const waitForCoverDecode = (): Promise<void> => {
+      if (!planeA) return Promise.resolve();
+      if (planeA.complete && planeA.naturalWidth > 0) {
+        return typeof planeA.decode === "function"
+          ? planeA.decode().catch(() => undefined)
+          : Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        const finish = () => {
+          planeA.removeEventListener("load", handleLoad);
+          planeA.removeEventListener("error", finish);
+          resolve();
+        };
+        const handleLoad = () => {
+          planeA.removeEventListener("load", handleLoad);
+          planeA.removeEventListener("error", finish);
+          if (typeof planeA.decode === "function") {
+            planeA
+              .decode()
+              .catch(() => undefined)
+              .finally(resolve);
+          } else {
+            resolve();
+          }
+        };
+        planeA.addEventListener("load", handleLoad, { once: true });
+        planeA.addEventListener("error", finish, { once: true });
+      });
+    };
+
+    const waitForFonts = (): Promise<void> => {
+      if (typeof document === "undefined" || !document.fonts?.ready) {
+        return Promise.resolve();
+      }
+      return document.fonts.ready.then(() => undefined).catch(() => undefined);
+    };
+
+    const readinessRace = Promise.race([
+      Promise.all([waitForCoverDecode(), waitForFonts()]),
+      new Promise<void>((resolve) => {
+        timeoutId = setTimeout(resolve, ENTRANCE_READY_TIMEOUT_MS);
+      }),
+    ]);
+
+    readinessRace.then(() => {
+      if (isCancelled) return;
+      rafOuter = requestAnimationFrame(() => {
+        if (isCancelled) return;
+        rafInner = requestAnimationFrame(() => {
+          if (isCancelled) return;
+
+          const unfurlProxy = { progress: 0 };
+          tl = gsap.timeline();
+
+          if (artworkStage) {
+            tl.to(
+              artworkStage,
+              {
+                opacity: 1,
+                y: 0,
+                duration: ENTRANCE_ARTWORK_DURATION_SECONDS,
+                ease: "power3.out",
+                force3D: true,
+              },
+              ENTRANCE_ARTWORK_DELAY_SECONDS,
+            );
+          }
+
+          if (planeA) {
+            tl.to(
+              planeA,
+              {
+                scale: 1,
+                duration: ENTRANCE_IMAGE_SCALE_DURATION_SECONDS,
+                ease: "power2.out",
+                force3D: true,
+              },
+              ENTRANCE_ARTWORK_DELAY_SECONDS,
+            );
+          }
+
+          // Zero-velocity ceremonial start (power3.inOut) prevents frame-1 velocity cliffs on cold load.
+          tl.to(
+            unfurlProxy,
+            {
+              progress: 1,
+              duration: ENTRANCE_ARC_DURATION_SECONDS,
+              ease: "power3.inOut",
+              onUpdate: () => {
+                introUnfurlRef.current = unfurlProxy.progress;
+                renderArcNowRef.current?.();
+              },
+              onComplete: () => {
+                introUnfurlRef.current = 1;
+                renderArcNowRef.current?.();
+              },
+            },
+            ENTRANCE_ARC_DELAY_SECONDS,
+          );
+
+          if (dome) {
+            tl.to(
+              dome,
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: ENTRANCE_DOME_DURATION_SECONDS,
+                ease: "power3.out",
+                force3D: true,
+              },
+              ENTRANCE_DOME_DELAY_SECONDS,
+            );
+          }
+        });
+      });
+    });
+
+    return () => {
+      isCancelled = true;
+      if (timeoutId !== null) clearTimeout(timeoutId);
+      if (rafOuter) cancelAnimationFrame(rafOuter);
+      if (rafInner) cancelAnimationFrame(rafInner);
+      tl?.kill();
+    };
+  }, [artworkStageRef, artworkPlaneARef, domeIndicatorRef]);
 
   const jumpToSlot = useCallback(
     (slotIndex: number) => {

@@ -15,7 +15,7 @@ An editorial photo grid that morphs fluidly across five magnification stops (50%
 | Layout Size       | Fits inside its container                                                                                                                       |
 | Touch Support     | Tap any percentage stop (50% to 150%) to morph editorial layouts; tap any photo to center it while surrounding plates gather tightly around it. |
 | Reduced Motion    | Switches editorial layouts and center-gather focus immediately without arc flight, stretch, or optical blur.                                    |
-| Page Weight       | Medium (14.7 KB gzip)                                                                                                                           |
+| Page Weight       | Medium (14.6 KB gzip)                                                                                                                           |
 | External Packages | `gsap` (^3.12.5)                                                                                                                                |
 
 ## Install
@@ -76,7 +76,7 @@ export default function Example() {
 
 | Check            | Details                                                                                                                       |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Page weight      | Medium (14.7 KB gzip)                                                                                                         |
+| Page weight      | Medium (14.6 KB gzip)                                                                                                         |
 | Off-screen pause | Yes, pauses automatically when scrolled away                                                                                  |
 | Phone load       | Light                                                                                                                         |
 | Reduced motion   | Switches editorial layouts and center-gather focus immediately without arc flight, stretch, or optical blur.                  |

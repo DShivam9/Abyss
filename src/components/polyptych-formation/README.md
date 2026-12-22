@@ -15,7 +15,7 @@ Opens with a center shutter and stacked title lines, then pins while you scroll 
 | Layout Size       | Fits inside its container                                                          |
 | Touch Support     | Swipe vertically to scroll through the multi-panel split formation.                |
 | Reduced Motion    | Skips the opening shutter and shows the compressed panel layout without scrubbing. |
-| Page Weight       | Medium (5.9 KB gzip)                                                               |
+| Page Weight       | Medium (6.3 KB gzip)                                                               |
 | External Packages | `gsap` (^3.12.5), `lenis` (^1.1.13)                                                |
 
 ## Install
@@ -76,7 +76,7 @@ export default function Example() {
 
 | Check            | Details                                                                            |
 | ---------------- | ---------------------------------------------------------------------------------- |
-| Page weight      | Medium (5.9 KB gzip)                                                               |
+| Page weight      | Medium (6.3 KB gzip)                                                               |
 | Off-screen pause | Yes, pauses automatically when scrolled away                                       |
 | Phone load       | Medium                                                                             |
 | Reduced motion   | Skips the opening shutter and shows the compressed panel layout without scrubbing. |

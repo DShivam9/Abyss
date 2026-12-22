@@ -223,6 +223,10 @@ const importEntries = orderedComponents
   )
   .join("\n");
 
+const loaderEntries = orderedComponents
+  .map(({ slug }) => `  ${JSON.stringify(slug)}: () => import("@/components/${slug}"),`)
+  .join("\n");
+
 const componentImportsSource = `// AUTO-GENERATED. Do not edit. Run \`node scripts/generate-source-map.mjs\` to regenerate.
 "use client";
 
@@ -230,6 +234,23 @@ import dynamic from "next/dynamic";
 import React from "react";
 import type { ShowcaseComponentProps } from "@/lib/engine/types";
 import { StageLoadingFallback } from "@/site/showcase/StageLoadingFallback";
+
+const COMPONENT_LOADERS: Record<string, () => Promise<unknown>> = {
+${loaderEntries}
+};
+
+const PREFETCHED_SLUGS = new Set<string>();
+
+/** Warm a component's dynamic JS chunk on hover/focus before route navigation lands. */
+export function prefetchComponent(slug: string): void {
+  if (PREFETCHED_SLUGS.has(slug)) return;
+  const loader = COMPONENT_LOADERS[slug];
+  if (!loader) return;
+  PREFETCHED_SLUGS.add(slug);
+  void loader().catch(() => {
+    PREFETCHED_SLUGS.delete(slug);
+  });
+}
 
 export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseComponentProps>> = {
 ${importEntries}

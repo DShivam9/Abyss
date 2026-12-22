@@ -7,6 +7,44 @@ import dynamic from "next/dynamic";
 import type { ShowcaseComponentProps } from "@/lib/engine/types";
 import { StageLoadingFallback } from "@/site/showcase/StageLoadingFallback";
 
+const COMPONENT_LOADERS: Record<string, () => Promise<unknown>> = {
+  "logo-folio": () => import("@/components/logo-folio"),
+  "gooey-loop": () => import("@/components/gooey-loop"),
+  "linen-scroll": () => import("@/components/linen-scroll"),
+  "polyptych-formation": () => import("@/components/polyptych-formation"),
+  "morph-grid": () => import("@/components/morph-grid"),
+  "cyclorama-matrix": () => import("@/components/cyclorama-matrix"),
+  "cinema-aisle": () => import("@/components/cinema-aisle"),
+  "mosaic-loader": () => import("@/components/mosaic-loader"),
+  "theme-toggle-redesign": () => import("@/components/theme-toggle-redesign"),
+  "cascade-gallery": () => import("@/components/cascade-gallery"),
+  "gimbal-stream": () => import("@/components/gimbal-stream"),
+  "hover-media-stream": () => import("@/components/hover-media-stream"),
+  "tracklist-gallery": () => import("@/components/tracklist-gallery"),
+  "cursor-fall": () => import("@/components/cursor-fall"),
+  "ripple-scramble": () => import("@/components/ripple-scramble"),
+  "sphere-gallery": () => import("@/components/sphere-gallery"),
+  "gravity-cursor": () => import("@/components/gravity-cursor"),
+  "parallax-bleed": () => import("@/components/parallax-bleed"),
+  "dual-wave": () => import("@/components/dual-wave"),
+  "erosion-map": () => import("@/components/erosion-map"),
+  "counter-reel": () => import("@/components/counter-reel"),
+  "hover-shelf": () => import("@/components/hover-shelf"),
+};
+
+const PREFETCHED_SLUGS = new Set<string>();
+
+/** Warm a component's dynamic JS chunk on hover/focus before route navigation lands. */
+export function prefetchComponent(slug: string): void {
+  if (PREFETCHED_SLUGS.has(slug)) return;
+  const loader = COMPONENT_LOADERS[slug];
+  if (!loader) return;
+  PREFETCHED_SLUGS.add(slug);
+  void loader().catch(() => {
+    PREFETCHED_SLUGS.delete(slug);
+  });
+}
+
 export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseComponentProps>> = {
   "logo-folio": dynamic(() => import("@/components/logo-folio"), {
     ssr: false,

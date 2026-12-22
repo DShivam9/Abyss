@@ -15,7 +15,7 @@ An endless 3D hall lined with curved video walls and dark floor reflections. Vis
 | Layout Size       | Fills screen (100vh)                                             |
 | Touch Support     | Swipe vertically to glide faster or reverse through the corridor |
 | Reduced Motion    | Stops automatic cruising while keeping manual scroll control     |
-| Page Weight       | Heavy (8.7 KB gzip + three)                                      |
+| Page Weight       | Heavy (8.8 KB gzip + three)                                      |
 | External Packages | `three` (^0.168.0)                                               |
 
 ## Install
@@ -78,7 +78,7 @@ export default function Example() {
 
 | Check            | Details                                                                      |
 | ---------------- | ---------------------------------------------------------------------------- |
-| Page weight      | Heavy (8.7 KB gzip + three)                                                  |
+| Page weight      | Heavy (8.8 KB gzip + three)                                                  |
 | Off-screen pause | Yes, pauses automatically when scrolled away                                 |
 | Phone load       | Heavy                                                                        |
 | Reduced motion   | Stops automatic cruising while keeping manual scroll control                 |

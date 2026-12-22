@@ -78,7 +78,7 @@ export function useDualWave({
   const lastInteractionTimeRef = useRef(0);
   const mouseTargetRef = useRef({ x: 0, y: 0 });
   const smoothMouseRef = useRef({ x: 0, y: 0 });
-  const entranceStartTimeRef = useRef(0);
+  const entranceElapsedMsRef = useRef(0);
   const presetAnimRef = useRef<number | null>(null);
   const wakeRef = useRef<(() => void) | null>(null);
 
@@ -261,10 +261,11 @@ export function useDualWave({
     if (!container) return;
 
     const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    entranceStartTimeRef.current = performance.now();
+    entranceElapsedMsRef.current = 0;
 
     let rafId = 0;
     let lastTime = 0;
+    let warmupFrames = 0;
     let isVisible = true;
 
     const tick = (now: number) => {
@@ -274,6 +275,15 @@ export function useDualWave({
       const rawDt = lastTime ? (now - lastTime) / 1000 : DEFAULT_FRAME_DELTA;
       const dt = Math.min(rawDt, MAX_DELTA_TIME);
       lastTime = now;
+
+      // Hold entrance at frame 0 for 2 settle frames so hydration/image decode never skips frames.
+      if (!reducedMotion) {
+        if (warmupFrames < 2) {
+          warmupFrames += 1;
+        } else {
+          entranceElapsedMsRef.current += dt * 1000;
+        }
+      }
 
       const config = configRef.current;
 
@@ -308,8 +318,7 @@ export function useDualWave({
       smoothMouseRef.current.y += (mouseTargetRef.current.y - smoothMouseRef.current.y) * mouseDamp;
 
       const { closestIdx, minCenterDistance, entranceProgress } = applyWaveFrame({
-        now,
-        entranceStartTime: entranceStartTimeRef.current,
+        entranceElapsedMs: entranceElapsedMsRef.current,
         containerWidth: config.dimensions.width,
         containerHeight: config.dimensions.height,
         isFullscreen: config.isFullscreen,

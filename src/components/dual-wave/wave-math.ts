@@ -20,8 +20,7 @@ export function computeCenterImageWidth(containerWidth: number, isFullscreen: bo
 }
 
 export interface WaveFrameParams {
-  now: number;
-  entranceStartTime: number;
+  entranceElapsedMs: number;
   containerWidth: number;
   containerHeight: number;
   isFullscreen: boolean;
@@ -51,8 +50,7 @@ export interface WaveFrameResult {
 
 export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
   const {
-    now,
-    entranceStartTime,
+    entranceElapsedMs,
     containerWidth,
     containerHeight,
     isFullscreen,
@@ -77,7 +75,7 @@ export function applyWaveFrame(params: WaveFrameParams): WaveFrameResult {
   const mouseOffsetX = smoothMouseX * MOUSE_PARALLAX_PX;
   const mouseOffsetY = smoothMouseY * MOUSE_PARALLAX_PX;
 
-  const entranceElapsed = now - entranceStartTime;
+  const entranceElapsed = Math.max(0, entranceElapsedMs);
   const entranceProgress = reducedMotion
     ? 1.0
     : Math.min(1.0, entranceElapsed / ENTRANCE_DURATION_MS);

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 
+import { prefetchComponent } from "@/lib/registry/component-imports";
 import { COMPONENT_DETAILS } from "@/lib/registry/generated-meta";
 import { CursorVideoPreview, type CursorVideoPreviewHandle } from "@/site/ui/CursorVideoPreview";
 
@@ -64,6 +65,10 @@ export function RulerDrawer({ currentSlug, isOpen, onClose }: RulerDrawerProps) 
   };
 
   const handleComponentHover = (slug: string) => {
+    prefetchComponent(slug);
+    if (slug !== currentSlug) {
+      router.prefetch(`/components/${slug}`);
+    }
     if (hideTimerRef.current !== null) {
       window.clearTimeout(hideTimerRef.current);
       hideTimerRef.current = null;
@@ -164,6 +169,7 @@ export function RulerDrawer({ currentSlug, isOpen, onClose }: RulerDrawerProps) 
                     className={`studio-nav-row is-component ${isActive ? "is-active" : ""}`}
                     style={{ "--row-i": staggerIdx } as React.CSSProperties}
                     onMouseEnter={() => handleComponentHover(comp.slug)}
+                    onFocus={() => handleComponentHover(comp.slug)}
                     onMouseLeave={handlePreviewLeave}
                     onClick={() => handleSelect(comp.slug)}
                   >
