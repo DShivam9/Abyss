@@ -389,7 +389,8 @@ export function useGooeyLoopEngine({
     };
 
     let isIntroActive = !prefersReducedMotion;
-    let introStartTime: number | null = null;
+    let introElapsedMs = 0;
+    let introWarmupFrames = 0;
     let uiRevealed = false;
     let currentX = 0;
     let targetX = 0;
@@ -571,14 +572,18 @@ export function useGooeyLoopEngine({
         return;
       }
 
-      const dt = Math.min((time - lastTime) / 1000, 0.1);
+      const dt = Math.min((time - lastTime) / 1000, 0.05);
       lastTime = time;
       lenis.raf(time);
 
-      if (introStartTime === null) introStartTime = time;
-
       if (isIntroActive) {
-        const elapsed = time - introStartTime;
+        // Hold intro at frame 0 for 2 settle frames so mount/image decode never skips early glide.
+        if (introWarmupFrames < 2) {
+          introWarmupFrames += 1;
+        } else {
+          introElapsedMs += dt * 1000;
+        }
+        const elapsed = introElapsedMs;
         const glideProgress = Math.min(1.0, elapsed / INTRO_GLIDE_DURATION);
         const ease = 1.0 - Math.pow(1.0 - glideProgress, 4.4);
         currentX = introStartX * (1.0 - ease);

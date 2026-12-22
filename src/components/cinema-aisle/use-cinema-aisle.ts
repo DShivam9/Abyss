@@ -232,7 +232,8 @@ export function useCinemaAisle({
     resizeObserver.observe(container);
 
     const introDuration = CORRIDOR_CONFIG.INTRO_DURATION;
-    let appStartTime: number | null = null;
+    let introElapsedMs = 0;
+    let introWarmupFrames = 0;
     let hoveredIndex = -1;
     let hoveredIsLeft = false;
     let lastRenderTimestamp = 0;
@@ -322,12 +323,15 @@ export function useCinemaAisle({
       const dtRatio = dt * 60;
       const latest = latestRef.current;
 
-      if (!appStartTime) appStartTime = timestamp;
-      const totalElapsed = timestamp - appStartTime;
-
       let surgeProgress = 1.0;
       if (introActive) {
-        surgeProgress = Math.min(1.0, totalElapsed / introDuration);
+        // Advance intro via clamped dt after 2 settle frames so WebGL compile never skips surge.
+        if (introWarmupFrames < 2) {
+          introWarmupFrames += 1;
+        } else {
+          introElapsedMs += dt * 1000;
+        }
+        surgeProgress = Math.min(1.0, introElapsedMs / introDuration);
         if (surgeProgress >= 1.0) {
           introActive = false;
           targetScroll = 0;

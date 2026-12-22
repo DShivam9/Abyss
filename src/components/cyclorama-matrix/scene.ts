@@ -434,7 +434,8 @@ export function createCycloramaMatrixScene(
   const projVec = new THREE.Vector3();
   let lastFrame = performance.now();
   let introElapsed = 0.0;
-  const INTRO_DELAY = 0.05;
+  let introWarmupFrames = 0;
+  const INTRO_DELAY = 0.14;
   const INTRO_DURATION = 2.4;
   let introActive = !reducedMotion;
 
@@ -530,7 +531,11 @@ export function createCycloramaMatrixScene(
     lastFrame = now;
 
     if (introActive) {
-      introElapsed += dtSec;
+      if (introWarmupFrames < 2) {
+        introWarmupFrames += 1;
+      } else {
+        introElapsed += dtSec;
+      }
       if (introElapsed > INTRO_DELAY) {
         const t = Math.min(1.0, (introElapsed - INTRO_DELAY) / INTRO_DURATION);
         const ease = 1.0 - Math.pow(1.0 - t, 4.0);

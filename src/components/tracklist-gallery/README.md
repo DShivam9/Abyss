@@ -15,7 +15,7 @@ A minimal listening room pairing a center-top album cover with a tight bottom he
 | Layout Size       | Fits inside its container                                                                                       |
 | Touch Support     | Drag horizontally across the hemisphere dial, tap any track on the arc to center it, or scrub the waveform bar. |
 | Reduced Motion    | Instant track and cover swaps with no dial travel.                                                              |
-| Page Weight       | Medium (23.4 KB gzip)                                                                                           |
+| Page Weight       | Medium (24.2 KB gzip)                                                                                           |
 | External Packages | `gsap` (^3.12.5)                                                                                                |
 
 ## Install
@@ -79,7 +79,7 @@ export default function Example() {
 
 | Check            | Details                                                  |
 | ---------------- | -------------------------------------------------------- |
-| Page weight      | Medium (23.4 KB gzip)                                    |
+| Page weight      | Medium (24.2 KB gzip)                                    |
 | Off-screen pause | Yes, pauses automatically when scrolled away             |
 | Phone load       | Light                                                    |
 | Reduced motion   | Instant track and cover swaps with no dial travel.       |

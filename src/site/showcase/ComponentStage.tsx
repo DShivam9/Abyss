@@ -1,12 +1,15 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
+
+import { getComponentBg, getLayoutType } from "@/lib/registry/layout-utils";
 import type { ComponentDetail } from "@/lib/registry/types";
-import { getLayoutType, getComponentBg } from "@/lib/registry/layout-utils";
-import { ShaderShowcaseLayout } from "./layouts/ShaderShowcaseLayout";
-import { ScrollShowcaseLayout } from "./layouts/ScrollShowcaseLayout";
+
 import { GalleryShowcaseLayout } from "./layouts/GalleryShowcaseLayout";
+import { ScrollShowcaseLayout } from "./layouts/ScrollShowcaseLayout";
+import { ShaderShowcaseLayout } from "./layouts/ShaderShowcaseLayout";
 import { TransitionShowcaseLayout } from "./layouts/TransitionShowcaseLayout";
+
 import { ComponentErrorBoundary } from "./ComponentErrorBoundary";
 
 export type ControlValues = Record<string, string | number | boolean>;
@@ -38,28 +41,6 @@ export function ComponentStage({
   controlValues,
   onControlChange,
 }: ComponentStageProps) {
-  const [isStageReady, setIsStageReady] = useState(false);
-
-  useEffect(() => {
-    setIsStageReady(false);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setIsStageReady(true);
-      return;
-    }
-
-    let rafInner = 0;
-    const rafOuter = requestAnimationFrame(() => {
-      rafInner = requestAnimationFrame(() => {
-        setIsStageReady(true);
-      });
-    });
-
-    return () => {
-      cancelAnimationFrame(rafOuter);
-      if (rafInner) cancelAnimationFrame(rafInner);
-    };
-  }, [slug]);
-
   const defaultImageSrc = meta.filename
     ? meta.filename.startsWith("http") || meta.filename.startsWith("/")
       ? meta.filename
@@ -122,13 +103,7 @@ export function ComponentStage({
 
   return (
     <ComponentErrorBoundary fallbackSlug={slug}>
-      <div
-        className={`w-full h-full transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-          isStageReady ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        {layout}
-      </div>
+      <div className="w-full h-full">{layout}</div>
     </ComponentErrorBoundary>
   );
 }

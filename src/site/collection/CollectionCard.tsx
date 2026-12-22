@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
+import { prefetchComponent } from "@/lib/registry/component-imports";
 import { TicketTag } from "@/site/ui/TicketTag";
 
 import type { CollectionView } from "./CollectionDock";
@@ -133,6 +134,7 @@ export const CollectionCard = React.memo(function CollectionCard({
 
   const handleMouseEnter = () => {
     isHoveredRef.current = true;
+    prefetchComponent(slug);
     if (unmountTimerRef.current !== null) {
       window.clearTimeout(unmountTimerRef.current);
       unmountTimerRef.current = null;
@@ -218,8 +220,14 @@ export const CollectionCard = React.memo(function CollectionCard({
         className={`collection-card is-list${isHidden ? " is-hidden" : ""}`}
         aria-hidden={isHidden || undefined}
         tabIndex={isHidden ? -1 : undefined}
-        onMouseEnter={() => onListHover?.(slug)}
-        onFocus={() => onListHover?.(slug)}
+        onMouseEnter={() => {
+          prefetchComponent(slug);
+          onListHover?.(slug);
+        }}
+        onFocus={() => {
+          prefetchComponent(slug);
+          onListHover?.(slug);
+        }}
       >
         <div className="collection-list-left">
           <span className="collection-list-title">{title}</span>
@@ -252,6 +260,7 @@ export const CollectionCard = React.memo(function CollectionCard({
       tabIndex={isHidden ? -1 : undefined}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onFocus={() => prefetchComponent(slug)}
     >
       <div className="collection-card-media">
         <Image

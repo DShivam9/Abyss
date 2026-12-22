@@ -15,7 +15,7 @@ Two counter-scrolling columns of names glide along a smooth wave around a center
 | Layout Size       | Fits inside its container                                                       |
 | Touch Support     | Swipe vertically to scroll the mirrored wave columns and tap any title to jump. |
 | Reduced Motion    | Skips the opening spin and settles scroll jumps quickly.                        |
-| Page Weight       | Medium (9.1 KB gzip)                                                            |
+| Page Weight       | Medium (9.2 KB gzip)                                                            |
 | External Packages | `framer-motion` (^11.0.0)                                                       |
 
 ## Install
@@ -82,7 +82,7 @@ export default function Example() {
 
 | Check            | Details                                                                         |
 | ---------------- | ------------------------------------------------------------------------------- |
-| Page weight      | Medium (9.1 KB gzip)                                                            |
+| Page weight      | Medium (9.2 KB gzip)                                                            |
 | Off-screen pause | Yes, pauses automatically when scrolled away                                    |
 | Phone load       | Light                                                                           |
 | Reduced motion   | Skips the opening spin and settles scroll jumps quickly.                        |

@@ -2,17 +2,16 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 import type { ReleaseEntry } from "@/lib/data/releases-data";
-import { EASE_OUT_EXPO } from "@/lib/engine/motion";
 import {
   formatShortReleaseDate,
   getReleaseKind,
   ReleaseKindAsterisk,
 } from "@/site/ui/ReleaseKindMark";
 
-const CHEVRON_SPRING = { type: "spring", stiffness: 420, damping: 30, mass: 0.6 } as const;
+const CHEVRON_SPRING = { type: "spring", stiffness: 280, damping: 28, mass: 0.7 } as const;
 
 interface ReleaseLogItemProps {
   entry: ReleaseEntry;
@@ -73,52 +72,16 @@ export function LogChevron({ isOpen, size = 15 }: { isOpen: boolean; size?: numb
 }
 
 function AccordionDisclosure({ isOpen, children }: { isOpen: boolean; children: React.ReactNode }) {
-  const prefersReduced = useReducedMotion();
-
   return (
-    <AnimatePresence initial={false}>
-      {isOpen && (
-        <motion.div
-          initial={prefersReduced ? false : { height: 0, opacity: 0 }}
-          animate={{
-            height: "auto",
-            opacity: 1,
-            transition: prefersReduced
-              ? { duration: 0 }
-              : {
-                  height: { duration: 0.32, ease: EASE_OUT_EXPO },
-                  opacity: { duration: 0.24, delay: 0.04, ease: EASE_OUT_EXPO },
-                },
-          }}
-          exit={
-            prefersReduced
-              ? { height: 0, opacity: 0, transition: { duration: 0 } }
-              : {
-                  height: 0,
-                  opacity: 0,
-                  transition: {
-                    height: { duration: 0.26, ease: EASE_OUT_EXPO },
-                    opacity: { duration: 0.14, ease: "easeOut" },
-                  },
-                }
-          }
-          className="overflow-hidden"
-        >
-          <motion.div
-            initial={prefersReduced ? false : { y: -6 }}
-            animate={{
-              y: 0,
-              transition: prefersReduced ? { duration: 0 } : { duration: 0.3, ease: EASE_OUT_EXPO },
-            }}
-            exit={
-              prefersReduced ? { y: 0 } : { y: -4, transition: { duration: 0.16, ease: "easeOut" } }
-            }
-          >
-            {children}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      className={`release-accordion ${isOpen ? "is-open" : ""}`}
+      aria-hidden={!isOpen}
+      inert={!isOpen || undefined}
+    >
+      <div className="release-accordion-inner">
+        <div className="release-accordion-content">{children}</div>
+      </div>
+    </div>
   );
 }
 
@@ -131,8 +94,6 @@ interface LogBulletSectionProps {
 }
 
 function LogBulletSection({ label, slug, items, isOpen, onToggle }: LogBulletSectionProps) {
-  const prefersReduced = useReducedMotion();
-
   if (items.length === 0) return null;
 
   return (
@@ -174,20 +135,8 @@ function LogBulletSection({ label, slug, items, isOpen, onToggle }: LogBulletSec
       <AccordionDisclosure isOpen={isOpen}>
         <ul className="space-y-2 pl-4 pt-2 pb-1 max-w-2xl">
           {items.map((item, idx) => (
-            <motion.li
+            <li
               key={idx}
-              initial={prefersReduced ? false : { opacity: 0, y: -3 }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                transition: prefersReduced
-                  ? { duration: 0 }
-                  : {
-                      duration: 0.24,
-                      delay: Math.min(idx * 0.025, 0.125),
-                      ease: EASE_OUT_EXPO,
-                    },
-              }}
               className="flex items-baseline gap-2.5 text-[14.5px] text-[var(--rel-bullet-text)] leading-[1.6]"
               style={{ fontFamily: "var(--font-soehne, sans-serif)", fontWeight: 400 }}
             >
@@ -198,7 +147,7 @@ function LogBulletSection({ label, slug, items, isOpen, onToggle }: LogBulletSec
                 •
               </span>
               <span>{item}</span>
-            </motion.li>
+            </li>
           ))}
         </ul>
       </AccordionDisclosure>

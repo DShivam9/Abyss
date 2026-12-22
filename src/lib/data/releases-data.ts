@@ -44,8 +44,8 @@ export interface ReleaseEntry {
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
     id: "commit-49",
-    date: "2026-12-21",
-    displayDate: "Dec 21, 2026 • Branch Preview",
+    date: "2026-12-22",
+    displayDate: "Dec 22, 2026 • Branch Preview",
     tags: ["IMPROVEMENT", "MAJOR"],
     milestone: {
       version: "v1.0",
@@ -62,6 +62,15 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "hover-shelf",
     ],
     sections: [
+      {
+        label: "Site & Docs",
+        items: [
+          "Added hover chunk prefetching on Collection cards and Navigator drawer for seamless showcase loads",
+          "Removed competing showcase wrapper fades and gated component page-load intros across 6 components for zero frame jumps",
+          "Moved showcase media to dedicated edge CDN delivery and refreshed README with animated previews",
+          "Refined milestone changelog cards with smoother borders, silkier open/close motion, and React Built-in badges",
+        ],
+      },
       {
         label: "Morph Grid",
         slug: "morph-grid",
@@ -89,7 +98,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
           "Rebuilt layout into a center-top artwork stage above a bottom hemisphere vertical track dial",
           "Added dual-deck cosine crossfades, 15s peak-hook previews with Full Song toggle, and reactive 36-bar waveform scrubber",
           "Added 8-bar micro-fader volume control, velocity-aware mechanical scroll haptic ratchet, and smooth hover-focus stage dim",
-          "Added 15-second idle sanctuary mode that retracts the dial and glides artwork to center until pointer or wheel wake",
+          "Added zero-blip ceremonial load choreography and 15-second idle sanctuary mode until pointer or wheel wake",
         ],
       },
       {
@@ -111,22 +120,14 @@ export const RELEASES_DATA: ReleaseEntry[] = [
           "Added calm full-gallery darkroom slide stepping, hairline arrows, 4 damped live controls, and zero-stutter GPU/raycast fast paths",
         ],
       },
-      {
-        label: "Site & Docs",
-        items: [
-          "Moved showcase media to dedicated edge CDN delivery for faster loads and leaner builds",
-          "Updated component info sheet to display a proper React Built-in badge and icon for zero-dependency components",
-          "Polished Dock Navbar interactions and refreshed repository README with animated component previews",
-        ],
-      },
     ],
     items: [
+      "Site & Docs: Added hover chunk prefetching, zero-jump page-load entrance timing across 6 components, edge CDN media delivery, and silkier milestone changelog cards",
       "Morph Grid: Reworked Optic Grid into a centered 50% contact-strip gallery with single-seed shutter emergence, distance-coupled FLIP morphs, GPU bell-curve filters, and scale-unified click-to-gather focus",
       "Linen Scroll: Reworked Paper Curve into an exhibition linen scroll feed with diagonal cylindrical curvature, curved glide-in entry, velvety idle waves, and tabletop cloth folds",
-      "Tracklist Gallery: Rebuilt into a bottom hemisphere vertical track dial with gapless dual-deck crossfades, reactive waveform scrubber, micro-fader volume, haptic ratchet, and idle sanctuary mode",
+      "Tracklist Gallery: Rebuilt into a bottom hemisphere vertical track dial with gapless dual-deck crossfades, reactive waveform scrubber, micro-fader volume, haptic ratchet, ceremonial load, and idle sanctuary mode",
       "Hover Shelf: Reworked Accordion Wall with concave 4-corner portraits, critically-damped spring glides, 3-beat load, and live controls",
       "Sphere Gallery: Rebuilt into a 72-plate obsidian dome with 5s spin-down plunge, Orbital Spiral Fresnel optics, inward iris-crawl 3D unbend select, calm full-gallery stepping, and 4 live controls",
-      "Site & Docs: Switched showcase media to edge CDN delivery, added React Built-in dependency badge, polished Dock Navbar, and updated README previews",
     ],
   },
   {

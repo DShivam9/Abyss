@@ -15,7 +15,7 @@ An endless horizontal reel where photos peek through bold letter cutouts. Scroll
 | Layout Size       | Fits inside its container                                                            |
 | Touch Support     | Swipe across the strip to glide through cards; metaball hover effects skip on touch. |
 | Reduced Motion    | Disables automatic drift and skips the opening intro glide.                          |
-| Page Weight       | Medium (9.9 KB gzip)                                                                 |
+| Page Weight       | Medium (10 KB gzip)                                                                  |
 | External Packages | `lenis` (^1.1.13)                                                                    |
 
 ## Install
@@ -79,7 +79,7 @@ export default function Example() {
 
 | Check            | Details                                                                              |
 | ---------------- | ------------------------------------------------------------------------------------ |
-| Page weight      | Medium (9.9 KB gzip)                                                                 |
+| Page weight      | Medium (10 KB gzip)                                                                  |
 | Off-screen pause | Yes, pauses automatically when scrolled away                                         |
 | Phone load       | Medium                                                                               |
 | Reduced motion   | Disables automatic drift and skips the opening intro glide.                          |

@@ -155,7 +155,7 @@ const ORDERED_DETAILS = (
           defaultValue: "55",
         },
       ],
-      bundleWeight: { componentGzipKb: 9.9, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 10, label: "medium", heavyPeers: [] },
     },
     {
       ...linenScroll,
@@ -269,7 +269,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 5.9, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 6.3, label: "medium", heavyPeers: [] },
     },
     {
       ...morphGrid,
@@ -480,7 +480,7 @@ const ORDERED_DETAILS = (
           defaultValue: "2.0",
         },
       ],
-      bundleWeight: { componentGzipKb: 8.7, label: "heavy", heavyPeers: ["three"] },
+      bundleWeight: { componentGzipKb: 8.8, label: "heavy", heavyPeers: ["three"] },
     },
     {
       ...mosaicLoader,
@@ -881,7 +881,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 23.4, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 24.2, label: "medium", heavyPeers: [] },
     },
     {
       ...cursorFall,
@@ -1374,7 +1374,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 9.1, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 9.2, label: "medium", heavyPeers: [] },
     },
     {
       ...erosionMap,
