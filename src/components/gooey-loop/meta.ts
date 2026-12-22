@@ -24,10 +24,6 @@ export const meta: ComponentMeta = {
     "Studio portfolios showing client work in an endless strip",
     "Product teaser strips with oversized typographic masks",
   ],
-  notFor: [
-    "Pages where users need to read small paragraphs inside cards",
-    "Low-power devices if displaying dozens of active SVG filters at once",
-  ],
 
   goodToKnow: [
     "Cards scale automatically to fit the container height down to a minimum ratio of 0.52.",

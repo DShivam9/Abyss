@@ -23,10 +23,6 @@ export const meta: ComponentMeta = {
     "Product launch pages letting visitors toss visual cards across the stage",
     "Interactive brand playgrounds with zero external library overhead",
   ],
-  notFor: [
-    "Forms or dense UI panels where click-dragging selects text or buttons",
-    "Static editorial articles where falling images cover reading copy",
-  ],
 
   goodToKnow: [
     "Switch between hold-and-drag spawning and passive hover trails via interactionMode.",

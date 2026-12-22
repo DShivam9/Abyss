@@ -24,10 +24,6 @@ export const meta: ComponentMeta = {
     "Studio portfolios with many project stills to scan",
     "Photo series where visitors click into a single frame",
   ],
-  notFor: [
-    "Text-heavy case studies or long reading layouts",
-    "Compact sidebars or narrow multi-column grids",
-  ],
 
   goodToKnow: [
     "Give the wrapper an explicit height such as h-screen so the WebGL canvas fills it.",

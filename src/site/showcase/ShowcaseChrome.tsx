@@ -182,8 +182,8 @@ export function ShowcaseChrome({
           className={`studio-bottom-right-btn ${controlsOpen ? "is-open" : ""}`}
           onClick={() => setControlsOpen((prev) => !prev)}
           aria-expanded={controlsOpen}
-          aria-label={controlsOpen ? "Close live parameters" : "Open live parameters"}
-          title="Parameters (P)"
+          aria-label={controlsOpen ? "Close tuning" : "Open tuning"}
+          title="Tuning (P)"
         >
           <AnimatedSettingsIcon size={16} />
         </button>

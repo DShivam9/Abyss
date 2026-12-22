@@ -23,10 +23,6 @@ export const meta: ComponentMeta = {
     "Editorial lookbooks pairing oversized vertical spine titles with sculpted concave-corner plates",
     "Interactive hero shelves requiring silky, unhurried hover sweeps and clean mobile fallback",
   ],
-  notFor: [
-    "Catalogs with more than 15 items in one horizontal shelf",
-    "Layouts requiring multi-paragraph descriptions inside each expanded slot",
-  ],
 
   goodToKnow: [
     "Uses four radial-gradient corner masks so every concave scoop stays a crisp circular arc at any aspect ratio.",

@@ -24,10 +24,6 @@ export const meta: ComponentMeta = {
     "Photography archives where every image keeps its original shape",
     "Full-height gallery sections with interactive drag and focus",
   ],
-  notFor: [
-    "Text-heavy catalogs, product cards, or comparison tables",
-    "Pages already running several WebGL canvases at once",
-  ],
 
   goodToKnow: [
     "Give the parent container an explicit height such as 100vh.",

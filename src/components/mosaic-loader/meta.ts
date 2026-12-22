@@ -24,10 +24,6 @@ export const meta: ComponentMeta = {
     "Creative studio portfolios introducing visual work before the hero",
     "Exhibition sites where a short timed prelude sets the mood",
   ],
-  notFor: [
-    "Repeat-visit web apps or dashboards where preloaders slow users down",
-    "Small inline cards or narrow sidebar containers",
-  ],
 
   goodToKnow: [
     "Use onComplete to unmount the loader or trigger your page entrance once the curtain finishes.",

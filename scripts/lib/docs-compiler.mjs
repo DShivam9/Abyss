@@ -496,25 +496,15 @@ export function compileComponentMarkdown({ slug, meta, props, bundleWeight, site
 
   // When to Use
   const goodFor = Array.isArray(meta.goodFor) ? meta.goodFor : [];
-  const notFor = Array.isArray(meta.notFor) ? meta.notFor : [];
 
-  if (goodFor.length > 0 || notFor.length > 0) {
+  if (goodFor.length > 0) {
     lines.push("## When to Use");
     lines.push("");
-    if (goodFor.length > 0) {
-      lines.push("**Good for:**");
-      for (const item of goodFor) {
-        lines.push(`- ${item}`);
-      }
-      lines.push("");
+    lines.push("**Good for:**");
+    for (const item of goodFor) {
+      lines.push(`- ${item}`);
     }
-    if (notFor.length > 0) {
-      lines.push("**Not ideal for:**");
-      for (const item of notFor) {
-        lines.push(`- ${item}`);
-      }
-      lines.push("");
-    }
+    lines.push("");
   }
 
   // Settings (Props)

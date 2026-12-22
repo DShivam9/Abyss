@@ -24,10 +24,6 @@ export const meta: ComponentMeta = {
     "Long-form editorial stories with a dramatic visual chapter break",
     "Case studies revealing supporting work around a finished centerpiece",
   ],
-  notFor: [
-    "Short pages without enough vertical room for a pinned scroll track",
-    "Interactive galleries where visitors need to click individual images",
-  ],
 
   goodToKnow: [
     "Uses a 2800px pinned scroll distance so give the section room inside a scrollable container or page.",

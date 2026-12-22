@@ -19,10 +19,6 @@ export const meta: ComponentMeta = {
     "Festival or event lineups visitors can spin through",
     "Product showcases grouping items around one core theme",
   ],
-  notFor: [
-    "Text-heavy articles where visitors need to read paragraphs",
-    "Lists with tiny mobile cards or dense copy",
-  ],
 
   peerDependencies: {
     three: "^0.168.0",

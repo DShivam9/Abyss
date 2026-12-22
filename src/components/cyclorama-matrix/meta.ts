@@ -19,10 +19,6 @@ export const meta: ComponentMeta = {
     "Film or photography catalogs visitors can pan freely",
     "Music releases combining album art and short looping clips",
   ],
-  notFor: [
-    "Long-form reading layouts or text-first landing pages",
-    "Small inline widgets without full-screen breathing room",
-  ],
 
   peerDependencies: {
     three: "^0.168.0",

@@ -24,10 +24,6 @@ export const meta: ComponentMeta = {
     "Architecture, fashion, and studio monographs combining stills and ambient clips",
     "Long-form visual essays that need tactile depth without heavy page chrome",
   ],
-  notFor: [
-    "Interactive HTML forms or clickable UI buttons rendered directly over plates",
-    "Pages that cannot spare a WebGL canvas context",
-  ],
 
   goodToKnow: [
     "Renders inside its own scrollable container, so give the wrapper a defined height such as h-screen.",

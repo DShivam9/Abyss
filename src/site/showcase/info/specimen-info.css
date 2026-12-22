@@ -743,17 +743,7 @@ html[data-theme="light"] .info-secondary-copy:hover:not(:disabled) {
   }
 }
 
-/* --- 7. Good for / Not for --- */
-
-.info-fit-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
-}
-
-.info-fit-grid.has-both {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
+/* --- 7. Good for --- */
 
 .info-fit-col {
   display: flex;
@@ -791,21 +781,21 @@ html[data-theme="light"] .info-secondary-copy:hover:not(:disabled) {
   background: var(--info-subtle);
 }
 
-.info-list.is-not-for .info-list-item {
-  color: var(--info-muted);
+.info-list.is-good-for .info-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding-left: 0;
 }
 
-.info-list.is-not-for .info-list-item::before {
-  content: "×";
-  top: 0;
-  left: 0;
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background: transparent;
+.info-list.is-good-for .info-list-item::before {
+  display: none;
+}
+
+.info-good-for-icon {
+  flex-shrink: 0;
+  margin-top: 0.38em;
   color: var(--info-subtle);
-  font-size: 0.9rem;
-  line-height: 1.68;
 }
 
 /* --- 8. Settings (Airy 2-column prop rows) --- */
