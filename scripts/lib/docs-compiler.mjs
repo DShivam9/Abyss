@@ -571,6 +571,18 @@ export function compileComponentMarkdown({ slug, meta, props, bundleWeight, site
     lines.push("");
   }
 
+  // Inspired From
+  if (meta.credit && meta.credit.name) {
+    lines.push("## Inspired From");
+    lines.push("");
+    const creditLabel = meta.credit.url
+      ? `[${meta.credit.name}](${meta.credit.url})`
+      : meta.credit.name;
+    const creditNote = meta.credit.note ? `: ${meta.credit.note}` : "";
+    lines.push(`- ${creditLabel}${creditNote}`);
+    lines.push("");
+  }
+
   // Changelog (strictly last)
   if (sortedUpdates.length > 0) {
     lines.push("## Changelog");

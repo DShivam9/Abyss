@@ -3,6 +3,32 @@
   "name": "abyss",
   "items": [
     {
+      "name": "ascii-motion",
+      "title": "AsciiMotion",
+      "label": "ASCII Motion",
+      "description": "Turns a looping video or photograph into living ASCII characters. Opens with a slow center-out bloom and pixel title, while moving your pointer leaves a smooth fluid trail across the letters.",
+      "type": "section",
+      "sizing": "contained",
+      "dependencies": ["three@^0.168.0"],
+      "files": ["index.tsx", "config.ts", "helpers.ts", "use-ascii-canvas.ts", "styles.module.css"],
+      "tags": ["ASCII", "Three.js", "Shaders", "Fluid", "Video"],
+      "added": "2026-08-07",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Made standalone by removing shared engine imports."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Paused background animation when off screen or switching tabs."
+        },
+        {
+          "date": "2026-12-23",
+          "note": "Rebuilt as ASCII Motion with looping eye video, center-out load reveal, pixel title, and fluid pointer wake."
+        }
+      ]
+    },
+    {
       "name": "cascade-gallery",
       "title": "CascadeGallery",
       "label": "Cascade Gallery",
@@ -416,34 +442,6 @@
         {
           "date": "2026-11-27",
           "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
-        }
-      ]
-    },
-    {
-      "name": "ripple-scramble",
-      "title": "RippleScramble",
-      "label": "Ripple Scramble",
-      "description": "A dense wall of typography rendered on HTML5 Canvas. Clicking anywhere sends a circular wave outward that scrambles letters into symbols and lifts them slightly before resolving back into crisp text.",
-      "type": "element",
-      "sizing": "contained",
-      "dependencies": [],
-      "files": [
-        "index.tsx",
-        "config.ts",
-        "helpers.ts",
-        "use-ripple-canvas.ts",
-        "styles.module.css"
-      ],
-      "tags": ["Typography", "Canvas 2D", "Glyphs", "Ripple", "Click"],
-      "added": "2026-08-07",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine imports."
-        },
-        {
-          "date": "2026-11-29",
-          "note": "Wake/sleep canvas loop, visibilitychange, ResizeObserver, dpr prop."
         }
       ]
     },

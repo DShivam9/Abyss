@@ -22,7 +22,7 @@ const COMPONENT_LOADERS: Record<string, () => Promise<unknown>> = {
   "hover-media-stream": () => import("@/components/hover-media-stream"),
   "tracklist-gallery": () => import("@/components/tracklist-gallery"),
   "cursor-fall": () => import("@/components/cursor-fall"),
-  "ripple-scramble": () => import("@/components/ripple-scramble"),
+  "ascii-motion": () => import("@/components/ascii-motion"),
   "sphere-gallery": () => import("@/components/sphere-gallery"),
   "gravity-cursor": () => import("@/components/gravity-cursor"),
   "parallax-bleed": () => import("@/components/parallax-bleed"),
@@ -102,7 +102,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "ripple-scramble": dynamic(() => import("@/components/ripple-scramble"), {
+  "ascii-motion": dynamic(() => import("@/components/ascii-motion"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

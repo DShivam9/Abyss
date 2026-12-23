@@ -1,4 +1,5 @@
 // AUTO-GENERATED. Do not edit. Run `node scripts/generate-source-map.mjs` to regenerate.
+import { meta as asciiMotion } from "@/components/ascii-motion/meta";
 import { meta as cascadeGallery } from "@/components/cascade-gallery/meta";
 import { meta as counterReel } from "@/components/counter-reel/meta";
 import { meta as cursorFall } from "@/components/cursor-fall/meta";
@@ -16,7 +17,6 @@ import { meta as logoFolio } from "@/components/logo-folio/meta";
 import { meta as morphGrid } from "@/components/morph-grid/meta";
 import { meta as mosaicLoader } from "@/components/mosaic-loader/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
-import { meta as rippleScramble } from "@/components/ripple-scramble/meta";
 import { meta as scrollExpand } from "@/components/scroll-expand/meta";
 import { meta as sphereGallery } from "@/components/sphere-gallery/meta";
 import { meta as themeToggleRedesign } from "@/components/theme-toggle-redesign/meta";
@@ -315,7 +315,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 11.9, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 12, label: "medium", heavyPeers: [] },
     },
     {
       ...morphGrid,
@@ -1027,7 +1027,7 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 6.4, label: "heavy", heavyPeers: ["three"] },
     },
     {
-      ...rippleScramble,
+      ...asciiMotion,
       props: [
         {
           key: "className",
@@ -1043,62 +1043,79 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
         {
+          key: "mediaType",
+          required: false,
+          typeLabel: "AsciiMediaType",
+          description: "Switch between the default looping eye video and photograph source.",
+          optionsLabel: "video, image",
+          defaultValue: '"video"',
+        },
+        {
+          key: "title",
+          required: false,
+          typeLabel: "string",
+          description:
+            'Pixel-styled display title overlaid at the bottom of the stage. Pass "" to hide.',
+          defaultValue: '"ASCII MOTION"',
+          isContent: true,
+        },
+        {
+          key: "videoSrc",
+          required: false,
+          typeLabel: "string",
+          description: 'Looping video URL rendered when mediaType is "video".',
+          defaultValue: '"/components/ascii-motion/eye-loop.mp4"',
+          isContent: true,
+        },
+        {
+          key: "imageAlt",
+          required: false,
+          typeLabel: "string",
+          description: "Accessible description of the ASCII scene.",
+          defaultValue: '"Macro human eye opening and closing rendered in real-time WebGL ASCII"',
+          isContent: true,
+        },
+        {
           key: "dpr",
           required: false,
           typeLabel: "number",
-          description: "Maximum device pixel ratio for the 2D canvas, capped at 2.",
+          description: "Maximum device pixel ratio for WebGL rendering, capped at 2.",
           defaultValue: "2",
         },
         {
-          key: "variant",
-          required: false,
-          typeLabel: "RippleScrambleVariant",
-          description: "Color theme and scramble glyph character set.",
-          optionsLabel: "classic, editorial, matrix, nebula",
-          defaultValue: '"classic"',
-        },
-        {
-          key: "waveSpeed",
+          key: "cellSize",
           required: false,
           typeLabel: "number",
-          description: "Outward expansion speed of click ripples in pixels per second.",
-          optionsLabel: "400px/s to 2000px/s",
-          defaultValue: "950",
+          description: "Size of each ASCII character cell in CSS pixels.",
+          optionsLabel: "8px to 18px",
+          defaultValue: "10",
         },
         {
-          key: "scrambleDuration",
+          key: "hoverRadius",
           required: false,
           typeLabel: "number",
-          description: "Milliseconds a letter stays scrambled before resolving back.",
-          optionsLabel: "80ms to 800ms",
-          defaultValue: "340",
+          description: "Radius in pixels of the fluid pointer wake.",
+          optionsLabel: "100px to 320px",
+          defaultValue: "200",
         },
         {
-          key: "fontSize",
+          key: "wakeIntensity",
           required: false,
           typeLabel: "number",
-          description: "Font size in pixels for the canvas typography grid.",
-          optionsLabel: "24px to 28px",
-          defaultValue: "24",
+          description: "Strength of the GPU fluid wake glyph response.",
+          optionsLabel: "0.4x to 2.2x",
+          defaultValue: "1.0",
         },
         {
-          key: "lineHeightScale",
+          key: "zoom",
           required: false,
           typeLabel: "number",
-          description: "Vertical line-height multiplier between rows of text.",
-          optionsLabel: "1.3x to 2.2x",
-          defaultValue: "1.65",
-        },
-        {
-          key: "staticOpacity",
-          required: false,
-          typeLabel: "number",
-          description: "Resting text opacity when no wave is passing through.",
-          optionsLabel: "0.1 to 0.8",
-          defaultValue: "0.32",
+          description: "Scales the ASCII grid, wake radius, and title together like browser zoom.",
+          optionsLabel: "0.6x to 2x",
+          defaultValue: "1.0",
         },
       ],
-      bundleWeight: { componentGzipKb: 8.1, label: "light", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 15.2, label: "heavy", heavyPeers: ["three"] },
     },
     {
       ...sphereGallery,

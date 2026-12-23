@@ -582,35 +582,46 @@ export function SpecimenInfoSheet({
         </div>
       </section>
 
-      {/* Colophon — Credits */}
-      <section className="info-section info-colophon" aria-label="Credits">
-        <h2 className="info-heading">Credits</h2>
+      {/* Colophon — Inspired from */}
+      <section className="info-section info-colophon" aria-label="Inspired from">
+        <h2 className="info-heading">Inspired from</h2>
 
         {component.credit && (
-          <p className="info-colophon-credit">
-            Inspired by{" "}
-            {component.credit.url ? (
-              <a
-                href={component.credit.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="info-colophon-link"
-              >
-                <span>{component.credit.name}</span>
-                <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
-              </a>
-            ) : (
-              <strong>{component.credit.name}</strong>
-            )}
-            {component.credit.note ? ` — ${component.credit.note}` : ""}
-          </p>
+          <div className="info-inspired-list">
+            <div className="info-inspired-row">
+              {component.credit.url ? (
+                <a
+                  href={component.credit.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="info-inspired-source"
+                >
+                  <span className="info-inspired-name">{component.credit.name}</span>
+                  <span className="info-metric-leader" aria-hidden="true" />
+                  <span className="info-inspired-domain">
+                    <span>
+                      {component.credit.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                    </span>
+                    <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                </a>
+              ) : (
+                <div className="info-inspired-source">
+                  <span className="info-inspired-name">{component.credit.name}</span>
+                </div>
+              )}
+              {component.credit.note && (
+                <p className="info-inspired-note">{component.credit.note}</p>
+              )}
+            </div>
+          </div>
         )}
 
         <p className="info-colophon-copy">
-          Every piece in this library starts from studying standout motion work across the web,
-          rebuilt from scratch with clean architecture and extra controls so you can ship it
-          directly. Original ideas belong to the studios and engineers who pioneered them. If a
-          credit is missing or deserves a link, reach out and it goes up right away.
+          Every component here is rebuilt from scratch after studying standout motion work across
+          the web, with clean controls so you can ship it directly. Original ideas belong to the
+          studios and engineers who pioneered them. If a credit is missing, reach out and it goes up
+          right away.
         </p>
       </section>
 

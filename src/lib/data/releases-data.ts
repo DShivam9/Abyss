@@ -55,6 +55,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     summary:
       "Ongoing v1.0 upgrade pass reworking and elevating existing components with studio-grade motion, zero-reflow performance, and refined site polish.",
     affectedSlugs: [
+      "ascii-motion",
       "scroll-expand",
       "dark-mirror-aisle",
       "sphere-gallery",
@@ -72,6 +73,17 @@ export const RELEASES_DATA: ReleaseEntry[] = [
           "Moved showcase media to edge CDN delivery with faster, lighter image and video assets",
           "Renamed Parameters popover to Tuning with smooth animated reset across controls",
           "Simplified component info sheets and upgraded Good for bullets to crisp checkmarks",
+          "Redesigned component Inspired from section with dotted-leader reference links",
+        ],
+      },
+      {
+        label: "ASCII Motion",
+        slug: "ascii-motion",
+        items: [
+          "Renamed Ripple Scramble to ASCII Motion with live eye video and photo modes",
+          "Added center-out almond load reveal, pixel title, and weighted depth particles",
+          "Added cursor-reactive iris color and smooth fluid pointer wake across ASCII glyphs",
+          "Added Source, Zoom, Cell Size, Fluid Radius, and Fluid Intensity controls",
         ],
       },
       {
