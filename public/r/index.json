@@ -420,28 +420,6 @@
       ]
     },
     {
-      "name": "polyptych-formation",
-      "title": "PolyptychFormation",
-      "label": "Polyptych Formation",
-      "description": "Opens with a center shutter and stacked title lines, then pins while you scroll to pull surrounding photo panels inward into a balanced multi-frame grid.",
-      "type": "section",
-      "sizing": "contained",
-      "dependencies": ["gsap@^3.12.5", "lenis@^1.1.13"],
-      "files": ["index.tsx", "use-polyptych-scroll.ts", "config.ts", "styles.module.css"],
-      "tags": ["GSAP", "ScrollTrigger", "Lenis", "Photo Grid", "Pinned Scroll"],
-      "added": "2026-09-26",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine imports."
-        },
-        {
-          "date": "2026-11-29",
-          "note": "Extract scroll hook, container units, reduced motion, and lenis peer dep."
-        }
-      ]
-    },
-    {
       "name": "ripple-scramble",
       "title": "RippleScramble",
       "label": "Ripple Scramble",
@@ -466,6 +444,38 @@
         {
           "date": "2026-11-29",
           "note": "Wake/sleep canvas loop, visibilitychange, ResizeObserver, dpr prop."
+        }
+      ]
+    },
+    {
+      "name": "scroll-expand",
+      "title": "ScrollExpand",
+      "label": "Scroll Expand",
+      "description": "Opens with a per-word display reveal and inline formation switcher (Center, Pinwheel, Cascade, Arch), scrolls a single photograph smoothly into view with subtle window parallax, then expands into full-bleed with a word-by-word closing beat.",
+      "type": "section",
+      "sizing": "contained",
+      "dependencies": ["gsap@^3.12.5"],
+      "files": [
+        "index.tsx",
+        "use-scroll-expand.ts",
+        "formations.ts",
+        "config.ts",
+        "styles.module.css"
+      ],
+      "tags": ["GSAP", "SVG Mask", "Virtual Scroll", "Photo Grid", "Cinema Reveal"],
+      "added": "2026-09-26",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Made standalone by removing shared engine imports."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Extract scroll hook, container units, reduced motion, and peer dependencies."
+        },
+        {
+          "date": "2026-12-23",
+          "note": "Renamed Polyptych Formation to Scroll Expand with four switchable formations (Center, Pinwheel, Cascade, Arch), two-stage damped scroll, per-word reveals, and live controls."
         }
       ]
     },

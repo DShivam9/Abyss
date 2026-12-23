@@ -16,8 +16,8 @@ import { meta as logoFolio } from "@/components/logo-folio/meta";
 import { meta as morphGrid } from "@/components/morph-grid/meta";
 import { meta as mosaicLoader } from "@/components/mosaic-loader/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
-import { meta as polyptychFormation } from "@/components/polyptych-formation/meta";
 import { meta as rippleScramble } from "@/components/ripple-scramble/meta";
+import { meta as scrollExpand } from "@/components/scroll-expand/meta";
 import { meta as sphereGallery } from "@/components/sphere-gallery/meta";
 import { meta as themeToggleRedesign } from "@/components/theme-toggle-redesign/meta";
 import { meta as tracklistGallery } from "@/components/tracklist-gallery/meta";
@@ -226,34 +226,80 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 13.3, label: "heavy", heavyPeers: ["three"] },
     },
     {
-      posterSrc: "/components/polyptych-formation/preview-poster.webp",
-      videoSrc: "/components/polyptych-formation/preview.mp4",
-      ...polyptychFormation,
+      videoSrc: "/components/scroll-expand/preview.mp4",
+      ...scrollExpand,
       props: [
+        {
+          key: "imageAlt",
+          required: false,
+          typeLabel: "string",
+          description: "Accessible description for the unified composition image.",
+          isContent: true,
+        },
         {
           key: "items",
           required: false,
-          typeLabel: "PolyptychItem[]",
+          typeLabel: "ScrollExpandItem[]",
+          description: "Optional item override when supplying a hero photograph via array.",
+          isContent: true,
+        },
+        {
+          key: "headline",
+          required: false,
+          typeLabel: "string",
+          description: "Opening title displayed before scrolling begins.",
+          defaultValue: "DEFAULT_HEADLINE",
+          isContent: true,
+        },
+        {
+          key: "scrollPrompt",
+          required: false,
+          typeLabel: "string",
+          description: "Scroll instruction displayed beneath the opening title.",
+          defaultValue: "DEFAULT_SCROLL_PROMPT",
+          isContent: true,
+        },
+        {
+          key: "outroHeadline",
+          required: false,
+          typeLabel: "string",
           description:
-            "Seven photo panel items mapped by role (hero, midLeft, midRight, topLeft, topRight, bottomLeft, bottomRight).",
-          defaultValue: "DEFAULT_POLYPTYCH_ITEMS",
+            "Closing editorial phrase revealed word by word as you scroll past full-bleed.",
           isContent: true,
         },
         {
-          key: "introLines",
+          key: "variant",
           required: false,
-          typeLabel: "string[]",
-          description: "Lines displayed on the opening placard before scroll compression begins.",
-          defaultValue: "DEFAULT_INTRO_LINES",
-          isContent: true,
+          typeLabel: "ScrollExpandVariant",
+          description:
+            "Starting formation layout: Center (1), Pinwheel (2), Cascade (3), or Arch (4).",
+          optionsLabel: "center, pinwheel, cascade, arch",
+          defaultValue: '"center"',
         },
         {
-          key: "outroLines",
+          key: "panelGap",
           required: false,
-          typeLabel: "string[]",
-          description: "Lines revealed after the panels finish compressing into alignment.",
-          defaultValue: "DEFAULT_OUTRO_LINES",
-          isContent: true,
+          typeLabel: "number",
+          description: "Dark gutter spacing between split panels in pixels.",
+          optionsLabel: "6px to 28px",
+          defaultValue: "14",
+        },
+        {
+          key: "heroSpan",
+          required: false,
+          typeLabel: "number",
+          description:
+            "Starting width of the center hero panel as a percentage of container width.",
+          optionsLabel: "38% to 60%",
+          defaultValue: "50",
+        },
+        {
+          key: "parallaxDepth",
+          required: false,
+          typeLabel: "number",
+          description: "Vertical parallax intensity across the split frames and full-bleed photo.",
+          optionsLabel: "0x to 1.8x",
+          defaultValue: "1.0",
         },
         {
           key: "className",
@@ -269,7 +315,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 6.3, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 11.9, label: "medium", heavyPeers: [] },
     },
     {
       ...morphGrid,

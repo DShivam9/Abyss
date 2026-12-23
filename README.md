@@ -19,7 +19,7 @@
   <tr>
     <td colspan="2"><a href="https://abssy.vercel.app/components/gimbal-stream"><img src=".github/readme/gimbal-stream.webp" alt="Gimbal Stream" /></a></td>
     <td colspan="2"><a href="https://abssy.vercel.app/components/cyclorama-matrix"><img src=".github/readme/cyclorama-matrix.webp" alt="Cyclorama Matrix" /></a></td>
-    <td colspan="2"><a href="https://abssy.vercel.app/components/polyptych-formation"><img src=".github/readme/polyptych-formation.webp" alt="Polyptych Formation" /></a></td>
+    <td colspan="2"><a href="https://abssy.vercel.app/components/scroll-expand"><img src=".github/readme/scroll-expand.webp" alt="Scroll Expand" /></a></td>
   </tr>
   <tr>
     <td colspan="3"><a href="https://abssy.vercel.app/components/logo-folio"><img src=".github/readme/logo-folio.webp" alt="Logo Folio" /></a></td>

@@ -99,6 +99,16 @@ const nextConfig: NextConfig = {
         destination: "/preview/dark-mirror-aisle",
         permanent: true,
       },
+      {
+        source: "/components/polyptych-formation",
+        destination: "/components/scroll-expand",
+        permanent: true,
+      },
+      {
+        source: "/preview/polyptych-formation",
+        destination: "/preview/scroll-expand",
+        permanent: true,
+      },
       ...(USE_REMOTE_MEDIA
         ? [
             {

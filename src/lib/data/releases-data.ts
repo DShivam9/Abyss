@@ -44,8 +44,8 @@ export interface ReleaseEntry {
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
     id: "commit-49",
-    date: "2026-12-22",
-    displayDate: "Dec 22, 2026 • Branch Preview",
+    date: "2026-12-23",
+    displayDate: "Dec 23, 2026 • Branch Preview",
     tags: ["IMPROVEMENT", "MAJOR"],
     milestone: {
       version: "v1.0",
@@ -55,6 +55,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     summary:
       "Ongoing v1.0 upgrade pass reworking and elevating existing components with studio-grade motion, zero-reflow performance, and refined site polish.",
     affectedSlugs: [
+      "scroll-expand",
       "dark-mirror-aisle",
       "sphere-gallery",
       "morph-grid",
@@ -71,6 +72,16 @@ export const RELEASES_DATA: ReleaseEntry[] = [
           "Moved showcase media to edge CDN delivery with faster, lighter image and video assets",
           "Renamed Parameters popover to Tuning with smooth animated reset across controls",
           "Simplified component info sheets and upgraded Good for bullets to crisp checkmarks",
+        ],
+      },
+      {
+        label: "Scroll Expand",
+        slug: "scroll-expand",
+        items: [
+          "Renamed Polyptych Formation to Scroll Expand with a per-word opening reveal",
+          "Added four switchable formations: Center, Pinwheel, Cascade, and Arch",
+          "Added smooth damped scroll, internal photo parallax, and word-by-word closing text",
+          "Added live Formation, Panel Gap, Hero Span, and Parallax Depth controls",
         ],
       },
       {
@@ -135,6 +146,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     ],
     items: [
       "Site & Docs: Added hover chunk prefetching, zero-jump page-load entrance timing across 6 components, edge CDN media delivery, and silkier milestone changelog cards",
+      "Scroll Expand: Reworked Polyptych Formation with four switchable formations, smooth damped scroll, internal photo parallax, and per-word reveals",
       "Morph Grid: Reworked Optic Grid into a centered 50% contact-strip gallery with single-seed shutter emergence, distance-coupled FLIP morphs, GPU bell-curve filters, and scale-unified click-to-gather focus",
       "Linen Scroll: Reworked Paper Curve into an exhibition linen scroll feed with diagonal cylindrical curvature, curved glide-in entry, velvety idle waves, and tabletop cloth folds",
       "Tracklist Gallery: Rebuilt into a bottom hemisphere vertical track dial with gapless dual-deck crossfades, reactive waveform scrubber, micro-fader volume, haptic ratchet, ceremonial load, and idle sanctuary mode",

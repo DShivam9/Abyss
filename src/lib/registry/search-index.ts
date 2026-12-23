@@ -31,11 +31,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["Three.js", "WebGL", "Lenis", "Editorial", "Gallery", "Video"],
   },
   {
-    slug: "polyptych-formation",
-    label: "Polyptych Formation",
-    subtitle: "Pinned scroll reveal compressing multi-panel photos",
-    desc: "Opens with a center shutter and stacked title lines, then pins while you scroll to pull surrounding photo panels inward into a balanced multi-frame grid.",
-    tags: ["GSAP", "ScrollTrigger", "Lenis", "Photo Grid", "Pinned Scroll"],
+    slug: "scroll-expand",
+    label: "Scroll Expand",
+    subtitle: "Split photo formations expanding smoothly into one full-bleed frame",
+    desc: "Opens with a per-word display reveal and inline formation switcher (Center, Pinwheel, Cascade, Arch), scrolls a single photograph smoothly into view with subtle window parallax, then expands into full-bleed with a word-by-word closing beat.",
+    tags: ["GSAP", "SVG Mask", "Virtual Scroll", "Photo Grid", "Cinema Reveal"],
   },
   {
     slug: "morph-grid",

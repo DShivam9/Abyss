@@ -11,7 +11,7 @@ const COMPONENT_LOADERS: Record<string, () => Promise<unknown>> = {
   "logo-folio": () => import("@/components/logo-folio"),
   "gooey-loop": () => import("@/components/gooey-loop"),
   "linen-scroll": () => import("@/components/linen-scroll"),
-  "polyptych-formation": () => import("@/components/polyptych-formation"),
+  "scroll-expand": () => import("@/components/scroll-expand"),
   "morph-grid": () => import("@/components/morph-grid"),
   "cyclorama-matrix": () => import("@/components/cyclorama-matrix"),
   "dark-mirror-aisle": () => import("@/components/dark-mirror-aisle"),
@@ -58,7 +58,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "polyptych-formation": dynamic(() => import("@/components/polyptych-formation"), {
+  "scroll-expand": dynamic(() => import("@/components/scroll-expand"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),
