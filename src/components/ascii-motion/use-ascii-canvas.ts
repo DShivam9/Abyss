@@ -521,16 +521,15 @@ export function useAsciiCanvas({
     };
 
     // Load both video & image into one persistent WebGL context for zero-blip switching
+    // Always set crossOrigin BEFORE src so production CDN redirects (R2) pass WebGL2 texImage2D CORS
     if (videoSrc) {
       videoEl = document.createElement("video");
-      videoEl.src = videoSrc;
+      videoEl.crossOrigin = "anonymous";
       videoEl.loop = true;
       videoEl.muted = true;
       videoEl.playsInline = true;
       videoEl.preload = mediaTypeRef.current === "video" ? "auto" : "metadata";
-      if (/^https?:\/\//i.test(videoSrc)) {
-        videoEl.crossOrigin = "anonymous";
-      }
+      videoEl.src = videoSrc;
       videoTexture = new THREE.VideoTexture(videoEl);
       videoTexture.minFilter = THREE.LinearFilter;
       videoTexture.magFilter = THREE.LinearFilter;
@@ -546,9 +545,7 @@ export function useAsciiCanvas({
 
     if (imageSrc) {
       imageEl = new Image();
-      if (/^https?:\/\//i.test(imageSrc)) {
-        imageEl.crossOrigin = "anonymous";
-      }
+      imageEl.crossOrigin = "anonymous";
       imageEl.src = imageSrc;
       imageEl.addEventListener("load", handleImageReady);
       if (imageEl.complete && imageEl.naturalWidth > 0) handleImageReady();
