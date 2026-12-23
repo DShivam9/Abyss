@@ -56,7 +56,7 @@ export function ComponentStage({
   );
 
   let layout: React.ReactNode;
-  if (slug === "polyptych-formation") {
+  if (slug === "scroll-expand") {
     layout = (
       <div className="relative w-full h-full min-h-screen" style={{ backgroundColor: bgColor }}>
         {element}

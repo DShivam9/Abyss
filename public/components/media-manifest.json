@@ -1142,6 +1142,26 @@
       "size": 114056,
       "sha256": "4fb6c5579788ae00"
     },
+    "components/scroll-expand/arch.webp": {
+      "size": 244322,
+      "sha256": "713fa03c4a89a737"
+    },
+    "components/scroll-expand/cascade.webp": {
+      "size": 226558,
+      "sha256": "d47d8cdd9d1a0b14"
+    },
+    "components/scroll-expand/center.webp": {
+      "size": 116436,
+      "sha256": "f26550c485400784"
+    },
+    "components/scroll-expand/pinwheel.webp": {
+      "size": 373324,
+      "sha256": "b0eca64255167b0a"
+    },
+    "components/scroll-expand/preview.mp4": {
+      "size": 3477214,
+      "sha256": "eb3e446284c1c460"
+    },
     "components/sphere-gallery/image-01.webp": {
       "size": 326302,
       "sha256": "534082bbab845504"

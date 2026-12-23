@@ -22,10 +22,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/linen-scroll/docs.md
   - Registry: https://abssy.vercel.app/r/linen-scroll.json
   - Summary: Centered editorial photo and video plates glide along varied diagonal axes with axis-matched cylindrical curvature, weighted scroll exhale, smooth velvety idle waves, and compression-buckled tabletop cloth folds under the pointer.
-- **Polyptych Formation** (Pinned scroll reveal compressing multi-panel photos)
-  - Docs: https://abssy.vercel.app/components/polyptych-formation/docs.md
-  - Registry: https://abssy.vercel.app/r/polyptych-formation.json
-  - Summary: Opens with a center shutter and stacked title lines, then pins while you scroll to pull surrounding photo panels inward into a balanced multi-frame grid.
+- **Scroll Expand** (Split photo formations expanding smoothly into one full-bleed frame)
+  - Docs: https://abssy.vercel.app/components/scroll-expand/docs.md
+  - Registry: https://abssy.vercel.app/r/scroll-expand.json
+  - Summary: Opens with a per-word display reveal and inline formation switcher (Center, Pinwheel, Cascade, Arch), scrolls a single photograph smoothly into view with subtle window parallax, then expands into full-bleed with a word-by-word closing beat.
 - **Morph Grid** (Scale-Morphing Editorial Grid & Center-Gather Cluster)
   - Docs: https://abssy.vercel.app/components/morph-grid/docs.md
   - Registry: https://abssy.vercel.app/r/morph-grid.json
