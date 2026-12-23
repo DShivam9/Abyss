@@ -108,11 +108,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["Three.js", "WebGL", "Cursor", "3D", "Physics"],
   },
   {
-    slug: "ripple-scramble",
-    label: "Ripple Scramble",
-    subtitle: "Canvas text field with click shockwave glyph scramble",
-    desc: "A dense wall of typography rendered on HTML5 Canvas. Clicking anywhere sends a circular wave outward that scrambles letters into symbols and lifts them slightly before resolving back into crisp text.",
-    tags: ["Typography", "Canvas 2D", "Glyphs", "Ripple", "Click"],
+    slug: "ascii-motion",
+    label: "ASCII Motion",
+    subtitle: "Fluid ASCII video and photo stage",
+    desc: "Turns a looping video or photograph into living ASCII characters. Opens with a slow center-out bloom and pixel title, while moving your pointer leaves a smooth fluid trail across the letters.",
+    tags: ["ASCII", "Three.js", "Shaders", "Fluid", "Video"],
   },
   {
     slug: "sphere-gallery",

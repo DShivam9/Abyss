@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Silkscreen } from "next/font/google";
 import localFont from "next/font/local";
 
 import "./globals.css";
@@ -13,6 +13,13 @@ const MEDIA_ORIGIN = (
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const silkscreen = Silkscreen({
+  variable: "--font-pixel",
+  weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -114,7 +121,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${soehne.variable} ${neueMachina.variable} ${newBlack.variable} ${jetbrainsMono.variable}`}
+      className={`${soehne.variable} ${neueMachina.variable} ${newBlack.variable} ${jetbrainsMono.variable} ${silkscreen.variable}`}
     >
       <head>
         <link rel="preconnect" href={MEDIA_ORIGIN} crossOrigin="anonymous" />

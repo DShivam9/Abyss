@@ -2,6 +2,14 @@
   "bucket": "componentsmedia",
   "publicUrl": "https://pub-b2f0f60e3b9d480b93546548ebce63ca.r2.dev",
   "files": {
+    "components/ascii-motion/eye-loop.mp4": {
+      "size": 1150065,
+      "sha256": "e78607b69160f73f"
+    },
+    "components/ascii-motion/hero.webp": {
+      "size": 243462,
+      "sha256": "1b9d89b8b5cc63d9"
+    },
     "components/cascade-gallery/hero.webp": {
       "size": 74606,
       "sha256": "8228728a08b84d28"
