@@ -116,7 +116,7 @@ export function DockCollectionPanel({
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload={isActive ? "metadata" : "none"}
                 className="drawer-featured-video"
               />
             ) : (
@@ -125,6 +125,7 @@ export function DockCollectionPanel({
                 alt={LATEST_COMPONENT.label}
                 fill
                 sizes="420px"
+                unoptimized
                 className="drawer-featured-img"
               />
             )}

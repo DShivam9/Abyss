@@ -25,6 +25,9 @@ skills-lock.json
 public/components/**/*.mp4
 public/components/**/*.webp
 public/components/**/*.mp3
+public/components/**/*.wav
+public/components/**/*.avif
+public/components/**/*.webm
 public/components/**/*.jpg
 public/components/**/*.jpeg
 public/components/**/*.gif

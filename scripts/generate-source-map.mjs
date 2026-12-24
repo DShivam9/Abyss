@@ -306,7 +306,11 @@ import type { ComponentDetail } from "./types";
 
 ${metaImportLines}
 
-const MEDIA_BASE = (process.env.NEXT_PUBLIC_MEDIA_URL || "").replace(/\\/+$/, "");
+const DEFAULT_MEDIA_URL = "https://pub-b2f0f60e3b9d480b93546548ebce63ca.r2.dev";
+const MEDIA_BASE = (
+  process.env.NEXT_PUBLIC_MEDIA_URL ||
+  (process.env.NODE_ENV === "production" ? DEFAULT_MEDIA_URL : "")
+).replace(/\\/+$/, "");
 
 function resolveMediaPath(src?: string): string | undefined {
   if (!src || !MEDIA_BASE || src.startsWith("http")) return src;

@@ -347,6 +347,7 @@ export const CursorVideoPreview = forwardRef<CursorVideoPreviewHandle, CursorVid
                     alt=""
                     fill
                     sizes={`${width}px`}
+                    unoptimized
                     className="preview-media-img is-visible"
                   />
                 )}

@@ -269,6 +269,7 @@ export const CollectionCard = React.memo(function CollectionCard({
           fill
           sizes={sizes}
           priority={priority}
+          unoptimized
           className={`collection-card-poster ${isLoaded ? "is-loaded" : ""}`}
           onLoad={() => {
             LOADED_POSTER_SRCS.add(imageSrc);

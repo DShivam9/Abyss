@@ -112,9 +112,9 @@ const nextConfig: NextConfig = {
       ...(USE_REMOTE_MEDIA
         ? [
             {
-              source: "/components/:path*.:ext(mp4|webp|mp3|jpg|jpeg|gif|png)",
+              source: "/components/:path*.:ext(mp4|webp|mp3|wav|avif|webm|jpg|jpeg|gif|png)",
               destination: `${MEDIA_BASE_URL}/components/:path*.:ext`,
-              permanent: true,
+              permanent: false,
             },
           ]
         : []),

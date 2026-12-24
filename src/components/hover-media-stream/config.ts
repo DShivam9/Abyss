@@ -80,8 +80,8 @@ export const DEFAULT_ITEMS: StreamMediaItem[] = [
   {
     id: "item-4",
     title: "Apex Velocity",
-    mediaType: "image",
-    src: "/components/hover-media-stream/cosmos_517993684.gif",
+    mediaType: "video",
+    src: "/components/hover-media-stream/cosmos_517993684.mp4",
     palette: ["#ef4444", "#eab308", "#ef4444", "#eab308"],
   },
   {
