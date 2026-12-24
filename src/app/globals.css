@@ -184,3 +184,29 @@
     transition: transform 0.08s var(--ease-snappy);
   }
 }
+
+/* Global GlidingHoverPill text-glow sync: dim immediately on leave, warm up as spring pill arrives */
+[data-gliding-pill="true"] button,
+[data-gliding-pill="true"] a {
+  transition-property: color, opacity;
+  transition-duration: 140ms;
+  transition-timing-function: ease;
+  transition-delay: 0ms;
+}
+
+[data-gliding-pill="true"] button:hover,
+[data-gliding-pill="true"] a:hover {
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 75ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-gliding-pill="true"] button,
+  [data-gliding-pill="true"] a,
+  [data-gliding-pill="true"] button:hover,
+  [data-gliding-pill="true"] a:hover {
+    transition-duration: 0ms;
+    transition-delay: 0ms;
+  }
+}

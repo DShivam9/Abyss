@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useRef } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import {
   motion,
   useReducedMotion,
@@ -33,6 +33,16 @@ export function useGlidingHoverPill<T extends HTMLElement = HTMLDivElement>({
   const pos = useSpring(0, GLIDE_SPRING);
   const size = useSpring(0, GLIDE_SPRING);
   const opacity = useSpring(0, OPACITY_SPRING);
+
+  // Mark container so global CSS syncs hovered text glow to the spring pill's arrival
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    container.setAttribute("data-gliding-pill", "true");
+    return () => {
+      container.removeAttribute("data-gliding-pill");
+    };
+  }, []);
 
   const moveToElement = useCallback(
     (el: HTMLElement) => {

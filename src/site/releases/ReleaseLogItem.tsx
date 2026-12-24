@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 
 import type { ReleaseEntry } from "@/lib/data/releases-data";
+import { DiagonalArrow } from "@/site/ui/DiagonalArrow";
 import {
   formatShortReleaseDate,
   getReleaseKind,
@@ -103,37 +104,35 @@ function LogBulletSection({ label, slug, items, isOpen, onToggle }: LogBulletSec
           type="button"
           onClick={onToggle}
           aria-expanded={isOpen}
-          className="flex-1 flex items-center justify-between gap-4 py-1 text-left group cursor-pointer select-none"
+          className="flex-1 flex items-center gap-2 py-1.5 text-left group cursor-pointer select-none"
         >
+          <span className="w-4 h-4 flex items-center justify-center text-[var(--rel-muted)] group-hover:text-[var(--rel-title)] group-active:scale-90 transition-[color,transform] duration-150 shrink-0">
+            <LogChevron isOpen={isOpen} size={13} />
+          </span>
           <span
             className="inline-flex items-baseline gap-2 text-[13.5px] font-medium text-[var(--rel-group-label)] group-hover:text-[var(--rel-title)] transition-colors duration-150"
             style={{ fontFamily: "var(--font-soehne, sans-serif)" }}
           >
-            <span className="text-[var(--rel-group-muted)] select-none" aria-hidden="true">
-              –
-            </span>
             <span>{label}</span>
             <span className="text-xs font-normal tabular-nums text-[var(--rel-group-muted)]">
               ({items.length})
             </span>
-          </span>
-          <span className="w-10 h-7 -mr-1.5 flex items-center justify-center text-[var(--rel-muted)] group-hover:text-[var(--rel-title)] group-active:scale-90 transition-[color,transform] duration-150 shrink-0">
-            <LogChevron isOpen={isOpen} size={13} />
           </span>
         </button>
 
         {slug && (
           <Link
             href={`/components/${slug}`}
-            className="text-xs font-mono text-[var(--rel-muted)] hover:text-[var(--rel-title)] transition-colors duration-150 shrink-0"
+            className="inline-flex items-center gap-1 py-1 text-xs font-mono text-[var(--rel-muted)] hover:text-[var(--rel-title)] transition-colors duration-150 shrink-0"
           >
-            View
+            <span>View</span>
+            <DiagonalArrow mode="swap" size={12} />
           </Link>
         )}
       </div>
 
       <AccordionDisclosure isOpen={isOpen}>
-        <ul className="space-y-2 pl-4 pt-2 pb-1 max-w-2xl">
+        <ul className="space-y-2 pl-6 pt-2 pb-1 max-w-2xl">
           {items.map((item, idx) => (
             <li
               key={idx}
@@ -155,7 +154,11 @@ function LogBulletSection({ label, slug, items, isOpen, onToggle }: LogBulletSec
   );
 }
 
-export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: ReleaseLogItemProps) {
+export const ReleaseLogItem = React.memo(function ReleaseLogItem({
+  entry,
+  expandCommand,
+  staggerIndex = 0,
+}: ReleaseLogItemProps) {
   const customSections = entry.sections ?? [];
   const hasCustomSections = customSections.length > 0;
   const { improvements, performance, fixes } = splitItems(entry.items || []);
@@ -166,12 +169,29 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
   const [isImprovementsOpen, setIsImprovementsOpen] = useState(isMilestone);
   const [isPerformanceOpen, setIsPerformanceOpen] = useState(isMilestone);
   const [isFixesOpen, setIsFixesOpen] = useState(isMilestone);
+  const articleRef = useRef<HTMLElement>(null);
   const [openSections, setOpenSections] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(customSections.map((section) => [section.label, isMilestone])),
   );
 
   useEffect(() => {
     if (!expandCommand) return;
+    const article = articleRef.current;
+    const rect = article?.getBoundingClientRect();
+    const isNearViewport =
+      rect !== undefined && rect.top < window.innerHeight + 240 && rect.bottom > -240;
+
+    let rafId = 0;
+    if (article && !isNearViewport) {
+      // Snap off-screen logs instantly so Expand/Collapse All never animates 30+ hidden accordions
+      article.setAttribute("data-instant-accordion", "true");
+      rafId = window.requestAnimationFrame(() => {
+        rafId = window.requestAnimationFrame(() => {
+          article.removeAttribute("data-instant-accordion");
+        });
+      });
+    }
+
     setIsLogOpen(expandCommand.open);
     setIsImprovementsOpen(expandCommand.open);
     setIsPerformanceOpen(expandCommand.open);
@@ -183,30 +203,45 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
       }
       return next;
     });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      article?.removeAttribute("data-instant-accordion");
+    };
   }, [expandCommand]);
 
   const kind = getReleaseKind(entry);
 
   return (
+    /* Rounded milestone card (`is-milestone`) + version pill: reserved for major revamps / large-scale versioned releases (`entry.milestone` set). Standard drops/fixes omit `milestone`. */
     <article
+      ref={articleRef}
       className={`release-row ${isMilestone ? "is-milestone" : "py-8 md:py-9"}`}
       style={{ "--row-idx": staggerIndex } as React.CSSProperties}
     >
-      <div className="flex flex-wrap items-center gap-2.5 text-[12.5px] tabular-nums select-none">
-        {entry.milestone && (
-          <span className="release-milestone-pill">{entry.milestone.version}</span>
-        )}
-        <time dateTime={entry.date} className="text-[var(--rel-muted)]">
-          {formatShortReleaseDate(entry.date)}
-        </time>
-        <span className={`releases-kind-tag ${kind.className}`}>
-          <ReleaseKindAsterisk />
-          <span>{kind.label}</span>
-        </span>
-        {entry.milestone?.phase && (
-          <span className="release-milestone-phase">{entry.milestone.phase}</span>
-        )}
-      </div>
+      {entry.milestone ? (
+        <div className="flex items-center justify-between gap-3 text-[12.5px] tabular-nums select-none">
+          <div className="flex items-center gap-2.5">
+            <span className="release-milestone-pill">{entry.milestone.version}</span>
+            {entry.milestone.phase && (
+              <span className="release-milestone-phase">{entry.milestone.phase}</span>
+            )}
+          </div>
+          <time dateTime={entry.date} className="text-[var(--rel-muted)]">
+            {formatShortReleaseDate(entry.date)}
+          </time>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center gap-2.5 text-[12.5px] tabular-nums select-none">
+          <time dateTime={entry.date} className="text-[var(--rel-muted)]">
+            {formatShortReleaseDate(entry.date)}
+          </time>
+          <span className={`releases-kind-tag ${kind.className}`}>
+            <ReleaseKindAsterisk />
+            <span>{kind.label}</span>
+          </span>
+        </div>
+      )}
 
       <button
         type="button"
@@ -286,4 +321,4 @@ export function ReleaseLogItem({ entry, expandCommand, staggerIndex = 0 }: Relea
       </AccordionDisclosure>
     </article>
   );
-}
+});

@@ -21,10 +21,10 @@ export function formatShortReleaseDate(dateStr: string): string {
 export function formatMonthHeading(monthKey: string): string {
   const [year, month] = monthKey.split("-").map(Number);
   if (!year || !month) return monthKey;
-  return new Date(year, month - 1, 1).toLocaleDateString("en-US", {
+  const monthName = new Date(year, month - 1, 1).toLocaleDateString("en-US", {
     month: "long",
-    year: "numeric",
   });
+  return `${monthName} '${String(year).slice(-2)}`;
 }
 
 export function getReleaseKind(entry: ReleaseEntry): {
