@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { GITHUB_REPO_URL } from "@/lib/constants";
+import { GITHUB_REPO_URL, SITE_URL } from "@/lib/constants";
 import type { DocPageId } from "./docs-data";
 import { DocsStackWorkbench } from "./DocsStackWorkbench";
 import { ActionButton } from "@/site/ui/ActionButton";
@@ -23,17 +23,17 @@ const INSTALL_CLI_TABS: CodeTabOption[] = [
   {
     id: "npm",
     label: "npm",
-    code: "npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json",
+    code: `npx shadcn@latest add ${SITE_URL}/r/<slug>.json`,
   },
   {
     id: "pnpm",
     label: "pnpm",
-    code: "pnpm dlx shadcn@latest add https://abssy.vercel.app/r/<slug>.json",
+    code: `pnpm dlx shadcn@latest add ${SITE_URL}/r/<slug>.json`,
   },
   {
     id: "bun",
     label: "bun",
-    code: "bunx --bun shadcn@latest add https://abssy.vercel.app/r/<slug>.json",
+    code: `bunx --bun shadcn@latest add ${SITE_URL}/r/<slug>.json`,
   },
 ];
 
@@ -41,17 +41,17 @@ const QUICK_START_CLI_TABS: CodeTabOption[] = [
   {
     id: "npm",
     label: "npm",
-    code: "npx shadcn@latest add https://abssy.vercel.app/r/logo-folio.json",
+    code: `npx shadcn@latest add ${SITE_URL}/r/logo-folio.json`,
   },
   {
     id: "pnpm",
     label: "pnpm",
-    code: "pnpm dlx shadcn@latest add https://abssy.vercel.app/r/logo-folio.json",
+    code: `pnpm dlx shadcn@latest add ${SITE_URL}/r/logo-folio.json`,
   },
   {
     id: "bun",
     label: "bun",
-    code: "bunx --bun shadcn@latest add https://abssy.vercel.app/r/logo-folio.json",
+    code: `bunx --bun shadcn@latest add ${SITE_URL}/r/logo-folio.json`,
   },
 ];
 

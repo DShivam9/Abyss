@@ -5,8 +5,101 @@ const ts = require("typescript");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const COMPONENTS_DIR = path.join(ROOT_DIR, "src", "components");
+const PUBLIC_COMPONENTS_DIR = path.join(ROOT_DIR, "public", "components");
+const MEDIA_MANIFEST_PATH = path.join(PUBLIC_COMPONENTS_DIR, "media-manifest.json");
+const RELEASES_DATA_PATH = path.join(ROOT_DIR, "src", "lib", "data", "releases-data.ts");
+
+const RELEASE_INTERNAL_JARGON_RE =
+  /\b(cdn|r2|webgl|webgl2|gpu|raf|fbo|vbo|shader|shaders|raycast|translate3d|prefetch|prefetching|memoization|css-var|readme|readmes|llms\.txt|source map|source maps|zero-reflow|zero-drift|zero-dependency|zero-blip|client-side|bundler|easeinout\w*|cubic-bezier|dom|pipeline|pipelines|metadata validation|r3f|three\.js|glsl|ssg|isr|hydration)\b/i;
+
+const RELEASE_FLUFF_RE =
+  /\b(studio-grade|elevate|elevated|elevating|ceremonial|velvety|silkier|silky|milled hardware|tactile|louver|seamless|seamlessly|bespoke|crafted|leveraging|cinematic|stunning|delightful|effortless|effortlessly|cutting-edge|next-gen|ultra-smooth)\b/i;
+
+const RELEASE_BANNED_SYMBOLS_RE = /[—–·]/;
 
 const CODE_EXTENSIONS = new Set([".ts", ".tsx"]);
+
+const MEDIA_BUDGETS = {
+  posterMaxBytes: 300 * 1024,
+  imageMaxBytes: 1024 * 1024,
+  videoMaxBytes: 8.0 * 1024 * 1024,
+  audioMaxBytes: 8.0 * 1024 * 1024,
+};
+
+function loadMediaManifestFiles() {
+  if (!fs.existsSync(MEDIA_MANIFEST_PATH)) return {};
+  try {
+    const parsed = JSON.parse(fs.readFileSync(MEDIA_MANIFEST_PATH, "utf8"));
+    return parsed && typeof parsed.files === "object" && parsed.files !== null ? parsed.files : {};
+  } catch {
+    return {};
+  }
+}
+
+function collectComponentMediaSizes(slug, manifestFiles) {
+  const entries = new Map();
+  const prefix = `components/${slug}/`;
+
+  for (const [key, meta] of Object.entries(manifestFiles)) {
+    if (key.startsWith(prefix) && meta && typeof meta.size === "number") {
+      entries.set(key.slice(prefix.length), meta.size);
+    }
+  }
+
+  const localDir = path.join(PUBLIC_COMPONENTS_DIR, slug);
+  if (fs.existsSync(localDir)) {
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          walk(full);
+        } else if (entry.isFile()) {
+          const rel = path.relative(localDir, full).split(path.sep).join("/");
+          entries.set(rel, fs.statSync(full).size);
+        }
+      }
+    };
+    walk(localDir);
+  }
+
+  return entries;
+}
+
+function validateComponentMedia(slug, manifestFiles) {
+  const issues = [];
+  const mediaSizes = collectComponentMediaSizes(slug, manifestFiles);
+
+  for (const [relPath, size] of mediaSizes.entries()) {
+    const ext = path.extname(relPath).toLowerCase();
+    const base = path.basename(relPath).toLowerCase();
+
+    if (ext === ".gif") {
+      issues.push(`banned .gif media (${relPath}) — convert to .mp4`);
+    } else if (ext === ".webp" || ext === ".png" || ext === ".jpg" || ext === ".jpeg") {
+      const limit =
+        base === "preview-poster.webp" ? MEDIA_BUDGETS.posterMaxBytes : MEDIA_BUDGETS.imageMaxBytes;
+      if (size > limit) {
+        issues.push(
+          `oversized image ${relPath} (${Math.round(size / 1024)}KB > ${Math.round(limit / 1024)}KB)`,
+        );
+      }
+    } else if (ext === ".mp4" || ext === ".webm") {
+      if (size > MEDIA_BUDGETS.videoMaxBytes) {
+        issues.push(
+          `oversized video ${relPath} (${(size / (1024 * 1024)).toFixed(1)}MB > ${(MEDIA_BUDGETS.videoMaxBytes / (1024 * 1024)).toFixed(1)}MB)`,
+        );
+      }
+    } else if (ext === ".mp3") {
+      if (size > MEDIA_BUDGETS.audioMaxBytes) {
+        issues.push(
+          `oversized audio ${relPath} (${(size / (1024 * 1024)).toFixed(1)}MB > ${(MEDIA_BUDGETS.audioMaxBytes / (1024 * 1024)).toFixed(1)}MB)`,
+        );
+      }
+    }
+  }
+
+  return issues;
+}
 
 const DEPRECATED_META_FIELDS = [
   "desc",
@@ -89,7 +182,7 @@ function collectAuthoredProse(meta) {
   return prose;
 }
 
-function validateComponent(slug, extractPropsFromConfig) {
+function validateComponent(slug, extractPropsFromConfig, manifestFiles) {
   const componentDir = path.join(COMPONENTS_DIR, slug);
   const issues = [];
 
@@ -271,6 +364,69 @@ function validateComponent(slug, extractPropsFromConfig) {
     issues.push("ResizeObserver calls renderer.setSize() without immediate render()");
   }
 
+  issues.push(...validateComponentMedia(slug, manifestFiles));
+
+  return issues;
+}
+
+function validateReleasesData(validSlugs) {
+  if (!fs.existsSync(RELEASES_DATA_PATH)) return [];
+  const issues = [];
+  const source = fs.readFileSync(RELEASES_DATA_PATH, "utf8");
+  const transpiled = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      target: ts.ScriptTarget.ES2020,
+    },
+  });
+  const sandbox = { exports: {}, module: { exports: {} } };
+  vm.runInNewContext(transpiled.outputText, sandbox, { filename: RELEASES_DATA_PATH });
+  const entries = sandbox.module.exports.RELEASES_DATA ?? sandbox.exports.RELEASES_DATA;
+  if (!Array.isArray(entries)) {
+    return ["releases-data.ts did not export RELEASES_DATA array"];
+  }
+
+  const checkText = (entryId, field, text) => {
+    if (typeof text !== "string" || !text.trim()) return;
+    const jargon = text.match(RELEASE_INTERNAL_JARGON_RE);
+    if (jargon) {
+      issues.push(`${entryId} (${field}): internal jargon "${jargon[0]}"`);
+    }
+    const fluff = text.match(RELEASE_FLUFF_RE);
+    if (fluff) {
+      issues.push(`${entryId} (${field}): fluff "${fluff[0]}"`);
+    }
+    if (RELEASE_BANNED_SYMBOLS_RE.test(text)) {
+      issues.push(`${entryId} (${field}): banned symbol (—/–/·)`);
+    }
+  };
+
+  for (const entry of entries) {
+    const id = entry.id || "unknown";
+    checkText(id, "title", entry.title);
+    checkText(id, "summary", entry.summary);
+    if (entry.milestone) {
+      checkText(id, "milestone.phase", entry.milestone.phase);
+    }
+    for (const [idx, item] of (entry.items ?? []).entries()) {
+      checkText(id, `items[${idx}]`, item);
+    }
+    for (const section of entry.sections ?? []) {
+      checkText(id, `section:${section.label}`, section.label);
+      if (section.slug && !validSlugs.has(section.slug)) {
+        issues.push(`${id} (section:${section.label}): dead slug "${section.slug}"`);
+      }
+      for (const [idx, item] of (section.items ?? []).entries()) {
+        checkText(id, `section:${section.label}[${idx}]`, item);
+      }
+    }
+    for (const slug of entry.affectedSlugs ?? []) {
+      if (!validSlugs.has(slug)) {
+        issues.push(`${id} (affectedSlugs): dead slug "${slug}"`);
+      }
+    }
+  }
+
   return issues;
 }
 
@@ -281,6 +437,7 @@ async function main() {
   }
 
   const { extractPropsFromConfig } = await import("./lib/docs-compiler.mjs");
+  const manifestFiles = loadMediaManifestFiles();
 
   const filterSlug = process.argv[2]?.trim();
   let slugs = fs
@@ -301,7 +458,7 @@ async function main() {
   let passedCount = 0;
 
   for (const slug of slugs) {
-    const issues = validateComponent(slug, extractPropsFromConfig);
+    const issues = validateComponent(slug, extractPropsFromConfig, manifestFiles);
     const label = slug.padEnd(padWidth);
     if (issues.length === 0) {
       passedCount += 1;
@@ -312,7 +469,21 @@ async function main() {
   }
 
   console.log(`\n${passedCount}/${slugs.length} components passed.`);
-  if (passedCount !== slugs.length) {
+
+  let releaseIssues = [];
+  if (!filterSlug) {
+    releaseIssues = validateReleasesData(new Set(slugs));
+    if (releaseIssues.length === 0) {
+      console.log("✓ releases-data.ts       PASS");
+    } else {
+      console.log(`✗ releases-data.ts       ${releaseIssues.length} violation(s):`);
+      for (const issue of releaseIssues) {
+        console.log(`    - ${issue}`);
+      }
+    }
+  }
+
+  if (passedCount !== slugs.length || releaseIssues.length > 0) {
     process.exit(1);
   }
 }

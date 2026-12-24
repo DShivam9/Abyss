@@ -2,6 +2,7 @@
 
 import React from "react";
 
+import { SITE_URL } from "@/lib/constants";
 import type { DocPageId } from "@/site/docs/docs-data";
 import { ActionButton } from "@/site/ui/ActionButton";
 import { ArcHoverLink } from "@/site/ui/ArcHoverLink";
@@ -11,17 +12,17 @@ const QUICK_INSTALL_TABS: readonly CodeTabOption[] = [
   {
     id: "npm",
     label: "npm",
-    code: "npx shadcn@latest add https://abssy.vercel.app/r/logo-folio.json",
+    code: `npx shadcn@latest add ${SITE_URL}/r/logo-folio.json`,
   },
   {
     id: "pnpm",
     label: "pnpm",
-    code: "pnpm dlx shadcn@latest add https://abssy.vercel.app/r/logo-folio.json",
+    code: `pnpm dlx shadcn@latest add ${SITE_URL}/r/logo-folio.json`,
   },
   {
     id: "bun",
     label: "bun",
-    code: "bunx --bun shadcn@latest add https://abssy.vercel.app/r/logo-folio.json",
+    code: `bunx --bun shadcn@latest add ${SITE_URL}/r/logo-folio.json`,
   },
 ];
 

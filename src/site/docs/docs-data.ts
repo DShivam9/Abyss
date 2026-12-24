@@ -159,7 +159,7 @@ export const DISCIPLINES: DisciplineDef[] = [
   {
     key: "text",
     label: "Text",
-    blurb: "Kinetic typography, ripple scrambles, and typographic masks where letters act as interactive material.",
+    blurb: "Kinetic typography, ASCII motion, and typographic masks where letters act as interactive material.",
     approach: "Accessible DOM text first, layered with split-character or SVG mask motion.",
   },
 ];

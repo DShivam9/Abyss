@@ -7,6 +7,10 @@
  * 3. Bullets: Max 4 items, <=12 words each, only user-visible changes.
  * 4. Jargon: No internal refactor details, no unneeded adjectives.
  * 5. Links: Include affectedSlugs to link to component showcases.
+ * 6. Rounded Milestone Card (`milestone: { version, phase }` + `sections`):
+ *    Reserve ONLY for major revamps or large-scale versioned passes (e.g. v1.0 Parts I-III,
+ *    v2.0 overhauls, multi-component rewrites). Regular single-component drops, small tweaks,
+ *    and bug fixes MUST omit `milestone` so they render as standard timeline rows.
  */
 
 export type ReleaseTag =
@@ -29,6 +33,10 @@ export interface ReleaseEntry {
   displayDate: string;
   tag?: ReleaseTag;
   tags?: ReleaseTag[];
+  /**
+   * Renders this entry inside the rounded milestone card + version pill (`is-milestone`).
+   * Use ONLY for major revamps or large-scale versioned releases; omit for normal drops/fixes.
+   */
   milestone?: ReleaseMilestone;
   title: string;
   summary: string;
@@ -44,16 +52,16 @@ export interface ReleaseEntry {
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
     id: "commit-49",
-    date: "2026-12-23",
-    displayDate: "Dec 23, 2026 • Branch Preview",
+    date: "2026-12-24",
+    displayDate: "Dec 24, 2026",
     tags: ["IMPROVEMENT", "MAJOR"],
     milestone: {
       version: "v1.0",
-      phase: "Part III · Component Upgrades",
+      phase: "Part III",
     },
-    title: "Abyss v1.0 · Part III — Component Reworks & Polish",
+    title: "Component Reworks & Polish",
     summary:
-      "Ongoing v1.0 upgrade pass reworking and elevating existing components with studio-grade motion, zero-reflow performance, and refined site polish.",
+      "Reworked eight components from the ground up, sped up media loading, and cleaned up the showcase and docs.",
     affectedSlugs: [
       "ascii-motion",
       "scroll-expand",
@@ -68,21 +76,21 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       {
         label: "Site & Docs",
         items: [
-          "Added hover prefetching on Collection cards and Navigator drawer for faster showcase loads",
-          "Smoothed page-load transitions across showcase components with zero frame jumps",
-          "Moved showcase media to edge CDN delivery with faster, lighter image and video assets",
-          "Renamed Parameters popover to Tuning with smooth animated reset across controls",
-          "Simplified component info sheets and upgraded Good for bullets to crisp checkmarks",
-          "Redesigned component Inspired from section with dotted-leader reference links",
+          "Redesigned the Releases page with a full-width header, unified filter rail, and live video previews on component drops",
+          "Added newest and oldest sorting, expand or collapse all controls, and full section search on Releases",
+          "Lighter, faster-loading images and videos across the library",
+          "Updated the Tuning panel with smooth animated reset",
+          "Simplified component info sheets, Good for lists, and Inspired from links",
+          "Smoothed hover pill transitions and page-load animations site-wide",
         ],
       },
       {
         label: "ASCII Motion",
         slug: "ascii-motion",
         items: [
-          "Renamed Ripple Scramble to ASCII Motion with live eye video and photo modes",
-          "Added center-out almond load reveal, pixel title, and weighted depth particles",
-          "Added cursor-reactive iris color and smooth fluid pointer wake across ASCII glyphs",
+          "Added live eye video and photo modes with smooth switching",
+          "Added center-out opening reveal, pixel title, and layered depth particles",
+          "Added cursor-reactive iris color and fluid pointer wake across ASCII characters",
           "Added Source, Zoom, Cell Size, Fluid Radius, and Fluid Intensity controls",
         ],
       },
@@ -90,9 +98,9 @@ export const RELEASES_DATA: ReleaseEntry[] = [
         label: "Scroll Expand",
         slug: "scroll-expand",
         items: [
-          "Renamed Polyptych Formation to Scroll Expand with a per-word opening reveal",
-          "Added four switchable formations: Center, Pinwheel, Cascade, and Arch",
-          "Added smooth damped scroll, internal photo parallax, and word-by-word closing text",
+          "Added a word-by-word opening reveal and full-bleed scroll expansion",
+          "Added four switchable layouts: Center, Pinwheel, Cascade, and Arch",
+          "Added weighted scroll feel, photo parallax, and word-by-word closing text",
           "Added live Formation, Panel Gap, Hero Span, and Parallax Depth controls",
         ],
       },
@@ -100,70 +108,66 @@ export const RELEASES_DATA: ReleaseEntry[] = [
         label: "Dark Mirror Aisle",
         slug: "dark-mirror-aisle",
         items: [
-          "Renamed Cinema Aisle to Dark Mirror Aisle with deeper framing, curved front walls, and mixed image + video support",
-          "Upgraded the floor to living obsidian liquid with live reflections, pointer wakes, and luminous click ripples",
-          "Added waterline emergence on load, click-to-center inspection rail with natural aspect ratios, and domino submergence exit",
-          "Improved playback smoothness and off-screen pausing for lighter GPU usage",
+          "Added deeper framing, curved front walls, and mixed photo and video support",
+          "Added live liquid floor reflections, pointer wakes, and glowing click ripples",
+          "Added rising waterline entrance, click-to-center rail view, and smooth submerge exit",
+          "Paused playback off-screen to keep frame rates steady",
         ],
       },
       {
         label: "Morph Grid",
         slug: "morph-grid",
         items: [
-          "Renamed Optic Grid to Morph Grid with centered 50% default contact-strip layout and 22 exhibition plates",
-          "Added single-seed shutter page-load choreography with staggered multi-velocity curved GPU emergence",
-          "Rebuilt 50%–150% scale morphs with distance-coupled settle timing, optical stretch, and GPU bell-curve filters",
-          "Unified click-to-gather hero and surrounding crowd proportions smoothly across all five magnification stops",
+          "Added a centered 50% default contact-strip view with 22 exhibition plates",
+          "Added shutter opening reveal with staggered card entrance",
+          "Rebuilt 50% to 150% scale transitions with smoother timing and subtle optical stretch",
+          "Balanced click-to-focus sizing across all five zoom stops",
         ],
       },
       {
         label: "Linen Scroll",
         slug: "linen-scroll",
         items: [
-          "Reworked Paper Curve into Linen Scroll with centered solo exhibition plates and baseline museum captions",
-          "Added varied diagonal scroll glides with axis-matched cylindrical curvature, weighted exhale, and curved glide-in entry",
-          "Added velvety idle waves that crossfade off on scroll and compression-buckled tabletop cloth folds under the pointer",
-          "Replaced media with upscaled WebP stills and sharpened muted MP4 clips rendered on a single-pass WebGL stage",
+          "Rebuilt with centered solo plates and clean gallery captions",
+          "Added curved diagonal scroll motion and smooth glide-in entrance",
+          "Added gentle idle waves and soft cloth folds under the cursor",
+          "Upgraded media to sharper WebP stills and muted MP4 clips",
         ],
       },
       {
         label: "Tracklist Gallery",
         slug: "tracklist-gallery",
         items: [
-          "Rebuilt layout into a center-top artwork stage above a bottom hemisphere vertical track dial",
-          "Added dual-deck cosine crossfades, 15s peak-hook previews with Full Song toggle, and reactive 36-bar waveform scrubber",
-          "Added 8-bar micro-fader volume control, velocity-aware mechanical scroll haptic ratchet, and smooth hover-focus stage dim",
-          "Added zero-blip ceremonial load choreography and 15-second idle sanctuary mode until pointer or wheel wake",
+          "Rebuilt layout with a top artwork stage above a curved bottom track dial",
+          "Added smooth audio crossfades, 15s hook previews with Full Song toggle, and a waveform scrubber",
+          "Added compact volume control, subtle scroll click feedback, and focus dimming on hover",
+          "Added an idle view that settles after 15 seconds until you move or scroll",
         ],
       },
       {
         label: "Hover Shelf",
         slug: "hover-shelf",
         items: [
-          "Reworked Accordion Wall into Hover Shelf with 4-corner concave portrait cutouts and GPU translate3d glides",
-          "Added critically-damped spring hover sweeps, spring-synced title waves, and subtle ambient image parallax",
-          "Added 3-beat easeInOutQuart page-load choreography and live Plate Width, Corner Scoop, and Parallax controls",
+          "Rebuilt with curved 4-corner portrait cutouts and smooth hover glides",
+          "Added spring-driven hover sweeps, lifted titles, and subtle image parallax",
+          "Added stepped page-load entrance and live Plate Width, Corner Scoop, and Parallax controls",
         ],
       },
       {
         label: "Sphere Gallery",
         slug: "sphere-gallery",
         items: [
-          "Renamed 3D Shatter Sphere to Sphere Gallery with 72 connected obsidian cards and 19 native-aspect WebP photos",
-          "Added 5-second spin-down plunge with shell-locked optics and blend-mode display title revealed inside the dome",
-          "Added Orbital Spiral Fresnel rim bleed with inward iris-crawl eclipse, straight-forward 3D unbend select, and velvety reverse close",
-          "Added calm full-gallery darkroom slide stepping, hairline arrows, 4 damped live controls, and zero-stutter GPU/raycast fast paths",
+          "Rebuilt as a 72-plate dark dome with native-aspect photos",
+          "Added a 5-second spin-down entrance that reveals the title inside the dome",
+          "Added smooth edge glow, click-to-focus zoom, and gentle close animation",
+          "Added keyboard arrow stepping and 4 live tuning controls",
         ],
       },
     ],
     items: [
-      "Site & Docs: Added hover chunk prefetching, zero-jump page-load entrance timing across 6 components, edge CDN media delivery, and silkier milestone changelog cards",
-      "Scroll Expand: Reworked Polyptych Formation with four switchable formations, smooth damped scroll, internal photo parallax, and per-word reveals",
-      "Morph Grid: Reworked Optic Grid into a centered 50% contact-strip gallery with single-seed shutter emergence, distance-coupled FLIP morphs, GPU bell-curve filters, and scale-unified click-to-gather focus",
-      "Linen Scroll: Reworked Paper Curve into an exhibition linen scroll feed with diagonal cylindrical curvature, curved glide-in entry, velvety idle waves, and tabletop cloth folds",
-      "Tracklist Gallery: Rebuilt into a bottom hemisphere vertical track dial with gapless dual-deck crossfades, reactive waveform scrubber, micro-fader volume, haptic ratchet, ceremonial load, and idle sanctuary mode",
-      "Hover Shelf: Reworked Accordion Wall with concave 4-corner portraits, critically-damped spring glides, 3-beat load, and live controls",
-      "Sphere Gallery: Rebuilt into a 72-plate obsidian dome with 5s spin-down plunge, Orbital Spiral Fresnel optics, inward iris-crawl 3D unbend select, calm full-gallery stepping, and 4 live controls",
+      "Reworked eight components from the ground up with cleaner motion and controls",
+      "Lighter, faster-loading images and videos across the library",
+      "Simplified component info sheets, tuning reset, and release cards",
     ],
   },
   {
@@ -173,24 +177,19 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT", "MAJOR"],
     milestone: {
       version: "v1.0",
-      phase: "Part II · Home Page Next",
+      phase: "Part II",
     },
-    title: "Abyss v1.0 · Part II — Docs, AI & Controls",
+    title: "Docs, AI & Controls",
     summary:
-      "Completed the docs pipeline, interactive AI agent showcase, milled hardware parameter controls, animated icon suite, and 60fps performance overhaul. Home page redesign is the final remaining piece for v1.0.",
+      "Added the new docs pages, direct AI agent launchers, live tuning controls, and one-click code downloads.",
     items: [
-      "Rebuilt live parameters popover with milled hardware faders, spring physics, and rolling numbers",
-      "Redesigned top-right showcase dock with animated icons and ticket-stamp active state",
-      "Added one-click .zip source bundle download and drag-to-dismiss code plate notch",
-      "Rebuilt component info sheet with quick-start guide, prop reference, and .md export",
-      "Unified all 22 component docs, READMEs, and /llms.txt from a single source",
-      "Added interactive AI agent showcase on /docs with direct Claude and ChatGPT launch",
-      "Added full prefers-reduced-motion support across split stage, faders, icons, and AI buddy",
-      "Optimized live parameter faders to pure GPU transforms with rAF-batched WebGL updates",
-      "Optimized /docs AI buddy to 60fps with CSS-var eyes, memoization, and lazy loading",
-      "Added zero-dependency client-side .zip bundler for instant source downloads",
-      "Fixed AI buddy idle-lock sticking when cursor rested over tool buttons",
-      "Fixed metadata validation and enforced zero-drift docs checks across all 22 components",
+      "Rebuilt the live tuning panel with smoother sliders and value readouts",
+      "Redesigned the top-right showcase toolbar with animated icons",
+      "Added one-click ZIP downloads and drag-to-close on the code panel",
+      "Rebuilt the component info sheet with quick-start guides, prop tables, and Markdown export",
+      "Added direct Claude and ChatGPT launch buttons on the Docs page",
+      "Added reduced-motion support across the showcase, sliders, and icons",
+      "Fixed the Docs character getting stuck when hovering over tool buttons",
     ],
   },
   {
@@ -200,20 +199,20 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT", "MAJOR"],
     milestone: {
       version: "v1.0",
-      phase: "Part I · Studio & Collection",
+      phase: "Part I",
     },
-    title: "Abyss v1.0 · Part I — Collection & Showcase Studio",
+    title: "Collection & Showcase Studio",
     summary:
-      "Rebuilt the collection page, 50/50 split-stage showcase, sliding code plate, mechanical left navigator, and site-wide chrome across light and dark themes.",
+      "Rebuilt the collection page, split-screen component showcase, sliding code view, and left navigator across light and dark modes.",
     items: [
-      "Redesigned Collection page with floating bottom filter dock and ambient fluid shader",
-      "Rebuilt component showcase with velvety 50/50 split stage and sliding code plate",
-      "Rebuilt left navigator drawer with mechanical louver ticks and edge-to-edge scroll",
-      "Added full light and dark theme parity across showcase, drawers, and code plate",
-      "Refined navbar command dock, cookie modal, legal sidebar, and releases popover styling",
-      "Replaced heavy hover previews with GPU louver waves and lightweight cursor video previews",
-      "Fixed 3D and scroll component resizing during split-stage transitions across showcase",
-      "Fixed collection interaction filtering to read directly from component metadata",
+      "Redesigned the Collection page with a floating bottom filter bar and ambient background",
+      "Rebuilt the component showcase with a 50/50 split view and sliding code panel",
+      "Rebuilt the left component navigator drawer with smooth scrolling",
+      "Matched light and dark themes across the showcase, drawers, and code panel",
+      "Updated the top navigation bar, command search, cookie settings, and legal pages",
+      "Switched list hover previews to lighter video cards",
+      "Fixed 3D and scroll components resizing smoothly when opening the split view",
+      "Fixed interaction filters on the Collection page",
     ],
   },
   {
@@ -227,7 +226,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     items: [
       "Added one-line shadcn CLI install commands across all 22 components",
       "Added Copy for AI Agent prompt with live prop settings",
-      "Simplified every component into a cleaner 3–5 file structure",
+      "Simplified every component into a cleaner 3 to 5 file structure",
       "Refined navigation drawer with sequential tab tuck and synced backdrop",
     ],
   },
@@ -315,12 +314,12 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "linen-scroll",
       "parallax-bleed",
       "counter-reel",
-      "ripple-scramble",
+      "ascii-motion",
       "theme-toggle-redesign",
       "tracklist-gallery",
     ],
     items: [
-      "Animations sleep off-screen to save battery and GPU power",
+      "Animations sleep off-screen to save battery and power",
       "Motion resumes smoothly with no jumps when scrolling back",
       "Clean graphics memory release prevents crashes during page navigation",
       "Consistent motion timing across high-refresh displays",
@@ -331,7 +330,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     date: "2026-10-01",
     displayDate: "Oct 1, 2026 • 15:30 IST",
     tags: ["IMPROVEMENT", "MAJOR"],
-    title: "Polished Paper Curve Component",
+    title: "Polished Linen Scroll Component",
     summary:
       "Refined scroll fluidity, added smooth entry and exit fades, and balanced depth motion across media.",
     affectedSlugs: ["linen-scroll"],
@@ -347,15 +346,15 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     date: "2026-09-30",
     displayDate: "Sep 30, 2026 • 20:30 IST",
     tags: ["COMPONENT", "ADDITION"],
-    title: "New in the collection: Paper Curve",
+    title: "New in the collection: Linen Scroll",
     summary:
-      "Added Paper Curve, a vertical media runway that curves and unbends like paper off a press as you scroll.",
+      "Added Linen Scroll, a vertical media runway that curves and unbends softly as you scroll.",
     affectedSlugs: ["linen-scroll"],
     items: [
-      "Interactive 3D paper scroll runway for mixed-media collections",
+      "Interactive curved scroll runway for mixed-media collections",
       "Velocity-responsive curvature that flexes dynamically with scroll speed",
       "Support for mixed aspect ratios across images and looping video clips",
-      "Live interactive controls for curve depth, flex, and edge flare",
+      "Live interactive controls for curve depth, flex, and parallax",
     ],
   },
   {
@@ -365,10 +364,10 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT", "MAJOR"],
     title: "Component Polish & Motion Stability II",
     summary:
-      "Finalized kinetic feedback, physical shutter dynamics, and calibrated interaction precision across library components.",
+      "Finalized motion feedback, shutter dynamics, and interaction precision across library components.",
     affectedSlugs: [
       "gravity-cursor",
-      "ripple-scramble",
+      "ascii-motion",
       "counter-reel",
       "parallax-bleed",
       "mosaic-loader",
@@ -376,10 +375,10 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "cursor-fall",
     ],
     items: [
-      "Natural cursor tracking with rhythmic shutter waterfall cascade on Gravity Cursor",
-      "Calibrated typographic grid density and slider bounds on Ripple Scramble",
-      "Refined 3D column runway inertia and concave geometry on Parallax Column",
-      "Enhanced full-bleed progressive blur overlays and monolith accordion interactions",
+      "Natural cursor tracking with rhythmic shutter cascade on Gravity Cursor",
+      "Calibrated character grid density and slider bounds on ASCII Motion",
+      "Refined 3D column inertia and concave geometry on Counter Reel",
+      "Enhanced full-bleed progressive blur overlays and Hover Shelf interactions",
     ],
   },
   {
@@ -410,9 +409,9 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     date: "2026-09-24",
     displayDate: "Sep 24, 2026 • 20:30 IST",
     tags: ["COMPONENT", "ADDITION"],
-    title: "New in the collection: Optic Grid",
-    summary: "Added Optic Grid, an image grid with smooth layout switching and zoom controls.",
-    affectedSlugs: ["optic-grid"],
+    title: "New in the collection: Morph Grid",
+    summary: "Added Morph Grid, an image grid with smooth layout switching and zoom controls.",
+    affectedSlugs: ["morph-grid"],
     items: [
       "Switch between five distinct grid arrangements smoothly",
       "Adjust grid density with interactive zoom controls",
@@ -428,7 +427,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     commitHash: "17ff1e3",
     title: "Showcase Documentation & Component Polish",
     summary:
-      "Synchronized interactive source maps, refined Cascade Gallery controls, and expanded component documentation.",
+      "Updated interactive code previews, refined Cascade Gallery controls, and expanded component documentation.",
     affectedSlugs: [
       "cascade-gallery",
       "tracklist-gallery",
@@ -451,29 +450,13 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     commitHash: "7f54ad6",
     title: "Adaptive Performance & Hardware Scaling",
     summary:
-      "Introduced dynamic GPU tier detection, refresh-rate normalization, and automatic canvas fidelity scaling across all showcases.",
+      "Added automatic quality scaling and display refresh-rate matching across all showcases.",
     affectedSlugs: ["gimbal-stream", "cyclorama-matrix", "dark-mirror-aisle", "dual-wave"],
     items: [
-      "Dynamic GPU hardware profiling with automatic DPR and fidelity scaling",
-      "Continuous frame rate monitoring with seamless tier recovery and downgrade",
+      "Automatic visual quality scaling based on device capability",
+      "Continuous frame rate monitoring with smooth quality recovery",
       "Delta-time normalization ensuring identical animation speeds across high-refresh displays",
       "Native reduced-motion support across all interactive components and canvas engines",
-    ],
-  },
-  {
-    id: "commit-33",
-    date: "2026-09-20",
-    displayDate: "Sep 20, 2026 • 00:35 IST",
-    tags: ["IMPROVEMENT", "MAJOR"],
-    commitHash: "7ae71ae",
-    title: "Refined Quick Search & Edge Delivery",
-    summary:
-      "Refined universal command palette glass aesthetics, synchronized navigation kinetics, and boosted static edge delivery across showcases.",
-    items: [
-      "Tuned Command Palette search capsule with crystal glass clarity and calibrated geometry",
-      "Integrated continuous celestial kinetic rotation within quick navigation modal",
-      "Pre-rendered showcase architecture for instant zero-latency page transitions",
-      "Hardened platform delivery pipelines, telemetry configurations, and security headers",
     ],
   },
   {
@@ -496,16 +479,14 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     id: "commit-31",
     date: "2026-09-18",
     displayDate: "Sep 18, 2026 • 18:05 IST",
-    tags: ["IMPROVEMENT", "MAJOR", "REMOVAL"],
-    title: "Polished Dual Wave & Asset Cleanup",
-    summary:
-      "Synchronized Dual Wave reel physics, updated gallery assets, and purged obsolete legacy components.",
+    tags: ["IMPROVEMENT", "MAJOR"],
+    title: "Polished Dual Wave & Media Assets",
+    summary: "Synchronized Dual Wave reel motion and upgraded gallery imagery across components.",
     affectedSlugs: ["dual-wave", "sphere-gallery"],
     items: [
       "Synchronized Dual Wave column alignment for simultaneous center-focus illumination",
       "Added smooth shutter entrance transition and animated center card reveals",
-      "Migrated Dual Wave and 3D Shatter Sphere assets to local WebP format",
-      "Purged deprecated experimental components and legacy asset directories",
+      "Upgraded Dual Wave and Sphere Gallery imagery to crisp WebP format",
     ],
   },
   {
@@ -529,15 +510,15 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     date: "2026-09-03",
     displayDate: "Sep 03, 2026 • 18:15 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: Cinema Aisle",
+    title: "New in the collection: Dark Mirror Aisle",
     summary:
-      "Introduced Cinema Aisle, an infinite 3D video corridor with real-time floor reflections and interactive controls.",
+      "Introduced Dark Mirror Aisle, an infinite 3D video corridor with real-time floor reflections and interactive controls.",
     affectedSlugs: ["dark-mirror-aisle"],
     items: [
       "Added 3D video corridor with curved gallery walls and continuous scrolling",
-      "Real-time video floor reflections across an obsidian glass runway",
-      "Ambient auto-drift tracking flight with responsive drag and wheel controls",
-      "Interactive parameters for wall flare, velocity, reflection sheen, and width",
+      "Real-time video floor reflections across a dark reflective runway",
+      "Ambient auto-drift flight with responsive drag and wheel controls",
+      "Interactive controls for wall flare, speed, reflection sheen, and width",
     ],
   },
   {
@@ -547,13 +528,13 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Mosaic Loader",
     summary:
-      "Introduced the Mosaic Loader preloader component, refined curtain parallax transitions, and improved asset delivery pipelines.",
+      "Introduced the Mosaic Loader preloader component, refined curtain parallax transitions, and sped up media loading.",
     affectedSlugs: ["mosaic-loader"],
     items: [
       "Added Mosaic Loader with 18-card quantum cycling and inline image previews",
       "Refined upward curtain parallax roll-up and unclipped continuous counter",
       "Introduced skeleton loaders across showcase views for zero layout shift",
-      "Optimized WebP image delivery and eager asset prefetching pipelines",
+      "Faster WebP image loading across galleries and previews",
     ],
   },
   {
@@ -565,7 +546,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     summary:
       "Updated documentation, component guides, and added official Apache 2.0 licensing for the open-source release.",
     items: [
-      "Updated project README with complete architecture overview and installation guides",
+      "Updated project overview and installation guides",
       "Added official Apache 2.0 license for open-source distribution",
       "General performance, accessibility, and smooth navigation polish",
     ],
@@ -586,35 +567,18 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     ],
   },
   {
-    id: "commit-25",
-    date: "2026-08-27",
-    displayDate: "Aug 27, 2026 • 22:30 IST",
-    tags: ["IMPROVEMENT", "MAJOR"],
-    title: "Major Frontend Architecture & Collection Overhaul",
-    summary:
-      "Comprehensive site-wide polish across typography, search performance, showcase drawers, and added 3D collection finale.",
-    items: [
-      "Streamlined global typography with consolidated font loading for faster page rendering",
-      "Added 3D celestial star finale with unrolling kinetic typography to the Collection page",
-      "Faster Command Palette (Cmd+K) search with tiered relevance matching and clean empty states",
-      "Enhanced showcase control drawers with smooth physics dragging and unified matte aesthetic",
-      "Dynamic bottom control bar that smoothly docks above the reveal footer",
-    ],
-  },
-  {
     id: "commit-24",
     date: "2026-08-26",
     displayDate: "Aug 26, 2026 • 20:45 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Theme Toggle Redesign",
     summary:
-      "Introduced an architectural redesign for light and dark mode toggles with physical 3D dial and lamp cord variants.",
+      "Introduced a light and dark mode toggle with interactive 3D push dial and lamp pull cord variants.",
     affectedSlugs: ["theme-toggle-redesign"],
     items: [
-      "Tactile 3D Push Dial with mechanical plunge and circular expanding wave transition",
-      "Interactive Lamp Pull Cord with realistic beaded chain physics and acoustic snaps",
-      "Selectable variants in the parameters drawer for instant customization",
-      "Added dedicated Recreation chapter on the Collection page",
+      "3D Push Dial with mechanical plunge and circular expanding wave transition",
+      "Interactive Lamp Pull Cord with beaded chain physics and click audio",
+      "Switchable variants in the live tuning panel for instant customization",
     ],
   },
   {
@@ -631,41 +595,6 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "Click any photograph to expand into focused inspection with paired editorial captions",
       "Interactive cursor pill with fluid tilting and live context labels",
       "Real-time controls for card density, hover tab pull, and domino inertia lean",
-    ],
-  },
-  {
-    id: "commit-22",
-    date: "2026-08-24",
-    displayDate: "Aug 24, 2026 • 21:15 IST",
-    tags: ["IMPROVEMENT", "MAJOR", "REMOVAL"],
-    title: "Reworked Pillar Gallery",
-    summary: "Replaced old accordion wall with a new vertical pillar gallery and fullscreen view.",
-    affectedSlugs: ["hover-shelf"],
-    items: [
-      "Replaced old accordion wall with Pillar Gallery and 8 curated artworks",
-      "Click any pillar to expand into a full-height gallery view",
-      "Ambient background lighting that smoothly blends behind active pillars",
-      "Removed obsolete components and old prototype galleries",
-    ],
-  },
-  {
-    id: "commit-21",
-    date: "2026-08-22",
-    displayDate: "Aug 22, 2026 • 22:30 IST",
-    tags: ["IMPROVEMENT", "MAJOR"],
-    title: "Docs, Changelog & Collection Overhaul",
-    summary:
-      "Comprehensive redesign across Docs, Changelog, and Collection with new navigation systems, smooth animations, and 3D finales.",
-    items: [
-      "Redesigned Docs portal with package manager installation guides and tech stack overview",
-      "Sticky reveal curtain footer on solid ice-blue background with rotating 3D star centerpiece",
-      "Redesigned Changelog with multi-tag badges (Major, Addition, Fix, Removal) and active filters",
-      "Changelog search bar with real-time gliding caret cursor and instant query matching",
-      "Wide horizon laser finale section with unrolling typography and dynamic 3D piece",
-      "Floating scroll-to-top button with smooth dual-arrow roll animation",
-      "New Collection catalog with curated vibe chapters, grid/masonry toggle, and alphabetical sorting",
-      "Floating bottom control pill on Collection page for instant layout and search adjustments",
-      "Universal Command Palette (Cmd+K) wired across all website pages with instant component jumping",
     ],
   },
   {
@@ -687,16 +616,15 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     id: "commit-19",
     date: "2026-08-20",
     displayDate: "Aug 20, 2026 • 20:15 IST",
-    tags: ["COMPONENT", "MAJOR", "ADDITION", "REMOVAL"],
+    tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Hover Media Stream",
     summary:
       "New full-width video and image stream with horizon reveal lines and ambient backdrops.",
     affectedSlugs: ["hover-media-stream"],
     items: [
-      "Full-width media lines that expand on hover with ambient video backdrops",
-      "Removed obsolete Cursor Trail, Cursor Wake, and Orbit Ring components",
-      "Controls drawer sliders no longer interfere with 3D canvas backgrounds",
-      "Dynamic tab titles when switching browser tabs",
+      "Full-width media rows that expand on hover with ambient video backdrops",
+      "Subtle audio click feedback and smooth letter-spacing motion",
+      "Controls drawer sliders stay isolated from 3D canvas backgrounds",
     ],
   },
   {
@@ -725,11 +653,11 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "tracklist-gallery",
       "dual-wave",
       "gravity-cursor",
-      "ripple-scramble",
+      "ascii-motion",
       "counter-reel",
     ],
     items: [
-      "Tactile ratchet audio feedback on track scrolling",
+      "Mechanical click audio feedback on track scrolling",
       "Expanded album cover artwork with color-synced ambient glow",
       "New live parameter controls for Dual Wave and Gravity Cursor",
       "Smoother track title transitions on selection",
@@ -754,14 +682,13 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     date: "2026-08-11",
     displayDate: "Aug 11, 2026 • 22:20 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: 3D Shatter Sphere",
-    summary: "Interactive hero section with 3D rolling typography and shatter globe.",
+    title: "New in the collection: Sphere Gallery",
+    summary: "Interactive 3D spherical gallery with smooth drag rotation and focus zoom.",
     affectedSlugs: ["sphere-gallery"],
     items: [
-      "Interactive 3D globe that shatters into floating tiles on click",
-      "Rolling 3D headline typography with smooth mouse tilt",
-      "Action button with hover arrow reveal",
-      "Optimized WebGL loop for steady 60fps rendering",
+      "Interactive 3D spherical dome with drag inertia and smooth camera tilt",
+      "Click any card to focus smoothly into view",
+      "Smoother rendering loop for steady 60fps playback",
     ],
   },
   {
@@ -801,21 +728,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "Resolved full-screen container height alignment and asset loading on live deployments.",
     items: [
       "Fixed full-screen container height alignment across browsers",
-      "Reliable asset and image loading on production CDN",
-    ],
-  },
-  {
-    id: "commit-0e",
-    date: "2026-08-10",
-    displayDate: "Aug 10, 2026 • 21:24 IST",
-    tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: 3D Reel Text",
-    summary: "Kinetic 3D typography roll with 12 directional cascade variants and dividers.",
-    items: [
-      "3D text roll interaction with dynamic depth shading",
-      "12 cascade directions including wave, center-out, and random",
-      "Scroll-triggered horizontal divider lines with wipe animations",
-      "Rolling variant counter indicator",
+      "Faster, more reliable image and video loading in production",
     ],
   },
   {
@@ -823,39 +736,13 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     date: "2026-08-09",
     displayDate: "Aug 09, 2026 • 21:55 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: Cursor Fall & Snake Trail",
-    summary: "Atmospheric 3D floating cards and continuous cursor-following image snake.",
-    affectedSlugs: ["cursor-fall", "image-snake-trail"],
+    title: "New in the collection: Cursor Fall",
+    summary: "Atmospheric 3D floating cards that tumble in depth as you move your cursor.",
+    affectedSlugs: ["cursor-fall"],
     items: [
-      "Cursor Fall: 3D cards tumbling in zero gravity",
-      "Image Snake Trail: smooth cursor tracking with recoil wrap",
-      "Depth desaturation as cards move deeper into the void",
-      "Custom tuning controls in showcase inspector",
-    ],
-  },
-  {
-    id: "commit-0c",
-    date: "2026-08-08",
-    displayDate: "Aug 08, 2026 • 21:05 IST",
-    tags: ["FIX"],
-    title: "Fixed Scroll Lock & Arc Drift",
-    summary: "Fixed drawer scroll locking and improved Arc Drift Gallery momentum.",
-    items: [
-      "Prevented background page scrolling when opening drawers",
-      "Smoother curved thumbnail drift on scroll wheel navigation",
-    ],
-  },
-  {
-    id: "commit-0a",
-    date: "2026-08-08",
-    displayDate: "Aug 08, 2026 • 16:38 IST",
-    tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: Arc Drift Gallery",
-    summary: "Curved thumbnail gallery with center-axis background image crossfades.",
-    items: [
-      "Curved thumbnail drift aligned along an elliptical arc",
-      "Background image crossfade when cards pass the center axis",
-      "Interactive controls panel for curvature and drift speed",
+      "3D cards tumbling in zero gravity with smooth pointer response",
+      "Depth desaturation as cards move deeper into the background",
+      "Live tuning controls in the showcase inspector",
     ],
   },
   {
@@ -864,7 +751,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     displayDate: "Aug 08, 2026 • 16:38 IST",
     tags: ["IMPROVEMENT"],
     title: "Improved Gravity Cursor Physics",
-    summary: "Smoother element spawning and reduced GPU shadow overhead.",
+    summary: "Smoother element spawning and lighter drop shadows.",
     affectedSlugs: ["gravity-cursor"],
     items: [
       "Smoother hold-to-spawn interaction on high refresh rate displays",
@@ -910,19 +797,6 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     ],
   },
   {
-    id: "commit-4",
-    date: "2026-07-29",
-    displayDate: "Jul 29, 2026 • 20:25 IST",
-    tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: Cuboid & Monolith 3D",
-    summary: "New 3D Cuboid and Monolith geometry variations for 3D Shatter.",
-    affectedSlugs: ["sphere-gallery"],
-    items: [
-      "Interactive 3D Cuboid and Monolith shape variations",
-      "Updated HUD overlay styling and responsive scaling",
-    ],
-  },
-  {
     id: "commit-5",
     date: "2026-07-28",
     displayDate: "Jul 28, 2026 • 21:33 IST",
@@ -960,52 +834,16 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     ],
   },
   {
-    id: "commit-8",
-    date: "2026-07-16",
-    displayDate: "Jul 16, 2026 • 18:15 IST",
-    tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: Clip Morph",
-    summary: "Clip-path morphing animations with smooth inertia scrolling.",
-    items: [
-      "Interactive clip-path morphing transitions",
-      "Smooth inertia scrolling on showcase pages",
-    ],
-  },
-  {
     id: "commit-9",
     date: "2026-07-14",
     displayDate: "Jul 14, 2026 • 16:40 IST",
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: Parallax Column",
-    summary: "Multi-column parallax scrolling with custom controls and backlight glow.",
+    title: "New in the collection: Counter Reel",
+    summary: "Multi-column parallax scrolling reel with custom speed controls.",
     affectedSlugs: ["counter-reel"],
     items: [
-      "Parallax Column component with customizable scroll speeds",
-      "Backlight flare and infinite scroll on Venetian Blinds",
-    ],
-  },
-  {
-    id: "commit-10",
-    date: "2026-07-13",
-    displayDate: "Jul 13, 2026 • 14:20 IST",
-    tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: Orbit Ring Gallery",
-    summary: "Circular orbiting card carousel with responsive tilt.",
-    items: [
-      "Orbit Ring Gallery component with 3D card rotation",
-      "Interactive orbit controls and perspective adjustments",
-    ],
-  },
-  {
-    id: "commit-11",
-    date: "2026-07-07",
-    displayDate: "Jul 07, 2026 • 19:10 IST",
-    tags: ["COMPONENT", "MAJOR", "ADDITION"],
-    title: "New in the collection: Deepwood Glimmer",
-    summary: "Interactive stage lighting effect with ambient shimmer.",
-    items: [
-      "Deepwood Glimmer ambient lighting component",
-      "Enter Stage navigation button on homepage",
+      "Multi-column parallax scroll reel with adjustable scroll speeds",
+      "Smooth opposing column motion and depth layering",
     ],
   },
 ];
