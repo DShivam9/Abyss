@@ -51,8 +51,11 @@ export function ComponentStage({
     getLayoutType(meta, slug);
   const bgColor = getComponentBg(slug, meta);
 
+  // Scroll Expand manages per-variant curated photography unless a caller supplies a custom image
+  const stageImageProps = slug === "scroll-expand" ? {} : { imageSrc: defaultImageSrc };
+
   const element = (
-    <Component imageSrc={defaultImageSrc} {...controlValues} onControlChange={onControlChange} />
+    <Component {...stageImageProps} {...controlValues} onControlChange={onControlChange} />
   );
 
   let layout: React.ReactNode;

@@ -154,9 +154,10 @@ export const SCROLL_EXPAND_MOTION = {
   CORNER_RADIUS_PX: 4, // tuned by eye, do not normalize
   ENTRY_GAP_BREATH_PX: 10,
 
-  // Full-bleed continuous upward parallax (photo stays 100% edge-to-edge, never scaled)
+  // Full-bleed continuous upward parallax (photo height adapts to parallaxDepth with minimal zoom)
   PHOTO_ENTRY_SHIFT_PERCENT: 4.5,
   PHOTO_MAX_UPWARD_SHIFT_PERCENT: 6.0,
+  PHOTO_HEIGHT_SAFETY_PERCENT: 1.0,
   CLOSING_DIM_OPACITY: 0.38, // tuned by eye, do not normalize
   WORD_TRAVEL_PX: 22,
 } as const;

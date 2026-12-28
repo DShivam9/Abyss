@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { CSSProperties, FC, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 
 import {
   DEFAULT_HEADLINE,
@@ -12,6 +12,7 @@ import {
   DEFAULT_SCROLL_PROMPT,
   DEFAULT_VARIANT,
   FORMATION_OPTIONS,
+  SCROLL_EXPAND_MOTION,
   VARIANT_PRESETS,
   type ScrollExpandProps,
   type ScrollExpandVariant,
@@ -129,8 +130,11 @@ export const ScrollExpand: FC<ScrollExpandProps> = ({
     [onControlChange],
   );
 
-  // Use each variant's curated photo unless the caller supplied a non-default custom image
-  const isCustomImageProp = Boolean(imageSrc && imageSrc !== DEFAULT_SCROLL_EXPAND_IMAGE);
+  // Treat relative or CDN-prefixed copies of the default hero asset as non-custom so variants switch
+  const isDefaultImageProp =
+    imageSrc === DEFAULT_SCROLL_EXPAND_IMAGE ||
+    Boolean(imageSrc?.endsWith(DEFAULT_SCROLL_EXPAND_IMAGE));
+  const isCustomImageProp = Boolean(imageSrc && !isDefaultImageProp);
   const heroOverride = items?.find((item) => item.role === "hero") ?? items?.[0];
   const resolvedSrc =
     heroOverride?.src ??
@@ -139,6 +143,20 @@ export const ScrollExpand: FC<ScrollExpandProps> = ({
   const resolvedAlt =
     heroOverride?.alt ??
     (isCustomImageProp ? (imageAlt ?? DEFAULT_SCROLL_EXPAND_ALT) : activePreset.alt);
+
+  // Size the photo strictly to the active parallax travel to avoid unnecessary object-fit zoom blur
+  const maxParallaxPercent =
+    (SCROLL_EXPAND_MOTION.PHOTO_ENTRY_SHIFT_PERCENT +
+      SCROLL_EXPAND_MOTION.PHOTO_MAX_UPWARD_SHIFT_PERCENT) *
+    Math.max(0, parallaxDepth);
+  const photoHeightPercent =
+    100 +
+    (maxParallaxPercent > 0
+      ? maxParallaxPercent + SCROLL_EXPAND_MOTION.PHOTO_HEIGHT_SAFETY_PERCENT
+      : 0);
+  const photoStyle = {
+    "--photo-height": `${photoHeightPercent.toFixed(2)}%`,
+  } as CSSProperties;
 
   useScrollExpand({
     rootRef,
@@ -174,7 +192,13 @@ export const ScrollExpand: FC<ScrollExpandProps> = ({
     >
       {/* Layer 1: Full-bleed continuous photo + crisp rounded matte + word-by-word closing beat */}
       <section ref={stageMosaicRef} className={styles.stageMosaic}>
-        <img ref={heroImgRef} src={resolvedSrc} alt={resolvedAlt} className={styles.unifiedPhoto} />
+        <img
+          ref={heroImgRef}
+          src={resolvedSrc}
+          alt={resolvedAlt}
+          className={styles.unifiedPhoto}
+          style={photoStyle}
+        />
 
         <svg
           ref={matteSvgRef}

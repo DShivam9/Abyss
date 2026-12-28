@@ -88,7 +88,7 @@ export function useScrollExpand({
       svg.setAttribute("viewBox", `-2 -2 ${stageWidth + 4} ${stageHeight + 4}`);
     };
 
-    const applyFrame = (progress: number, forceMaskRedraw = false) => {
+    const applyFrame = (progress: number, forceMaskRedraw = false, snapToDevicePixel = false) => {
       const { INTRO_PHASE_END, EXPAND_PHASE_END, HOLD_PHASE_END } = SCROLL_EXPAND_MOTION;
 
       const introProgress = Math.max(0, Math.min(1, progress / INTRO_PHASE_END));
@@ -121,8 +121,13 @@ export function useScrollExpand({
         }
 
         if (stageMosaicRef.current) {
-          const mosaicOffsetY = (1 - introProgress) * stageHeight;
-          stageMosaicRef.current.style.transform = `translate3d(0, ${mosaicOffsetY.toFixed(1)}px, 0)`;
+          if (shouldHideIntro) {
+            // Drop outer transform layer once seated at 0 so the photo composites without nested blur
+            stageMosaicRef.current.style.transform = "none";
+          } else {
+            const mosaicOffsetY = (1 - introProgress) * stageHeight;
+            stageMosaicRef.current.style.transform = `translate3d(0, ${mosaicOffsetY.toFixed(1)}px, 0)`;
+          }
         }
       }
 
@@ -153,20 +158,26 @@ export function useScrollExpand({
         });
       }
 
-      // Continuous upward camera parallax on the single full-bleed photograph
+      // Continuous upward camera parallax in stage pixels, snapped to physical pixels on settle
       if (heroImgRef.current) {
-        const depth = parallaxDepthRef.current;
-        const entryShift =
+        const depth = Math.max(0, parallaxDepthRef.current);
+        const entryShiftPercent =
           (1 - introProgress) * SCROLL_EXPAND_MOTION.PHOTO_ENTRY_SHIFT_PERCENT * depth;
         const postIntroNorm = Math.max(
           0,
           Math.min(1, (progress - INTRO_PHASE_END) / (1 - INTRO_PHASE_END)),
         );
-        const upwardDrift =
+        const upwardDriftPercent =
           -SCROLL_EXPAND_MOTION.PHOTO_MAX_UPWARD_SHIFT_PERCENT * depth * postIntroNorm;
-        const totalShiftY =
-          entryShift + upwardDrift - SCROLL_EXPAND_MOTION.PHOTO_ENTRY_SHIFT_PERCENT * depth;
-        heroImgRef.current.style.transform = `translate3d(0, ${totalShiftY.toFixed(3)}%, 0)`;
+        const totalShiftPercent =
+          entryShiftPercent +
+          upwardDriftPercent -
+          SCROLL_EXPAND_MOTION.PHOTO_ENTRY_SHIFT_PERCENT * depth;
+        const rawShiftPx = (totalShiftPercent / 100) * stageHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const shiftPx = snapToDevicePixel ? Math.round(rawShiftPx * dpr) / dpr : rawShiftPx;
+        heroImgRef.current.style.transform =
+          Math.abs(shiftPx) < 0.01 ? "none" : `translate3d(0, ${shiftPx.toFixed(2)}px, 0)`;
       }
 
       // Phase 4: Soft dim veil + word-by-word masked reveal (skip loop while resting at 0)
@@ -216,7 +227,7 @@ export function useScrollExpand({
     };
 
     redrawRef.current = () => {
-      applyFrame(currentProgress, true);
+      applyFrame(currentProgress, true, true);
     };
 
     syncSvgViewport();
@@ -228,14 +239,14 @@ export function useScrollExpand({
       if (variantSelectorRef.current) gsap.set(variantSelectorRef.current, { opacity: 1, y: 0 });
       if (scrollPromptRef.current) gsap.set(scrollPromptRef.current, { opacity: 1, y: 0 });
       currentProgress = SCROLL_EXPAND_MOTION.INTRO_PHASE_END;
-      applyFrame(currentProgress, true);
+      applyFrame(currentProgress, true, true);
       onLifecycleChange?.("idle");
       return () => {
         redrawRef.current = null;
       };
     }
 
-    applyFrame(0, true);
+    applyFrame(0, true, true);
 
     // Per-word masked page-load reveal followed by 1 2 3 4 selector and scroll down prompt
     let cancelIntroGate: (() => void) | null = null;
@@ -342,7 +353,7 @@ export function useScrollExpand({
       if (remaining < SCROLL_EXPAND_MOTION.SETTLE_EPSILON) {
         midProgress = targetProgress;
         currentProgress = targetProgress;
-        applyFrame(currentProgress);
+        applyFrame(currentProgress, false, true);
         lastTimeMs = 0;
         return;
       }
@@ -449,7 +460,7 @@ export function useScrollExpand({
       stageWidth = Math.max(1, root.clientWidth);
       stageHeight = Math.max(1, root.clientHeight);
       syncSvgViewport();
-      applyFrame(currentProgress, true);
+      applyFrame(currentProgress, true, true);
     });
     resizeObserver.observe(root);
 
