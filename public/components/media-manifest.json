@@ -947,6 +947,21 @@
       "sha256": "5717bfbf6e17be83",
       "mtimeMs": 1798116036066
     },
+    "components/horizon-loader/hero.webp": {
+      "size": 63386,
+      "sha256": "ee2b71cd9b531c3f",
+      "mtimeMs": 1798463799394
+    },
+    "components/horizon-loader/loom.webp": {
+      "size": 240070,
+      "sha256": "fc8436accfc49a54",
+      "mtimeMs": 1798463607448
+    },
+    "components/horizon-loader/velvet.webp": {
+      "size": 202564,
+      "sha256": "57878d1fe4b48df3",
+      "mtimeMs": 1798463607209
+    },
     "components/hover-media-stream/cosmos_1039988699.mp4": {
       "size": 1110772,
       "sha256": "09658f58e254396f",
@@ -1216,161 +1231,6 @@
       "size": 49706,
       "sha256": "f23119e7a5a5227e",
       "mtimeMs": 1797941202113
-    },
-    "components/mosaic-loader/editorial-01.webp": {
-      "size": 53628,
-      "sha256": "d4e73fbfd738713c",
-      "mtimeMs": 1797414882179
-    },
-    "components/mosaic-loader/editorial-02.webp": {
-      "size": 398950,
-      "sha256": "1a59a0b302374904",
-      "mtimeMs": 1797414882209
-    },
-    "components/mosaic-loader/editorial-03.webp": {
-      "size": 138160,
-      "sha256": "a78d6060b4a6cd0c",
-      "mtimeMs": 1797414882234
-    },
-    "components/mosaic-loader/editorial-04.webp": {
-      "size": 176380,
-      "sha256": "46c581c718e8bc23",
-      "mtimeMs": 1797414882691
-    },
-    "components/mosaic-loader/editorial-05.webp": {
-      "size": 490438,
-      "sha256": "c16ed2cc96798ac6",
-      "mtimeMs": 1797414883054
-    },
-    "components/mosaic-loader/editorial-06.webp": {
-      "size": 208930,
-      "sha256": "b7708b241fd30fbf",
-      "mtimeMs": 1797414884184
-    },
-    "components/mosaic-loader/hero.webp": {
-      "size": 83476,
-      "sha256": "7f2690b6ed06455d",
-      "mtimeMs": 1797414883064
-    },
-    "components/mosaic-loader/photo-01.webp": {
-      "size": 83476,
-      "sha256": "7f2690b6ed06455d",
-      "mtimeMs": 1797414883984
-    },
-    "components/mosaic-loader/photo-02.webp": {
-      "size": 77658,
-      "sha256": "0ab62addf68074bb",
-      "mtimeMs": 1797414883509
-    },
-    "components/mosaic-loader/photo-03.webp": {
-      "size": 46420,
-      "sha256": "0c37ac2ff2f558ab",
-      "mtimeMs": 1797414886654
-    },
-    "components/mosaic-loader/photo-04.webp": {
-      "size": 138622,
-      "sha256": "86a101da73aa7625",
-      "mtimeMs": 1797414883964
-    },
-    "components/mosaic-loader/photo-05.webp": {
-      "size": 74166,
-      "sha256": "230a28c70097b404",
-      "mtimeMs": 1797414884383
-    },
-    "components/mosaic-loader/photo-06.webp": {
-      "size": 53338,
-      "sha256": "dd455f60365c2f96",
-      "mtimeMs": 1797414884424
-    },
-    "components/mosaic-loader/photo-07.webp": {
-      "size": 25514,
-      "sha256": "1e57c8fd4d38389c",
-      "mtimeMs": 1797414884543
-    },
-    "components/mosaic-loader/photo-08.webp": {
-      "size": 30998,
-      "sha256": "889902174e042ac5",
-      "mtimeMs": 1797414884994
-    },
-    "components/mosaic-loader/photo-09.webp": {
-      "size": 55082,
-      "sha256": "9a3fe7b4b353fe5e",
-      "mtimeMs": 1797414885064
-    },
-    "components/mosaic-loader/photo-10.webp": {
-      "size": 198550,
-      "sha256": "9e04962d044f829a",
-      "mtimeMs": 1797414885163
-    },
-    "components/mosaic-loader/photo-11.webp": {
-      "size": 65298,
-      "sha256": "df345b88f228acf2",
-      "mtimeMs": 1797414885163
-    },
-    "components/mosaic-loader/photo-12.webp": {
-      "size": 146450,
-      "sha256": "51ad831d0666d6ec",
-      "mtimeMs": 1797414885243
-    },
-    "components/mosaic-loader/photo-13.webp": {
-      "size": 44334,
-      "sha256": "113ba5ce26708ddb",
-      "mtimeMs": 1797414885379
-    },
-    "components/mosaic-loader/photo-14.webp": {
-      "size": 168294,
-      "sha256": "e0ca1ed1b0758eaa",
-      "mtimeMs": 1797414885454
-    },
-    "components/mosaic-loader/photo-15.webp": {
-      "size": 75290,
-      "sha256": "ec3d9ede12fb69eb",
-      "mtimeMs": 1797414885394
-    },
-    "components/mosaic-loader/photo-16.webp": {
-      "size": 82268,
-      "sha256": "6f5b6cc496baf0cf",
-      "mtimeMs": 1797414885513
-    },
-    "components/mosaic-loader/photo-17.webp": {
-      "size": 88464,
-      "sha256": "ce32ecb6de11ad7b",
-      "mtimeMs": 1797414885593
-    },
-    "components/mosaic-loader/photo-18.webp": {
-      "size": 86278,
-      "sha256": "3b5fe9fb0f11dce0",
-      "mtimeMs": 1797414885626
-    },
-    "components/mosaic-loader/photo-19.webp": {
-      "size": 251220,
-      "sha256": "ad5ff1aefdd0c454",
-      "mtimeMs": 1797414886143
-    },
-    "components/mosaic-loader/photo-20.webp": {
-      "size": 277950,
-      "sha256": "b13601aa9924b2a8",
-      "mtimeMs": 1797414885804
-    },
-    "components/mosaic-loader/photo-21.webp": {
-      "size": 163134,
-      "sha256": "d05e6d5fb21d3f05",
-      "mtimeMs": 1797414885794
-    },
-    "components/mosaic-loader/photo-22.webp": {
-      "size": 84516,
-      "sha256": "5e5eef66bec94cf6",
-      "mtimeMs": 1798116111927
-    },
-    "components/mosaic-loader/photo-23.webp": {
-      "size": 166502,
-      "sha256": "59726d2410a7dd7e",
-      "mtimeMs": 1797414886017
-    },
-    "components/mosaic-loader/photo-24.webp": {
-      "size": 365058,
-      "sha256": "652a6afa18e870ad",
-      "mtimeMs": 1797414886124
     },
     "components/parallax-bleed/hero.webp": {
       "size": 197750,

@@ -77,7 +77,7 @@ export default function Example() {
 | Check            | Details                                          |
 | ---------------- | ------------------------------------------------ |
 | Page weight      | Heavy (19.1 KB gzip + three)                     |
-| Off-screen pause | Yes, pauses automatically when scrolled away     |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
 | Phone load       | Medium                                           |
 | Reduced motion   | Skips entry motion and opens photos immediately. |
 | Keyboard         | Arrow keys step through photos; Escape closes.   |

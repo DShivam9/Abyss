@@ -59,11 +59,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["3d", "video", "corridor", "scroll", "water", "reflections", "threejs"],
   },
   {
-    slug: "mosaic-loader",
-    label: "Mosaic Loader",
-    subtitle: "Fullscreen photo preloader with odometer counter",
-    desc: "A fullscreen intro loader that shuffles 18 scattered photo cards around a rolling digit counter. When progress hits 100%, the cards pull into the center and lift away to reveal your page.",
-    tags: ["Preloader", "Odometer", "Photo Cards", "Parallax"],
+    slug: "horizon-loader",
+    label: "Horizon Loader",
+    subtitle: "Minimal travelling-counter preloader with three hero reveals",
+    desc: "A restrained fullscreen preloader where a bold travelling counter glides across a pure dark stage (00 to 100), then unveils a full-bleed hero photograph through three switchable 2D reveals: Arc, Split, or Strips.",
+    tags: ["Preloader", "Odometer", "Curved Curtain", "Hero Handoff", "GSAP"],
   },
   {
     slug: "theme-toggle-redesign",

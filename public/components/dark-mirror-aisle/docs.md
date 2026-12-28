@@ -74,7 +74,7 @@ export default function Example() {
 | Check            | Details                                                                            |
 | ---------------- | ---------------------------------------------------------------------------------- |
 | Page weight      | Heavy (26 KB gzip + three)                                                         |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                       |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                   |
 | Phone load       | Heavy                                                                              |
 | Reduced motion   | Skips buoyant load rise, pauses auto-drift, and calms water motion                 |
 | Keyboard         | ArrowLeft and ArrowRight step clips in Select Mode; Escape exits back to the aisle |

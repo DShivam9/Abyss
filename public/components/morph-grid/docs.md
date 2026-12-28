@@ -72,7 +72,7 @@ export default function Example() {
 | Check            | Details                                                                                                                       |
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | Page weight      | Medium (14.6 KB gzip)                                                                                                         |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                                                                  |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                                                              |
 | Phone load       | Light                                                                                                                         |
 | Reduced motion   | Switches editorial layouts and center-gather focus immediately without arc flight, stretch, or optical blur.                  |
 | Keyboard         | Tab across percentage stops, filter tray, and photo plates; press Enter or Space to gather, Escape to close tray or disperse. |

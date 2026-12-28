@@ -71,7 +71,7 @@ export default function Example() {
 | Check            | Details                                                     |
 | ---------------- | ----------------------------------------------------------- |
 | Page weight      | Medium (16.4 KB gzip)                                       |
-| Off-screen pause | Yes, pauses automatically when scrolled away                |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)            |
 | Phone load       | Medium                                                      |
 | Reduced motion   | Disables floating idle drift while keeping tap focus active |
 | Keyboard         | Supports Tab focus, Enter to inspect, and Escape to close   |

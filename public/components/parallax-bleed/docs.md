@@ -73,7 +73,7 @@ export default function Example() {
 | Check            | Details                                                            |
 | ---------------- | ------------------------------------------------------------------ |
 | Page weight      | Light (5.8 KB gzip)                                                |
-| Off-screen pause | Yes, pauses automatically when scrolled away                       |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                   |
 | Phone load       | Light                                                              |
 | Reduced motion   | Disables inertial momentum and reduces internal parallax travel.   |
 | Keyboard         | Standard page scrolling with Page Up, Page Down, and Arrow keys.   |

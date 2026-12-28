@@ -73,7 +73,7 @@ export default function Example() {
 | Check            | Details                                                                           |
 | ---------------- | --------------------------------------------------------------------------------- |
 | Page weight      | Light (9.2 KB gzip)                                                               |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                      |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                  |
 | Phone load       | Light                                                                             |
 | Reduced motion   | Snaps active slot width and plaque image scale cleanly without travel.            |
 | Keyboard         | Focus any spine with Tab, activate with Enter or Space, and step with Arrow keys. |

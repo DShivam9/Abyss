@@ -76,7 +76,7 @@ export default function Example() {
 | Check            | Details                                                                          |
 | ---------------- | -------------------------------------------------------------------------------- |
 | Page weight      | Heavy (9.5 KB gzip + three)                                                      |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                     |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                 |
 | Phone load       | Medium                                                                           |
 | Reduced motion   | Stops automatic rack drift and snaps hero transitions.                           |
 | Keyboard         | Press Escape to close an expanded card.                                          |

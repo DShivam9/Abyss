@@ -75,7 +75,7 @@ export default function Example() {
 | Check            | Details                                                  |
 | ---------------- | -------------------------------------------------------- |
 | Page weight      | Medium (24.2 KB gzip)                                    |
-| Off-screen pause | Yes, pauses automatically when scrolled away             |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)         |
 | Phone load       | Light                                                    |
 | Reduced motion   | Instant track and cover swaps with no dial travel.       |
 | Keyboard         | Arrows step tracks, Space plays/pauses, Tab focuses.     |

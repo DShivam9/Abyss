@@ -76,7 +76,7 @@ export default function Example() {
 | Check            | Details                                                               |
 | ---------------- | --------------------------------------------------------------------- |
 | Page weight      | Heavy (11.2 KB gzip + three)                                          |
-| Off-screen pause | Yes, pauses automatically when scrolled away                          |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                      |
 | Phone load       | Heavy                                                                 |
 | Reduced motion   | Reduces camera pullback and keeps card motion gentle                  |
 | Keyboard         | Not supported yet                                                     |

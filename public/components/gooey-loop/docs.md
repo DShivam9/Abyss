@@ -75,7 +75,7 @@ export default function Example() {
 | Check            | Details                                                                              |
 | ---------------- | ------------------------------------------------------------------------------------ |
 | Page weight      | Medium (10 KB gzip)                                                                  |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                         |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                     |
 | Phone load       | Medium                                                                               |
 | Reduced motion   | Disables automatic drift and skips the opening intro glide.                          |
 | Keyboard         | Standard page scrolling advances the strip; links inside cards remain Tab-focusable. |

@@ -15,7 +15,7 @@ Opens with a per-word display reveal and inline formation switcher (Center, Pinw
 | Layout Size       | Fits inside its container                                                       |
 | Touch Support     | Swipe vertically to glide through the formation split and full-bleed expansion. |
 | Reduced Motion    | Shows the active formation immediately.                                         |
-| Page Weight       | Medium (12 KB gzip)                                                             |
+| Page Weight       | Medium (12.4 KB gzip)                                                           |
 | External Packages | `gsap` (^3.12.5)                                                                |
 
 ## Install
@@ -74,14 +74,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                      |
-| ---------------- | -------------------------------------------- |
-| Page weight      | Medium (12 KB gzip)                          |
-| Off-screen pause | Yes, pauses automatically when scrolled away |
-| Phone load       | Medium                                       |
-| Reduced motion   | Shows the active formation immediately.      |
-| Keyboard         | Arrow, Page, Space, Home, and End keys.      |
-| Screen reader    | Titles, switcher, and alt text in DOM.       |
+| Check            | Details                                          |
+| ---------------- | ------------------------------------------------ |
+| Page weight      | Medium (12.4 KB gzip)                            |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load       | Medium                                           |
+| Reduced motion   | Shows the active formation immediately.          |
+| Keyboard         | Arrow, Page, Space, Home, and End keys.          |
+| Screen reader    | Titles, switcher, and alt text in DOM.           |
 
 ## How It Works
 

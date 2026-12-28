@@ -75,7 +75,7 @@ export default function Example() {
 | Check            | Details                                                                              |
 | ---------------- | ------------------------------------------------------------------------------------ |
 | Page weight      | Light (14.5 KB gzip)                                                                 |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                         |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                     |
 | Phone load       | Light                                                                                |
 | Reduced motion   | Pauses idle drift and simplifies the click-to-expand transition.                     |
 | Keyboard         | Press Escape to close an expanded print view.                                        |

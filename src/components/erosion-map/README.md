@@ -80,7 +80,7 @@ export default function Example() {
 | Check            | Details                                                                     |
 | ---------------- | --------------------------------------------------------------------------- |
 | Page weight      | Medium (6.5 KB gzip)                                                        |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                            |
 | Phone load       | Medium                                                                      |
 | Reduced motion   | Softens erosion turbulence and transitions cleanly between layers.          |
 | Keyboard         | Standard page scrolling with Page Up, Page Down, and Arrow keys.            |

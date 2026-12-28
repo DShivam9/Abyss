@@ -10,12 +10,12 @@ import { meta as erosionMap } from "@/components/erosion-map/meta";
 import { meta as gimbalStream } from "@/components/gimbal-stream/meta";
 import { meta as gooeyLoop } from "@/components/gooey-loop/meta";
 import { meta as gravityCursor } from "@/components/gravity-cursor/meta";
+import { meta as horizonLoader } from "@/components/horizon-loader/meta";
 import { meta as hoverMediaStream } from "@/components/hover-media-stream/meta";
 import { meta as hoverShelf } from "@/components/hover-shelf/meta";
 import { meta as linenScroll } from "@/components/linen-scroll/meta";
 import { meta as logoFolio } from "@/components/logo-folio/meta";
 import { meta as morphGrid } from "@/components/morph-grid/meta";
-import { meta as mosaicLoader } from "@/components/mosaic-loader/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
 import { meta as scrollExpand } from "@/components/scroll-expand/meta";
 import { meta as sphereGallery } from "@/components/sphere-gallery/meta";
@@ -319,7 +319,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 12, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 12.4, label: "medium", heavyPeers: [] },
     },
     {
       ...morphGrid,
@@ -533,44 +533,107 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 26, label: "heavy", heavyPeers: ["three"] },
     },
     {
-      ...mosaicLoader,
+      ...horizonLoader,
       props: [
         {
           key: "images",
           required: false,
           typeLabel: "string[]",
-          description: "Image URLs shuffled across the 18 scattered loader cards.",
-          defaultValue: "DEFAULT_IMAGES",
+          description:
+            "Optional fallback image list; uses the first image when imageSrc is omitted.",
           isContent: true,
+        },
+        {
+          key: "title",
+          required: false,
+          typeLabel: "string",
+          description: "Centered display heading shown once the hero photograph is unveiled.",
+          defaultValue: "DEFAULT_TITLE",
+          isContent: true,
+        },
+        {
+          key: "phrases",
+          required: false,
+          typeLabel: "readonly string[]",
+          description:
+            "Five staged center phrases displayed at 00, 25, 50, 75, and 100 during the load sequence.",
+          defaultValue: "DEFAULT_PHRASES",
+          isContent: true,
+        },
+        {
+          key: "children",
+          required: false,
+          typeLabel: "ReactNode",
+          description:
+            "Optional custom hero content replacing the default centered title and replay control.",
+          isContent: true,
+        },
+        {
+          key: "variant",
+          required: false,
+          typeLabel: "HorizonLoaderVariant",
+          description: 'Reveal style at 100: Arc ("silk"), Split ("velvet"), or Strips ("loom").',
+          defaultValue: '"silk"',
+        },
+        {
+          key: "progress",
+          required: false,
+          typeLabel: "number",
+          description:
+            "Optional external loading progress from 0 to 100. Omit to run the staged sequence.",
         },
         {
           key: "duration",
           required: false,
           typeLabel: "number",
           description:
-            "Total length of the loading sequence in milliseconds before the implosion reveal.",
-          optionsLabel: "3000ms to 10000ms",
-          defaultValue: "6200",
+            "Total length of the staged loading sequence in milliseconds before the reveal.",
+          optionsLabel: "3600ms to 10000ms",
+          defaultValue: "6400",
+        },
+        {
+          key: "rollDuration",
+          required: false,
+          typeLabel: "number",
+          description: "Duration of each odometer roll and horizontal glide step in milliseconds.",
+          optionsLabel: "500ms to 1600ms",
+          defaultValue: "1080",
+        },
+        {
+          key: "revealDuration",
+          required: false,
+          typeLabel: "number",
+          description: "Duration of the final hero reveal transition at 100 in milliseconds.",
+          optionsLabel: "600ms to 1800ms",
+          defaultValue: "1200",
+        },
+        {
+          key: "showProgressLine",
+          required: false,
+          typeLabel: "boolean",
+          description:
+            "Show the hairline progress line extending with the front edge of the counter.",
+          optionsLabel: "true, false",
+          defaultValue: "true",
         },
         {
           key: "startDelay",
           required: false,
           typeLabel: "number",
-          description: "Delay in milliseconds before the cards and counter start animating.",
-          optionsLabel: "200ms to 2000ms",
-          defaultValue: "800",
+          description: "Delay in milliseconds before the first counter jump begins.",
+          defaultValue: "580",
         },
         {
           key: "onComplete",
           required: false,
           typeLabel: "() => void",
-          description: "Callback fired once the full loading and reveal sequence finishes.",
+          description: "Callback fired once the counter reaches 100 and the reveal begins.",
         },
         {
           key: "showReplay",
           required: false,
           typeLabel: "boolean",
-          description: "Show the replay button after the loader completes.",
+          description: "Show the replay button and variant selector on the revealed hero.",
           defaultValue: "true",
         },
         {
@@ -587,7 +650,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 7.1, label: "light", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 15.1, label: "medium", heavyPeers: [] },
     },
     {
       posterSrc: "/components/theme-toggle-redesign/preview-poster.webp",

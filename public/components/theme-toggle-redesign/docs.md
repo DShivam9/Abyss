@@ -69,7 +69,7 @@ export default function Example() {
 | Check            | Details                                                                           |
 | ---------------- | --------------------------------------------------------------------------------- |
 | Page weight      | Light (14.1 KB gzip)                                                              |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                      |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                  |
 | Phone load       | Light                                                                             |
 | Reduced motion   | Disables the expanding circular wave and dampens lamp cord swing.                 |
 | Keyboard         | Tab to the toggle button and press Enter or Space to switch themes.               |

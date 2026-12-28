@@ -267,6 +267,34 @@
       ]
     },
     {
+      "name": "horizon-loader",
+      "title": "HorizonLoader",
+      "label": "Horizon Loader",
+      "description": "A restrained fullscreen preloader where a bold travelling counter glides across a pure dark stage (00 to 100), then unveils a full-bleed hero photograph through three switchable 2D reveals: Arc, Split, or Strips.",
+      "type": "loader",
+      "sizing": "fullscreen",
+      "dependencies": ["gsap@^3.12.5"],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "use-horizon-sequence.ts",
+        "horizon-helpers.ts",
+        "styles.module.css"
+      ],
+      "tags": ["Preloader", "Odometer", "Curved Curtain", "Hero Handoff", "GSAP"],
+      "added": "2026-09-01",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
+        },
+        {
+          "date": "2026-12-28",
+          "note": "Rebuilt as Horizon Loader with a travelling counter, leading progress line, word-by-word intro copy, and three hero reveals (Arc, Split, Strips)."
+        }
+      ]
+    },
+    {
       "name": "hover-media-stream",
       "title": "HoverMediaStream",
       "label": "Hover Media Stream",
@@ -394,30 +422,6 @@
         {
           "date": "2026-12-18",
           "note": "Reworked Optic Grid into Morph Grid with centered 50% contact-strip default, single-seed shutter emergence, distance-coupled split-axis FLIP arcs, pure GPU bell-curve transition filters, aperture-trim hover, and scale-unified center-gather cluster."
-        }
-      ]
-    },
-    {
-      "name": "mosaic-loader",
-      "title": "MosaicLoader",
-      "label": "Mosaic Loader",
-      "description": "A fullscreen intro loader that shuffles 18 scattered photo cards around a rolling digit counter. When progress hits 100%, the cards pull into the center and lift away to reveal your page.",
-      "type": "section",
-      "sizing": "fullscreen",
-      "dependencies": [],
-      "files": [
-        "index.tsx",
-        "config.ts",
-        "use-mosaic-sequence.ts",
-        "mosaic-helpers.ts",
-        "mosaic-loader.css"
-      ],
-      "tags": ["Preloader", "Odometer", "Photo Cards", "Parallax"],
-      "added": "2026-09-01",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
         }
       ]
     },

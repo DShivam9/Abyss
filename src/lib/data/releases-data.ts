@@ -61,8 +61,9 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     },
     title: "Component Reworks & Polish",
     summary:
-      "Reworked eight components from the ground up, sped up media loading, and cleaned up the showcase and docs.",
+      "Reworked nine components from the ground up, added the Preloaders category, and cleaned up the showcase and docs.",
     affectedSlugs: [
+      "horizon-loader",
       "ascii-motion",
       "scroll-expand",
       "dark-mirror-aisle",
@@ -76,12 +77,22 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       {
         label: "Site & Docs",
         items: [
+          "Added the Preloaders category and simplified component info sheets",
           "Redesigned the Releases page with a full-width header, unified filter rail, and live video previews on component drops",
           "Added newest and oldest sorting, expand or collapse all controls, and full section search on Releases",
           "Lighter, faster-loading images and videos across the library",
           "Updated the Tuning panel with smooth animated reset",
-          "Simplified component info sheets, Good for lists, and Inspired from links",
           "Smoothed hover pill transitions and page-load animations site-wide",
+        ],
+      },
+      {
+        label: "Horizon Loader",
+        slug: "horizon-loader",
+        items: [
+          "Rebuilt as Horizon Loader with a travelling counter and leading progress line",
+          "Added word-by-word intro copy with automatic pause on hidden tabs",
+          "Added three hero reveals: Arc, Split, and Strips with individual photography",
+          "Added an inline bottom dock and Duration, Roll Speed, and Reveal Speed controls",
         ],
       },
       {
@@ -310,7 +321,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "erosion-map",
       "gimbal-stream",
       "gravity-cursor",
-      "mosaic-loader",
+      "horizon-loader",
       "linen-scroll",
       "parallax-bleed",
       "counter-reel",
@@ -370,7 +381,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "ascii-motion",
       "counter-reel",
       "parallax-bleed",
-      "mosaic-loader",
+      "horizon-loader",
       "hover-shelf",
       "cursor-fall",
     ],
@@ -432,7 +443,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "cascade-gallery",
       "tracklist-gallery",
       "dark-mirror-aisle",
-      "mosaic-loader",
+      "horizon-loader",
       "theme-toggle-redesign",
     ],
     items: [
@@ -529,7 +540,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "New in the collection: Mosaic Loader",
     summary:
       "Introduced the Mosaic Loader preloader component, refined curtain parallax transitions, and sped up media loading.",
-    affectedSlugs: ["mosaic-loader"],
+    affectedSlugs: ["horizon-loader"],
     items: [
       "Added Mosaic Loader with 18-card quantum cycling and inline image previews",
       "Refined upward curtain parallax roll-up and unclipped continuous counter",

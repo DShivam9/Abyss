@@ -15,7 +15,7 @@ const COMPONENT_LOADERS: Record<string, () => Promise<unknown>> = {
   "morph-grid": () => import("@/components/morph-grid"),
   "cyclorama-matrix": () => import("@/components/cyclorama-matrix"),
   "dark-mirror-aisle": () => import("@/components/dark-mirror-aisle"),
-  "mosaic-loader": () => import("@/components/mosaic-loader"),
+  "horizon-loader": () => import("@/components/horizon-loader"),
   "theme-toggle-redesign": () => import("@/components/theme-toggle-redesign"),
   "cascade-gallery": () => import("@/components/cascade-gallery"),
   "gimbal-stream": () => import("@/components/gimbal-stream"),
@@ -74,7 +74,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "mosaic-loader": dynamic(() => import("@/components/mosaic-loader"), {
+  "horizon-loader": dynamic(() => import("@/components/horizon-loader"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

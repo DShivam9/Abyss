@@ -68,7 +68,7 @@ export default function Example() {
 | Check            | Details                                                                 |
 | ---------------- | ----------------------------------------------------------------------- |
 | Page weight      | Light (6.1 KB gzip)                                                     |
-| Off-screen pause | Yes, pauses automatically when scrolled away                            |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                        |
 | Phone load       | Light                                                                   |
 | Reduced motion   | Disables gravity spawns when reduced motion is enabled.                 |
 | Keyboard         | Decorative cursor layer; does not intercept Tab or keyboard navigation. |

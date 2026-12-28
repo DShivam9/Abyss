@@ -74,7 +74,7 @@ export default function Example() {
 | Check            | Details                                                                              |
 | ---------------- | ------------------------------------------------------------------------------------ |
 | Page weight      | Medium (6.8 KB gzip)                                                                 |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                         |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                     |
 | Phone load       | Medium                                                                               |
 | Reduced motion   | Reveals hovered media and text colors directly without clip-path or line animations. |
 | Keyboard         | Headline links stay Tab-focusable; hover previews are decorative.                    |

@@ -74,7 +74,7 @@ export default function Example() {
 | Check            | Details                                                                |
 | ---------------- | ---------------------------------------------------------------------- |
 | Page weight      | Heavy (6.4 KB gzip + three)                                            |
-| Off-screen pause | Yes, pauses automatically when scrolled away                           |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                       |
 | Phone load       | Medium                                                                 |
 | Reduced motion   | Disables card spawning and camera sway when reduced motion is enabled. |
 | Keyboard         | Decorative cursor trail; no keyboard focus traps.                      |

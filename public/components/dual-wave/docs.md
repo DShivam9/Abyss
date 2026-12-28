@@ -78,7 +78,7 @@ export default function Example() {
 | Check            | Details                                                                         |
 | ---------------- | ------------------------------------------------------------------------------- |
 | Page weight      | Medium (9.2 KB gzip)                                                            |
-| Off-screen pause | Yes, pauses automatically when scrolled away                                    |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                |
 | Phone load       | Light                                                                           |
 | Reduced motion   | Skips the opening spin and settles scroll jumps quickly.                        |
 | Keyboard         | Standard page scrolling with Page Up, Page Down, and Arrow keys.                |

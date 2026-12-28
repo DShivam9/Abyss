@@ -74,14 +74,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                      |
-| ---------------- | -------------------------------------------- |
-| Page weight      | Heavy (15.2 KB gzip + three)                 |
-| Off-screen pause | Yes, pauses automatically when scrolled away |
-| Phone load       | Light                                        |
-| Reduced motion   | Shows static ASCII frame                     |
-| Keyboard         | Non-blocking visual stage                    |
-| Screen reader    | Image role with scene label                  |
+| Check            | Details                                          |
+| ---------------- | ------------------------------------------------ |
+| Page weight      | Heavy (15.2 KB gzip + three)                     |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load       | Light                                            |
+| Reduced motion   | Shows static ASCII frame                         |
+| Keyboard         | Non-blocking visual stage                        |
+| Screen reader    | Image role with scene label                      |
 
 ## How It Works
 

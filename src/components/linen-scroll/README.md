@@ -75,7 +75,7 @@ export default function Example() {
 | Check            | Details                                                                   |
 | ---------------- | ------------------------------------------------------------------------- |
 | Page weight      | Heavy (13.3 KB gzip + three)                                              |
-| Off-screen pause | Yes, pauses automatically when scrolled away                              |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                          |
 | Phone load       | Medium                                                                    |
 | Reduced motion   | Flattens the 3D paper curve, disables hover lift, and uses native scroll. |
 | Keyboard         | Standard container scrolling with Page Up, Page Down, and Arrow keys.     |

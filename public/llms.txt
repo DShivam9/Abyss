@@ -38,10 +38,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/dark-mirror-aisle/docs.md
   - Registry: https://abssy.vercel.app/r/dark-mirror-aisle.json
   - Summary: A flooded 3D screening hall lined with curved video walls over a living obsidian liquid floor. Scroll to glide through the panoramic funnel, sweep or click the dark water to send wakes and luminous ripples across reflections, or click any film to bring it to center stage.
-- **Mosaic Loader** (Fullscreen photo preloader with odometer counter)
-  - Docs: https://abssy.vercel.app/components/mosaic-loader/docs.md
-  - Registry: https://abssy.vercel.app/r/mosaic-loader.json
-  - Summary: A fullscreen intro loader that shuffles 18 scattered photo cards around a rolling digit counter. When progress hits 100%, the cards pull into the center and lift away to reveal your page.
+- **Horizon Loader** (Minimal travelling-counter preloader with three hero reveals)
+  - Docs: https://abssy.vercel.app/components/horizon-loader/docs.md
+  - Registry: https://abssy.vercel.app/r/horizon-loader.json
+  - Summary: A restrained fullscreen preloader where a bold travelling counter glides across a pure dark stage (00 to 100), then unveils a full-bleed hero photograph through three switchable 2D reveals: Arc, Split, or Strips.
 - **Theme Toggle Redesign** (Physical push dial and hanging lamp cord theme switch)
   - Docs: https://abssy.vercel.app/components/theme-toggle-redesign/docs.md
   - Registry: https://abssy.vercel.app/r/theme-toggle-redesign.json
