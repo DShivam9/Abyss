@@ -4,7 +4,7 @@ export const SELF_CONTAINED_SCROLL = new Set([
   "dual-wave",
   "parallax-bleed",
   "erosion-map",
-  "mosaic-loader",
+  "horizon-loader",
   "dark-mirror-aisle",
   "cyclorama-matrix",
   "linen-scroll",

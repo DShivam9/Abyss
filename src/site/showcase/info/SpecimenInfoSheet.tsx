@@ -31,12 +31,6 @@ import { InfoQuickStart } from "./InfoQuickStart";
 
 import "./specimen-info.css";
 
-const WEIGHT_GUIDANCE: Record<string, string> = {
-  light: "Light on first load",
-  medium: "Moderate footprint; smooth on most devices",
-  heavy: "Heavy 3D engine; lazy-load if below the fold",
-};
-
 export interface SpecimenInfoSheetProps {
   component: ComponentDetail;
   installTabs: readonly CodeTabOption[];
@@ -117,7 +111,6 @@ export function SpecimenInfoSheet({
 
   const showNewBadge = component.isNew || isRecentlyAdded(component.added);
 
-  const weightTier = component.bundleWeight?.label ?? "light";
   const weightSizeNote = component.bundleWeight
     ? `~${component.bundleWeight.componentGzipKb} KB gzipped${
         component.bundleWeight.heavyPeers.length > 0
@@ -130,25 +123,22 @@ export function SpecimenInfoSheet({
     {
       label: "Download size",
       value: weight.level,
-      detail: [weightSizeNote, WEIGHT_GUIDANCE[weightTier]].filter(Boolean).join(" · "),
+      detail: weightSizeNote || undefined,
     },
     {
       label: "Off-screen pause",
-      value:
-        component.performance?.pausesOffscreen === false
-          ? "Runs while mounted"
-          : "Pauses automatically",
+      value: component.performance?.pausesOffscreen === false ? "Runs while mounted" : "Automatic",
       detail:
         component.performance?.pausesOffscreen === false
           ? undefined
-          : "Stops rendering when scrolled away or on hidden tabs",
+          : "Pauses off-screen and on hidden tabs",
     },
     {
       label: "Reduced motion",
       value: component.accessibility?.reducedMotion || "Supported",
       detail: component.accessibility?.reducedMotion
         ? undefined
-        : "Respects the visitor's system reduced-motion setting",
+        : "Respects the visitor's reduced-motion setting",
     },
   ];
 

@@ -41,6 +41,7 @@ const CATEGORY_ORDER: readonly { id: string; label: string }[] = [
   { id: "3d", label: "3D" },
   { id: "gallery", label: "Gallery" },
   { id: "interaction", label: "Interaction" },
+  { id: "preloaders", label: "Preloaders" },
   { id: "scroll", label: "Scroll" },
   { id: "text", label: "Text" },
 ];

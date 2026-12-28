@@ -1,0 +1,430 @@
+.root {
+  --stage-bg: oklch(0.085 0.004 260);
+  --split-lining: oklch(0.145 0.012 238);
+  --arc-horizon-glow: oklch(0.66 0.16 45 / 0.55);
+  --stage-fg: oklch(0.95 0.004 85);
+  --stage-muted: oklch(0.84 0.005 85 / 0.68);
+  --stage-ink-dark: oklch(0.14 0.004 85);
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  container-type: size;
+  contain: layout paint;
+  background: var(--stage-bg);
+  color: var(--stage-fg);
+  overflow: hidden;
+  font-family: var(--font-newblack, var(--font-soehne, system-ui, sans-serif));
+}
+
+/* Single full-bleed hero photograph unveiled by the active variant at 100 */
+.heroImageLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+/* Shared SVG stage for Variant 1 (Arc) and Variant 2 (Split) */
+.curtainSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 18;
+  display: block;
+  pointer-events: none;
+}
+
+/* Variant 3 ("Strips"): 9 harmonically proportioned split-blade columns parting top-up & bottom-down */
+.loomStage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 18;
+  display: grid;
+  grid-template-columns: 0.65fr 0.85fr 1.1fr 1.35fr 1.6fr 1.35fr 1.1fr 0.85fr 0.65fr;
+  pointer-events: none;
+}
+
+.loomColumn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.loomBladeTop,
+.loomBladeBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.6%;
+  background: var(--stage-bg);
+  /* 1.025 horizontal overscan prevents subpixel hairline leaks between adjacent columns */
+  transform: translate3d(0, 0, 0) scaleX(1.025);
+}
+
+.loomBladeTop {
+  top: 0;
+}
+
+.loomBladeBottom {
+  bottom: 0;
+}
+
+/* Subtle alternating warm terracotta-charcoal weave between adjacent columns */
+.loomColumn:nth-child(even) .loomBladeTop,
+.loomColumn:nth-child(even) .loomBladeBottom {
+  background: oklch(0.104 0.009 42);
+}
+
+/* Pure typographic center stage: word-by-word swap on 00 -> 25 -> 50 -> 75 -> 100 with zero cutoff */
+.phraseStage {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4cqw, 64px);
+  pointer-events: none;
+}
+
+.phraseMask {
+  position: relative;
+  width: min(820px, 88cqw);
+  min-height: clamp(64px, 7.6cqw, 108px);
+  overflow: visible;
+}
+
+.phraseItem {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+  gap: 0.14em 0.28em;
+  text-align: center;
+  font-size: clamp(26px, 3.4cqw, 50px);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--stage-fg);
+}
+
+.phraseWord {
+  display: inline-block;
+  opacity: 0;
+}
+
+/* Bottom travelling counter sitting low near the bottom edge with zero shadows */
+.counterLane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  padding: 0 clamp(22px, 3.2cqw, 48px) clamp(4px, 0.7cqh, 10px);
+  pointer-events: none;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition:
+    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.counterLaneHidden {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    transform 0.4s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.32s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.carriageTrack {
+  position: relative;
+  width: 100%;
+  height: clamp(74px, 10.2cqw, 148px);
+  padding-bottom: 10px;
+  overflow: visible;
+}
+
+.progressRail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: oklch(0.95 0.004 85 / 0.14);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  background: oklch(0.95 0.004 85 / 0.85);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.counterCarriage {
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  will-change: transform;
+}
+
+.odometerWrap {
+  --numeral-size: clamp(54px, 7.6cqw, 112px);
+  --digit-height: 1.24em;
+  --digit-width: 0.62em;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--numeral-size);
+  height: var(--digit-height);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.digitCol {
+  height: var(--digit-height);
+  width: var(--digit-width);
+  display: inline-block;
+  overflow: hidden;
+  text-align: center;
+  /* Soft vertical aperture feather eliminates hard horizontal clipping while rolling */
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+/* Fixed-width hundreds slot: blank at < 100, rolls "1" cleanly up from below at 100 */
+.hundredsCol {
+  width: 0.48em;
+}
+
+.digitTrack {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.digitTrack span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--digit-height);
+  line-height: var(--digit-height);
+  font-size: 1em;
+  font-weight: 400;
+  color: var(--stage-fg);
+  font-family: var(--font-newblack, var(--font-soehne, system-ui, sans-serif));
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quiet lone hero title in center (zero dark fog overlay) + architectural bottom-center dock */
+.heroSection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4cqw, 56px);
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.heroSectionVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.heroCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.heroTitle {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1em 0.26em;
+  font-size: clamp(38px, 5cqw, 76px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  color: var(--stage-fg);
+  text-wrap: balance;
+}
+
+.heroWord {
+  display: inline-block;
+}
+
+/* Architectural bottom-center dock: concentric 12px outer / 8px inner radius, clear of corner chrome */
+.controlDock {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 3.6cqh, 36px);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid oklch(1 0 0 / 0.14);
+  background: oklch(0.08 0.004 260 / 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px oklch(0 0 0 / 0.24);
+}
+
+.variantGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.variantTab {
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  background: transparent;
+  color: oklch(0.93 0.004 85 / 0.7);
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 450;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.variantTab:hover {
+  color: var(--stage-fg);
+  background: oklch(1 0 0 / 0.08);
+}
+
+.variantTab:active {
+  transform: scale(0.96);
+}
+
+.variantTabActive,
+.variantTabActive:hover {
+  background: var(--stage-fg);
+  color: var(--stage-ink-dark);
+}
+
+.variantTab:focus-visible {
+  outline: 2px solid var(--stage-fg);
+  outline-offset: 2px;
+}
+
+.dockDivider {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: oklch(1 0 0 / 0.16);
+  flex-shrink: 0;
+}
+
+.replayButton {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  border: none;
+  border-radius: 8px;
+  padding: 0 14px 0 12px;
+  background: transparent;
+  color: var(--stage-fg);
+  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 450;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.replayButton:hover {
+  background: oklch(1 0 0 / 0.12);
+}
+
+.replayButton:active {
+  transform: scale(0.96);
+}
+
+.replayButton:focus-visible {
+  outline: 2px solid var(--stage-fg);
+  outline-offset: 2px;
+}
+
+.replayIcon {
+  flex-shrink: 0;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.replayButton:hover .replayIcon {
+  transform: rotate(-180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImage,
+  .counterLane,
+  .counterCarriage,
+  .digitTrack,
+  .heroSection,
+  .heroCenter,
+  .controlDock,
+  .replayButton,
+  .replayIcon,
+  .variantTab {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    transform: none !important;
+  }
+}

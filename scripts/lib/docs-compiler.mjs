@@ -12,6 +12,7 @@ const CATEGORY_LABELS = {
   "3d": "3D",
   gallery: "Gallery",
   interaction: "Interaction",
+  preloaders: "Preloaders",
   scroll: "Scroll",
   text: "Text",
   transition: "Transition",
@@ -545,7 +546,7 @@ export function compileComponentMarkdown({ slug, meta, props, bundleWeight, site
     lines.push(`| Page weight | ${escapeTableCell(formatWeightSummary(bundleWeight))} |`);
     if (meta.performance) {
       lines.push(
-        `| Off-screen pause | ${meta.performance.pausesOffscreen ? "Yes, pauses automatically when scrolled away" : "No"} |`,
+        `| Off-screen pause | ${meta.performance.pausesOffscreen ? "Automatic (pauses off-screen and on hidden tabs)" : "No"} |`,
       );
       const loadLabel =
         meta.performance.phoneLoad.charAt(0).toUpperCase() + meta.performance.phoneLoad.slice(1);

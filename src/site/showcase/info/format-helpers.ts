@@ -4,6 +4,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   "3d": "3D",
   gallery: "Gallery",
   interaction: "Interaction",
+  preloaders: "Preloaders",
   scroll: "Scroll",
   text: "Text",
   transition: "Transition",

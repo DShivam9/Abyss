@@ -245,7 +245,11 @@ function validateComponent(slug, extractPropsFromConfig, manifestFiles) {
       if (typeof meta.added === "string" && !ISO_DATE_RE.test(meta.added)) {
         issues.push(`meta.added must be YYYY-MM-DD (got "${meta.added}")`);
       }
-      if (!Array.isArray(meta.interactions) || meta.interactions.length === 0) {
+      const isPassiveLoader = meta.type === "loader" || meta.category === "preloaders";
+      if (
+        !Array.isArray(meta.interactions) ||
+        (!isPassiveLoader && meta.interactions.length === 0)
+      ) {
         issues.push("meta.interactions must be a non-empty array");
       }
       if (!Array.isArray(meta.goodFor) || meta.goodFor.length === 0) {
