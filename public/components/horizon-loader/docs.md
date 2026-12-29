@@ -14,7 +14,7 @@ A restrained fullscreen preloader where a bold travelling counter glides across 
 | Layout Size       | Fills screen (100vh)                                              |
 | Touch Support     | Tap Replay or switch reveal variants on the hero section to loop. |
 | Reduced Motion    | Skips intro and shows hero immediately                            |
-| Page Weight       | Medium (15.1 KB gzip)                                             |
+| Page Weight       | Medium (15.2 KB gzip)                                             |
 | External Packages | `gsap` (^3.12.5)                                                  |
 
 ## Install
@@ -79,7 +79,7 @@ export default function Example() {
 
 | Check            | Details                                             |
 | ---------------- | --------------------------------------------------- |
-| Page weight      | Medium (15.1 KB gzip)                               |
+| Page weight      | Medium (15.2 KB gzip)                               |
 | Off-screen pause | Automatic (pauses off-screen and on hidden tabs)    |
 | Phone load       | Light                                               |
 | Reduced motion   | Skips intro and shows hero immediately              |

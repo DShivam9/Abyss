@@ -54,10 +54,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/gimbal-stream/docs.md
   - Registry: https://abssy.vercel.app/r/gimbal-stream.json
   - Summary: Cards circle a glossy center sphere in tilted rings, like planets. Visitors scroll or swipe to spin the rings and hover any card to read its title.
-- **Hover Media Stream** (Typography list that reveals video clips on hover)
-  - Docs: https://abssy.vercel.app/components/hover-media-stream/docs.md
-  - Registry: https://abssy.vercel.app/r/hover-media-stream.json
-  - Summary: A bold editorial list where hovering any title opens a video or image frame, expands a striped baseline underneath, and tints the background with the clip's colors.
+- **Reel Carousel** (Curved 3D video carousel with selectable optical edge filters and screening focus)
+  - Docs: https://abssy.vercel.app/components/reel-carousel/docs.md
+  - Registry: https://abssy.vercel.app/r/reel-carousel.json
+  - Summary: A curved horizontal WebGL video showcase on warm alabaster with infinite auto-drift, mouse-driven 3D camera parallax, four selectable optical edge filters (Defocus, Prism, Frost, Grain), and a staged screening view on click.
 - **Tracklist Gallery** (Radial vertical track dial with hover-focus artwork preview)
   - Docs: https://abssy.vercel.app/components/tracklist-gallery/docs.md
   - Registry: https://abssy.vercel.app/r/tracklist-gallery.json

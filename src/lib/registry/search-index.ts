@@ -87,11 +87,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["3d", "carousel", "orbit", "cards", "threejs", "gallery"],
   },
   {
-    slug: "hover-media-stream",
-    label: "Hover Media Stream",
-    subtitle: "Typography list that reveals video clips on hover",
-    desc: "A bold editorial list where hovering any title opens a video or image frame, expands a striped baseline underneath, and tints the background with the clip's colors.",
-    tags: ["Typography", "Hover", "Video", "GSAP", "Audio"],
+    slug: "reel-carousel",
+    label: "Reel Carousel",
+    subtitle: "Curved 3D video carousel with selectable optical edge filters and screening focus",
+    desc: "A curved horizontal WebGL video showcase on warm alabaster with infinite auto-drift, mouse-driven 3D camera parallax, four selectable optical edge filters (Defocus, Prism, Frost, Grain), and a staged screening view on click.",
+    tags: ["Gallery", "Carousel", "Video", "WebGL", "Three.js", "Shader", "Audio"],
   },
   {
     slug: "tracklist-gallery",

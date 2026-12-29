@@ -72,6 +72,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "linen-scroll",
       "tracklist-gallery",
       "hover-shelf",
+      "reel-carousel",
     ],
     sections: [
       {
@@ -83,6 +84,16 @@ export const RELEASES_DATA: ReleaseEntry[] = [
           "Lighter, faster-loading images and videos across the library",
           "Updated the Tuning panel with smooth animated reset",
           "Smoothed hover pill transitions and page-load animations site-wide",
+        ],
+      },
+      {
+        label: "Reel Carousel",
+        slug: "reel-carousel",
+        items: [
+          "Rebuilt as Reel Carousel with a curved horizontal video strip and gentle auto-drift",
+          "Added four selectable edge filters in Tuning: Defocus, Prism, Frost, and Grain",
+          "Added bottom-up entrance wave, split curved heading, and filter-matched Play and Close cursor pill",
+          "Added click-to-center screening view with live progress scrubber and smooth neighbor parting",
         ],
       },
       {

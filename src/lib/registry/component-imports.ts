@@ -19,7 +19,7 @@ const COMPONENT_LOADERS: Record<string, () => Promise<unknown>> = {
   "theme-toggle-redesign": () => import("@/components/theme-toggle-redesign"),
   "cascade-gallery": () => import("@/components/cascade-gallery"),
   "gimbal-stream": () => import("@/components/gimbal-stream"),
-  "hover-media-stream": () => import("@/components/hover-media-stream"),
+  "reel-carousel": () => import("@/components/reel-carousel"),
   "tracklist-gallery": () => import("@/components/tracklist-gallery"),
   "cursor-fall": () => import("@/components/cursor-fall"),
   "ascii-motion": () => import("@/components/ascii-motion"),
@@ -90,7 +90,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "hover-media-stream": dynamic(() => import("@/components/hover-media-stream"), {
+  "reel-carousel": dynamic(() => import("@/components/reel-carousel"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

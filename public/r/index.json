@@ -295,34 +295,6 @@
       ]
     },
     {
-      "name": "hover-media-stream",
-      "title": "HoverMediaStream",
-      "label": "Hover Media Stream",
-      "description": "A bold editorial list where hovering any title opens a video or image frame, expands a striped baseline underneath, and tints the background with the clip's colors.",
-      "type": "section",
-      "sizing": "contained",
-      "dependencies": ["gsap@^3.12.5"],
-      "files": [
-        "index.tsx",
-        "use-hover-media-stream.ts",
-        "config.ts",
-        "audio.ts",
-        "styles.module.css"
-      ],
-      "tags": ["Typography", "Hover", "Video", "GSAP", "Audio"],
-      "added": "2026-08-20",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine and hook imports."
-        },
-        {
-          "date": "2026-11-29",
-          "note": "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes."
-        }
-      ]
-    },
-    {
       "name": "hover-shelf",
       "title": "HoverShelf",
       "label": "Hover Shelf",
@@ -446,6 +418,32 @@
         {
           "date": "2026-11-27",
           "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
+        }
+      ]
+    },
+    {
+      "name": "reel-carousel",
+      "title": "ReelCarousel",
+      "label": "Reel Carousel",
+      "description": "A curved horizontal WebGL video showcase on warm alabaster with infinite auto-drift, mouse-driven 3D camera parallax, four selectable optical edge filters (Defocus, Prism, Frost, Grain), and a staged screening view on click.",
+      "type": "section",
+      "sizing": "contained",
+      "dependencies": ["three@^0.168.0"],
+      "files": ["index.tsx", "use-reel-carousel.ts", "config.ts", "audio.ts", "styles.module.css"],
+      "tags": ["Gallery", "Carousel", "Video", "WebGL", "Three.js", "Shader", "Audio"],
+      "added": "2026-08-20",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Made standalone by removing shared engine and hook imports."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes."
+        },
+        {
+          "date": "2026-12-29",
+          "note": "Rebuilt as Reel Carousel with curved 3D WebGL filmstrip, four selectable edge filters, and staged click screening."
         }
       ]
     },

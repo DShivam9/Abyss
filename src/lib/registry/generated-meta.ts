@@ -11,12 +11,12 @@ import { meta as gimbalStream } from "@/components/gimbal-stream/meta";
 import { meta as gooeyLoop } from "@/components/gooey-loop/meta";
 import { meta as gravityCursor } from "@/components/gravity-cursor/meta";
 import { meta as horizonLoader } from "@/components/horizon-loader/meta";
-import { meta as hoverMediaStream } from "@/components/hover-media-stream/meta";
 import { meta as hoverShelf } from "@/components/hover-shelf/meta";
 import { meta as linenScroll } from "@/components/linen-scroll/meta";
 import { meta as logoFolio } from "@/components/logo-folio/meta";
 import { meta as morphGrid } from "@/components/morph-grid/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
+import { meta as reelCarousel } from "@/components/reel-carousel/meta";
 import { meta as scrollExpand } from "@/components/scroll-expand/meta";
 import { meta as sphereGallery } from "@/components/sphere-gallery/meta";
 import { meta as themeToggleRedesign } from "@/components/theme-toggle-redesign/meta";
@@ -650,7 +650,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 15.1, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 15.2, label: "medium", heavyPeers: [] },
     },
     {
       posterSrc: "/components/theme-toggle-redesign/preview-poster.webp",
@@ -855,54 +855,80 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 12.8, label: "heavy", heavyPeers: ["three"] },
     },
     {
-      ...hoverMediaStream,
+      ...reelCarousel,
       props: [
         {
           key: "items",
           required: false,
-          typeLabel: "StreamMediaItem[]",
-          description: "Rows with titles, video or image sources, and optional highlight palettes.",
+          typeLabel: "ReelCarouselItem[]",
+          description: "Video or image reels displayed in the horizontal WebGL filmstrip.",
           defaultValue: "DEFAULT_ITEMS",
           isContent: true,
         },
         {
-          key: "backdropBlur",
+          key: "title",
           required: false,
-          typeLabel: "number",
-          description: "Blur radius in pixels applied to the ambient background video layer.",
-          optionsLabel: "20px to 150px",
-          defaultValue: "80",
+          typeLabel: "string",
+          description:
+            "Minimal gallery title floating in the upper negative space. Pass an empty string to hide.",
+          defaultValue: '"Reel Carousel"',
+          isContent: true,
         },
         {
-          key: "ambientBrightness",
+          key: "edgeFilter",
           required: false,
-          typeLabel: "number",
-          description: "Maximum opacity of the blurred ambient background layer.",
-          optionsLabel: "0.05 to 0.8",
-          defaultValue: "0.4",
+          typeLabel: "EdgeFilterMode",
+          description: "Optical edge filter applied to the outer curved wings of the filmstrip.",
+          optionsLabel: "anamorphic, spectral, silk, mist",
+          defaultValue: '"anamorphic"',
         },
         {
-          key: "lineDuration",
+          key: "driftSpeed",
           required: false,
           typeLabel: "number",
-          description: "Duration in seconds for the expanding baseline strands on hover.",
-          optionsLabel: "0.4s to 2.5s",
-          defaultValue: "1.25",
+          description:
+            "Ambient horizontal auto-drift speed (set to 0 for manual wheel scroll only).",
+          optionsLabel: "0 to 0.6",
+          defaultValue: "0.22",
         },
         {
-          key: "fontSize",
+          key: "curveDepth",
           required: false,
           typeLabel: "number",
-          description: "Base font size in pixels for the list titles.",
-          optionsLabel: "28px to 96px",
-          defaultValue: "62",
+          description: "Concave 3D recession depth of the curved center bowl.",
+          optionsLabel: "0.2 to 1.3",
+          defaultValue: "0.78",
+        },
+        {
+          key: "edgeFlare",
+          required: false,
+          typeLabel: "number",
+          description: "Vertical V-mouth flare strength at the outer left and right edges.",
+          optionsLabel: "0.15 to 1.1",
+          defaultValue: "0.64",
+        },
+        {
+          key: "filterStrength",
+          required: false,
+          typeLabel: "number",
+          description:
+            "Intensity multiplier for the active outer edge filter (0 disables the filter).",
+          optionsLabel: "0 to 1.6",
+          defaultValue: "1",
         },
         {
           key: "enableAudio",
           required: false,
           typeLabel: "boolean",
-          description: "Play a short synthesized click sound when hovering rows.",
+          description: "Play a subtle tactile click sound when focusing or closing a video.",
+          optionsLabel: "true, false",
           defaultValue: "true",
+        },
+        {
+          key: "onSelectItem",
+          required: false,
+          typeLabel: "(item: ReelCarouselItem, index: number) => void",
+          description: "Called when a visitor clicks a video into center focus.",
         },
         {
           key: "className",
@@ -918,7 +944,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 6.8, label: "medium", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 23.3, label: "heavy", heavyPeers: ["three"] },
     },
     {
       ...tracklistGallery,
