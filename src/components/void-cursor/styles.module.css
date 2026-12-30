@@ -1,0 +1,127 @@
+.container {
+  --stage-bg: #060608;
+  --stage-fg: rgba(232, 232, 236, 0.88);
+  --stage-muted: rgba(224, 224, 230, 0.62);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  container-type: size;
+  overflow: hidden;
+  background-color: var(--stage-bg);
+  cursor: default;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease;
+}
+
+.container[data-theme="light"] {
+  --stage-bg: oklch(0.962 0.005 85);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Centered editorial title — blends organically with live prints via difference mode */
+.centerPrompt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.promptTitle {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.24em;
+  font-family: var(--font-newblack), "NewBlack", sans-serif;
+  font-size: clamp(2rem, min(3.8cqw, 5.2cqh), 3.4rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: var(--stage-fg);
+}
+
+.titleWordMask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.titleWord {
+  display: inline-block;
+  transform: translate3d(0, 115%, 0);
+  animation: wordReveal 0.95s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation-delay: calc(120ms + var(--word-index, 0) * 115ms);
+  will-change: transform;
+}
+
+.subtitleMask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 2px;
+}
+
+.promptSubtitle {
+  margin: 0;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.7rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--stage-muted);
+  transform: translate3d(0, 115%, 0);
+  opacity: 0;
+  animation: subtitleReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 560ms forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes wordReveal {
+  0% {
+    transform: translate3d(0, 115%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes subtitleReveal {
+  0% {
+    transform: translate3d(0, 115%, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleWord,
+  .promptSubtitle {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
