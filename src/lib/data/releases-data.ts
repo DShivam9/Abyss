@@ -52,8 +52,8 @@ export interface ReleaseEntry {
 export const RELEASES_DATA: ReleaseEntry[] = [
   {
     id: "commit-49",
-    date: "2026-12-24",
-    displayDate: "Dec 24, 2026",
+    date: "2026-12-30",
+    displayDate: "Dec 30, 2026",
     tags: ["IMPROVEMENT", "MAJOR"],
     milestone: {
       version: "v1.0",
@@ -61,8 +61,10 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     },
     title: "Component Reworks & Polish",
     summary:
-      "Reworked nine components from the ground up, added the Preloaders category, and cleaned up the showcase and docs.",
+      "Reworked twelve components from the ground up, added the Preloaders category, and cleaned up the showcase and docs.",
     affectedSlugs: [
+      "deck-cursor",
+      "void-cursor",
       "horizon-loader",
       "ascii-motion",
       "scroll-expand",
@@ -84,6 +86,26 @@ export const RELEASES_DATA: ReleaseEntry[] = [
           "Lighter, faster-loading images and videos across the library",
           "Updated the Tuning panel with smooth animated reset",
           "Smoothed hover pill transitions and page-load animations site-wide",
+        ],
+      },
+      {
+        label: "Deck Cursor",
+        slug: "deck-cursor",
+        items: [
+          "Rebuilt as Deck Cursor with hand-dealt prints that telescope forward into a squared deck",
+          "Added spring reception pulses and smooth glide-into-cursor absorb exit",
+          "Added White and Dark background toggle with difference-blended NewBlack title",
+          "Zero external dependencies with Background, Spacing, Image Size, and Recall Speed controls",
+        ],
+      },
+      {
+        label: "Void Cursor",
+        slug: "void-cursor",
+        items: [
+          "Rebuilt as Void Cursor with a locked straight-on camera and upright native-aspect prints",
+          "Added gap-free cursor path interpolation and a continuous tail-first void plunge",
+          "Added centered NewBlack title with difference blend mode and masked word reveal",
+          "Simplified controls to Background, Spacing, Image Size, and Fall Speed",
         ],
       },
       {
@@ -331,7 +353,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "dual-wave",
       "erosion-map",
       "gimbal-stream",
-      "gravity-cursor",
+      "deck-cursor",
       "horizon-loader",
       "linen-scroll",
       "parallax-bleed",
@@ -388,13 +410,13 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     summary:
       "Finalized motion feedback, shutter dynamics, and interaction precision across library components.",
     affectedSlugs: [
-      "gravity-cursor",
+      "deck-cursor",
       "ascii-motion",
       "counter-reel",
       "parallax-bleed",
       "horizon-loader",
       "hover-shelf",
-      "cursor-fall",
+      "void-cursor",
     ],
     items: [
       "Natural cursor tracking with rhythmic shutter cascade on Gravity Cursor",
@@ -414,7 +436,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     affectedSlugs: [
       "tracklist-gallery",
       "theme-toggle-redesign",
-      "hover-media-stream",
+      "reel-carousel",
       "cyclorama-matrix",
       "erosion-map",
       "dual-wave",
@@ -642,7 +664,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "New in the collection: Hover Media Stream",
     summary:
       "New full-width video and image stream with horizon reveal lines and ambient backdrops.",
-    affectedSlugs: ["hover-media-stream"],
+    affectedSlugs: ["reel-carousel"],
     items: [
       "Full-width media rows that expand on hover with ambient video backdrops",
       "Subtle audio click feedback and smooth letter-spacing motion",
@@ -674,7 +696,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     affectedSlugs: [
       "tracklist-gallery",
       "dual-wave",
-      "gravity-cursor",
+      "deck-cursor",
       "ascii-motion",
       "counter-reel",
     ],
@@ -733,7 +755,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["FIX"],
     title: "Fixed Cursor Fall Camera Orbit",
     summary: "Expanded camera perspective and smoothed edge-tracking for Cursor Fall.",
-    affectedSlugs: ["cursor-fall"],
+    affectedSlugs: ["void-cursor"],
     items: [
       "Wider 3D camera field of view for spacious void effect",
       "Smoother camera tilt during fast mouse swipes",
@@ -760,7 +782,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["COMPONENT", "MAJOR", "ADDITION"],
     title: "New in the collection: Cursor Fall",
     summary: "Atmospheric 3D floating cards that tumble in depth as you move your cursor.",
-    affectedSlugs: ["cursor-fall"],
+    affectedSlugs: ["void-cursor"],
     items: [
       "3D cards tumbling in zero gravity with smooth pointer response",
       "Depth desaturation as cards move deeper into the background",
@@ -774,7 +796,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     tags: ["IMPROVEMENT"],
     title: "Improved Gravity Cursor Physics",
     summary: "Smoother element spawning and lighter drop shadows.",
-    affectedSlugs: ["gravity-cursor"],
+    affectedSlugs: ["deck-cursor"],
     items: [
       "Smoother hold-to-spawn interaction on high refresh rate displays",
       "Optimized physics simulation frame rates",

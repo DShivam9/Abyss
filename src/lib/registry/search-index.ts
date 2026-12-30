@@ -101,11 +101,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["Gallery", "Audio", "Tracklist", "Scroll", "GSAP"],
   },
   {
-    slug: "cursor-fall",
-    label: "Cursor Fall",
-    subtitle: "3D cursor trail spawning tumbling image and shape cards",
-    desc: "Moving your pointer across the screen launches 3D photo and vector cards into depth. Cursor speed sets each card's throw angle and spin before gravity pulls it down into the background.",
-    tags: ["Three.js", "WebGL", "Cursor", "3D", "Physics"],
+    slug: "void-cursor",
+    label: "Void Cursor",
+    subtitle: "3D depth cursor trail",
+    desc: "Move your cursor across the screen to reveal images along your path. Each image holds for a moment, then slips backward into dark 3D depth from the back of the line so the newest image always falls last.",
+    tags: ["Three.js", "WebGL", "Cursor", "3D", "Gallery"],
   },
   {
     slug: "ascii-motion",
@@ -122,11 +122,11 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["Three.js", "WebGL", "Shader", "3D", "Sphere", "Gallery"],
   },
   {
-    slug: "gravity-cursor",
-    label: "Gravity Cursor",
-    subtitle: "Click-and-drag cursor spawner with floor bounce physics",
-    desc: "Clicking or holding and dragging drops image cards from your pointer. Each card falls with gravity, bounces elastically off the bottom edge, and fades away cleanly, or floats freely in zero-gravity mode.",
-    tags: ["Cursor", "Gravity", "Physics", "Bounce", "Gallery"],
+    slug: "deck-cursor",
+    label: "Deck Cursor",
+    subtitle: "2D card-deck cursor trail",
+    desc: "Move your cursor across the canvas to deal images along your path. Trailing images glide smoothly underneath the card ahead until the spread gathers into one clean stack and pulls back into your pointer.",
+    tags: ["Cursor", "Deck", "Editorial", "Gallery", "Interaction"],
   },
   {
     slug: "parallax-bleed",

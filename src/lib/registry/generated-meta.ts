@@ -2,14 +2,13 @@
 import { meta as asciiMotion } from "@/components/ascii-motion/meta";
 import { meta as cascadeGallery } from "@/components/cascade-gallery/meta";
 import { meta as counterReel } from "@/components/counter-reel/meta";
-import { meta as cursorFall } from "@/components/cursor-fall/meta";
 import { meta as cycloramaMatrix } from "@/components/cyclorama-matrix/meta";
 import { meta as darkMirrorAisle } from "@/components/dark-mirror-aisle/meta";
+import { meta as deckCursor } from "@/components/deck-cursor/meta";
 import { meta as dualWave } from "@/components/dual-wave/meta";
 import { meta as erosionMap } from "@/components/erosion-map/meta";
 import { meta as gimbalStream } from "@/components/gimbal-stream/meta";
 import { meta as gooeyLoop } from "@/components/gooey-loop/meta";
-import { meta as gravityCursor } from "@/components/gravity-cursor/meta";
 import { meta as horizonLoader } from "@/components/horizon-loader/meta";
 import { meta as hoverShelf } from "@/components/hover-shelf/meta";
 import { meta as linenScroll } from "@/components/linen-scroll/meta";
@@ -21,6 +20,7 @@ import { meta as scrollExpand } from "@/components/scroll-expand/meta";
 import { meta as sphereGallery } from "@/components/sphere-gallery/meta";
 import { meta as themeToggleRedesign } from "@/components/theme-toggle-redesign/meta";
 import { meta as tracklistGallery } from "@/components/tracklist-gallery/meta";
+import { meta as voidCursor } from "@/components/void-cursor/meta";
 
 import type { ComponentDetail } from "./types";
 
@@ -944,7 +944,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 23.3, label: "heavy", heavyPeers: ["three"] },
+      bundleWeight: { componentGzipKb: 23.5, label: "heavy", heavyPeers: ["three"] },
     },
     {
       ...tracklistGallery,
@@ -1023,8 +1023,77 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 24.2, label: "medium", heavyPeers: [] },
     },
     {
-      ...cursorFall,
+      ...voidCursor,
       props: [
+        {
+          key: "images",
+          required: false,
+          typeLabel: "string[]",
+          description: "Photo URLs rendered on spawned 3D prints.",
+          isContent: true,
+        },
+        {
+          key: "title",
+          required: false,
+          typeLabel: "string",
+          description: "Centered display title shown transparently behind the prints.",
+          defaultValue: '"Void Cursor"',
+          isContent: true,
+        },
+        {
+          key: "subtitle",
+          required: false,
+          typeLabel: "string",
+          description: "Quiet guidance line beneath the centered title.",
+          defaultValue: '"Move slowly · Let the frames fall"',
+          isContent: true,
+        },
+        {
+          key: "theme",
+          required: false,
+          typeLabel: '"dark" | "light"',
+          description: "Stage background theme (dark void or architectural white).",
+          optionsLabel: "dark, light",
+          defaultValue: '"dark"',
+        },
+        {
+          key: "spawnDistance",
+          required: false,
+          typeLabel: "number",
+          description: "Distance in pixels between consecutive prints along the cursor path.",
+          optionsLabel: "20px to 140px",
+          defaultValue: "52",
+        },
+        {
+          key: "cardSize",
+          required: false,
+          typeLabel: "number",
+          description: "World-space scale of each spawned print.",
+          optionsLabel: "0.9 to 3.4",
+          defaultValue: "1.85",
+        },
+        {
+          key: "fallSpeed",
+          required: false,
+          typeLabel: "number",
+          description: "Speed at which prints plunge downward and into the 3D void.",
+          optionsLabel: "0.6 to 5",
+          defaultValue: "2.4",
+        },
+        {
+          key: "lifespan",
+          required: false,
+          typeLabel: "number",
+          description: "Seconds each print remains visible while plunging into depth.",
+          defaultValue: "2.3",
+        },
+        {
+          key: "dpr",
+          required: false,
+          typeLabel: "number",
+          description: "Maximum device pixel ratio for the WebGL canvas, capped at 2.",
+          defaultValue: "2",
+        },
         {
           key: "className",
           required: false,
@@ -1038,86 +1107,8 @@ const ORDERED_DETAILS = (
           typeLabel: "CSSProperties",
           description: "Inline styles applied to the outer container.",
         },
-        {
-          key: "dpr",
-          required: false,
-          typeLabel: "number",
-          description: "Maximum device pixel ratio for the WebGL canvas, capped at 2.",
-          defaultValue: "2",
-        },
-        {
-          key: "images",
-          required: false,
-          typeLabel: "string[]",
-          description: "Photo and SVG URLs textured onto spawned 3D cards.",
-          defaultValue: "[]",
-          isContent: true,
-        },
-        {
-          key: "spawnDistance",
-          required: false,
-          typeLabel: "number",
-          description: "Minimum pointer travel in pixels before spawning the next card.",
-          optionsLabel: "15px to 180px",
-          defaultValue: "50",
-        },
-        {
-          key: "spawnInterval",
-          required: false,
-          typeLabel: "number",
-          description: "Minimum delay in milliseconds between consecutive card spawns.",
-          optionsLabel: "30ms to 400ms",
-          defaultValue: "110",
-        },
-        {
-          key: "imageSize",
-          required: false,
-          typeLabel: "number",
-          description: "World-space scale of each spawned 3D card.",
-          optionsLabel: "0.5 to 4.5",
-          defaultValue: "2.4",
-        },
-        {
-          key: "lifespan",
-          required: false,
-          typeLabel: "number",
-          description: "Seconds each spawned card stays visible before fading out.",
-          optionsLabel: "1s to 6s",
-          defaultValue: "3.0",
-        },
-        {
-          key: "fallSpeed",
-          required: false,
-          typeLabel: "number",
-          description: "Downward gravity acceleration pulling cards through the scene.",
-          optionsLabel: "0.5 to 8",
-          defaultValue: "2.4",
-        },
-        {
-          key: "cameraParallax",
-          required: false,
-          typeLabel: "number",
-          description: "Strength of subtle 3D camera shift following the pointer.",
-          optionsLabel: "0.5 to 6",
-          defaultValue: "2.8",
-        },
-        {
-          key: "spinSpeed",
-          required: false,
-          typeLabel: "number",
-          description: "Rotational tumble speed applied to newly spawned cards.",
-          defaultValue: "0.8",
-        },
-        {
-          key: "spawnFilter",
-          required: false,
-          typeLabel: '"images-only" | "shapes-only"',
-          description: "Filter spawns to only raster photos or only vector SVG shapes.",
-          optionsLabel: "images-only, shapes-only",
-          defaultValue: '"images-only"',
-        },
       ],
-      bundleWeight: { componentGzipKb: 6.4, label: "heavy", heavyPeers: ["three"] },
+      bundleWeight: { componentGzipKb: 7.9, label: "heavy", heavyPeers: ["three"] },
     },
     {
       ...asciiMotion,
@@ -1296,8 +1287,71 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 19.1, label: "heavy", heavyPeers: ["three"] },
     },
     {
-      ...gravityCursor,
+      ...deckCursor,
       props: [
+        {
+          key: "images",
+          required: false,
+          typeLabel: "string[]",
+          description: "Photo URLs dealt along the pointer path.",
+          isContent: true,
+        },
+        {
+          key: "title",
+          required: false,
+          typeLabel: "string",
+          description: "Centered display title shown on the stage.",
+          defaultValue: '"Deck Cursor"',
+          isContent: true,
+        },
+        {
+          key: "subtitle",
+          required: false,
+          typeLabel: "string",
+          description: "Quiet guidance line beneath the centered title.",
+          defaultValue: '"Sweep across · Watch the deck square"',
+          isContent: true,
+        },
+        {
+          key: "theme",
+          required: false,
+          typeLabel: '"light" | "dark"',
+          description: "Stage background theme (architectural white or deep dark).",
+          optionsLabel: "light, dark",
+          defaultValue: '"light"',
+        },
+        {
+          key: "spawnDistance",
+          required: false,
+          typeLabel: "number",
+          description: "Minimum pointer travel in pixels before dealing the next print.",
+          optionsLabel: "32px to 160px",
+          defaultValue: "76",
+        },
+        {
+          key: "cardSize",
+          required: false,
+          typeLabel: "number",
+          description: "Base size in pixels of each dealt print.",
+          optionsLabel: "120px to 320px",
+          defaultValue: "205",
+        },
+        {
+          key: "dwellDuration",
+          required: false,
+          typeLabel: "number",
+          description:
+            "Seconds each print holds on the table before telescoping forward into the deck.",
+          defaultValue: "0.42",
+        },
+        {
+          key: "recallSpeed",
+          required: false,
+          typeLabel: "number",
+          description: "Multiplier for how briskly trailing prints reel back into the deck.",
+          optionsLabel: "0.5 to 1.8",
+          defaultValue: "1.0",
+        },
         {
           key: "className",
           required: false,
@@ -1310,57 +1364,9 @@ const ORDERED_DETAILS = (
           required: false,
           typeLabel: "CSSProperties",
           description: "Inline styles applied to the outer container.",
-          defaultValue: "{}",
-        },
-        {
-          key: "gravity",
-          required: false,
-          typeLabel: "number",
-          description: "Downward gravity acceleration per frame in normal mode.",
-          optionsLabel: "0.1 to 1.5",
-          defaultValue: "0.28",
-        },
-        {
-          key: "bounceDamping",
-          required: false,
-          typeLabel: "number",
-          description: "Floor bounce elasticity from 0.1 to 0.95.",
-          defaultValue: "0.62",
-        },
-        {
-          key: "imageSize",
-          required: false,
-          typeLabel: "number",
-          description: "Width in pixels of each spawned image card.",
-          optionsLabel: "120px to 520px",
-          defaultValue: "220",
-        },
-        {
-          key: "gravityMode",
-          required: false,
-          typeLabel: '"normal" | "zero-gravity"',
-          description:
-            "Switch between downward floor-bounce gravity and floating zero-gravity drift.",
-          optionsLabel: "normal, zero-gravity",
-          defaultValue: '"normal"',
-        },
-        {
-          key: "interactionMode",
-          required: false,
-          typeLabel: '"hold-drag" | "cursor-trail"',
-          description: "Spawn cards by clicking and dragging or automatically on cursor movement.",
-          optionsLabel: "hold-drag, cursor-trail",
-          defaultValue: '"hold-drag"',
-        },
-        {
-          key: "images",
-          required: false,
-          typeLabel: "string[]",
-          description: "Custom image URLs dropped by the cursor instead of the built-in cards.",
-          isContent: true,
         },
       ],
-      bundleWeight: { componentGzipKb: 6.1, label: "light", heavyPeers: [] },
+      bundleWeight: { componentGzipKb: 8.5, label: "light", heavyPeers: [] },
     },
     {
       ...parallaxBleed,

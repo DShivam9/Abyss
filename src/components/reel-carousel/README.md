@@ -15,7 +15,7 @@ A curved horizontal WebGL video showcase on warm alabaster with infinite auto-dr
 | Layout Size       | Fits inside its container                                                 |
 | Touch Support     | Tap any video frame on touch screens to open its centered screening view. |
 | Reduced Motion    | Disables entrance wave, auto-drift, and hover motion.                     |
-| Page Weight       | Heavy (23.3 KB gzip + three)                                              |
+| Page Weight       | Heavy (23.5 KB gzip + three)                                              |
 | External Packages | `three` (^0.168.0)                                                        |
 
 ## Install
@@ -76,7 +76,7 @@ export default function Example() {
 
 | Check            | Details                                                     |
 | ---------------- | ----------------------------------------------------------- |
-| Page weight      | Heavy (23.3 KB gzip + three)                                |
+| Page weight      | Heavy (23.5 KB gzip + three)                                |
 | Off-screen pause | Automatic (pauses off-screen and on hidden tabs)            |
 | Phone load       | Medium                                                      |
 | Reduced motion   | Disables entrance wave, auto-drift, and hover motion.       |

@@ -21,10 +21,10 @@ const COMPONENT_LOADERS: Record<string, () => Promise<unknown>> = {
   "gimbal-stream": () => import("@/components/gimbal-stream"),
   "reel-carousel": () => import("@/components/reel-carousel"),
   "tracklist-gallery": () => import("@/components/tracklist-gallery"),
-  "cursor-fall": () => import("@/components/cursor-fall"),
+  "void-cursor": () => import("@/components/void-cursor"),
   "ascii-motion": () => import("@/components/ascii-motion"),
   "sphere-gallery": () => import("@/components/sphere-gallery"),
-  "gravity-cursor": () => import("@/components/gravity-cursor"),
+  "deck-cursor": () => import("@/components/deck-cursor"),
   "parallax-bleed": () => import("@/components/parallax-bleed"),
   "dual-wave": () => import("@/components/dual-wave"),
   "erosion-map": () => import("@/components/erosion-map"),
@@ -98,7 +98,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "cursor-fall": dynamic(() => import("@/components/cursor-fall"), {
+  "void-cursor": dynamic(() => import("@/components/void-cursor"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),
@@ -110,7 +110,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "gravity-cursor": dynamic(() => import("@/components/gravity-cursor"), {
+  "deck-cursor": dynamic(() => import("@/components/deck-cursor"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

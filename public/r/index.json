@@ -79,28 +79,6 @@
       ]
     },
     {
-      "name": "cursor-fall",
-      "title": "CursorFall",
-      "label": "Cursor Fall",
-      "description": "Moving your pointer across the screen launches 3D photo and vector cards into depth. Cursor speed sets each card's throw angle and spin before gravity pulls it down into the background.",
-      "type": "cursor",
-      "sizing": "global",
-      "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "config.ts", "scene.ts", "styles.module.css"],
-      "tags": ["Three.js", "WebGL", "Cursor", "3D", "Physics"],
-      "added": "2026-08-09",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine imports."
-        },
-        {
-          "date": "2026-11-29",
-          "note": "Refactored for standalone use, reduced motion support, and clean lifecycle cleanup."
-        }
-      ]
-    },
-    {
       "name": "cyclorama-matrix",
       "title": "CycloramaMatrix",
       "label": "Cyclorama Matrix",
@@ -151,6 +129,32 @@
         {
           "date": "2026-11-27",
           "note": "Removed shared site helpers so the component copies cleanly into any React app."
+        }
+      ]
+    },
+    {
+      "name": "deck-cursor",
+      "title": "DeckCursor",
+      "label": "Deck Cursor",
+      "description": "Move your cursor across the canvas to deal images along your path. Trailing images glide smoothly underneath the card ahead until the spread gathers into one clean stack and pulls back into your pointer.",
+      "type": "cursor",
+      "sizing": "global",
+      "dependencies": [],
+      "files": ["index.tsx", "config.ts", "physics.ts", "use-deck-cursor.ts", "styles.module.css"],
+      "tags": ["Cursor", "Deck", "Editorial", "Gallery", "Interaction"],
+      "added": "2026-07-29",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Made standalone by removing shared engine imports."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Added automatic idle sleep and responsive container sizing."
+        },
+        {
+          "date": "2026-12-30",
+          "note": "Rebuilt as Deck Cursor with card-deck recall, white or dark backgrounds, and zero dependencies."
         }
       ]
     },
@@ -241,28 +245,6 @@
         {
           "date": "2026-11-29",
           "note": "Responsive scaling, scoped input, lifecycle gating, and laptop spacing fixes."
-        }
-      ]
-    },
-    {
-      "name": "gravity-cursor",
-      "title": "GravityCursor",
-      "label": "Gravity Cursor",
-      "description": "Clicking or holding and dragging drops image cards from your pointer. Each card falls with gravity, bounces elastically off the bottom edge, and fades away cleanly, or floats freely in zero-gravity mode.",
-      "type": "cursor",
-      "sizing": "global",
-      "dependencies": [],
-      "files": ["index.tsx", "config.ts", "physics.ts"],
-      "tags": ["Cursor", "Gravity", "Physics", "Bounce", "Gallery"],
-      "added": "2026-07-29",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine and hook imports."
-        },
-        {
-          "date": "2026-11-29",
-          "note": "Wake/sleep physics loop, visibilitychange, ResizeObserver, wire gravity prop."
         }
       ]
     },
@@ -552,6 +534,32 @@
         {
           "date": "2026-12-15",
           "note": "Rebuilt as a bottom hemisphere vertical track dial with hover-focus preview, reactive waveform scrubber, micro-fader volume, idle sanctuary mode, velocity-aware haptic ratchet, and gapless dual-deck crossfades."
+        }
+      ]
+    },
+    {
+      "name": "void-cursor",
+      "title": "VoidCursor",
+      "label": "Void Cursor",
+      "description": "Move your cursor across the screen to reveal images along your path. Each image holds for a moment, then slips backward into dark 3D depth from the back of the line so the newest image always falls last.",
+      "type": "cursor",
+      "sizing": "global",
+      "dependencies": ["three@^0.168.0"],
+      "files": ["index.tsx", "config.ts", "scene.ts", "styles.module.css"],
+      "tags": ["Three.js", "WebGL", "Cursor", "3D", "Gallery"],
+      "added": "2026-08-09",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Made standalone by removing shared engine imports."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Added reduced motion support and automatic idle cleanup."
+        },
+        {
+          "date": "2026-12-30",
+          "note": "Rebuilt as Void Cursor with a straight-on camera, tail-first depth fall, and dark or white backgrounds."
         }
       ]
     }

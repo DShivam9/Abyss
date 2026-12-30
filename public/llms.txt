@@ -62,10 +62,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/tracklist-gallery/docs.md
   - Registry: https://abssy.vercel.app/r/tracklist-gallery.json
   - Summary: A minimal listening room pairing a center-top album cover with a tight bottom hemisphere of vertical radial track titles that dim the stage on hover, live-preview artwork, and crossfade audio without gaps.
-- **Cursor Fall** (3D cursor trail spawning tumbling image and shape cards)
-  - Docs: https://abssy.vercel.app/components/cursor-fall/docs.md
-  - Registry: https://abssy.vercel.app/r/cursor-fall.json
-  - Summary: Moving your pointer across the screen launches 3D photo and vector cards into depth. Cursor speed sets each card's throw angle and spin before gravity pulls it down into the background.
+- **Void Cursor** (3D depth cursor trail)
+  - Docs: https://abssy.vercel.app/components/void-cursor/docs.md
+  - Registry: https://abssy.vercel.app/r/void-cursor.json
+  - Summary: Move your cursor across the screen to reveal images along your path. Each image holds for a moment, then slips backward into dark 3D depth from the back of the line so the newest image always falls last.
 - **ASCII Motion** (Fluid ASCII video and photo stage)
   - Docs: https://abssy.vercel.app/components/ascii-motion/docs.md
   - Registry: https://abssy.vercel.app/r/ascii-motion.json
@@ -74,10 +74,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/sphere-gallery/docs.md
   - Registry: https://abssy.vercel.app/r/sphere-gallery.json
   - Summary: An interactive dark 3D sphere of curved photos that visitors drag to orbit and explore from the inside. Hover cards to highlight them, click any photo to bring it forward in full focus, and step through neighbors with the arrows.
-- **Gravity Cursor** (Click-and-drag cursor spawner with floor bounce physics)
-  - Docs: https://abssy.vercel.app/components/gravity-cursor/docs.md
-  - Registry: https://abssy.vercel.app/r/gravity-cursor.json
-  - Summary: Clicking or holding and dragging drops image cards from your pointer. Each card falls with gravity, bounces elastically off the bottom edge, and fades away cleanly, or floats freely in zero-gravity mode.
+- **Deck Cursor** (2D card-deck cursor trail)
+  - Docs: https://abssy.vercel.app/components/deck-cursor/docs.md
+  - Registry: https://abssy.vercel.app/r/deck-cursor.json
+  - Summary: Move your cursor across the canvas to deal images along your path. Trailing images glide smoothly underneath the card ahead until the spread gathers into one clean stack and pulls back into your pointer.
 - **Parallax Bleed** (Stacked full-bleed photo sections with edge blur falloff)
   - Docs: https://abssy.vercel.app/components/parallax-bleed/docs.md
   - Registry: https://abssy.vercel.app/r/parallax-bleed.json
