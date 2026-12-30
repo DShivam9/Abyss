@@ -20,6 +20,7 @@ trace.json
 graphify-out/
 MEMORY.md
 skills-lock.json
+ASSET-COPYRIGHT-AUDIT.md
 
 # Heavy component media hosted on Cloudflare R2 (`npm run media:sync`)
 public/components/**/*.mp4
