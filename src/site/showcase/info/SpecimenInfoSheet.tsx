@@ -572,11 +572,11 @@ export function SpecimenInfoSheet({
         </div>
       </section>
 
-      {/* Colophon — Inspired from */}
-      <section className="info-section info-colophon" aria-label="Inspired from">
-        <h2 className="info-heading">Inspired from</h2>
+      {/* Colophon — Inspired from (shown only when a source credit is declared) */}
+      {component.credit && (
+        <section className="info-section info-colophon" aria-label="Inspired from">
+          <h2 className="info-heading">Inspired from</h2>
 
-        {component.credit && (
           <div className="info-inspired-list">
             <div className="info-inspired-row">
               {component.credit.url ? (
@@ -605,15 +605,15 @@ export function SpecimenInfoSheet({
               )}
             </div>
           </div>
-        )}
 
-        <p className="info-colophon-copy">
-          Every component here is rebuilt from scratch after studying standout motion work across
-          the web, with clean controls so you can ship it directly. Original ideas belong to the
-          studios and engineers who pioneered them. If a credit is missing, reach out and it goes up
-          right away.
-        </p>
-      </section>
+          <p className="info-colophon-copy">
+            Every component here is rebuilt from scratch after studying standout motion work across
+            the web, with clean controls so you can ship it directly. Original ideas belong to the
+            studios and engineers who pioneered them. If a credit is missing, reach out and it goes
+            up right away.
+          </p>
+        </section>
+      )}
 
       {/* Closing — Stay in the loop */}
       <footer className="info-section info-updates-section" aria-label="Updates and feedback">

@@ -81,12 +81,32 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/components/abyss-cursor-fall",
-        destination: "/components/cursor-fall",
+        destination: "/components/void-cursor",
         permanent: true,
       },
       {
         source: "/preview/abyss-cursor-fall",
-        destination: "/preview/cursor-fall",
+        destination: "/preview/void-cursor",
+        permanent: true,
+      },
+      {
+        source: "/components/cursor-fall",
+        destination: "/components/void-cursor",
+        permanent: true,
+      },
+      {
+        source: "/preview/cursor-fall",
+        destination: "/preview/void-cursor",
+        permanent: true,
+      },
+      {
+        source: "/components/gravity-cursor",
+        destination: "/components/deck-cursor",
+        permanent: true,
+      },
+      {
+        source: "/preview/gravity-cursor",
+        destination: "/preview/deck-cursor",
         permanent: true,
       },
       {

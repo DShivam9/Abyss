@@ -72,8 +72,8 @@ Scope: `public/components/` (22 components, 293 media files) + external URL scan
 | `gooey-loop`      |     16 | `image-01.webp` … `image-16.webp`                           |
 | `hover-shelf`     |     15 | `plate-01.webp` … `plate-15.webp`                           |
 | `counter-reel`    |     13 | `left-01.webp` … `right-06.webp`                            |
-| `cursor-fall`     |     10 | `card-01.webp` … `card-10.webp`                             |
-| `gravity-cursor`  |     10 | `card-1.webp` … `card-10.webp`                              |
+| `void-cursor`     |     10 | `card-01.webp` … `card-10.webp`                             |
+| `deck-cursor`     |     10 | `card-1.webp` … `card-10.webp`                              |
 | `erosion-map`     |      8 | `layer-01.webp` … `layer-08.webp`                           |
 | `parallax-bleed`  |      4 | `section-01.webp` … `section-04.webp`                       |
 | `scroll-expand`   |      4 | `arch.webp`, `cascade.webp`, `center.webp`, `pinwheel.webp` |
