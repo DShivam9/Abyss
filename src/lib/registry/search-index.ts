@@ -38,8 +38,8 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
   {
     "slug": "silk-carousel",
     "label": "Silk Carousel",
-    "subtitle": "Diagonal 3D XPBD silk marquee with animated banner tags and vibrant die-cut focus folios",
-    "desc": "Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cloth physics, a 4-channel domino page-load reveal, mirror-anchored WebGL banner tags with punched eyelets, and a 2-act click focus view paired with color-matched die-cut specification folios.",
+    "subtitle": "A diagonal cloth gallery where images ripple like silk and open with color-matched cards",
+    "desc": "Images glide diagonally across the screen with soft cloth motion as you scroll, drag, or hover. Click any image to bring it forward beside a matching detail card you can scroll through, with smooth waves on every move.",
     "tags": [
       "Three.js",
       "WebGL",

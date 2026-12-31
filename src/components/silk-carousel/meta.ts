@@ -6,31 +6,30 @@ export const meta: ComponentMeta = {
   name: "SilkCarousel",
   label: "Silk Carousel",
   subtitle:
-    "Diagonal 3D XPBD silk marquee with animated banner tags and vibrant die-cut focus folios",
+    "A diagonal cloth gallery where images ripple like silk and open with color-matched cards",
   intro:
-    "Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cloth physics, a 4-channel domino page-load reveal, mirror-anchored WebGL banner tags with punched eyelets, and a 2-act click focus view paired with color-matched die-cut specification folios.",
+    "Images glide diagonally across the screen with soft cloth motion as you scroll, drag, or hover. Click any image to bring it forward beside a matching detail card you can scroll through, with smooth waves on every move.",
 
   category: "scroll",
   interactions: ["scroll", "hover", "click"],
   type: "section",
   sizing: "contained",
-  touch:
-    "Scroll or drag along the diagonal marquee to billow the silk prints, or click any print to inspect alongside its scrollable specification folio.",
+  touch: "Scroll or drag to move through images, or click any image to view its details.",
   tags: ["Three.js", "WebGL", "Cloth", "Editorial", "Gallery", "Shaders"],
   previewType: "gallery",
   bgColor: "#eae5dc",
   filename: "components/silk-carousel/image-03.webp",
 
   goodFor: [
-    "Art-directed photo lookbooks and studio monographs with physical textile depth",
-    "Editorial archives and poster collections that need tactile scroll and click inspection",
-    "Showcase stages where every plate reveals color-matched artwork notes on a live cloth sheet",
+    "Lookbooks, portfolios, and image galleries that need soft fabric motion",
+    "Visual stories where each image opens with its own color-matched card",
+    "Full-height gallery sections that feel alive under scroll and cursor movement",
   ],
 
   goodToKnow: [
-    "Renders inside its own self-contained stage, so give the wrapper a defined height such as h-screen.",
-    "Automatically cover-fits any image aspect ratio into each cloth sheet without stretching.",
-    "Pauses its WebGL loop automatically when scrolled off-screen or when the browser tab is hidden.",
+    "Give the container an explicit height such as h-screen.",
+    "Fits any image aspect ratio cleanly without stretching.",
+    "Pauses automatically when scrolled out of view or when the tab is hidden.",
   ],
 
   performance: {
@@ -38,29 +37,26 @@ export const meta: ComponentMeta = {
     pausesOffscreen: true,
   },
   accessibility: {
-    reducedMotion:
-      "Disables cloth billowing, intro choreography, and banner waves with flat instant positioning.",
-    keyboard: "Arrow keys and Page Up/Down step through plates; Escape releases a focused print.",
-    screenReader:
-      "Exposes the Silk Carousel title and live focused artwork notes in accessible regions.",
+    reducedMotion: "Turns off cloth waves and intro motion for instant flat placement.",
+    keyboard: "Arrow keys move between images; Escape closes the open card.",
+    screenReader: "Reads the gallery title and the open image details.",
   },
 
   howItWorks: [
-    "Each plate runs a 21x28 zero-gravity XPBD particle cloth solver with structural, shear, and bend constraints, normal air-drag billowing, pointer air-brush ripples, and automatic flat-iron sleep.",
-    "Two 3D WebGL atelier title tags run a dedicated GLSL 3-harmonic silk banner shader with punched alpha-cutout eyelets, pin-catch drop entrance, and staggered per-letter ribbon rolls on scroll.",
-    "Clicking any plate freezes the rail, fires an air shockwave into neighboring sheets, lifts the hero along a 3D arc, and glides in a scrollable borderless die-cut folio tinted to the print's signature color.",
+    "Each image behaves like a soft cloth sheet that bends smoothly with scroll momentum and cursor movement, then rests flat when idle.",
+    "Clicking an image brings it forward while nearby images gently ripple aside, opening a matching scrollable card tinted to the image's main color.",
   ],
 
   peerDependencies: { three: "^0.168.0" },
   dependencyNotes: {
-    three: "Renders the XPBD silk plates, die-cut focus folio, and GLSL banner title tags.",
+    three: "Renders the cloth gallery images, waving title tags, and focus cards.",
   },
   files: ["index.tsx", "use-silk-carousel.ts", "config.ts", "shaders.ts", "styles.module.css"],
 
   credit: {
-    name: "Jesper Landberg / Codrops",
+    name: "Jesper Landberg · Codrops",
     url: "https://tympanus.net/Demos/ClothCarousel/",
-    note: "Inspired by the original Codrops Cloth Carousel study, rebuilt with diagonal XPBD choreography, atelier banner tags, and die-cut folios.",
+    note: "Inspired by the Codrops Cloth Carousel study, reimagined with a diagonal layout, waving silk title tags, and color-matched detail cards.",
   },
 
   added: "2026-09-30",
@@ -68,28 +64,28 @@ export const meta: ComponentMeta = {
     { date: "2026-11-27", note: "Made standalone by removing shared engine and hook imports." },
     {
       date: "2026-11-29",
-      note: "Extracted WebGL hook, scoped canvas, visibility pause, context loss handling, and reduced motion.",
+      note: "Added automatic off-screen pause, tab visibility handling, and reduced-motion support.",
     },
     {
       date: "2026-12-31",
-      note: "Rebuilt and renamed as Silk Carousel with a 4-channel domino page load, critically-damped silk scroll, WebGL punched-eyelet banner tags, and vibrant 12-cut focus folios.",
+      note: "Rebuilt and renamed as Silk Carousel with a stepped page-load reveal, waving silk title tags, and color-matched detail cards.",
     },
   ],
 
   controls: [
     {
       type: "slider",
-      key: "clothSoftness",
-      label: "Cloth Softness",
-      default: 0.65,
-      min: 0.1,
-      max: 1.2,
+      key: "scrollSpeed",
+      label: "Scroll Speed",
+      default: 1.0,
+      min: 0.5,
+      max: 2.0,
       step: 0.05,
     },
     {
       type: "slider",
-      key: "airDrag",
-      label: "Air Drag",
+      key: "clothWave",
+      label: "Cloth Wave",
       default: 1.0,
       min: 0.0,
       max: 2.0,
@@ -97,21 +93,22 @@ export const meta: ComponentMeta = {
     },
     {
       type: "slider",
-      key: "weaveSheen",
-      label: "Weave Sheen",
-      default: 0.4,
+      key: "bannerWind",
+      label: "Banner Wind",
+      default: 1.0,
       min: 0.0,
-      max: 1.0,
+      max: 2.0,
       step: 0.05,
     },
     {
       type: "slider",
-      key: "scrollFlow",
-      label: "Scroll Flow",
-      default: 1.0,
-      min: 0.4,
-      max: 1.6,
-      step: 0.05,
+      key: "imageGap",
+      label: "Image Gap",
+      default: 20,
+      min: 0,
+      max: 80,
+      step: 2,
+      unit: "px",
     },
   ],
 };

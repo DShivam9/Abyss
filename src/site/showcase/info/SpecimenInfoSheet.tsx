@@ -572,45 +572,57 @@ export function SpecimenInfoSheet({
         </div>
       </section>
 
-      {/* Colophon — Inspired from (shown only when a source credit is declared) */}
+      {/* Colophon: Inspired by (shown only when a source credit is declared) */}
       {component.credit && (
-        <section className="info-section info-colophon" aria-label="Inspired from">
-          <h2 className="info-heading">Inspired from</h2>
+        <section className="info-section info-colophon" aria-label="Inspired by">
+          <h2 className="info-heading">Inspired by</h2>
 
-          <div className="info-inspired-list">
-            <div className="info-inspired-row">
-              {component.credit.url ? (
-                <a
-                  href={component.credit.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="info-inspired-source"
-                >
+          {(() => {
+            const inner = (
+              <>
+                <div className="info-inspired-body">
                   <span className="info-inspired-name">{component.credit.name}</span>
-                  <span className="info-metric-leader" aria-hidden="true" />
-                  <span className="info-inspired-domain">
-                    <span>
-                      {component.credit.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
-                    </span>
-                    <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
-                  </span>
-                </a>
-              ) : (
-                <div className="info-inspired-source">
-                  <span className="info-inspired-name">{component.credit.name}</span>
+                  {component.credit.note && (
+                    <p className="info-inspired-note">{component.credit.note}</p>
+                  )}
                 </div>
-              )}
-              {component.credit.note && (
-                <p className="info-inspired-note">{component.credit.note}</p>
-              )}
-            </div>
-          </div>
+
+                {component.credit.url && (
+                  <span className="info-inspired-visit">
+                    <span>Visit</span>
+                    <span className="info-inspired-arrow-slot" aria-hidden="true">
+                      <ArrowUpRight
+                        size={16}
+                        strokeWidth={1.85}
+                        className="info-inspired-arrow is-primary"
+                      />
+                      <ArrowUpRight
+                        size={16}
+                        strokeWidth={1.85}
+                        className="info-inspired-arrow is-secondary"
+                      />
+                    </span>
+                  </span>
+                )}
+              </>
+            );
+
+            return component.credit.url ? (
+              <a
+                href={component.credit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="info-inspired-plaque is-interactive"
+              >
+                {inner}
+              </a>
+            ) : (
+              <div className="info-inspired-plaque">{inner}</div>
+            );
+          })()}
 
           <p className="info-colophon-copy">
-            Every component here is rebuilt from scratch after studying standout motion work across
-            the web, with clean controls so you can ship it directly. Original ideas belong to the
-            studios and engineers who pioneered them. If a credit is missing, reach out and it goes
-            up right away.
+            Full credit and appreciation to the original creators behind these ideas.
           </p>
         </section>
       )}

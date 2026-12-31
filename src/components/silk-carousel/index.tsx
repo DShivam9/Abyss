@@ -3,11 +3,11 @@
 import { useCallback, useRef, useState } from "react";
 
 import {
-  DEFAULT_AIR_DRAG,
-  DEFAULT_CLOTH_SOFTNESS,
-  DEFAULT_SCROLL_FLOW,
+  DEFAULT_BANNER_WIND,
+  DEFAULT_CLOTH_WAVE,
+  DEFAULT_IMAGE_GAP,
+  DEFAULT_SCROLL_SPEED,
   DEFAULT_SPREADS,
-  DEFAULT_WEAVE_SHEEN,
   type SilkCarouselProps,
 } from "./config";
 import { useSilkCarousel } from "./use-silk-carousel";
@@ -15,10 +15,10 @@ import { useSilkCarousel } from "./use-silk-carousel";
 import styles from "./styles.module.css";
 
 export function SilkCarousel({
-  clothSoftness = DEFAULT_CLOTH_SOFTNESS,
-  airDrag = DEFAULT_AIR_DRAG,
-  weaveSheen = DEFAULT_WEAVE_SHEEN,
-  scrollFlow = DEFAULT_SCROLL_FLOW,
+  scrollSpeed = DEFAULT_SCROLL_SPEED,
+  clothWave = DEFAULT_CLOTH_WAVE,
+  bannerWind = DEFAULT_BANNER_WIND,
+  imageGap = DEFAULT_IMAGE_GAP,
   spreads = DEFAULT_SPREADS,
   dpr,
   className = "",
@@ -35,10 +35,10 @@ export function SilkCarousel({
     rootRef,
     onFocusChange: handleFocusChange,
     spreads,
-    clothSoftness,
-    airDrag,
-    weaveSheen,
-    scrollFlow,
+    scrollSpeed,
+    clothWave,
+    bannerWind,
+    imageGap,
     dpr,
   });
 

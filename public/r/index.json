@@ -630,7 +630,7 @@
       "name": "silk-carousel",
       "title": "SilkCarousel",
       "label": "Silk Carousel",
-      "description": "Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cloth physics, a 4-channel domino page-load reveal, mirror-anchored WebGL banner tags with punched eyelets, and a 2-act click focus view paired with color-matched die-cut specification folios.",
+      "description": "Images glide diagonally across the screen with soft cloth motion as you scroll, drag, or hover. Click any image to bring it forward beside a matching detail card you can scroll through, with smooth waves on every move.",
       "type": "section",
       "sizing": "contained",
       "dependencies": [
@@ -659,11 +659,11 @@
         },
         {
           "date": "2026-11-29",
-          "note": "Extracted WebGL hook, scoped canvas, visibility pause, context loss handling, and reduced motion."
+          "note": "Added automatic off-screen pause, tab visibility handling, and reduced-motion support."
         },
         {
           "date": "2026-12-31",
-          "note": "Rebuilt and renamed as Silk Carousel with a 4-channel domino page load, critically-damped silk scroll, WebGL punched-eyelet banner tags, and vibrant 12-cut focus folios."
+          "note": "Rebuilt and renamed as Silk Carousel with a stepped page-load reveal, waving silk title tags, and color-matched detail cards."
         }
       ]
     },

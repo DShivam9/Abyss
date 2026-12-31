@@ -689,7 +689,7 @@ html[data-theme="light"] .studio-dock-icon-btn.is-active::before {
   transform: translate3d(calc(-100% - 24px), 0, 0);
   pointer-events: none;
   will-change: transform;
-  transition: transform 360ms cubic-bezier(0.55, 0, 0.2, 1);
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .studio-code-plate-overlay.is-open {
@@ -713,8 +713,8 @@ html[data-theme="light"] .studio-code-plate-overlay {
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  width: 24px;
-  height: 104px;
+  width: 28px;
+  height: 120px;
   z-index: 9;
   display: flex;
   align-items: center;
@@ -1437,6 +1437,24 @@ html[data-theme="light"] .studio-code-dl-btn.is-done {
   font-family: inherit;
   font-size: inherit;
   line-height: inherit;
+}
+
+/* Soft emerald-teal & cyan phosphor filament halo on dark obsidian code */
+.studio-shiki-wrap span[style*="#10F5A8" i] {
+  text-shadow:
+    0 0 8px rgba(16, 245, 168, 0.36),
+    0 0 20px rgba(16, 245, 168, 0.14);
+}
+
+.studio-shiki-wrap span[style*="#00E5FF" i] {
+  text-shadow:
+    0 0 8px rgba(0, 229, 255, 0.26),
+    0 0 18px rgba(0, 229, 255, 0.1);
+}
+
+html[data-theme="light"] .studio-shiki-wrap span[style*="#10F5A8" i],
+html[data-theme="light"] .studio-shiki-wrap span[style*="#00E5FF" i] {
+  text-shadow: none;
 }
 
 .studio-code-loading {

@@ -2,9 +2,9 @@
 
 # Silk Carousel
 
-> Diagonal 3D XPBD silk marquee with animated banner tags and vibrant die-cut focus folios · Category: Scroll · Interaction: Scroll, Hover, Click · Added Sep 30, 2026 · Updated Dec 31, 2026
+> A diagonal cloth gallery where images ripple like silk and open with color-matched cards · Category: Scroll · Interaction: Scroll, Hover, Click · Added Sep 30, 2026 · Updated Dec 31, 2026
 
-Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cloth physics, a 4-channel domino page-load reveal, mirror-anchored WebGL banner tags with punched eyelets, and a 2-act click focus view paired with color-matched die-cut specification folios.
+Images glide diagonally across the screen with soft cloth motion as you scroll, drag, or hover. Click any image to bring it forward beside a matching detail card you can scroll through, with smooth waves on every move.
 
 ## At a Glance
 
@@ -13,9 +13,9 @@ Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cl
 | Category | Scroll |
 | Interaction Type | Scroll, Hover, Click |
 | Layout Size | Fits inside its container |
-| Touch Support | Scroll or drag along the diagonal marquee to billow the silk prints, or click any print to inspect alongside its scrollable specification folio. |
-| Reduced Motion | Disables cloth billowing, intro choreography, and banner waves with flat instant positioning. |
-| Page Weight | Heavy (37.8 KB gzip + three) |
+| Touch Support | Scroll or drag to move through images, or click any image to view its details. |
+| Reduced Motion | Turns off cloth waves and intro motion for instant flat placement. |
+| Page Weight | Heavy (38 KB gzip + three) |
 | External Packages | `three` (^0.168.0) |
 
 ## Install
@@ -26,7 +26,7 @@ npx shadcn@latest add https://abssy.vercel.app/r/silk-carousel.json
 
 | Package | Version | Why it is needed |
 | --- | --- | --- |
-| `three` | `^0.168.0` | Renders the XPBD silk plates, die-cut focus folio, and GLSL banner title tags. |
+| `three` | `^0.168.0` | Renders the cloth gallery images, waving title tags, and focus cards. |
 
 ## Quick Usage
 
@@ -45,52 +45,51 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-- Art-directed photo lookbooks and studio monographs with physical textile depth
-- Editorial archives and poster collections that need tactile scroll and click inspection
-- Showcase stages where every plate reveals color-matched artwork notes on a live cloth sheet
+- Lookbooks, portfolios, and image galleries that need soft fabric motion
+- Visual stories where each image opens with its own color-matched card
+- Full-height gallery sections that feel alive under scroll and cursor movement
 
 ## Settings (Props)
 
 | Setting | Required | Default | Options | What it does |
 | --- | --- | --- | --- | --- |
-| `clothSoftness` | No | `0.65` | 0.1 to 1.2 | Softness of the XPBD cloth constraints and flat-return tension. |
-| `airDrag` | No | `1.0` | 0 to 2 | Aerodynamic drag along each sheet's surface normal during motion. |
-| `weaveSheen` | No | `0.4` | 0 to 1 | Grazing studio sheen across fabric folds. |
-| `scrollFlow` | No | `1.0` | 0.4 to 1.6 | Glide speed and responsiveness of the orbital scroll. |
-| `spreads` | No | `DEFAULT_SPREADS` | `SilkSpread[]` | Ordered editorial plates arranged around the tilted 3D cloth orbit. |
+| `scrollSpeed` | No | `1.0` | 0.5 to 2 | Scroll responsiveness and glide speed. |
+| `clothWave` | No | `1.0` | 0 to 2 | Strength of cloth billowing and hover ripples across images. |
+| `bannerWind` | No | `1.0` | 0 to 2 | Live wave strength on the Silk and Carousel banner tags. |
+| `imageGap` | No | `20` | 0px to 80px | Spacing in pixels between images along the diagonal rail. |
+| `spreads` | No | `DEFAULT_SPREADS` | `SilkSpread[]` | Ordered images and detail cards displayed along the diagonal cloth marquee. |
 | `dpr` | No | `1.75` | `number` | Maximum device pixel ratio for the WebGL canvas, capped at 2. |
 | `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
 | `style` | No | — | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
-- Renders inside its own self-contained stage, so give the wrapper a defined height such as h-screen.
-- Automatically cover-fits any image aspect ratio into each cloth sheet without stretching.
-- Pauses its WebGL loop automatically when scrolled off-screen or when the browser tab is hidden.
+- Give the container an explicit height such as h-screen.
+- Fits any image aspect ratio cleanly without stretching.
+- Pauses automatically when scrolled out of view or when the tab is hidden.
 
 ## Speed & Accessibility
 
 | Check | Details |
 | --- | --- |
-| Page weight | Heavy (37.8 KB gzip + three) |
+| Page weight | Heavy (38 KB gzip + three) |
 | Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
 | Phone load | Medium |
-| Reduced motion | Disables cloth billowing, intro choreography, and banner waves with flat instant positioning. |
-| Keyboard | Arrow keys and Page Up/Down step through plates; Escape releases a focused print. |
-| Screen reader | Exposes the Silk Carousel title and live focused artwork notes in accessible regions. |
+| Reduced motion | Turns off cloth waves and intro motion for instant flat placement. |
+| Keyboard | Arrow keys move between images; Escape closes the open card. |
+| Screen reader | Reads the gallery title and the open image details. |
 
 ## How It Works
 
-- Each plate runs a 21x28 zero-gravity XPBD particle cloth solver with structural, shear, and bend constraints, normal air-drag billowing, pointer air-brush ripples, and automatic flat-iron sleep.
-- Two 3D WebGL atelier title tags run a dedicated GLSL 3-harmonic silk banner shader with punched alpha-cutout eyelets, pin-catch drop entrance, and staggered per-letter ribbon rolls on scroll.
-- Clicking any plate freezes the rail, fires an air shockwave into neighboring sheets, lifts the hero along a 3D arc, and glides in a scrollable borderless die-cut folio tinted to the print's signature color.
+- Each image behaves like a soft cloth sheet that bends smoothly with scroll momentum and cursor movement, then rests flat when idle.
+- Clicking an image brings it forward while nearby images gently ripple aside, opening a matching scrollable card tinted to the image's main color.
 
 ## Inspired From
 
-- [Jesper Landberg / Codrops](https://tympanus.net/Demos/ClothCarousel/): Inspired by the original Codrops Cloth Carousel study, rebuilt with diagonal XPBD choreography, atelier banner tags, and die-cut folios.
+- [Jesper Landberg · Codrops](https://tympanus.net/Demos/ClothCarousel/): Inspired by the Codrops Cloth Carousel study, reimagined with a diagonal layout, waving silk title tags, and color-matched detail cards.
 
 ## Changelog
 
-- **Dec 31, 2026:** Rebuilt and renamed as Silk Carousel with a 4-channel domino page load, critically-damped silk scroll, WebGL punched-eyelet banner tags, and vibrant 12-cut focus folios.
-- **Nov 29, 2026:** Extracted WebGL hook, scoped canvas, visibility pause, context loss handling, and reduced motion.
+- **Dec 31, 2026:** Rebuilt and renamed as Silk Carousel with a stepped page-load reveal, waving silk title tags, and color-matched detail cards.
+- **Nov 29, 2026:** Added automatic off-screen pause, tab visibility handling, and reduced-motion support.
 - **Nov 27, 2026:** Made standalone by removing shared engine and hook imports.

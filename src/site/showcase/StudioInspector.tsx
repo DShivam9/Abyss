@@ -215,6 +215,12 @@ export function StudioInspector({
     if (!plate) return;
 
     event.preventDefault();
+    const targetEl = event.currentTarget;
+    try {
+      targetEl.setPointerCapture(event.pointerId);
+    } catch {
+      // Ignore synthetic events without active pointer id
+    }
     setIsDraggingPlate(true);
 
     const startX = event.clientX;
@@ -226,36 +232,44 @@ export function StudioInspector({
 
     const onMove = (moveEvent: PointerEvent) => {
       const now = performance.now();
-      const dt = Math.max(1, now - lastT);
+      const dt = Math.max(4, now - lastT);
       const rawDx = moveEvent.clientX - startX;
-      if (Math.abs(rawDx) > 5) didDrag = true;
-      vx = (moveEvent.clientX - lastX) / dt;
+      if (Math.abs(rawDx) > 4) didDrag = true;
+      const instVx = (moveEvent.clientX - lastX) / dt;
+      vx = vx * 0.55 + instVx * 0.45;
       lastX = moveEvent.clientX;
       lastT = now;
 
-      // Soft rubber-band right; smooth physical slide left revealing Info underneath
-      currentDx = rawDx > 0 ? Math.min(12, rawDx * 0.14) : rawDx;
+      // Soft rubber-band right; smooth 1:1 physical slide left revealing Info underneath
+      currentDx = rawDx > 0 ? Math.min(10, rawDx * 0.12) : rawDx;
       plate.style.transform = `translate3d(${currentDx.toFixed(1)}px, 0, 0)`;
     };
 
-    const onUp = () => {
+    const finishDrag = () => {
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointerup", finishDrag);
+      window.removeEventListener("pointercancel", finishDrag);
+
+      // Effortless dismiss on click, gentle nudge (-52px), or light flick (-0.22 px/ms)
+      const shouldDismiss = !didDrag || currentDx < -52 || (vx < -0.22 && currentDx < -16);
       setIsDraggingPlate(false);
 
-      const shouldDismiss = !didDrag || currentDx < -110 || (vx < -0.55 && currentDx < -36);
       if (shouldDismiss) {
+        plate.classList.remove("is-dragging");
         onDismissCode();
-        window.requestAnimationFrame(() => {
-          if (plateRef.current) plateRef.current.style.transform = "";
-        });
+        // Force style flush so CSS ease-out continues seamlessly from currentDx to off-screen
+        void plate.offsetWidth;
+        plate.style.transform = "";
       } else {
+        plate.classList.remove("is-dragging");
+        void plate.offsetWidth;
         plate.style.transform = "";
       }
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("pointerup", finishDrag);
+    window.addEventListener("pointercancel", finishDrag);
   };
 
   return (

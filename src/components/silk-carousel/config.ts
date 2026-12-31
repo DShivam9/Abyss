@@ -34,23 +34,23 @@ export interface SilkSpread {
 }
 
 export interface SilkCarouselProps {
-  /** Softness of the XPBD cloth constraints and flat-return tension.
-   * @default 0.65
-   */
-  clothSoftness?: number;
-  /** Aerodynamic drag along each sheet's surface normal during motion.
+  /** Scroll responsiveness and glide speed.
    * @default 1.0
    */
-  airDrag?: number;
-  /** Grazing studio sheen across fabric folds.
-   * @default 0.4
-   */
-  weaveSheen?: number;
-  /** Glide speed and responsiveness of the orbital scroll.
+  scrollSpeed?: number;
+  /** Strength of cloth billowing and hover ripples across images.
    * @default 1.0
    */
-  scrollFlow?: number;
-  /** Ordered editorial plates arranged around the tilted 3D cloth orbit.
+  clothWave?: number;
+  /** Live wave strength on the Silk and Carousel banner tags.
+   * @default 1.0
+   */
+  bannerWind?: number;
+  /** Spacing in pixels between images along the diagonal rail.
+   * @default 20
+   */
+  imageGap?: number;
+  /** Ordered images and detail cards displayed along the diagonal cloth marquee.
    * @content
    */
   spreads?: SilkSpread[];
@@ -65,10 +65,12 @@ export interface SilkCarouselProps {
 }
 
 // Curated default feel knobs — tuned by eye, do not normalize
+export const DEFAULT_SCROLL_SPEED = 1.0;
+export const DEFAULT_CLOTH_WAVE = 1.0;
+export const DEFAULT_BANNER_WIND = 1.0;
+export const DEFAULT_IMAGE_GAP = 20;
 export const DEFAULT_CLOTH_SOFTNESS = 0.65;
-export const DEFAULT_AIR_DRAG = 1.0;
 export const DEFAULT_WEAVE_SHEEN = 0.4;
-export const DEFAULT_SCROLL_FLOW = 1.0;
 
 // Diagonal 3D Cloth Marquee spatial architecture — tuned by eye, do not normalize
 export const MARQUEE_CAMERA_FOV_DEG = 36.87;
@@ -109,12 +111,12 @@ export const CLOTH_SLEEP_SPEED_EPSILON = 0.45;
 export const CLOTH_SLEEP_OFFSET_EPSILON = 0.28;
 
 // Smooth inertial scroll & drag constants (weighted Lenis-grade silk glide, never 1:1)
-export const WHEEL_TO_SPREAD_RATIO = 0.0029;
-export const DRAG_TO_SPREAD_RATIO = 0.0024;
-export const SCROLL_GLIDE_TAU_SECONDS = 0.46;
-export const DRAG_FOLLOW_TAU_SECONDS = 0.14;
-export const DRAG_INERTIA_GAIN = 0.92;
-export const DRAG_INERTIA_FRICTION = 3.2;
+export const WHEEL_TO_SPREAD_RATIO = 0.004;
+export const DRAG_TO_SPREAD_RATIO = 0.003;
+export const SCROLL_GLIDE_TAU_SECONDS = 0.31;
+export const DRAG_FOLLOW_TAU_SECONDS = 0.1;
+export const DRAG_INERTIA_GAIN = 0.96;
+export const DRAG_INERTIA_FRICTION = 3.0;
 export const SCROLL_SETTLE_EPSILON = 0.00025;
 export const FOCUS_HERO_ENTER_SECONDS = 1.04;
 export const FOCUS_HERO_EXIT_SECONDS = 0.76;

@@ -27,6 +27,8 @@ import {
   CLOTH_SUBSTEPS,
   CLOTH_UNFOLD_STRENGTH,
   CLOTH_WORLD_DAMPING,
+  DEFAULT_CLOTH_SOFTNESS,
+  DEFAULT_WEAVE_SHEEN,
   DRAG_FOLLOW_TAU_SECONDS,
   DRAG_INERTIA_FRICTION,
   DRAG_INERTIA_GAIN,
@@ -1134,10 +1136,10 @@ export interface UseSilkCarouselParams {
   rootRef: RefObject<HTMLDivElement | null>;
   onFocusChange?: (index: number | null) => void;
   spreads: SilkSpread[];
-  clothSoftness: number;
-  airDrag: number;
-  weaveSheen: number;
-  scrollFlow: number;
+  scrollSpeed: number;
+  clothWave: number;
+  bannerWind: number;
+  imageGap: number;
   dpr?: number;
 }
 
@@ -1145,27 +1147,27 @@ export function useSilkCarousel({
   rootRef,
   onFocusChange,
   spreads,
-  clothSoftness,
-  airDrag,
-  weaveSheen,
-  scrollFlow,
+  scrollSpeed,
+  clothWave,
+  bannerWind,
+  imageGap,
   dpr,
 }: UseSilkCarouselParams) {
   const livePropsRef = useRef({
     spreads,
-    clothSoftness,
-    airDrag,
-    weaveSheen,
-    scrollFlow,
+    scrollSpeed,
+    clothWave,
+    bannerWind,
+    imageGap,
     dpr,
     onFocusChange,
   });
   livePropsRef.current = {
     spreads,
-    clothSoftness,
-    airDrag,
-    weaveSheen,
-    scrollFlow,
+    scrollSpeed,
+    clothWave,
+    bannerWind,
+    imageGap,
     dpr,
     onFocusChange,
   };
@@ -1176,7 +1178,7 @@ export function useSilkCarousel({
   // Wake dormant render loop when visual or physics tuning props change
   useEffect(() => {
     wakeLoopRef.current();
-  }, [clothSoftness, airDrag, weaveSheen, scrollFlow, dpr]);
+  }, [scrollSpeed, clothWave, bannerWind, imageGap, dpr]);
 
   // Mount Three.js Tilted 3D Circular Cloth Orbit with 25x33 XPBD physics
   useEffect(() => {
@@ -1320,7 +1322,7 @@ export function useSilkCarousel({
         uUvScale: { value: folioUvScale },
         uUvOffset: { value: folioUvOffset },
         uAtmosphereColor: { value: atmosphereColor },
-        uWeaveSheen: { value: livePropsRef.current.weaveSheen * 0.85 },
+        uWeaveSheen: { value: DEFAULT_WEAVE_SHEEN * 0.85 },
         uOpacity: { value: 1 },
         uDim: { value: 0 },
         uIsFolio: { value: 1 },
@@ -1388,7 +1390,7 @@ export function useSilkCarousel({
           uCatchAmp: { value: 0 },
           uEntryAlpha: { value: prefersReducedMotion ? 1 : 0 },
           uAtmosphereColor: { value: atmosphereColor },
-          uWeaveSheen: { value: livePropsRef.current.weaveSheen * 1.15 },
+          uWeaveSheen: { value: DEFAULT_WEAVE_SHEEN * 1.15 },
           uDim: { value: 0 },
         },
         vertexShader: TITLE_BANNER_VERTEX_SHADER,
@@ -1503,8 +1505,8 @@ export function useSilkCarousel({
     const currentSpreads = livePropsRef.current.spreads;
     const spreadCount = Math.max(currentSpreads.length, 1);
     const plateWidth = MARQUEE_PLATE_HEIGHT * (currentSpreads[0]?.aspectRatio ?? 0.76);
-    const slotSpacing = plateWidth + MARQUEE_PLATE_GAP;
-    const totalTrackLength = slotSpacing * spreadCount;
+    let currentImageGap = livePropsRef.current.imageGap ?? MARQUEE_PLATE_GAP;
+    const slotSpacing = plateWidth + currentImageGap;
     const initialProgress = 1;
 
     const textureCache = new Map<string, THREE.Texture>();
@@ -1580,7 +1582,7 @@ export function useSilkCarousel({
           uUvScale: { value: uvScale },
           uUvOffset: { value: uvOffset },
           uAtmosphereColor: { value: atmosphereColor },
-          uWeaveSheen: { value: livePropsRef.current.weaveSheen },
+          uWeaveSheen: { value: DEFAULT_WEAVE_SHEEN },
           uOpacity: { value: 1 },
           uDim: { value: 0 },
           uIsFolio: { value: 0 },
@@ -1862,7 +1864,14 @@ export function useSilkCarousel({
       lastFrameTime = now;
 
       const props = livePropsRef.current;
-      const flowScale = Math.max(props.scrollFlow, 0.35);
+      const flowScale = Math.max(props.scrollSpeed, 0.35);
+      const clothWaveScale = Math.max(props.clothWave, 0);
+      const resolvedSoftness = DEFAULT_CLOTH_SOFTNESS * (0.7 + 0.3 * Math.min(clothWaveScale, 1.5));
+      const targetImageGap = props.imageGap;
+      currentImageGap +=
+        (targetImageGap - currentImageGap) * (prefersReducedMotion ? 1 : 1 - Math.exp(-dt / 0.08));
+      const liveSlotSpacing = plateWidth + currentImageGap;
+      const liveTotalTrackLength = liveSlotSpacing * spreadCount;
 
       if (prefersReducedMotion) {
         inertiaVelocity = 0;
@@ -2011,7 +2020,7 @@ export function useSilkCarousel({
         if (prefersReducedMotion) {
           folioCurrentPx = folioTargetPx;
         } else {
-          const folioAlpha = 1 - Math.exp(-dt / 0.26);
+          const folioAlpha = 1 - Math.exp(-dt / 0.19);
           folioCurrentPx += (folioTargetPx - folioCurrentPx) * folioAlpha;
           if (Math.abs(folioTargetPx - folioCurrentPx) < 0.2) {
             folioCurrentPx = folioTargetPx;
@@ -2079,9 +2088,9 @@ export function useSilkCarousel({
         const record = records[i];
         const isHeroFocused = activeFocusIdx === i && heroFocusT > 0.001;
         const baseRel = wrapSigned(i - currentProgress, spreadCount);
-        const slotX = baseRel * slotSpacing;
+        const slotX = baseRel * liveSlotSpacing;
         const deltaSlotX = slotX - record.prevSlotX;
-        const didWrap = Math.abs(deltaSlotX) > totalTrackLength * 0.4;
+        const didWrap = Math.abs(deltaSlotX) > liveTotalTrackLength * 0.4;
         record.prevSlotX = slotX;
         didWrapFlags[i] = didWrap;
         deltaSlotXs[i] = deltaSlotX;
@@ -2288,13 +2297,15 @@ export function useSilkCarousel({
             : Math.sin(Math.min(1, catchNorm * 1.15) * Math.PI) * (1 - catchNorm * 0.55);
 
         tc.material.uniforms.uTime.value = timeSec;
-        tc.material.uniforms.uWaveAmp.value = prefersReducedMotion ? 0 : 1 - heroEased * 0.72;
+        tc.material.uniforms.uWaveAmp.value = prefersReducedMotion
+          ? 0
+          : (1 - heroEased * 0.72) * Math.max(props.bannerWind, 0);
         tc.material.uniforms.uWaveBoost.value = titleWaveBoost;
         tc.material.uniforms.uCatchPhase.value = catchPhase;
         tc.material.uniforms.uCatchAmp.value = catchAmp;
         tc.material.uniforms.uEntryAlpha.value = entryAlpha;
         tc.material.uniforms.uDim.value = heroEased;
-        tc.material.uniforms.uWeaveSheen.value = props.weaveSheen * 1.15;
+        tc.material.uniforms.uWeaveSheen.value = DEFAULT_WEAVE_SHEEN * 1.15;
       }
 
       // Beat 2 — Diagonal Top-Right Leaf Drift: sweeps in at ~45 deg from off-screen top-right corner
@@ -2330,7 +2341,7 @@ export function useSilkCarousel({
 
         // 100% solid archival rag paper — enters physically from off-screen top-right with zero fade-in
         folioMaterial.uniforms.uOpacity.value = 1;
-        folioMaterial.uniforms.uWeaveSheen.value = props.weaveSheen * 0.85;
+        folioMaterial.uniforms.uWeaveSheen.value = DEFAULT_WEAVE_SHEEN * 0.85;
       }
 
       // Analytical flat-plane brush intersection (covers marquee plates, right folio cloth, AND 3D silk title cards)
@@ -2763,8 +2774,8 @@ export function useSilkCarousel({
             0,
             0,
             0,
-            props.airDrag,
-            props.clothSoftness,
+            clothWaveScale,
+            resolvedSoftness,
             activeBrush,
             isIntroMoving ? 2 : CLOTH_SUBSTEPS,
             true,
@@ -2781,7 +2792,7 @@ export function useSilkCarousel({
         record.plateMesh.renderOrder = isHeroFocused ? 5 : 2;
         record.plateMaterial.uniforms.uOpacity.value = 1;
         record.plateMaterial.uniforms.uDim.value = focusDim;
-        record.plateMaterial.uniforms.uWeaveSheen.value = props.weaveSheen;
+        record.plateMaterial.uniforms.uWeaveSheen.value = DEFAULT_WEAVE_SHEEN;
       }
 
       // Step interactive XPBD hover brush physics on both 3D title cards
@@ -2817,8 +2828,8 @@ export function useSilkCarousel({
               0,
               0,
               0,
-              props.airDrag * 0.85,
-              props.clothSoftness * 0.82,
+              clothWaveScale * 0.85,
+              resolvedSoftness * 0.82,
               titleBrush,
               2,
               true,
@@ -2898,8 +2909,8 @@ export function useSilkCarousel({
             0,
             0,
             0,
-            props.airDrag * (0.72 + folioInFlight * 0.88),
-            props.clothSoftness * (0.56 + folioInFlight * 0.58),
+            clothWaveScale * (0.72 + folioInFlight * 0.88),
+            resolvedSoftness * (0.56 + folioInFlight * 0.58),
             folioBrushInput,
             CLOTH_SUBSTEPS,
             true,
@@ -2937,7 +2948,7 @@ export function useSilkCarousel({
       if (focusedIndex !== null) {
         folioTargetPx = Math.max(
           0,
-          Math.min(folioMaxScrollCanvasPx, folioTargetPx + event.deltaY * 1.9),
+          Math.min(folioMaxScrollCanvasPx, folioTargetPx + event.deltaY * 2.3),
         );
         startLoop();
         return;

@@ -71,18 +71,80 @@ function escapeHtml(str) {
     .replace(/'/g, "&#039;");
 }
 
+const ABYSS_CODE_THEME = {
+  name: "abyss-obsidian",
+  type: "dark",
+  colors: {
+    "editor.background": "#111111",
+    "editor.foreground": "#00E5FF",
+  },
+  tokenColors: [
+    {
+      scope: ["comment", "punctuation.definition.comment"],
+      settings: { foreground: "#454C5B", fontStyle: "italic" },
+    },
+    {
+      scope: ["punctuation", "meta.brace", "keyword.operator"],
+      settings: { foreground: "#586174" },
+    },
+    {
+      scope: [
+        "keyword",
+        "keyword.control",
+        "storage.type",
+        "storage.modifier",
+        "entity.name.function",
+        "support.function",
+        "meta.function-call",
+        "entity.name.tag",
+        "support.class.component",
+        "entity.name.type",
+        "support.type",
+        "variable.other.constant",
+      ],
+      settings: { foreground: "#10F5A8" },
+    },
+    {
+      scope: [
+        "string",
+        "string.quoted",
+        "string.template",
+        "punctuation.definition.string",
+        "constant.other",
+        "variable",
+        "variable.other",
+        "variable.other.readwrite",
+        "variable.other.object",
+        "variable.parameter",
+        "variable.other.property",
+        "meta.object-literal.key",
+      ],
+      settings: { foreground: "#00E5FF" },
+    },
+    {
+      scope: [
+        "constant.numeric",
+        "constant.language",
+        "variable.language",
+        "entity.other.attribute-name",
+      ],
+      settings: { foreground: "#F2F4F8" },
+    },
+  ],
+};
+
 async function highlightCode(code, lang) {
   if (codeToHtml) {
     try {
       return await codeToHtml(code, {
         lang,
-        theme: "vesper",
+        theme: ABYSS_CODE_THEME,
       });
     } catch {
       // Shiki parse fallback
     }
   }
-  return `<pre class="shiki vesper" style="background-color:#101010;color:#ffffff;padding:1rem;overflow-x:auto;"><code>${escapeHtml(code)}</code></pre>`;
+  return `<pre class="shiki abyss-obsidian" style="background-color:#111111;color:#F2F2F2;padding:1rem;overflow-x:auto;"><code>${escapeHtml(code)}</code></pre>`;
 }
 
 function loadMeta(metaPath) {
