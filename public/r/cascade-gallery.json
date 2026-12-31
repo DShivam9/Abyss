@@ -4,8 +4,13 @@
   "type": "registry:component",
   "title": "CascadeGallery",
   "description": "Streams image cards along an angled 3D rail. Scrolling tilts the stack like dominoes, hovering pulls a card upward like an index tab, and clicking brings it forward to inspect.",
-  "dependencies": ["three@^0.168.0", "gsap@^3.12.5"],
-  "devDependencies": ["@types/three"],
+  "dependencies": [
+    "three@^0.168.0",
+    "gsap@^3.12.5"
+  ],
+  "devDependencies": [
+    "@types/three"
+  ],
   "files": [
     {
       "path": "components/cascade-gallery/index.tsx",

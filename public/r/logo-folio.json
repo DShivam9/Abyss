@@ -4,7 +4,9 @@
   "type": "registry:component",
   "title": "LogoFolio",
   "description": "Floating brand marks fan out across the screen with soft spring physics. Visitors toss the row, click any mark to focus it, and drag sideways to spin it in 3D.",
-  "dependencies": ["framer-motion@^11.5.4"],
+  "dependencies": [
+    "framer-motion@^11.5.4"
+  ],
   "files": [
     {
       "path": "components/logo-folio/index.tsx",

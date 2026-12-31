@@ -4,8 +4,12 @@
   "type": "registry:component",
   "title": "SphereGallery",
   "description": "An interactive dark 3D sphere of curved photos that visitors drag to orbit and explore from the inside. Hover cards to highlight them, click any photo to bring it forward in full focus, and step through neighbors with the arrows.",
-  "dependencies": ["three@^0.168.0"],
-  "devDependencies": ["@types/three"],
+  "dependencies": [
+    "three@^0.168.0"
+  ],
+  "devDependencies": [
+    "@types/three"
+  ],
   "files": [
     {
       "path": "components/sphere-gallery/index.tsx",

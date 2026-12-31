@@ -154,14 +154,20 @@ export const SILK_PLATE_FRAGMENT_SHADER = /* glsl */ `
 
     float rimFacing = max(dot(N, FILL_LIGHT) - FILL_LIGHT.z, 0.0);
     float grazing = pow(1.0 - clamp(abs(N.z), 0.0, 1.0), 1.6);
-    float foldLuster = grazing * (0.24 + clamp(abs(vElevation) / 90.0, 0.0, 0.36)) * uWeaveSheen;
 
-    float overLight = max(light - 1.0, 0.0);
-    vec3 shaded = baseColor * clamp(light, 0.48, 1.06) + (vec3(1.0) - baseColor) * overLight * 0.32;
-    shaded += vec3(1.0, 0.985, 0.96) * foldLuster * 0.65;
-    shaded += vec3(0.92, 0.94, 0.98) * rimFacing * 0.16;
+    vec3 shaded;
+    if (uIsFolio > 0.5) {
+      // Matte archival cotton-rag paper shading: soft natural tonal folds, zero glossy/plastic glare
+      float softDiffuse = mix(0.84, 1.04, clamp(rawFacing / restFacing, 0.0, 1.15));
+      float paperVelvet = grazing * 0.08 * uWeaveSheen;
+      shaded = baseColor * softDiffuse + baseColor * paperVelvet + vec3(0.98, 0.96, 0.93) * rimFacing * 0.035;
+    } else {
+      float foldLuster = grazing * (0.24 + clamp(abs(vElevation) / 90.0, 0.0, 0.36)) * uWeaveSheen;
+      float overLight = max(light - 1.0, 0.0);
+      shaded = baseColor * clamp(light, 0.48, 1.06) + (vec3(1.0) - baseColor) * overLight * 0.32;
+      shaded += vec3(1.0, 0.985, 0.96) * foldLuster * 0.65;
+      shaded += vec3(0.92, 0.94, 0.98) * rimFacing * 0.16;
 
-    if (uIsFolio <= 0.5) {
       // Subtle matte edge definition on rectangular poster plates only (folio cards stay 100% borderless)
       float edgeX = min(vUv.x, 1.0 - vUv.x);
       float edgeY = min(vUv.y, 1.0 - vUv.y);

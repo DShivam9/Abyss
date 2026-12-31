@@ -4,8 +4,12 @@
   "type": "registry:component",
   "title": "DarkMirrorAisle",
   "description": "A flooded 3D screening hall lined with curved video walls over a living obsidian liquid floor. Scroll to glide through the panoramic funnel, sweep or click the dark water to send wakes and luminous ripples across reflections, or click any film to bring it to center stage.",
-  "dependencies": ["three@^0.168.0"],
-  "devDependencies": ["@types/three"],
+  "dependencies": [
+    "three@^0.168.0"
+  ],
+  "devDependencies": [
+    "@types/three"
+  ],
   "files": [
     {
       "path": "components/dark-mirror-aisle/index.tsx",

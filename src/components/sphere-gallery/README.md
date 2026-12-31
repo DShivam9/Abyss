@@ -8,15 +8,15 @@ An interactive dark 3D sphere of curved photos that visitors drag to orbit and e
 
 ## At a Glance
 
-| Property          | Value                                                                       |
-| ----------------- | --------------------------------------------------------------------------- |
-| Category          | 3D                                                                          |
-| Interaction Type  | Drag, Click, Hover                                                          |
-| Layout Size       | Fits inside its container                                                   |
-| Touch Support     | Drag to spin the sphere. Tap any photo to open it, or tap outside to close. |
-| Reduced Motion    | Skips entry motion and opens photos immediately.                            |
-| Page Weight       | Heavy (19.1 KB gzip + three)                                                |
-| External Packages | `three` (^0.168.0)                                                          |
+| Property | Value |
+| --- | --- |
+| Category | 3D |
+| Interaction Type | Drag, Click, Hover |
+| Layout Size | Fits inside its container |
+| Touch Support | Drag to spin the sphere. Tap any photo to open it, or tap outside to close. |
+| Reduced Motion | Skips entry motion and opens photos immediately. |
+| Page Weight | Heavy (19.1 KB gzip + three) |
+| External Packages | `three` (^0.168.0) |
 
 ## Install
 
@@ -24,8 +24,8 @@ An interactive dark 3D sphere of curved photos that visitors drag to orbit and e
 npx shadcn@latest add https://abssy.vercel.app/r/sphere-gallery.json
 ```
 
-| Package | Version    | Why it is needed                                  |
-| ------- | ---------- | ------------------------------------------------- |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
 | `three` | `^0.168.0` | Renders the 3D photo sphere and edge lens effect. |
 
 ## Quick Usage
@@ -45,26 +45,25 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Portfolio or studio heroes showcasing 12 to 24 visual works
 - Photography archives where every image keeps its original shape
 - Full-height gallery sections with interactive drag and focus
 
 ## Settings (Props)
 
-| Setting            | Required | Default            | Options                           | What it does                                                    |
-| ------------------ | -------- | ------------------ | --------------------------------- | --------------------------------------------------------------- |
-| `images`           | No       | —                  | `(string \| SphereGalleryItem)[]` | Image URLs or `{ src, title }` items shown on the sphere.       |
-| `headline`         | No       | `"Sphere Gallery"` | `string`                          | Centered title shown inside the sphere (empty string hides it). |
-| `lensBlur`         | No       | `0.85`             | 0 to 1.25                         | Strength of the curved edge lens blur (0 disables).             |
-| `dragSensitivity`  | No       | `1`                | 0.4 to 1.8                        | Pointer drag sensitivity multiplier.                            |
-| `parallaxStrength` | No       | `1`                | 0 to 1.8                          | Pointer hover parallax strength multiplier.                     |
-| `autoRotateSpeed`  | No       | `0.016`            | 0 to 0.08                         | Gentle idle spin speed in radians per second (0 disables).      |
-| `dpr`              | No       | `2`                | `number`                          | Maximum canvas pixel ratio, capped at 2.                        |
-| `className`        | No       | `""`               | `string`                          | Extra CSS class applied to the outer wrapper.                   |
-| `style`            | No       | —                  | `CSSProperties`                   | Inline styles applied to the outer wrapper.                     |
-| `onSelectIndex`    | No       | —                  | `(index: number \| null) => void` | Called when a photo is selected or closed.                      |
-| `onReady`          | No       | —                  | `() => void`                      | Called once WebGL shaders and textures are ready.               |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `images` | No | — | `(string \| SphereGalleryItem)[]` | Image URLs or `{ src, title }` items shown on the sphere. |
+| `headline` | No | `"Sphere Gallery"` | `string` | Centered title shown inside the sphere (empty string hides it). |
+| `lensBlur` | No | `0.85` | 0 to 1.25 | Strength of the curved edge lens blur (0 disables). |
+| `dragSensitivity` | No | `1` | 0.4 to 1.8 | Pointer drag sensitivity multiplier. |
+| `parallaxStrength` | No | `1` | 0 to 1.8 | Pointer hover parallax strength multiplier. |
+| `autoRotateSpeed` | No | `0.016` | 0 to 0.08 | Gentle idle spin speed in radians per second (0 disables). |
+| `dpr` | No | `2` | `number` | Maximum canvas pixel ratio, capped at 2. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer wrapper. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer wrapper. |
+| `onSelectIndex` | No | — | `(index: number \| null) => void` | Called when a photo is selected or closed. |
+| `onReady` | No | — | `() => void` | Called once WebGL shaders and textures are ready. |
 
 ## Good to Know
 
@@ -74,14 +73,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                          |
-| ---------------- | ------------------------------------------------ |
-| Page weight      | Heavy (19.1 KB gzip + three)                     |
+| Check | Details |
+| --- | --- |
+| Page weight | Heavy (19.1 KB gzip + three) |
 | Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
-| Phone load       | Medium                                           |
-| Reduced motion   | Skips entry motion and opens photos immediately. |
-| Keyboard         | Arrow keys step through photos; Escape closes.   |
-| Screen reader    | Announces the title and labels arrow buttons.    |
+| Phone load | Medium |
+| Reduced motion | Skips entry motion and opens photos immediately. |
+| Keyboard | Arrow keys step through photos; Escape closes. |
+| Screen reader | Announces the title and labels arrow buttons. |
 
 ## How It Works
 

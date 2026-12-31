@@ -4,8 +4,12 @@
   "type": "registry:component",
   "title": "CycloramaMatrix",
   "description": "A curved 3D wall of photo and video cards that wraps around the screen. Visitors drag in any direction to pan smoothly and click any card to open it.",
-  "dependencies": ["three@^0.168.0"],
-  "devDependencies": ["@types/three"],
+  "dependencies": [
+    "three@^0.168.0"
+  ],
+  "devDependencies": [
+    "@types/three"
+  ],
   "files": [
     {
       "path": "components/cyclorama-matrix/index.tsx",

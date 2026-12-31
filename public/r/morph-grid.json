@@ -4,7 +4,9 @@
   "type": "registry:component",
   "title": "MorphGrid",
   "description": "An editorial photo grid that morphs fluidly across five magnification stops (50% to 150%) with split-axis curved GPU arcs, volume-preserving optical stretch, selectable transition filters (Pixel Bloom, Anamorphic), aperture-trim hover, and a click-to-gather sculptural focus cluster.",
-  "dependencies": ["gsap@^3.12.5"],
+  "dependencies": [
+    "gsap@^3.12.5"
+  ],
   "files": [
     {
       "path": "components/morph-grid/index.tsx",

@@ -4,7 +4,9 @@
   "type": "registry:component",
   "title": "ScrollExpand",
   "description": "Opens with a per-word display reveal and inline formation switcher (Center, Pinwheel, Cascade, Arch), scrolls a single photograph smoothly into view with subtle window parallax, then expands into full-bleed with a word-by-word closing beat.",
-  "dependencies": ["gsap@^3.12.5"],
+  "dependencies": [
+    "gsap@^3.12.5"
+  ],
   "files": [
     {
       "path": "components/scroll-expand/index.tsx",

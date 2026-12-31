@@ -8,15 +8,15 @@ An endless horizontal reel where photos peek through bold letter cutouts. Scroll
 
 ## At a Glance
 
-| Property          | Value                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| Category          | Gallery                                                                              |
-| Interaction Type  | Scroll, Drag, Hover                                                                  |
-| Layout Size       | Fits inside its container                                                            |
-| Touch Support     | Swipe across the strip to glide through cards; metaball hover effects skip on touch. |
-| Reduced Motion    | Disables automatic drift and skips the opening intro glide.                          |
-| Page Weight       | Medium (10 KB gzip)                                                                  |
-| External Packages | `lenis` (^1.1.13)                                                                    |
+| Property | Value |
+| --- | --- |
+| Category | Gallery |
+| Interaction Type | Scroll, Drag, Hover |
+| Layout Size | Fits inside its container |
+| Touch Support | Swipe across the strip to glide through cards; metaball hover effects skip on touch. |
+| Reduced Motion | Disables automatic drift and skips the opening intro glide. |
+| Page Weight | Medium (10 KB gzip) |
+| External Packages | `lenis` (^1.1.13) |
 
 ## Install
 
@@ -24,8 +24,8 @@ An endless horizontal reel where photos peek through bold letter cutouts. Scroll
 npx shadcn@latest add https://abssy.vercel.app/r/gooey-loop.json
 ```
 
-| Package | Version   | Why it is needed                                                      |
-| ------- | --------- | --------------------------------------------------------------------- |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
 | `lenis` | `^1.1.13` | Smooths mouse wheel and trackpad scrolling along the horizontal reel. |
 
 ## Quick Usage
@@ -45,24 +45,23 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Fashion lookbooks pairing bold titles with full-bleed photos
 - Studio portfolios showing client work in an endless strip
 - Product teaser strips with oversized typographic masks
 
 ## Settings (Props)
 
-| Setting             | Required | Default           | Options           | What it does                                                     |
-| ------------------- | -------- | ----------------- | ----------------- | ---------------------------------------------------------------- |
-| `className`         | No       | `""`              | `string`          | Extra CSS class applied to the outer wrapper.                    |
-| `style`             | No       | —                 | `CSSProperties`   | Inline styles applied to the outer wrapper.                      |
-| `title`             | No       | `"GOOEY LOOP"`    | `string`          | Heading shown at the top center of the reel.                     |
-| `caption`           | No       | `"SCROLL & DRAG"` | `string`          | Caption shown at the bottom center of the reel.                  |
-| `plates`            | No       | `DEFAULT_PLATES`  | `PlateItem[]`     | Custom card plates with cutout text and image URLs.              |
-| `scrollSpeed`       | No       | `1.0`             | 0.5x to 3x        | Speed multiplier for mouse wheel and trackpad scrolling.         |
-| `parallaxIntensity` | No       | `120`             | 0px to 180px      | Horizontal image drift distance in pixels as cards cross center. |
-| `autoDrift`         | No       | `true`            | true, false       | Slowly glide cards from right to left while idle.                |
-| `autoDriftSpeed`    | No       | `55`              | 10px/s to 150px/s | Idle glide velocity in pixels per second.                        |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer wrapper. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer wrapper. |
+| `title` | No | `"GOOEY LOOP"` | `string` | Heading shown at the top center of the reel. |
+| `caption` | No | `"SCROLL & DRAG"` | `string` | Caption shown at the bottom center of the reel. |
+| `plates` | No | `DEFAULT_PLATES` | `PlateItem[]` | Custom card plates with cutout text and image URLs. |
+| `scrollSpeed` | No | `1.0` | 0.5x to 3x | Speed multiplier for mouse wheel and trackpad scrolling. |
+| `parallaxIntensity` | No | `120` | 0px to 180px | Horizontal image drift distance in pixels as cards cross center. |
+| `autoDrift` | No | `true` | true, false | Slowly glide cards from right to left while idle. |
+| `autoDriftSpeed` | No | `55` | 10px/s to 150px/s | Idle glide velocity in pixels per second. |
 
 ## Good to Know
 
@@ -72,14 +71,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                                              |
-| ---------------- | ------------------------------------------------------------------------------------ |
-| Page weight      | Medium (10 KB gzip)                                                                  |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                     |
-| Phone load       | Medium                                                                               |
-| Reduced motion   | Disables automatic drift and skips the opening intro glide.                          |
-| Keyboard         | Standard page scrolling advances the strip; links inside cards remain Tab-focusable. |
-| Screen reader    | Card titles and image alt text remain readable in the DOM.                           |
+| Check | Details |
+| --- | --- |
+| Page weight | Medium (10 KB gzip) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Medium |
+| Reduced motion | Disables automatic drift and skips the opening intro glide. |
+| Keyboard | Standard page scrolling advances the strip; links inside cards remain Tab-focusable. |
+| Screen reader | Card titles and image alt text remain readable in the DOM. |
 
 ## How It Works
 

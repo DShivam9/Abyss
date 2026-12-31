@@ -4,8 +4,12 @@
   "type": "registry:component",
   "title": "GimbalStream",
   "description": "Cards circle a glossy center sphere in tilted rings, like planets. Visitors scroll or swipe to spin the rings and hover any card to read its title.",
-  "dependencies": ["three@^0.168.0"],
-  "devDependencies": ["@types/three"],
+  "dependencies": [
+    "three@^0.168.0"
+  ],
+  "devDependencies": [
+    "@types/three"
+  ],
   "files": [
     {
       "path": "components/gimbal-stream/index.tsx",

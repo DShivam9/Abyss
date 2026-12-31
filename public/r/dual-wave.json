@@ -4,7 +4,9 @@
   "type": "registry:component",
   "title": "DualWave",
   "description": "Two counter-scrolling columns of names glide along a smooth wave around a centered photo. Scrolling, hovering, or clicking any name snaps it to center and updates the photo immediately.",
-  "dependencies": ["framer-motion@^11.0.0"],
+  "dependencies": [
+    "framer-motion@^11.0.0"
+  ],
   "files": [
     {
       "path": "components/dual-wave/index.tsx",

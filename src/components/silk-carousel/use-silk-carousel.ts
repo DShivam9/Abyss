@@ -1294,18 +1294,20 @@ export function useSilkCarousel({
     const folioUvOffset = new THREE.Vector2(0, 1 - FOLIO_VISIBLE_WINDOW_H / FOLIO_CANVAS_H);
     let folioMaxScrollCanvasPx = FOLIO_CANVAS_H - FOLIO_VISIBLE_WINDOW_H;
 
+    const FOLIO_CLOTH_COLS = 33;
+    const FOLIO_CLOTH_ROWS = 44;
     const folioGeometry = new THREE.PlaneGeometry(
       FOLIO_PLANE_WIDTH,
       FOLIO_PLANE_HEIGHT,
-      CLOTH_COLS - 1,
-      CLOTH_ROWS - 1,
+      FOLIO_CLOTH_COLS - 1,
+      FOLIO_CLOTH_ROWS - 1,
     );
     const folioCloth = new ClothSheet(
       FOLIO_PLANE_WIDTH,
       FOLIO_PLANE_HEIGHT,
       99,
-      CLOTH_COLS,
-      CLOTH_ROWS,
+      FOLIO_CLOTH_COLS,
+      FOLIO_CLOTH_ROWS,
     );
     folioCloth.placeFlat(0, 0, 0);
     folioCloth.syncToGeometry(folioGeometry);
@@ -2426,8 +2428,8 @@ export function useSilkCarousel({
                     hitFolio = true;
                     hitLocalX = localHitCur.x;
                     hitLocalY = localHitCur.y;
-                    hitVx = rawVx * clampScale * 0.62;
-                    hitVy = rawVy * clampScale * 0.62;
+                    hitVx = rawVx * clampScale * 0.48;
+                    hitVy = rawVy * clampScale * 0.48;
                   }
                 }
               }
@@ -2497,7 +2499,7 @@ export function useSilkCarousel({
               vx: activeBrushVx,
               vy: activeBrushVy,
               speed: fSpeed * 0.68,
-              reach: FOLIO_PLANE_WIDTH * 0.24,
+              reach: FOLIO_PLANE_WIDTH * 0.36,
             };
           }
         } else if (hitRecord) {
@@ -2560,7 +2562,9 @@ export function useSilkCarousel({
       prevPointerClientY = pointerClientY;
       hasPrevPointer = pointerInside;
 
-      // Live aerodynamic slipstream wake: when flying hero sweeps over/near other sheets, bend & ripple their cloth in real time
+      // Bidirectional cloth-to-cloth graze deflection:
+      // when the flying hero (opening or closing) sweeps near neighboring sheets, BOTH fabrics physically
+      // curl and ripple away from each other in opposite Z directions rather than passing through rigidly.
       if (!prefersReducedMotion && focusTransitioning && activeFocusIdx !== null) {
         const heroRec = records[activeFocusIdx];
         const heroPos = heroRec.slotGroup.position;
@@ -2569,9 +2573,13 @@ export function useSilkCarousel({
         const hVz = (heroPos.z - heroRec.prevWorldZ) / dt;
         const heroSpeed = Math.sqrt(hVx * hVx + hVy * hVy + hVz * hVz);
 
-        if (heroSpeed > 60) {
-          const cappedSpeed = Math.min(heroSpeed, 1400);
-          const speedScale = cappedSpeed / 900;
+        if (heroSpeed > 45) {
+          const cappedSpeed = Math.min(heroSpeed, 1450);
+          const speedScale = cappedSpeed / 850;
+          const heroHalfH = heroRec.height * 0.5;
+          const heroWakeSigma = heroRec.width * 0.62;
+          const invTwoHeroSigmaSq = 1 / (2 * heroWakeSigma * heroWakeSigma);
+
           for (let j = 0; j < records.length; j++) {
             if (j === activeFocusIdx) continue;
             const other = records[j];
@@ -2579,17 +2587,23 @@ export function useSilkCarousel({
 
             const dxW = heroPos.x - other.slotGroup.position.x;
             const dyW = heroPos.y - other.slotGroup.position.y;
+            const dzW = heroPos.z - other.slotGroup.position.z;
             const xyDistSq = dxW * dxW + dyW * dyW;
             const proximityLimit = other.width * 1.45 + other.height * 0.45;
             if (xyDistSq > proximityLimit * proximityLimit) continue;
+            if (Math.abs(dzW) > 460) continue;
 
+            const zProximity = Math.max(0.28, 1 - Math.abs(dzW) / 460);
+            const grazeGain = speedScale * zProximity * dt;
+
+            // 1. Neighbor sheet yields backward (-Z) & trails hero slipstream
             localHitCur.copy(heroPos);
             other.slotGroup.worldToLocal(localHitCur);
             worldDeltaVec.set(hVx, hVy, hVz);
             invSlotQuat.copy(other.slotGroup.quaternion).invert();
             worldDeltaVec.applyQuaternion(invSlotQuat);
 
-            const wakeSigma = other.width * 0.72;
+            const wakeSigma = other.width * 0.68;
             const invTwoSigmaSq = 1 / (2 * wakeSigma * wakeSigma);
             const halfH = other.height * 0.5;
             other.cloth.wake();
@@ -2603,12 +2617,35 @@ export function useSilkCarousel({
               const falloff = Math.exp(-(ddx * ddx + ddy * ddy) * invTwoSigmaSq);
               if (falloff < 0.04) continue;
 
-              const edgeFactor = Math.min(1, Math.sqrt(rx * rx + ry * ry) / (halfH * 0.7));
-              const w = falloff * (0.35 + 0.65 * edgeFactor) * speedScale * dt;
+              const edgeFactor = Math.min(1, Math.sqrt(rx * rx + ry * ry) / (halfH * 0.68));
+              const w = falloff * (0.35 + 0.65 * edgeFactor) * grazeGain;
               const o = p * 3;
-              other.cloth.vel[o] += worldDeltaVec.x * w * 1.4;
-              other.cloth.vel[o + 1] += worldDeltaVec.y * w * 1.4;
-              other.cloth.vel[o + 2] -= 1350 * w;
+              other.cloth.vel[o] += worldDeltaVec.x * w * 1.45;
+              other.cloth.vel[o + 1] += worldDeltaVec.y * w * 1.45;
+              other.cloth.vel[o + 2] -= 1650 * w;
+            }
+
+            // 2. Hero sheet's grazing edge curls forward (+Z) & deflects away from neighbor
+            localHitPrev.copy(other.slotGroup.position);
+            heroRec.slotGroup.worldToLocal(localHitPrev);
+            heroRec.cloth.wake();
+
+            for (let p = 0; p < heroRec.cloth.count; p++) {
+              if (heroRec.cloth.invMass[p] === 0) continue;
+              const rx = heroRec.cloth.homeX[p];
+              const ry = heroRec.cloth.homeY[p];
+              const ddx = rx - localHitPrev.x;
+              const ddy = ry - localHitPrev.y;
+              const falloff = Math.exp(-(ddx * ddx + ddy * ddy) * invTwoHeroSigmaSq);
+              if (falloff < 0.05) continue;
+
+              const edgeFactor = Math.min(1, Math.sqrt(rx * rx + ry * ry) / (heroHalfH * 0.64));
+              const distSafe = Math.max(Math.sqrt(ddx * ddx + ddy * ddy), 40);
+              const w = falloff * (0.28 + 0.72 * edgeFactor) * grazeGain;
+              const o = p * 3;
+              heroRec.cloth.vel[o] += (ddx / distSafe) * 520 * w;
+              heroRec.cloth.vel[o + 1] += (ddy / distSafe) * 520 * w;
+              heroRec.cloth.vel[o + 2] += 1480 * w;
             }
           }
         }

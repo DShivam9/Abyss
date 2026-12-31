@@ -8,15 +8,15 @@ A curved 3D wall of photo and video cards that wraps around the screen. Visitors
 
 ## At a Glance
 
-| Property          | Value                                                          |
-| ----------------- | -------------------------------------------------------------- |
-| Category          | 3D                                                             |
-| Interaction Type  | Drag, Hover, Click                                             |
-| Layout Size       | Fills screen (100vh)                                           |
-| Touch Support     | Drag in any direction with one finger; tap a card to select it |
-| Reduced Motion    | Reduces camera pullback and keeps card motion gentle           |
-| Page Weight       | Heavy (11.2 KB gzip + three)                                   |
-| External Packages | `three` (^0.168.0)                                             |
+| Property | Value |
+| --- | --- |
+| Category | 3D |
+| Interaction Type | Drag, Hover, Click |
+| Layout Size | Fills screen (100vh) |
+| Touch Support | Drag in any direction with one finger; tap a card to select it |
+| Reduced Motion | Reduces camera pullback and keeps card motion gentle |
+| Page Weight | Heavy (11.2 KB gzip + three) |
+| External Packages | `three` (^0.168.0) |
 
 ## Install
 
@@ -24,8 +24,8 @@ A curved 3D wall of photo and video cards that wraps around the screen. Visitors
 npx shadcn@latest add https://abssy.vercel.app/r/cyclorama-matrix.json
 ```
 
-| Package | Version    | Why it is needed                                             |
-| ------- | ---------- | ------------------------------------------------------------ |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
 | `three` | `^0.168.0` | Draws the curved 3D card wall and handles smooth camera zoom |
 
 ## Quick Usage
@@ -45,26 +45,25 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Studio archives displaying dozens of client projects at once
 - Film or photography catalogs visitors can pan freely
 - Music releases combining album art and short looping clips
 
 ## Settings (Props)
 
-| Setting       | Required | Default              | Options                                        | What it does                                                 |
-| ------------- | -------- | -------------------- | ---------------------------------------------- | ------------------------------------------------------------ |
-| `media`       | No       | `DEFAULT_MEDIA_DEF`  | `MediaDef[]`                                   | Image and video items displayed across the curved grid.      |
-| `metadata`    | No       | `DEFAULT_ASSET_META` | `AssetMetadata[]`                              | Titles and labels paired with each media item.               |
-| `radiusX`     | No       | `14.0`               | 8 to 24                                        | Horizontal curve radius wrapping the wall around the viewer. |
-| `radiusY`     | No       | `7.0`                | 4 to 14                                        | Vertical curve radius bending top and bottom rows inward.    |
-| `baseCamZ`    | No       | `11.2`               | `number`                                       | Resting camera distance from the curved wall.                |
-| `zoomCamZ`    | No       | `14.2`               | `number`                                       | Pulled-back camera distance while dragging.                  |
-| `friction`    | No       | `4.8`                | 1 to 10                                        | How quickly drag momentum slows to a stop.                   |
-| `dpr`         | No       | `2`                  | `number`                                       | Pixel density cap for canvas rendering (1 to 2).             |
-| `className`   | No       | `""`                 | `string`                                       | Extra CSS class added to the outer wrapper.                  |
-| `style`       | No       | —                    | `CSSProperties`                                | Inline styles added to the outer wrapper.                    |
-| `onCardClick` | No       | —                    | `(index: number, meta: AssetMetadata) => void` | Callback fired when a visitor clicks a card.                 |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `media` | No | `DEFAULT_MEDIA_DEF` | `MediaDef[]` | Image and video items displayed across the curved grid. |
+| `metadata` | No | `DEFAULT_ASSET_META` | `AssetMetadata[]` | Titles and labels paired with each media item. |
+| `radiusX` | No | `14.0` | 8 to 24 | Horizontal curve radius wrapping the wall around the viewer. |
+| `radiusY` | No | `7.0` | 4 to 14 | Vertical curve radius bending top and bottom rows inward. |
+| `baseCamZ` | No | `11.2` | `number` | Resting camera distance from the curved wall. |
+| `zoomCamZ` | No | `14.2` | `number` | Pulled-back camera distance while dragging. |
+| `friction` | No | `4.8` | 1 to 10 | How quickly drag momentum slows to a stop. |
+| `dpr` | No | `2` | `number` | Pixel density cap for canvas rendering (1 to 2). |
+| `className` | No | `""` | `string` | Extra CSS class added to the outer wrapper. |
+| `style` | No | — | `CSSProperties` | Inline styles added to the outer wrapper. |
+| `onCardClick` | No | — | `(index: number, meta: AssetMetadata) => void` | Callback fired when a visitor clicks a card. |
 
 ## Good to Know
 
@@ -73,14 +72,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                               |
-| ---------------- | --------------------------------------------------------------------- |
-| Page weight      | Heavy (11.2 KB gzip + three)                                          |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                      |
-| Phone load       | Heavy                                                                 |
-| Reduced motion   | Reduces camera pullback and keeps card motion gentle                  |
-| Keyboard         | Not supported yet                                                     |
-| Screen reader    | Canvas visuals are decorative; pass onCardClick for accessible modals |
+| Check | Details |
+| --- | --- |
+| Page weight | Heavy (11.2 KB gzip + three) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Heavy |
+| Reduced motion | Reduces camera pullback and keeps card motion gentle |
+| Keyboard | Not supported yet |
+| Screen reader | Canvas visuals are decorative; pass onCardClick for accessible modals |
 
 ## How It Works
 

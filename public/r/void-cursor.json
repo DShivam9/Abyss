@@ -4,8 +4,12 @@
   "type": "registry:component",
   "title": "VoidCursor",
   "description": "Move your cursor across the screen to reveal images along your path. Each image holds for a moment, then slips backward into dark 3D depth from the back of the line so the newest image always falls last.",
-  "dependencies": ["three@^0.168.0"],
-  "devDependencies": ["@types/three"],
+  "dependencies": [
+    "three@^0.168.0"
+  ],
+  "devDependencies": [
+    "@types/three"
+  ],
   "files": [
     {
       "path": "components/void-cursor/index.tsx",

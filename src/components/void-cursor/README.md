@@ -8,15 +8,15 @@ Move your cursor across the screen to reveal images along your path. Each image 
 
 ## At a Glance
 
-| Property          | Value                                                            |
-| ----------------- | ---------------------------------------------------------------- |
-| Category          | Interaction                                                      |
-| Interaction Type  | Cursor, Click                                                    |
-| Layout Size       | Full-page overlay                                                |
-| Touch Support     | Drag or tap on touch screens to reveal images along your finger. |
-| Reduced Motion    | Disables depth motion; images fade gently.                       |
-| Page Weight       | Heavy (7.9 KB gzip + three)                                      |
-| External Packages | `three` (^0.168.0)                                               |
+| Property | Value |
+| --- | --- |
+| Category | Interaction |
+| Interaction Type | Cursor, Click |
+| Layout Size | Full-page overlay |
+| Touch Support | Drag or tap on touch screens to reveal images along your finger. |
+| Reduced Motion | Disables depth motion; images fade gently. |
+| Page Weight | Heavy (7.9 KB gzip + three) |
+| External Packages | `three` (^0.168.0) |
 
 ## Install
 
@@ -24,8 +24,8 @@ Move your cursor across the screen to reveal images along your path. Each image 
 npx shadcn@latest add https://abssy.vercel.app/r/void-cursor.json
 ```
 
-| Package | Version    | Why it is needed                                            |
-| ------- | ---------- | ----------------------------------------------------------- |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
 | `three` | `^0.168.0` | Renders the pooled 3D images with smooth perspective depth. |
 
 ## Quick Usage
@@ -41,26 +41,25 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Minimal portfolio heroes where cursor movement reveals work
 - Studio landing pages pairing clean headlines with subtle 3D motion
 - Visual archive screens that reward slow pointer exploration
 
 ## Settings (Props)
 
-| Setting         | Required | Default                               | Options         | What it does                                                         |
-| --------------- | -------- | ------------------------------------- | --------------- | -------------------------------------------------------------------- |
-| `images`        | No       | —                                     | `string[]`      | Photo URLs rendered on spawned 3D prints.                            |
-| `title`         | No       | `"Void Cursor"`                       | `string`        | Centered display title shown transparently behind the prints.        |
-| `subtitle`      | No       | `"Move slowly · Let the frames fall"` | `string`        | Quiet guidance line beneath the centered title.                      |
-| `theme`         | No       | `"dark"`                              | dark, light     | Stage background theme (dark void or architectural white).           |
-| `spawnDistance` | No       | `52`                                  | 20px to 140px   | Distance in pixels between consecutive prints along the cursor path. |
-| `cardSize`      | No       | `1.85`                                | 0.9 to 3.4      | World-space scale of each spawned print.                             |
-| `fallSpeed`     | No       | `2.4`                                 | 0.6 to 5        | Speed at which prints plunge downward and into the 3D void.          |
-| `lifespan`      | No       | `2.3`                                 | `number`        | Seconds each print remains visible while plunging into depth.        |
-| `dpr`           | No       | `2`                                   | `number`        | Maximum device pixel ratio for the WebGL canvas, capped at 2.        |
-| `className`     | No       | `""`                                  | `string`        | Extra CSS class applied to the outer container.                      |
-| `style`         | No       | —                                     | `CSSProperties` | Inline styles applied to the outer container.                        |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `images` | No | — | `string[]` | Photo URLs rendered on spawned 3D prints. |
+| `title` | No | `"Void Cursor"` | `string` | Centered display title shown transparently behind the prints. |
+| `subtitle` | No | `"Move slowly · Let the frames fall"` | `string` | Quiet guidance line beneath the centered title. |
+| `theme` | No | `"dark"` | dark, light | Stage background theme (dark void or architectural white). |
+| `spawnDistance` | No | `52` | 20px to 140px | Distance in pixels between consecutive prints along the cursor path. |
+| `cardSize` | No | `1.85` | 0.9 to 3.4 | World-space scale of each spawned print. |
+| `fallSpeed` | No | `2.4` | 0.6 to 5 | Speed at which prints plunge downward and into the 3D void. |
+| `lifespan` | No | `2.3` | `number` | Seconds each print remains visible while plunging into depth. |
+| `dpr` | No | `2` | `number` | Maximum device pixel ratio for the WebGL canvas, capped at 2. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
@@ -70,14 +69,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                          |
-| ---------------- | ------------------------------------------------ |
-| Page weight      | Heavy (7.9 KB gzip + three)                      |
+| Check | Details |
+| --- | --- |
+| Page weight | Heavy (7.9 KB gzip + three) |
 | Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
-| Phone load       | Light                                            |
-| Reduced motion   | Disables depth motion; images fade gently.       |
-| Keyboard         | No keyboard traps.                               |
-| Screen reader    | Hidden from screen readers.                      |
+| Phone load | Light |
+| Reduced motion | Disables depth motion; images fade gently. |
+| Keyboard | No keyboard traps. |
+| Screen reader | Hidden from screen readers. |
 
 ## How It Works
 

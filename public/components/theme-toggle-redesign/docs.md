@@ -8,15 +8,15 @@ Two tactile light and dark mode switches in one component: a 3D push dial that e
 
 ## At a Glance
 
-| Property          | Value                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------- |
-| Category          | Interaction                                                                           |
-| Interaction Type  | Click, Drag                                                                           |
-| Layout Size       | Fits inside its container                                                             |
-| Touch Support     | Tap or drag the toggle knob on touch screens to switch between light and dark themes. |
-| Reduced Motion    | Disables the expanding circular wave and dampens lamp cord swing.                     |
-| Page Weight       | Light (14.1 KB gzip)                                                                  |
-| External Packages | None (React only)                                                                     |
+| Property | Value |
+| --- | --- |
+| Category | Interaction |
+| Interaction Type | Click, Drag |
+| Layout Size | Fits inside its container |
+| Touch Support | Tap or drag the toggle knob on touch screens to switch between light and dark themes. |
+| Reduced Motion | Disables the expanding circular wave and dampens lamp cord swing. |
+| Page Weight | Light (14.1 KB gzip) |
+| External Packages | None (React only) |
 
 ## Install
 
@@ -43,20 +43,19 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Creative portfolios wanting a memorable light and dark mode switch
 - Interactive hero or footer micro-moments with physical feedback
 - Design showcases demonstrating Canvas physics and Web Audio clicks
 
 ## Settings (Props)
 
-| Setting       | Required | Default  | Options         | What it does                                                       |
-| ------------- | -------- | -------- | --------------- | ------------------------------------------------------------------ |
-| `variant`     | No       | `"dial"` | dial, lamp      | Switch between the 3D push dial and the hanging physics lamp cord. |
-| `enableAudio` | No       | `true`   | true, false     | Play synthesized mechanical click audio on engage and release.     |
-| `dpr`         | No       | `2`      | `number`        | Maximum device pixel ratio for the lamp cord canvas, capped at 2.  |
-| `className`   | No       | `""`     | `string`        | Extra CSS class applied to the outer container.                    |
-| `style`       | No       | —        | `CSSProperties` | Inline styles applied to the outer container.                      |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `variant` | No | `"dial"` | dial, lamp | Switch between the 3D push dial and the hanging physics lamp cord. |
+| `enableAudio` | No | `true` | true, false | Play synthesized mechanical click audio on engage and release. |
+| `dpr` | No | `2` | `number` | Maximum device pixel ratio for the lamp cord canvas, capped at 2. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
@@ -66,14 +65,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                                           |
-| ---------------- | --------------------------------------------------------------------------------- |
-| Page weight      | Light (14.1 KB gzip)                                                              |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                  |
-| Phone load       | Light                                                                             |
-| Reduced motion   | Disables the expanding circular wave and dampens lamp cord swing.                 |
-| Keyboard         | Tab to the toggle button and press Enter or Space to switch themes.               |
-| Screen reader    | Uses a semantic switch button with aria-checked state and clear accessible label. |
+| Check | Details |
+| --- | --- |
+| Page weight | Light (14.1 KB gzip) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Light |
+| Reduced motion | Disables the expanding circular wave and dampens lamp cord swing. |
+| Keyboard | Tab to the toggle button and press Enter or Space to switch themes. |
+| Screen reader | Uses a semantic switch button with aria-checked state and clear accessible label. |
 
 ## How It Works
 

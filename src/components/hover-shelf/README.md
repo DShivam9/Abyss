@@ -8,15 +8,15 @@ Full-viewport vertical hover shelf where sweeping across bold titles glides stri
 
 ## At a Glance
 
-| Property          | Value                                                                                    |
-| ----------------- | ---------------------------------------------------------------------------------------- |
-| Category          | Gallery                                                                                  |
-| Interaction Type  | Hover, Click                                                                             |
-| Layout Size       | Fits inside its container                                                                |
-| Touch Support     | Tap any spine to expand its concave-cut plaque. Converts to a vertical list below 620px. |
-| Reduced Motion    | Snaps active slot width and plaque image scale cleanly without travel.                   |
-| Page Weight       | Light (9.2 KB gzip)                                                                      |
-| External Packages | None (React only)                                                                        |
+| Property | Value |
+| --- | --- |
+| Category | Gallery |
+| Interaction Type | Hover, Click |
+| Layout Size | Fits inside its container |
+| Touch Support | Tap any spine to expand its concave-cut plaque. Converts to a vertical list below 620px. |
+| Reduced Motion | Snaps active slot width and plaque image scale cleanly without travel. |
+| Page Weight | Light (9.2 KB gzip) |
+| External Packages | None (React only) |
 
 ## Install
 
@@ -43,24 +43,23 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Full-viewport creative portfolios and exhibition archives showcasing 6 to 15 signature works
 - Editorial lookbooks pairing oversized vertical spine titles with sculpted concave-corner plates
 - Interactive hero shelves requiring silky, unhurried hover sweeps and clean mobile fallback
 
 ## Settings (Props)
 
-| Setting              | Required | Default | Options                   | What it does                                                                    |
-| -------------------- | -------- | ------- | ------------------------- | ------------------------------------------------------------------------------- |
-| `items`              | No       | —       | `HoverShelfItem[]`        | Curated editorial plates rendered along the full-screen shelf.                  |
-| `defaultActiveIndex` | No       | `0`     | `number`                  | Initial active strip index on mount.                                            |
-| `imageWidth`         | No       | `380`   | 240px to 560px            | Target portrait width in pixels for the open image frame (240 to 560).          |
-| `cornerCut`          | No       | `28`    | 0px to 48px               | Concave 4-corner scoop radius in pixels (0 for sharp rectangle, up to 48).      |
-| `parallax`           | No       | `8`     | 0px to 18px               | Subtle ambient pointer parallax travel in pixels on the active image (0 to 18). |
-| `speed`              | No       | `0.94`  | `number`                  | Base glide duration in seconds when sweeping across strips.                     |
-| `onSelect`           | No       | —       | `(index: number) => void` | Callback fired whenever the active strip changes.                               |
-| `className`          | No       | `""`    | `string`                  | Extra CSS class applied to the outer container.                                 |
-| `style`              | No       | —       | `CSSProperties`           | Inline styles applied to the outer container.                                   |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `items` | No | — | `HoverShelfItem[]` | Curated editorial plates rendered along the full-screen shelf. |
+| `defaultActiveIndex` | No | `0` | `number` | Initial active strip index on mount. |
+| `imageWidth` | No | `380` | 240px to 560px | Target portrait width in pixels for the open image frame (240 to 560). |
+| `cornerCut` | No | `28` | 0px to 48px | Concave 4-corner scoop radius in pixels (0 for sharp rectangle, up to 48). |
+| `parallax` | No | `8` | 0px to 18px | Subtle ambient pointer parallax travel in pixels on the active image (0 to 18). |
+| `speed` | No | `0.94` | `number` | Base glide duration in seconds when sweeping across strips. |
+| `onSelect` | No | — | `(index: number) => void` | Callback fired whenever the active strip changes. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
@@ -70,14 +69,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                                           |
-| ---------------- | --------------------------------------------------------------------------------- |
-| Page weight      | Light (9.2 KB gzip)                                                               |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                  |
-| Phone load       | Light                                                                             |
-| Reduced motion   | Snaps active slot width and plaque image scale cleanly without travel.            |
-| Keyboard         | Focus any spine with Tab, activate with Enter or Space, and step with Arrow keys. |
-| Screen reader    | Each spine exposes aria-expanded state while inactive plaques stay aria-hidden.   |
+| Check | Details |
+| --- | --- |
+| Page weight | Light (9.2 KB gzip) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Light |
+| Reduced motion | Snaps active slot width and plaque image scale cleanly without travel. |
+| Keyboard | Focus any spine with Tab, activate with Enter or Space, and step with Arrow keys. |
+| Screen reader | Each spine exposes aria-expanded state while inactive plaques stay aria-hidden. |
 
 ## How It Works
 

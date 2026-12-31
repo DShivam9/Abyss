@@ -8,15 +8,15 @@ Two image columns glide in opposite directions at different speeds. Prints curl 
 
 ## At a Glance
 
-| Property          | Value                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| Category          | Scroll                                                                               |
-| Interaction Type  | Scroll, Cursor, Click                                                                |
-| Layout Size       | Fits inside its container                                                            |
-| Touch Support     | Swipe vertically to advance items and tap thumbnails or navigation controls to jump. |
-| Reduced Motion    | Pauses idle drift and simplifies the click-to-expand transition.                     |
-| Page Weight       | Light (14.5 KB gzip)                                                                 |
-| External Packages | None (React only)                                                                    |
+| Property | Value |
+| --- | --- |
+| Category | Scroll |
+| Interaction Type | Scroll, Cursor, Click |
+| Layout Size | Fits inside its container |
+| Touch Support | Swipe vertically to advance items and tap thumbnails or navigation controls to jump. |
+| Reduced Motion | Pauses idle drift and simplifies the click-to-expand transition. |
+| Page Weight | Light (14.5 KB gzip) |
+| External Packages | None (React only) |
 
 ## Install
 
@@ -43,26 +43,25 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Poster and print archives with two contrasting streams
 - Portfolio galleries where visitors open any piece full-height
 - Visual case studies pairing two sets of work side by side
 
 ## Settings (Props)
 
-| Setting             | Required | Default | Options             | What it does                                                     |
-| ------------------- | -------- | ------- | ------------------- | ---------------------------------------------------------------- |
-| `className`         | No       | `""`    | `string`            | Extra CSS class applied to the outer stage.                      |
-| `style`             | No       | —       | `CSSProperties`     | Inline styles applied to the outer stage.                        |
-| `leftImages`        | No       | —       | `CounterReelItem[]` | Images or rich print objects shown in the left column.           |
-| `rightImages`       | No       | —       | `CounterReelItem[]` | Images or rich print objects shown in the right column.          |
-| `scrollProgress`    | No       | `0`     | `number`            | External normalized scroll progress from 0 to 1.                 |
-| `borderRadius`      | No       | `0`     | `number`            | Corner rounding on each print card in pixels.                    |
-| `columnGap`         | No       | `16`    | 8px to 40px         | Horizontal gap between the left and right columns in pixels.     |
-| `imageGap`          | No       | `20`    | 12px to 40px        | Vertical gap between prints inside each column in pixels.        |
-| `parallaxIntensity` | No       | `1`     | 0x to 1.6x          | Strength of inner image parallax shift inside each card.         |
-| `rollIntensity`     | No       | `1`     | 0x to 1.5x          | Depth of the 3D curl at the top and bottom edges.                |
-| `captureScroll`     | No       | `true`  | `boolean`           | Capture wheel events on the stage to drive the columns directly. |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer stage. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer stage. |
+| `leftImages` | No | — | `CounterReelItem[]` | Images or rich print objects shown in the left column. |
+| `rightImages` | No | — | `CounterReelItem[]` | Images or rich print objects shown in the right column. |
+| `scrollProgress` | No | `0` | `number` | External normalized scroll progress from 0 to 1. |
+| `borderRadius` | No | `0` | `number` | Corner rounding on each print card in pixels. |
+| `columnGap` | No | `16` | 8px to 40px | Horizontal gap between the left and right columns in pixels. |
+| `imageGap` | No | `20` | 12px to 40px | Vertical gap between prints inside each column in pixels. |
+| `parallaxIntensity` | No | `1` | 0x to 1.6x | Strength of inner image parallax shift inside each card. |
+| `rollIntensity` | No | `1` | 0x to 1.5x | Depth of the 3D curl at the top and bottom edges. |
+| `captureScroll` | No | `true` | `boolean` | Capture wheel events on the stage to drive the columns directly. |
 
 ## Good to Know
 
@@ -72,14 +71,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                                              |
-| ---------------- | ------------------------------------------------------------------------------------ |
-| Page weight      | Light (14.5 KB gzip)                                                                 |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                     |
-| Phone load       | Light                                                                                |
-| Reduced motion   | Pauses idle drift and simplifies the click-to-expand transition.                     |
-| Keyboard         | Press Escape to close an expanded print view.                                        |
-| Screen reader    | Displays item titles, numbers, and descriptions in readable text alongside the reel. |
+| Check | Details |
+| --- | --- |
+| Page weight | Light (14.5 KB gzip) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Light |
+| Reduced motion | Pauses idle drift and simplifies the click-to-expand transition. |
+| Keyboard | Press Escape to close an expanded print view. |
+| Screen reader | Displays item titles, numbers, and descriptions in readable text alongside the reel. |
 
 ## How It Works
 

@@ -8,15 +8,15 @@ Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cl
 
 ## At a Glance
 
-| Property          | Value                                                                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Category          | Scroll                                                                                                                                           |
-| Interaction Type  | Scroll, Hover, Click                                                                                                                             |
-| Layout Size       | Fits inside its container                                                                                                                        |
-| Touch Support     | Scroll or drag along the diagonal marquee to billow the silk prints, or click any print to inspect alongside its scrollable specification folio. |
-| Reduced Motion    | Disables cloth billowing, intro choreography, and banner waves with flat instant positioning.                                                    |
-| Page Weight       | Heavy (37.3 KB gzip + three)                                                                                                                     |
-| External Packages | `three` (^0.168.0)                                                                                                                               |
+| Property | Value |
+| --- | --- |
+| Category | Scroll |
+| Interaction Type | Scroll, Hover, Click |
+| Layout Size | Fits inside its container |
+| Touch Support | Scroll or drag along the diagonal marquee to billow the silk prints, or click any print to inspect alongside its scrollable specification folio. |
+| Reduced Motion | Disables cloth billowing, intro choreography, and banner waves with flat instant positioning. |
+| Page Weight | Heavy (37.8 KB gzip + three) |
+| External Packages | `three` (^0.168.0) |
 
 ## Install
 
@@ -24,8 +24,8 @@ Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cl
 npx shadcn@latest add https://abssy.vercel.app/r/silk-carousel.json
 ```
 
-| Package | Version    | Why it is needed                                                               |
-| ------- | ---------- | ------------------------------------------------------------------------------ |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
 | `three` | `^0.168.0` | Renders the XPBD silk plates, die-cut focus folio, and GLSL banner title tags. |
 
 ## Quick Usage
@@ -45,23 +45,22 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Art-directed photo lookbooks and studio monographs with physical textile depth
 - Editorial archives and poster collections that need tactile scroll and click inspection
 - Showcase stages where every plate reveals color-matched artwork notes on a live cloth sheet
 
 ## Settings (Props)
 
-| Setting         | Required | Default           | Options         | What it does                                                        |
-| --------------- | -------- | ----------------- | --------------- | ------------------------------------------------------------------- |
-| `clothSoftness` | No       | `0.65`            | 0.1 to 1.2      | Softness of the XPBD cloth constraints and flat-return tension.     |
-| `airDrag`       | No       | `1.0`             | 0 to 2          | Aerodynamic drag along each sheet's surface normal during motion.   |
-| `weaveSheen`    | No       | `0.4`             | 0 to 1          | Grazing studio sheen across fabric folds.                           |
-| `scrollFlow`    | No       | `1.0`             | 0.4 to 1.6      | Glide speed and responsiveness of the orbital scroll.               |
-| `spreads`       | No       | `DEFAULT_SPREADS` | `SilkSpread[]`  | Ordered editorial plates arranged around the tilted 3D cloth orbit. |
-| `dpr`           | No       | `1.75`            | `number`        | Maximum device pixel ratio for the WebGL canvas, capped at 2.       |
-| `className`     | No       | `""`              | `string`        | Extra CSS class applied to the outer container.                     |
-| `style`         | No       | —                 | `CSSProperties` | Inline styles applied to the outer container.                       |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `clothSoftness` | No | `0.65` | 0.1 to 1.2 | Softness of the XPBD cloth constraints and flat-return tension. |
+| `airDrag` | No | `1.0` | 0 to 2 | Aerodynamic drag along each sheet's surface normal during motion. |
+| `weaveSheen` | No | `0.4` | 0 to 1 | Grazing studio sheen across fabric folds. |
+| `scrollFlow` | No | `1.0` | 0.4 to 1.6 | Glide speed and responsiveness of the orbital scroll. |
+| `spreads` | No | `DEFAULT_SPREADS` | `SilkSpread[]` | Ordered editorial plates arranged around the tilted 3D cloth orbit. |
+| `dpr` | No | `1.75` | `number` | Maximum device pixel ratio for the WebGL canvas, capped at 2. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
@@ -71,14 +70,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                                                       |
-| ---------------- | --------------------------------------------------------------------------------------------- |
-| Page weight      | Heavy (37.3 KB gzip + three)                                                                  |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                              |
-| Phone load       | Medium                                                                                        |
-| Reduced motion   | Disables cloth billowing, intro choreography, and banner waves with flat instant positioning. |
-| Keyboard         | Arrow keys and Page Up/Down step through plates; Escape releases a focused print.             |
-| Screen reader    | Exposes the Silk Carousel title and live focused artwork notes in accessible regions.         |
+| Check | Details |
+| --- | --- |
+| Page weight | Heavy (37.8 KB gzip + three) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Medium |
+| Reduced motion | Disables cloth billowing, intro choreography, and banner waves with flat instant positioning. |
+| Keyboard | Arrow keys and Page Up/Down step through plates; Escape releases a focused print. |
+| Screen reader | Exposes the Silk Carousel title and live focused artwork notes in accessible regions. |
 
 ## How It Works
 

@@ -9,9 +9,23 @@
       "description": "Turns a looping video or photograph into living ASCII characters. Opens with a slow center-out bloom and pixel title, while moving your pointer leaves a smooth fluid trail across the letters.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "config.ts", "helpers.ts", "use-ascii-canvas.ts", "styles.module.css"],
-      "tags": ["ASCII", "Three.js", "Shaders", "Fluid", "Video"],
+      "dependencies": [
+        "three@^0.168.0"
+      ],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "helpers.ts",
+        "use-ascii-canvas.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "ASCII",
+        "Three.js",
+        "Shaders",
+        "Fluid",
+        "Video"
+      ],
       "added": "2026-08-07",
       "updates": [
         {
@@ -35,7 +49,10 @@
       "description": "Streams image cards along an angled 3D rail. Scrolling tilts the stack like dominoes, hovering pulls a card upward like an index tab, and clicking brings it forward to inspect.",
       "type": "section",
       "sizing": "fullscreen",
-      "dependencies": ["three@^0.168.0", "gsap@^3.12.5"],
+      "dependencies": [
+        "three@^0.168.0",
+        "gsap@^3.12.5"
+      ],
       "files": [
         "index.tsx",
         "config.ts",
@@ -43,7 +60,13 @@
         "scene.ts",
         "styles.module.css"
       ],
-      "tags": ["Three.js", "WebGL", "GSAP", "Gallery", "3D"],
+      "tags": [
+        "Three.js",
+        "WebGL",
+        "GSAP",
+        "Gallery",
+        "3D"
+      ],
       "added": "2026-08-26",
       "updates": [
         {
@@ -64,8 +87,19 @@
       "type": "section",
       "sizing": "contained",
       "dependencies": [],
-      "files": ["index.tsx", "config.ts", "motion.ts", "InspectSpread.tsx", "styles.module.css"],
-      "tags": ["Split Scroll", "Dual Column", "Parallax", "Infinite Loop"],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "motion.ts",
+        "InspectSpread.tsx",
+        "styles.module.css"
+      ],
+      "tags": [
+        "Split Scroll",
+        "Dual Column",
+        "Parallax",
+        "Infinite Loop"
+      ],
       "added": "2026-07-14",
       "updates": [
         {
@@ -85,9 +119,24 @@
       "description": "A curved 3D wall of photo and video cards that wraps around the screen. Visitors drag in any direction to pan smoothly and click any card to open it.",
       "type": "section",
       "sizing": "fullscreen",
-      "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "config.ts", "scene.ts", "shaders.ts", "styles.module.css"],
-      "tags": ["3d", "curved", "gallery", "pan", "grid", "threejs"],
+      "dependencies": [
+        "three@^0.168.0"
+      ],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "scene.ts",
+        "shaders.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "3d",
+        "curved",
+        "gallery",
+        "pan",
+        "grid",
+        "threejs"
+      ],
       "added": "2026-09-16",
       "updates": [
         {
@@ -107,7 +156,9 @@
       "description": "A flooded 3D screening hall lined with curved video walls over a living obsidian liquid floor. Scroll to glide through the panoramic funnel, sweep or click the dark water to send wakes and luminous ripples across reflections, or click any film to bring it to center stage.",
       "type": "section",
       "sizing": "fullscreen",
-      "dependencies": ["three@^0.168.0"],
+      "dependencies": [
+        "three@^0.168.0"
+      ],
       "files": [
         "index.tsx",
         "config.ts",
@@ -115,7 +166,15 @@
         "scene.ts",
         "styles.module.css"
       ],
-      "tags": ["3d", "video", "corridor", "scroll", "water", "reflections", "threejs"],
+      "tags": [
+        "3d",
+        "video",
+        "corridor",
+        "scroll",
+        "water",
+        "reflections",
+        "threejs"
+      ],
       "added": "2026-09-03",
       "updates": [
         {
@@ -140,8 +199,20 @@
       "type": "cursor",
       "sizing": "global",
       "dependencies": [],
-      "files": ["index.tsx", "config.ts", "physics.ts", "use-deck-cursor.ts", "styles.module.css"],
-      "tags": ["Cursor", "Deck", "Editorial", "Gallery", "Interaction"],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "physics.ts",
+        "use-deck-cursor.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "Cursor",
+        "Deck",
+        "Editorial",
+        "Gallery",
+        "Interaction"
+      ],
       "added": "2026-07-29",
       "updates": [
         {
@@ -165,9 +236,22 @@
       "description": "Two counter-scrolling columns of names glide along a smooth wave around a centered photo. Scrolling, hovering, or clicking any name snaps it to center and updates the photo immediately.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["framer-motion@^11.0.0"],
-      "files": ["index.tsx", "config.ts", "use-dual-wave.ts", "wave-math.ts", "styles.module.css"],
-      "tags": ["Scroll Wave", "Typography", "Index", "Framer Motion"],
+      "dependencies": [
+        "framer-motion@^11.0.0"
+      ],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "use-dual-wave.ts",
+        "wave-math.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "Scroll Wave",
+        "Typography",
+        "Index",
+        "Framer Motion"
+      ],
       "added": "2026-07-16",
       "updates": [
         {
@@ -183,9 +267,22 @@
       "description": "Full-bleed photos dissolve into one another as you scroll using procedural wind-swept noise and a glowing edge contour. Choose between linear sweep, spiral vortex, wave, or turbulent shear patterns.",
       "type": "background",
       "sizing": "contained",
-      "dependencies": ["gsap@^3.12.5", "@gsap/react@^2.1.1"],
-      "files": ["index.tsx", "config.ts", "scene.ts"],
-      "tags": ["Canvas 2D", "Perlin Noise", "GSAP", "Scroll", "Dissolve"],
+      "dependencies": [
+        "gsap@^3.12.5",
+        "@gsap/react@^2.1.1"
+      ],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "scene.ts"
+      ],
+      "tags": [
+        "Canvas 2D",
+        "Perlin Noise",
+        "GSAP",
+        "Scroll",
+        "Dissolve"
+      ],
       "added": "2026-07-15",
       "updates": [
         {
@@ -205,9 +302,24 @@
       "description": "Cards circle a glossy center sphere in tilted rings, like planets. Visitors scroll or swipe to spin the rings and hover any card to read its title.",
       "type": "section",
       "sizing": "fullscreen",
-      "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "config.ts", "use-gimbal-stream.ts", "scene.ts", "styles.module.css"],
-      "tags": ["3d", "carousel", "orbit", "cards", "threejs", "gallery"],
+      "dependencies": [
+        "three@^0.168.0"
+      ],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "use-gimbal-stream.ts",
+        "scene.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "3d",
+        "carousel",
+        "orbit",
+        "cards",
+        "threejs",
+        "gallery"
+      ],
       "added": "2026-08-22",
       "updates": [
         {
@@ -227,7 +339,9 @@
       "description": "An endless horizontal reel where photos peek through bold letter cutouts. Scroll or drag to slide through the cards, and hover over a card's title to melt the cutout seam into a liquid lens.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["lenis@^1.1.13"],
+      "dependencies": [
+        "lenis@^1.1.13"
+      ],
       "files": [
         "index.tsx",
         "card-plate.tsx",
@@ -235,7 +349,13 @@
         "use-gooey-loop-engine.ts",
         "styles.module.css"
       ],
-      "tags": ["SVG Filters", "Lenis", "Carousel", "Typography", "Parallax"],
+      "tags": [
+        "SVG Filters",
+        "Lenis",
+        "Carousel",
+        "Typography",
+        "Parallax"
+      ],
       "added": "2026-10-09",
       "updates": [
         {
@@ -255,7 +375,9 @@
       "description": "A restrained fullscreen preloader where a bold travelling counter glides across a pure dark stage (00 to 100), then unveils a full-bleed hero photograph through three switchable 2D reveals: Arc, Split, or Strips.",
       "type": "loader",
       "sizing": "fullscreen",
-      "dependencies": ["gsap@^3.12.5"],
+      "dependencies": [
+        "gsap@^3.12.5"
+      ],
       "files": [
         "index.tsx",
         "config.ts",
@@ -263,7 +385,13 @@
         "horizon-helpers.ts",
         "styles.module.css"
       ],
-      "tags": ["Preloader", "Odometer", "Curved Curtain", "Hero Handoff", "GSAP"],
+      "tags": [
+        "Preloader",
+        "Odometer",
+        "Curved Curtain",
+        "Hero Handoff",
+        "GSAP"
+      ],
       "added": "2026-09-01",
       "updates": [
         {
@@ -284,8 +412,19 @@
       "type": "section",
       "sizing": "contained",
       "dependencies": [],
-      "files": ["index.tsx", "config.ts", "use-hover-shelf.ts", "styles.module.css"],
-      "tags": ["Accordion", "Editorial", "Minimal", "Gallery", "ClipPath"],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "use-hover-shelf.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "Accordion",
+        "Editorial",
+        "Minimal",
+        "Gallery",
+        "ClipPath"
+      ],
       "added": "2026-07-14",
       "updates": [
         {
@@ -305,7 +444,9 @@
       "description": "Floating brand marks fan out across the screen with soft spring physics. Visitors toss the row, click any mark to focus it, and drag sideways to spin it in 3D.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["framer-motion@^11.5.4"],
+      "dependencies": [
+        "framer-motion@^11.5.4"
+      ],
       "files": [
         "index.tsx",
         "config.ts",
@@ -314,7 +455,14 @@
         "PlateShaderCanvas.tsx",
         "styles.module.css"
       ],
-      "tags": ["framer-motion", "drag", "spring", "logos", "showcase", "3d"],
+      "tags": [
+        "framer-motion",
+        "drag",
+        "spring",
+        "logos",
+        "showcase",
+        "3d"
+      ],
       "added": "2026-11-27",
       "updates": [
         {
@@ -334,9 +482,22 @@
       "description": "An editorial photo grid that morphs fluidly across five magnification stops (50% to 150%) with split-axis curved GPU arcs, volume-preserving optical stretch, selectable transition filters (Pixel Bloom, Anamorphic), aperture-trim hover, and a click-to-gather sculptural focus cluster.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["gsap@^3.12.5"],
-      "files": ["index.tsx", "use-morph-grid.ts", "config.ts", "styles.module.css"],
-      "tags": ["GSAP", "FLIP Layout", "Editorial Grid", "Center Gather", "Optical Stretch"],
+      "dependencies": [
+        "gsap@^3.12.5"
+      ],
+      "files": [
+        "index.tsx",
+        "use-morph-grid.ts",
+        "config.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "GSAP",
+        "FLIP Layout",
+        "Editorial Grid",
+        "Center Gather",
+        "Optical Stretch"
+      ],
       "added": "2026-09-24",
       "updates": [
         {
@@ -368,7 +529,13 @@
         "blur-overlay.tsx",
         "styles.module.css"
       ],
-      "tags": ["Parallax", "Scroll", "Full Bleed", "Blur", "Editorial"],
+      "tags": [
+        "Parallax",
+        "Scroll",
+        "Full Bleed",
+        "Blur",
+        "Editorial"
+      ],
       "added": "2026-07-29",
       "updates": [
         {
@@ -384,9 +551,25 @@
       "description": "A curved horizontal WebGL video showcase on warm alabaster with infinite auto-drift, mouse-driven 3D camera parallax, four selectable optical edge filters (Defocus, Prism, Frost, Grain), and a staged screening view on click.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "use-reel-carousel.ts", "config.ts", "audio.ts", "styles.module.css"],
-      "tags": ["Gallery", "Carousel", "Video", "WebGL", "Three.js", "Shader", "Audio"],
+      "dependencies": [
+        "three@^0.168.0"
+      ],
+      "files": [
+        "index.tsx",
+        "use-reel-carousel.ts",
+        "config.ts",
+        "audio.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "Gallery",
+        "Carousel",
+        "Video",
+        "WebGL",
+        "Three.js",
+        "Shader",
+        "Audio"
+      ],
       "added": "2026-08-20",
       "updates": [
         {
@@ -410,7 +593,9 @@
       "description": "Opens with a per-word display reveal and inline formation switcher (Center, Pinwheel, Cascade, Arch), scrolls a single photograph smoothly into view with subtle window parallax, then expands into full-bleed with a word-by-word closing beat.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["gsap@^3.12.5"],
+      "dependencies": [
+        "gsap@^3.12.5"
+      ],
       "files": [
         "index.tsx",
         "use-scroll-expand.ts",
@@ -418,7 +603,13 @@
         "config.ts",
         "styles.module.css"
       ],
-      "tags": ["GSAP", "SVG Mask", "Virtual Scroll", "Photo Grid", "Cinema Reveal"],
+      "tags": [
+        "GSAP",
+        "SVG Mask",
+        "Virtual Scroll",
+        "Photo Grid",
+        "Cinema Reveal"
+      ],
       "added": "2026-09-26",
       "updates": [
         {
@@ -442,7 +633,9 @@
       "description": "Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cloth physics, a 4-channel domino page-load reveal, mirror-anchored WebGL banner tags with punched eyelets, and a 2-act click focus view paired with color-matched die-cut specification folios.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["three@^0.168.0"],
+      "dependencies": [
+        "three@^0.168.0"
+      ],
       "files": [
         "index.tsx",
         "use-silk-carousel.ts",
@@ -450,7 +643,14 @@
         "shaders.ts",
         "styles.module.css"
       ],
-      "tags": ["Three.js", "WebGL", "Cloth", "Editorial", "Gallery", "Shaders"],
+      "tags": [
+        "Three.js",
+        "WebGL",
+        "Cloth",
+        "Editorial",
+        "Gallery",
+        "Shaders"
+      ],
       "added": "2026-09-30",
       "updates": [
         {
@@ -474,9 +674,24 @@
       "description": "An interactive dark 3D sphere of curved photos that visitors drag to orbit and explore from the inside. Hover cards to highlight them, click any photo to bring it forward in full focus, and step through neighbors with the arrows.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "use-sphere-gallery.ts", "config.ts", "scene.ts", "styles.module.css"],
-      "tags": ["Three.js", "WebGL", "Shader", "3D", "Sphere", "Gallery"],
+      "dependencies": [
+        "three@^0.168.0"
+      ],
+      "files": [
+        "index.tsx",
+        "use-sphere-gallery.ts",
+        "config.ts",
+        "scene.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "Three.js",
+        "WebGL",
+        "Shader",
+        "3D",
+        "Sphere",
+        "Gallery"
+      ],
       "added": "2026-07-29",
       "updates": [
         {
@@ -501,8 +716,19 @@
       "type": "element",
       "sizing": "contained",
       "dependencies": [],
-      "files": ["index.tsx", "config.ts", "use-lamp-cord.ts", "audio.ts", "styles.module.css"],
-      "tags": ["Theme Toggle", "Verlet Physics", "Canvas 2D", "Audio"],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "use-lamp-cord.ts",
+        "audio.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "Theme Toggle",
+        "Verlet Physics",
+        "Canvas 2D",
+        "Audio"
+      ],
       "added": "2026-08-26",
       "updates": [
         {
@@ -518,7 +744,9 @@
       "description": "A minimal listening room pairing a center-top album cover with a tight bottom hemisphere of vertical radial track titles that dim the stage on hover, live-preview artwork, and crossfade audio without gaps.",
       "type": "section",
       "sizing": "contained",
-      "dependencies": ["gsap@^3.12.5"],
+      "dependencies": [
+        "gsap@^3.12.5"
+      ],
       "files": [
         "index.tsx",
         "use-tracklist-gallery.ts",
@@ -526,7 +754,13 @@
         "audio.ts",
         "styles.module.css"
       ],
-      "tags": ["Gallery", "Audio", "Tracklist", "Scroll", "GSAP"],
+      "tags": [
+        "Gallery",
+        "Audio",
+        "Tracklist",
+        "Scroll",
+        "GSAP"
+      ],
       "added": "2026-08-12",
       "updates": [
         {
@@ -550,9 +784,22 @@
       "description": "Move your cursor across the screen to reveal images along your path. Each image holds for a moment, then slips backward into dark 3D depth from the back of the line so the newest image always falls last.",
       "type": "cursor",
       "sizing": "global",
-      "dependencies": ["three@^0.168.0"],
-      "files": ["index.tsx", "config.ts", "scene.ts", "styles.module.css"],
-      "tags": ["Three.js", "WebGL", "Cursor", "3D", "Gallery"],
+      "dependencies": [
+        "three@^0.168.0"
+      ],
+      "files": [
+        "index.tsx",
+        "config.ts",
+        "scene.ts",
+        "styles.module.css"
+      ],
+      "tags": [
+        "Three.js",
+        "WebGL",
+        "Cursor",
+        "3D",
+        "Gallery"
+      ],
       "added": "2026-08-09",
       "updates": [
         {

@@ -8,15 +8,15 @@ Four full-bleed editorial sections stacked in a smooth scroll flow. Each photo g
 
 ## At a Glance
 
-| Property          | Value                                                                             |
-| ----------------- | --------------------------------------------------------------------------------- |
-| Category          | Scroll                                                                            |
-| Interaction Type  | Scroll                                                                            |
-| Layout Size       | Fits inside its container                                                         |
-| Touch Support     | Swipe vertically on touch devices to scroll smoothly through the parallax frames. |
-| Reduced Motion    | Disables inertial momentum and reduces internal parallax travel.                  |
-| Page Weight       | Light (5.8 KB gzip)                                                               |
-| External Packages | None (React only)                                                                 |
+| Property | Value |
+| --- | --- |
+| Category | Scroll |
+| Interaction Type | Scroll |
+| Layout Size | Fits inside its container |
+| Touch Support | Swipe vertically on touch devices to scroll smoothly through the parallax frames. |
+| Reduced Motion | Disables inertial momentum and reduces internal parallax travel. |
+| Page Weight | Light (5.8 KB gzip) |
+| External Packages | None (React only) |
 
 ## Install
 
@@ -43,24 +43,23 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Chapter-based brand stories and campaign landing pages
 - Hardware or physical product showcases using full-bleed imagery
 - Editorial case studies transitioning smoothly across four visual beats
 
 ## Settings (Props)
 
-| Setting             | Required | Default                  | Options                                | What it does                                                                      |
-| ------------------- | -------- | ------------------------ | -------------------------------------- | --------------------------------------------------------------------------------- |
-| `sections`          | No       | `DEFAULT_BLEED_SECTIONS` | `BleedSection[]`                       | Ordered full-bleed sections with title, subtitle, alignment class, and image URL. |
-| `parallaxIntensity` | No       | `100`                    | 10% to 150%                            | Internal image parallax travel percentage (10 to 150).                            |
-| `blurDepth`         | No       | `280`                    | 120px to 400px                         | Pixel height of the progressive edge blur between sections.                       |
-| `blurVariant`       | No       | `"pure"`                 | pure, refractive, liquid, crt, thermal | Visual filter style used for the edge transition overlay.                         |
-| `indicatorStyle`    | No       | `"dots"`                 | dashes, dots, hidden                   | Visual style for the side scroll progress indicator.                              |
-| `imageBrightness`   | No       | `90`                     | 50% to 120%                            | Brightness percentage applied to background photos to keep text legible.          |
-| `scrollProgress`    | No       | `0`                      | `number`                               | External normalized scroll progress from 0 to 1.                                  |
-| `className`         | No       | `""`                     | `string`                               | Extra CSS class applied to the outer container.                                   |
-| `style`             | No       | `{}`                     | `CSSProperties`                        | Inline styles applied to the outer container.                                     |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `sections` | No | `DEFAULT_BLEED_SECTIONS` | `BleedSection[]` | Ordered full-bleed sections with title, subtitle, alignment class, and image URL. |
+| `parallaxIntensity` | No | `100` | 10% to 150% | Internal image parallax travel percentage (10 to 150). |
+| `blurDepth` | No | `280` | 120px to 400px | Pixel height of the progressive edge blur between sections. |
+| `blurVariant` | No | `"pure"` | pure, refractive, liquid, crt, thermal | Visual filter style used for the edge transition overlay. |
+| `indicatorStyle` | No | `"dots"` | dashes, dots, hidden | Visual style for the side scroll progress indicator. |
+| `imageBrightness` | No | `90` | 50% to 120% | Brightness percentage applied to background photos to keep text legible. |
+| `scrollProgress` | No | `0` | `number` | External normalized scroll progress from 0 to 1. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
+| `style` | No | `{}` | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
@@ -70,14 +69,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                            |
-| ---------------- | ------------------------------------------------------------------ |
-| Page weight      | Light (5.8 KB gzip)                                                |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                   |
-| Phone load       | Light                                                              |
-| Reduced motion   | Disables inertial momentum and reduces internal parallax travel.   |
-| Keyboard         | Standard page scrolling with Page Up, Page Down, and Arrow keys.   |
-| Screen reader    | Section titles and image alt text remain in normal document order. |
+| Check | Details |
+| --- | --- |
+| Page weight | Light (5.8 KB gzip) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Light |
+| Reduced motion | Disables inertial momentum and reduces internal parallax travel. |
+| Keyboard | Standard page scrolling with Page Up, Page Down, and Arrow keys. |
+| Screen reader | Section titles and image alt text remain in normal document order. |
 
 ## How It Works
 

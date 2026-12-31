@@ -8,14 +8,14 @@ A restrained fullscreen preloader where a bold travelling counter glides across 
 
 ## At a Glance
 
-| Property          | Value                                                             |
-| ----------------- | ----------------------------------------------------------------- |
-| Category          | Preloaders                                                        |
-| Layout Size       | Fills screen (100vh)                                              |
-| Touch Support     | Tap Replay or switch reveal variants on the hero section to loop. |
-| Reduced Motion    | Skips intro and shows hero immediately                            |
-| Page Weight       | Medium (15.2 KB gzip)                                             |
-| External Packages | `gsap` (^3.12.5)                                                  |
+| Property | Value |
+| --- | --- |
+| Category | Preloaders |
+| Layout Size | Fills screen (100vh) |
+| Touch Support | Tap Replay or switch reveal variants on the hero section to loop. |
+| Reduced Motion | Skips intro and shows hero immediately |
+| Page Weight | Medium (15.2 KB gzip) |
+| External Packages | `gsap` (^3.12.5) |
 
 ## Install
 
@@ -23,9 +23,9 @@ A restrained fullscreen preloader where a bold travelling counter glides across 
 npx shadcn@latest add https://abssy.vercel.app/r/horizon-loader.json
 ```
 
-| Package | Version   | Why it is needed                                                                           |
-| ------- | --------- | ------------------------------------------------------------------------------------------ |
-| `gsap`  | `^3.12.5` | Drives the Arc, Split, and Strips reveal timelines plus the odometer and word transitions. |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
+| `gsap` | `^3.12.5` | Drives the Arc, Split, and Strips reveal timelines plus the odometer and word transitions. |
 
 ## Quick Usage
 
@@ -44,30 +44,29 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Editorial studio homepages unveiling a full-bleed hero photograph with sculptural 2D motion
 - Brand launches and campaign reveals pairing real loading progress with minimal typography
 - Portfolio intros that loop cleanly on replay without a hard reset
 
 ## Settings (Props)
 
-| Setting            | Required | Default           | Options                | What it does                                                                              |
-| ------------------ | -------- | ----------------- | ---------------------- | ----------------------------------------------------------------------------------------- |
-| `images`           | No       | —                 | `string[]`             | Optional fallback image list; uses the first image when imageSrc is omitted.              |
-| `title`            | No       | `DEFAULT_TITLE`   | `string`               | Centered display heading shown once the hero photograph is unveiled.                      |
-| `phrases`          | No       | `DEFAULT_PHRASES` | `readonly string[]`    | Five staged center phrases displayed at 00, 25, 50, 75, and 100 during the load sequence. |
-| `children`         | No       | —                 | `ReactNode`            | Optional custom hero content replacing the default centered title and replay control.     |
-| `variant`          | No       | `"silk"`          | `HorizonLoaderVariant` | Reveal style at 100: Arc ("silk"), Split ("velvet"), or Strips ("loom").                  |
-| `progress`         | No       | —                 | `number`               | Optional external loading progress from 0 to 100. Omit to run the staged sequence.        |
-| `duration`         | No       | `6400`            | 3600ms to 10000ms      | Total length of the staged loading sequence in milliseconds before the reveal.            |
-| `rollDuration`     | No       | `1080`            | 500ms to 1600ms        | Duration of each odometer roll and horizontal glide step in milliseconds.                 |
-| `revealDuration`   | No       | `1200`            | 600ms to 1800ms        | Duration of the final hero reveal transition at 100 in milliseconds.                      |
-| `showProgressLine` | No       | `true`            | true, false            | Show the hairline progress line extending with the front edge of the counter.             |
-| `startDelay`       | No       | `580`             | `number`               | Delay in milliseconds before the first counter jump begins.                               |
-| `onComplete`       | No       | —                 | `() => void`           | Callback fired once the counter reaches 100 and the reveal begins.                        |
-| `showReplay`       | No       | `true`            | `boolean`              | Show the replay button and variant selector on the revealed hero.                         |
-| `className`        | No       | `""`              | `string`               | Extra CSS class applied to the outer container.                                           |
-| `style`            | No       | —                 | `CSSProperties`        | Inline styles applied to the outer container.                                             |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `images` | No | — | `string[]` | Optional fallback image list; uses the first image when imageSrc is omitted. |
+| `title` | No | `DEFAULT_TITLE` | `string` | Centered display heading shown once the hero photograph is unveiled. |
+| `phrases` | No | `DEFAULT_PHRASES` | `readonly string[]` | Five staged center phrases displayed at 00, 25, 50, 75, and 100 during the load sequence. |
+| `children` | No | — | `ReactNode` | Optional custom hero content replacing the default centered title and replay control. |
+| `variant` | No | `"silk"` | `HorizonLoaderVariant` | Reveal style at 100: Arc ("silk"), Split ("velvet"), or Strips ("loom"). |
+| `progress` | No | — | `number` | Optional external loading progress from 0 to 100. Omit to run the staged sequence. |
+| `duration` | No | `6400` | 3600ms to 10000ms | Total length of the staged loading sequence in milliseconds before the reveal. |
+| `rollDuration` | No | `1080` | 500ms to 1600ms | Duration of each odometer roll and horizontal glide step in milliseconds. |
+| `revealDuration` | No | `1200` | 600ms to 1800ms | Duration of the final hero reveal transition at 100 in milliseconds. |
+| `showProgressLine` | No | `true` | true, false | Show the hairline progress line extending with the front edge of the counter. |
+| `startDelay` | No | `580` | `number` | Delay in milliseconds before the first counter jump begins. |
+| `onComplete` | No | — | `() => void` | Callback fired once the counter reaches 100 and the reveal begins. |
+| `showReplay` | No | `true` | `boolean` | Show the replay button and variant selector on the revealed hero. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
@@ -77,14 +76,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                             |
-| ---------------- | --------------------------------------------------- |
-| Page weight      | Medium (15.2 KB gzip)                               |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)    |
-| Phone load       | Light                                               |
-| Reduced motion   | Skips intro and shows hero immediately              |
-| Keyboard         | Replay and variant tabs are keyboard focusable      |
-| Screen reader    | Decorative intro with labeled progress and controls |
+| Check | Details |
+| --- | --- |
+| Page weight | Medium (15.2 KB gzip) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Light |
+| Reduced motion | Skips intro and shows hero immediately |
+| Keyboard | Replay and variant tabs are keyboard focusable |
+| Screen reader | Decorative intro with labeled progress and controls |
 
 ## How It Works
 

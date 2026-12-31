@@ -1,9 +1,8 @@
 // AUTO-GENERATED. Do not edit. Run `node scripts/generate-source-map.mjs` to regenerate.
 "use client";
 
-import React from "react";
 import dynamic from "next/dynamic";
-
+import React from "react";
 import type { ShowcaseComponentProps } from "@/lib/engine/types";
 import { StageLoadingFallback } from "@/site/showcase/StageLoadingFallback";
 

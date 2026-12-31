@@ -8,15 +8,15 @@ A flooded 3D screening hall lined with curved video walls over a living obsidian
 
 ## At a Glance
 
-| Property          | Value                                                                                      |
-| ----------------- | ------------------------------------------------------------------------------------------ |
-| Category          | Scroll                                                                                     |
-| Interaction Type  | Scroll, Hover, Click                                                                       |
-| Layout Size       | Fills screen (100vh)                                                                       |
-| Touch Support     | Scroll with wheel to glide through the corridor; tap any clip to inspect on the water rail |
-| Reduced Motion    | Skips buoyant load rise, pauses auto-drift, and calms water motion                         |
-| Page Weight       | Heavy (26 KB gzip + three)                                                                 |
-| External Packages | `three` (^0.168.0)                                                                         |
+| Property | Value |
+| --- | --- |
+| Category | Scroll |
+| Interaction Type | Scroll, Hover, Click |
+| Layout Size | Fills screen (100vh) |
+| Touch Support | Scroll with wheel to glide through the corridor; tap any clip to inspect on the water rail |
+| Reduced Motion | Skips buoyant load rise, pauses auto-drift, and calms water motion |
+| Page Weight | Heavy (26 KB gzip + three) |
+| External Packages | `three` (^0.168.0) |
 
 ## Install
 
@@ -24,8 +24,8 @@ A flooded 3D screening hall lined with curved video walls over a living obsidian
 npx shadcn@latest add https://abssy.vercel.app/r/dark-mirror-aisle.json
 ```
 
-| Package | Version    | Why it is needed                                                                                   |
-| ------- | ---------- | -------------------------------------------------------------------------------------------------- |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
 | `three` | `^0.168.0` | Renders the curved video corridor, planar FBO mirror reflections, and GPU shallow-water simulation |
 
 ## Quick Usage
@@ -45,24 +45,23 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Fashion or luxury brand sites streaming campaign reels
 - Film studios showcasing trailers and director cuts
 - Digital exhibitions featuring looping video installations
 
 ## Settings (Props)
 
-| Setting           | Required | Default          | Options         | What it does                                                         |
-| ----------------- | -------- | ---------------- | --------------- | -------------------------------------------------------------------- |
-| `className`       | No       | `""`             | `string`        | Extra CSS class added to the outer wrapper.                          |
-| `style`           | No       | `{}`             | `CSSProperties` | Inline styles added to the outer wrapper.                            |
-| `dpr`             | No       | `1.75`           | `number`        | Pixel density cap for canvas rendering (1 to 1.75).                  |
-| `videos`          | No       | `DEFAULT_VIDEOS` | `string[]`      | Looping MP4 video URLs displayed along the corridor walls.           |
-| `curveFlare`      | No       | `6.2`            | 0 to 10         | How strongly the front corridor walls curve outward around the lens. |
-| `scrollSpeed`     | No       | `1.0`            | 0.5x to 2x      | Multiplier for wheel scroll speed through the corridor.              |
-| `reflectionSheen` | No       | `0.88`           | 0 to 1          | Reflectivity strength of the dark liquid floor (0 to 1).             |
-| `corridorWidth`   | No       | `3.5`            | 2.4m to 5.2m    | Distance between the left and right video walls in world units.      |
-| `driftSpeed`      | No       | `2.0`            | 0 to 4          | Automatic forward cruise speed when idle.                            |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `className` | No | `""` | `string` | Extra CSS class added to the outer wrapper. |
+| `style` | No | `{}` | `CSSProperties` | Inline styles added to the outer wrapper. |
+| `dpr` | No | `1.75` | `number` | Pixel density cap for canvas rendering (1 to 1.75). |
+| `videos` | No | `DEFAULT_VIDEOS` | `string[]` | Looping MP4 video URLs displayed along the corridor walls. |
+| `curveFlare` | No | `6.2` | 0 to 10 | How strongly the front corridor walls curve outward around the lens. |
+| `scrollSpeed` | No | `1.0` | 0.5x to 2x | Multiplier for wheel scroll speed through the corridor. |
+| `reflectionSheen` | No | `0.88` | 0 to 1 | Reflectivity strength of the dark liquid floor (0 to 1). |
+| `corridorWidth` | No | `3.5` | 2.4m to 5.2m | Distance between the left and right video walls in world units. |
+| `driftSpeed` | No | `2.0` | 0 to 4 | Automatic forward cruise speed when idle. |
 
 ## Good to Know
 
@@ -71,14 +70,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                                            |
-| ---------------- | ---------------------------------------------------------------------------------- |
-| Page weight      | Heavy (26 KB gzip + three)                                                         |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                   |
-| Phone load       | Heavy                                                                              |
-| Reduced motion   | Skips buoyant load rise, pauses auto-drift, and calms water motion                 |
-| Keyboard         | ArrowLeft and ArrowRight step clips in Select Mode; Escape exits back to the aisle |
-| Screen reader    | Canvas visuals are decorative; provide captions or links alongside if needed       |
+| Check | Details |
+| --- | --- |
+| Page weight | Heavy (26 KB gzip + three) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Heavy |
+| Reduced motion | Skips buoyant load rise, pauses auto-drift, and calms water motion |
+| Keyboard | ArrowLeft and ArrowRight step clips in Select Mode; Escape exits back to the aisle |
+| Screen reader | Canvas visuals are decorative; provide captions or links alongside if needed |
 
 ## How It Works
 

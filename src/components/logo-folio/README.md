@@ -8,15 +8,15 @@ Floating brand marks fan out across the screen with soft spring physics. Visitor
 
 ## At a Glance
 
-| Property          | Value                                                           |
-| ----------------- | --------------------------------------------------------------- |
-| Category          | Interaction                                                     |
-| Interaction Type  | Drag, Click, Hover                                              |
-| Layout Size       | Fits inside its container                                       |
-| Touch Support     | Swipe horizontally to toss marks; tap to focus and drag to spin |
-| Reduced Motion    | Disables floating idle drift while keeping tap focus active     |
-| Page Weight       | Medium (16.4 KB gzip)                                           |
-| External Packages | `framer-motion` (^11.5.4)                                       |
+| Property | Value |
+| --- | --- |
+| Category | Interaction |
+| Interaction Type | Drag, Click, Hover |
+| Layout Size | Fits inside its container |
+| Touch Support | Swipe horizontally to toss marks; tap to focus and drag to spin |
+| Reduced Motion | Disables floating idle drift while keeping tap focus active |
+| Page Weight | Medium (16.4 KB gzip) |
+| External Packages | `framer-motion` (^11.5.4) |
 
 ## Install
 
@@ -24,8 +24,8 @@ Floating brand marks fan out across the screen with soft spring physics. Visitor
 npx shadcn@latest add https://abssy.vercel.app/r/logo-folio.json
 ```
 
-| Package         | Version   | Why it is needed                                        |
-| --------------- | --------- | ------------------------------------------------------- |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
 | `framer-motion` | `^11.5.4` | Drives the spring toss, focus zoom, and 3D spin physics |
 
 ## Quick Usage
@@ -45,21 +45,20 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Design studios presenting brand marks or identity studies
 - Product pages highlighting 5 to 9 core emblems or badges
 - Portfolios pairing tactile inspection with a short detail card
 
 ## Settings (Props)
 
-| Setting        | Required | Default                  | Options                                | What it does                                                      |
-| -------------- | -------- | ------------------------ | -------------------------------------- | ----------------------------------------------------------------- |
-| `items`        | No       | `DEFAULT_SHOWCASE_ITEMS` | `ShowcaseItem[]`                       | Marks displayed in the fan (title, image, accent color, summary). |
-| `sound`        | No       | `true`                   | `boolean`                              | Plays subtle click and spin audio feedback when true.             |
-| `onSelectItem` | No       | —                        | `(item: ShowcaseItem \| null) => void` | Callback fired when a mark is focused or closed.                  |
-| `className`    | No       | `""`                     | `string`                               | Extra CSS class added to the outer wrapper.                       |
-| `style`        | No       | —                        | `CSSProperties`                        | Inline styles added to the outer wrapper.                         |
-| `dpr`          | No       | `2`                      | `number`                               | Pixel density cap for the card plate canvas (1 to 2).             |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `items` | No | `DEFAULT_SHOWCASE_ITEMS` | `ShowcaseItem[]` | Marks displayed in the fan (title, image, accent color, summary). |
+| `sound` | No | `true` | `boolean` | Plays subtle click and spin audio feedback when true. |
+| `onSelectItem` | No | — | `(item: ShowcaseItem \| null) => void` | Callback fired when a mark is focused or closed. |
+| `className` | No | `""` | `string` | Extra CSS class added to the outer wrapper. |
+| `style` | No | — | `CSSProperties` | Inline styles added to the outer wrapper. |
+| `dpr` | No | `2` | `number` | Pixel density cap for the card plate canvas (1 to 2). |
 
 ## Good to Know
 
@@ -68,14 +67,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                     |
-| ---------------- | ----------------------------------------------------------- |
-| Page weight      | Medium (16.4 KB gzip)                                       |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)            |
-| Phone load       | Medium                                                      |
-| Reduced motion   | Disables floating idle drift while keeping tap focus active |
-| Keyboard         | Supports Tab focus, Enter to inspect, and Escape to close   |
-| Screen reader    | Announces each mark title, summary, and focus state         |
+| Check | Details |
+| --- | --- |
+| Page weight | Medium (16.4 KB gzip) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Medium |
+| Reduced motion | Disables floating idle drift while keeping tap focus active |
+| Keyboard | Supports Tab focus, Enter to inspect, and Escape to close |
+| Screen reader | Announces each mark title, summary, and focus state |
 
 ## How It Works
 

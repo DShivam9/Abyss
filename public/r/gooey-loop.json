@@ -4,7 +4,9 @@
   "type": "registry:component",
   "title": "GooeyLoop",
   "description": "An endless horizontal reel where photos peek through bold letter cutouts. Scroll or drag to slide through the cards, and hover over a card's title to melt the cutout seam into a liquid lens.",
-  "dependencies": ["lenis@^1.1.13"],
+  "dependencies": [
+    "lenis@^1.1.13"
+  ],
   "files": [
     {
       "path": "components/gooey-loop/index.tsx",

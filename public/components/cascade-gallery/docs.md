@@ -8,15 +8,15 @@ Streams image cards along an angled 3D rail. Scrolling tilts the stack like domi
 
 ## At a Glance
 
-| Property          | Value                                                                           |
-| ----------------- | ------------------------------------------------------------------------------- |
-| Category          | 3D                                                                              |
-| Interaction Type  | Scroll, Hover, Click                                                            |
-| Layout Size       | Fills screen (100vh)                                                            |
-| Touch Support     | Swipe vertically to move the 3D card rack and tap any card to bring it forward. |
-| Reduced Motion    | Stops automatic rack drift and snaps hero transitions.                          |
-| Page Weight       | Heavy (9.5 KB gzip + three)                                                     |
-| External Packages | `three` (^0.168.0), `gsap` (^3.12.5)                                            |
+| Property | Value |
+| --- | --- |
+| Category | 3D |
+| Interaction Type | Scroll, Hover, Click |
+| Layout Size | Fills screen (100vh) |
+| Touch Support | Swipe vertically to move the 3D card rack and tap any card to bring it forward. |
+| Reduced Motion | Stops automatic rack drift and snaps hero transitions. |
+| Page Weight | Heavy (9.5 KB gzip + three) |
+| External Packages | `three` (^0.168.0), `gsap` (^3.12.5) |
 
 ## Install
 
@@ -24,10 +24,10 @@ Streams image cards along an angled 3D rail. Scrolling tilts the stack like domi
 npx shadcn@latest add https://abssy.vercel.app/r/cascade-gallery.json
 ```
 
-| Package | Version    | Why it is needed                                                          |
-| ------- | ---------- | ------------------------------------------------------------------------- |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
 | `three` | `^0.168.0` | Renders the 3D WebGL card rack, lighting shaders, and pointer raycasting. |
-| `gsap`  | `^3.12.5`  | Animates the staged lift and center zoom when a card is clicked.          |
+| `gsap` | `^3.12.5` | Animates the staged lift and center zoom when a card is clicked. |
 
 ## Quick Usage
 
@@ -46,24 +46,23 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Product archives and industrial design showcases
 - Studio portfolios with many project stills to scan
 - Photo series where visitors click into a single frame
 
 ## Settings (Props)
 
-| Setting               | Required | Default          | Options          | What it does                                                  |
-| --------------------- | -------- | ---------------- | ---------------- | ------------------------------------------------------------- |
-| `images`              | No       | `DEFAULT_IMAGES` | `string[]`       | Image URLs displayed on the 3D rack cards.                    |
-| `ambientDriftSpeed`   | No       | `0.016`          | 0 to 0.05        | Idle forward cruising speed along the diagonal rack.          |
-| `scrollSensitivity`   | No       | `0.0065`         | 0.002x to 0.015x | Multiplier for mouse wheel scrolling speed.                   |
-| `stepDist`            | No       | `0.22`           | 0.2 to 0.28      | Spacing between neighboring cards along the rack.             |
-| `hoverLiftMultiplier` | No       | `1.75`           | 0.8 to 3         | How far a card lifts upward when hovered.                     |
-| `dominoLean`          | No       | `1.0`            | 0.5 to 2.5       | How strongly cards tilt forward during fast scrolling.        |
-| `dpr`                 | No       | `2`              | `number`         | Maximum device pixel ratio for the WebGL canvas, capped at 2. |
-| `className`           | No       | `""`             | `string`         | Extra CSS class applied to the outer container.               |
-| `style`               | No       | —                | `CSSProperties`  | Inline styles applied to the outer container.                 |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `images` | No | `DEFAULT_IMAGES` | `string[]` | Image URLs displayed on the 3D rack cards. |
+| `ambientDriftSpeed` | No | `0.016` | 0 to 0.05 | Idle forward cruising speed along the diagonal rack. |
+| `scrollSensitivity` | No | `0.0065` | 0.002x to 0.015x | Multiplier for mouse wheel scrolling speed. |
+| `stepDist` | No | `0.22` | 0.2 to 0.28 | Spacing between neighboring cards along the rack. |
+| `hoverLiftMultiplier` | No | `1.75` | 0.8 to 3 | How far a card lifts upward when hovered. |
+| `dominoLean` | No | `1.0` | 0.5 to 2.5 | How strongly cards tilt forward during fast scrolling. |
+| `dpr` | No | `2` | `number` | Maximum device pixel ratio for the WebGL canvas, capped at 2. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
@@ -73,14 +72,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                                          |
-| ---------------- | -------------------------------------------------------------------------------- |
-| Page weight      | Heavy (9.5 KB gzip + three)                                                      |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                 |
-| Phone load       | Medium                                                                           |
-| Reduced motion   | Stops automatic rack drift and snaps hero transitions.                           |
-| Keyboard         | Press Escape to close an expanded card.                                          |
-| Screen reader    | Canvas gallery with an overlay heading and close button when a card is expanded. |
+| Check | Details |
+| --- | --- |
+| Page weight | Heavy (9.5 KB gzip + three) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Medium |
+| Reduced motion | Stops automatic rack drift and snaps hero transitions. |
+| Keyboard | Press Escape to close an expanded card. |
+| Screen reader | Canvas gallery with an overlay heading and close button when a card is expanded. |
 
 ## How It Works
 

@@ -4,7 +4,10 @@
   "type": "registry:component",
   "title": "ErosionMap",
   "description": "Full-bleed photos dissolve into one another as you scroll using procedural wind-swept noise and a glowing edge contour. Choose between linear sweep, spiral vortex, wave, or turbulent shear patterns.",
-  "dependencies": ["gsap@^3.12.5", "@gsap/react@^2.1.1"],
+  "dependencies": [
+    "gsap@^3.12.5",
+    "@gsap/react@^2.1.1"
+  ],
   "files": [
     {
       "path": "components/erosion-map/index.tsx",

@@ -8,15 +8,15 @@ A curved horizontal WebGL video showcase on warm alabaster with infinite auto-dr
 
 ## At a Glance
 
-| Property          | Value                                                                     |
-| ----------------- | ------------------------------------------------------------------------- |
-| Category          | Gallery                                                                   |
-| Interaction Type  | Scroll, Hover, Click                                                      |
-| Layout Size       | Fits inside its container                                                 |
-| Touch Support     | Tap any video frame on touch screens to open its centered screening view. |
-| Reduced Motion    | Disables entrance wave, auto-drift, and hover motion.                     |
-| Page Weight       | Heavy (23.5 KB gzip + three)                                              |
-| External Packages | `three` (^0.168.0)                                                        |
+| Property | Value |
+| --- | --- |
+| Category | Gallery |
+| Interaction Type | Scroll, Hover, Click |
+| Layout Size | Fits inside its container |
+| Touch Support | Tap any video frame on touch screens to open its centered screening view. |
+| Reduced Motion | Disables entrance wave, auto-drift, and hover motion. |
+| Page Weight | Heavy (23.5 KB gzip + three) |
+| External Packages | `three` (^0.168.0) |
 
 ## Install
 
@@ -24,8 +24,8 @@ A curved horizontal WebGL video showcase on warm alabaster with infinite auto-dr
 npx shadcn@latest add https://abssy.vercel.app/r/reel-carousel.json
 ```
 
-| Package | Version    | Why it is needed                                                                           |
-| ------- | ---------- | ------------------------------------------------------------------------------------------ |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
 | `three` | `^0.168.0` | Renders the curved WebGL video carousel, 3D wordmark, and multi-pass optical edge filters. |
 
 ## Quick Usage
@@ -45,26 +45,25 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Design studio and agency portfolios showcasing client film reels in a curved horizontal strip
 - Editorial showcase sections where video work needs clean focus without card chrome
 - Interactive showreel galleries with customizable optical edge treatments
 
 ## Settings (Props)
 
-| Setting          | Required | Default           | Options                                           | What it does                                                                              |
-| ---------------- | -------- | ----------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `items`          | No       | `DEFAULT_ITEMS`   | `ReelCarouselItem[]`                              | Video or image reels displayed in the horizontal WebGL filmstrip.                         |
-| `title`          | No       | `"Reel Carousel"` | `string`                                          | Minimal gallery title floating in the upper negative space. Pass an empty string to hide. |
-| `edgeFilter`     | No       | `"anamorphic"`    | anamorphic, spectral, silk, mist                  | Optical edge filter applied to the outer curved wings of the filmstrip.                   |
-| `driftSpeed`     | No       | `0.22`            | 0 to 0.6                                          | Ambient horizontal auto-drift speed (set to 0 for manual wheel scroll only).              |
-| `curveDepth`     | No       | `0.78`            | 0.2 to 1.3                                        | Concave 3D recession depth of the curved center bowl.                                     |
-| `edgeFlare`      | No       | `0.64`            | 0.15 to 1.1                                       | Vertical V-mouth flare strength at the outer left and right edges.                        |
-| `filterStrength` | No       | `1`               | 0 to 1.6                                          | Intensity multiplier for the active outer edge filter (0 disables the filter).            |
-| `enableAudio`    | No       | `true`            | true, false                                       | Play a subtle tactile click sound when focusing or closing a video.                       |
-| `onSelectItem`   | No       | —                 | `(item: ReelCarouselItem, index: number) => void` | Called when a visitor clicks a video into center focus.                                   |
-| `className`      | No       | `""`              | `string`                                          | Extra CSS class applied to the outer container.                                           |
-| `style`          | No       | —                 | `CSSProperties`                                   | Inline styles applied to the outer container.                                             |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `items` | No | `DEFAULT_ITEMS` | `ReelCarouselItem[]` | Video or image reels displayed in the horizontal WebGL filmstrip. |
+| `title` | No | `"Reel Carousel"` | `string` | Minimal gallery title floating in the upper negative space. Pass an empty string to hide. |
+| `edgeFilter` | No | `"anamorphic"` | anamorphic, spectral, silk, mist | Optical edge filter applied to the outer curved wings of the filmstrip. |
+| `driftSpeed` | No | `0.22` | 0 to 0.6 | Ambient horizontal auto-drift speed (set to 0 for manual wheel scroll only). |
+| `curveDepth` | No | `0.78` | 0.2 to 1.3 | Concave 3D recession depth of the curved center bowl. |
+| `edgeFlare` | No | `0.64` | 0.15 to 1.1 | Vertical V-mouth flare strength at the outer left and right edges. |
+| `filterStrength` | No | `1` | 0 to 1.6 | Intensity multiplier for the active outer edge filter (0 disables the filter). |
+| `enableAudio` | No | `true` | true, false | Play a subtle tactile click sound when focusing or closing a video. |
+| `onSelectItem` | No | — | `(item: ReelCarouselItem, index: number) => void` | Called when a visitor clicks a video into center focus. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
@@ -74,14 +73,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                     |
-| ---------------- | ----------------------------------------------------------- |
-| Page weight      | Heavy (23.5 KB gzip + three)                                |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)            |
-| Phone load       | Medium                                                      |
-| Reduced motion   | Disables entrance wave, auto-drift, and hover motion.       |
-| Keyboard         | Press Escape to close an open video.                        |
-| Screen reader    | Stage renders as a labeled region with accessible controls. |
+| Check | Details |
+| --- | --- |
+| Page weight | Heavy (23.5 KB gzip + three) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Medium |
+| Reduced motion | Disables entrance wave, auto-drift, and hover motion. |
+| Keyboard | Press Escape to close an open video. |
+| Screen reader | Stage renders as a labeled region with accessible controls. |
 
 ## How It Works
 

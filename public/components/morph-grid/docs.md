@@ -8,15 +8,15 @@ An editorial photo grid that morphs fluidly across five magnification stops (50%
 
 ## At a Glance
 
-| Property          | Value                                                                                                                                           |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Category          | Gallery                                                                                                                                         |
-| Interaction Type  | Hover, Click                                                                                                                                    |
-| Layout Size       | Fits inside its container                                                                                                                       |
-| Touch Support     | Tap any percentage stop (50% to 150%) to morph editorial layouts; tap any photo to center it while surrounding plates gather tightly around it. |
-| Reduced Motion    | Switches editorial layouts and center-gather focus immediately without arc flight, stretch, or optical blur.                                    |
-| Page Weight       | Medium (14.6 KB gzip)                                                                                                                           |
-| External Packages | `gsap` (^3.12.5)                                                                                                                                |
+| Property | Value |
+| --- | --- |
+| Category | Gallery |
+| Interaction Type | Hover, Click |
+| Layout Size | Fits inside its container |
+| Touch Support | Tap any percentage stop (50% to 150%) to morph editorial layouts; tap any photo to center it while surrounding plates gather tightly around it. |
+| Reduced Motion | Switches editorial layouts and center-gather focus immediately without arc flight, stretch, or optical blur. |
+| Page Weight | Medium (14.6 KB gzip) |
+| External Packages | `gsap` (^3.12.5) |
 
 ## Install
 
@@ -24,9 +24,9 @@ An editorial photo grid that morphs fluidly across five magnification stops (50%
 npx shadcn@latest add https://abssy.vercel.app/r/morph-grid.json
 ```
 
-| Package | Version   | Why it is needed                                                                                                                |
-| ------- | --------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `gsap`  | `^3.12.5` | Powers split-axis CustomEase FLIP arcs, volume-preserving optical stretch, inner counter-drift, and center-gather choreography. |
+| Package | Version | Why it is needed |
+| --- | --- | --- |
+| `gsap` | `^3.12.5` | Powers split-axis CustomEase FLIP arcs, volume-preserving optical stretch, inner counter-drift, and center-gather choreography. |
 
 ## Quick Usage
 
@@ -45,21 +45,20 @@ export default function Example() {
 ## When to Use
 
 **Good for:**
-
 - Editorial photo archives shifting between dense contact sheets, connected galleries, and bold diptych spreads
 - Studio portfolios with tactile focus clustering without darkened modal overlays
 - Visual lookbooks where smooth layout morphing and photography own the entire stage
 
 ## Settings (Props)
 
-| Setting         | Required | Default               | Options           | What it does                                                                                 |
-| --------------- | -------- | --------------------- | ----------------- | -------------------------------------------------------------------------------------------- |
-| `items`         | No       | `DEFAULT_MORPH_ITEMS` | `MorphGridItem[]` | Collection of editorial plates rendered in the morphing grid. Defaults to 22 curated images. |
-| `defaultScale`  | No       | `"50"`                | `MorphGridScale`  | Starting magnification stop.                                                                 |
-| `defaultFilter` | No       | `"pixel-bloom"`       | `MorphGridFilter` | Starting optical transition filter applied during scale and gather morphs.                   |
-| `showControls`  | No       | `true`                | `boolean`         | Show the bottom-right monochrome segmented scale and filter rail.                            |
-| `className`     | No       | `""`                  | `string`          | Extra CSS class applied to the outer container.                                              |
-| `style`         | No       | —                     | `CSSProperties`   | Inline styles applied to the outer container.                                                |
+| Setting | Required | Default | Options | What it does |
+| --- | --- | --- | --- | --- |
+| `items` | No | `DEFAULT_MORPH_ITEMS` | `MorphGridItem[]` | Collection of editorial plates rendered in the morphing grid. Defaults to 22 curated images. |
+| `defaultScale` | No | `"50"` | `MorphGridScale` | Starting magnification stop. |
+| `defaultFilter` | No | `"pixel-bloom"` | `MorphGridFilter` | Starting optical transition filter applied during scale and gather morphs. |
+| `showControls` | No | `true` | `boolean` | Show the bottom-right monochrome segmented scale and filter rail. |
+| `className` | No | `""` | `string` | Extra CSS class applied to the outer container. |
+| `style` | No | — | `CSSProperties` | Inline styles applied to the outer container. |
 
 ## Good to Know
 
@@ -69,14 +68,14 @@ export default function Example() {
 
 ## Speed & Accessibility
 
-| Check            | Details                                                                                                                       |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Page weight      | Medium (14.6 KB gzip)                                                                                                         |
-| Off-screen pause | Automatic (pauses off-screen and on hidden tabs)                                                                              |
-| Phone load       | Light                                                                                                                         |
-| Reduced motion   | Switches editorial layouts and center-gather focus immediately without arc flight, stretch, or optical blur.                  |
-| Keyboard         | Tab across percentage stops, filter tray, and photo plates; press Enter or Space to gather, Escape to close tray or disperse. |
-| Screen reader    | Controls and plates expose aria-pressed states and all photographs preserve descriptive alt attributes.                       |
+| Check | Details |
+| --- | --- |
+| Page weight | Medium (14.6 KB gzip) |
+| Off-screen pause | Automatic (pauses off-screen and on hidden tabs) |
+| Phone load | Light |
+| Reduced motion | Switches editorial layouts and center-gather focus immediately without arc flight, stretch, or optical blur. |
+| Keyboard | Tab across percentage stops, filter tray, and photo plates; press Enter or Space to gather, Escape to close tray or disperse. |
+| Screen reader | Controls and plates expose aria-pressed states and all photographs preserve descriptive alt attributes. |
 
 ## How It Works
 
