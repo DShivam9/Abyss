@@ -1372,6 +1372,51 @@
       "sha256": "eb3e446284c1c460",
       "mtimeMs": 1797942681311
     },
+    "components/silk-carousel/image-01.webp": {
+      "size": 146146,
+      "sha256": "a3e0621652cb5bc4",
+      "mtimeMs": 1798648015413
+    },
+    "components/silk-carousel/image-02.webp": {
+      "size": 208370,
+      "sha256": "af51507bf02d0705",
+      "mtimeMs": 1798648015726
+    },
+    "components/silk-carousel/image-03.webp": {
+      "size": 135000,
+      "sha256": "fca1f6da2e32bdc7",
+      "mtimeMs": 1798648016179
+    },
+    "components/silk-carousel/image-04.webp": {
+      "size": 130206,
+      "sha256": "e91d7d3eb58b74c2",
+      "mtimeMs": 1798648016495
+    },
+    "components/silk-carousel/image-05.webp": {
+      "size": 142672,
+      "sha256": "ab01b72eb95fc6be",
+      "mtimeMs": 1798648016761
+    },
+    "components/silk-carousel/image-06.webp": {
+      "size": 261610,
+      "sha256": "e22a6eb55c2962e8",
+      "mtimeMs": 1798648017048
+    },
+    "components/silk-carousel/image-07.webp": {
+      "size": 249220,
+      "sha256": "8fbe6e292d03442a",
+      "mtimeMs": 1798648017317
+    },
+    "components/silk-carousel/image-08.webp": {
+      "size": 252902,
+      "sha256": "34e919459bac6cc6",
+      "mtimeMs": 1798648017578
+    },
+    "components/silk-carousel/image-09.webp": {
+      "size": 366122,
+      "sha256": "4f380044357810ed",
+      "mtimeMs": 1798648017884
+    },
     "components/sphere-gallery/image-01.webp": {
       "size": 326302,
       "sha256": "534082bbab845504",
