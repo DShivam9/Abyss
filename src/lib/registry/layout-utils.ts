@@ -7,7 +7,7 @@ export const SELF_CONTAINED_SCROLL = new Set([
   "horizon-loader",
   "dark-mirror-aisle",
   "cyclorama-matrix",
-  "linen-scroll",
+  "silk-carousel",
   "gooey-loop",
   "logo-folio",
 ]);

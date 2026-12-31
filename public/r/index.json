@@ -299,32 +299,6 @@
       ]
     },
     {
-      "name": "linen-scroll",
-      "title": "LinenScroll",
-      "label": "Linen Scroll",
-      "description": "Centered editorial photo and video plates glide along varied diagonal axes with axis-matched cylindrical curvature, weighted scroll exhale, smooth velvety idle waves, and compression-buckled tabletop cloth folds under the pointer.",
-      "type": "section",
-      "sizing": "contained",
-      "dependencies": ["three@^0.168.0", "lenis@^1.1.13"],
-      "files": ["index.tsx", "use-linen-scroll.ts", "config.ts", "shaders.ts", "styles.module.css"],
-      "tags": ["Three.js", "WebGL", "Lenis", "Editorial", "Gallery", "Video"],
-      "added": "2026-09-30",
-      "updates": [
-        {
-          "date": "2026-11-27",
-          "note": "Made standalone by removing shared engine and hook imports."
-        },
-        {
-          "date": "2026-11-29",
-          "note": "Extract webgl hook, scoped canvas, visibilitychange, loseContext, reduced motion."
-        },
-        {
-          "date": "2026-12-16",
-          "note": "Reworked Paper Curve into Linen Scroll with centered exhibition plates, diagonal cylindrical curvature, velvety idle swells, compression-buckled tabletop cloth folds, and curved glide-in entry."
-        }
-      ]
-    },
-    {
       "name": "logo-folio",
       "title": "LogoFolio",
       "label": "Logo Folio",
@@ -458,6 +432,38 @@
         {
           "date": "2026-12-23",
           "note": "Renamed Polyptych Formation to Scroll Expand with four switchable formations (Center, Pinwheel, Cascade, Arch), two-stage damped scroll, per-word reveals, and live controls."
+        }
+      ]
+    },
+    {
+      "name": "silk-carousel",
+      "title": "SilkCarousel",
+      "label": "Silk Carousel",
+      "description": "Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cloth physics, a 4-channel domino page-load reveal, mirror-anchored WebGL banner tags with punched eyelets, and a 2-act click focus view paired with color-matched die-cut specification folios.",
+      "type": "section",
+      "sizing": "contained",
+      "dependencies": ["three@^0.168.0"],
+      "files": [
+        "index.tsx",
+        "use-silk-carousel.ts",
+        "config.ts",
+        "shaders.ts",
+        "styles.module.css"
+      ],
+      "tags": ["Three.js", "WebGL", "Cloth", "Editorial", "Gallery", "Shaders"],
+      "added": "2026-09-30",
+      "updates": [
+        {
+          "date": "2026-11-27",
+          "note": "Made standalone by removing shared engine and hook imports."
+        },
+        {
+          "date": "2026-11-29",
+          "note": "Extracted WebGL hook, scoped canvas, visibility pause, context loss handling, and reduced motion."
+        },
+        {
+          "date": "2026-12-31",
+          "note": "Rebuilt and renamed as Silk Carousel with a 4-channel domino page load, critically-damped silk scroll, WebGL punched-eyelet banner tags, and vibrant 12-cut focus folios."
         }
       ]
     },

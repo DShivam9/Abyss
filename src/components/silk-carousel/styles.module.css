@@ -1,0 +1,72 @@
+.root {
+  --stage-bg: #eae5dc;
+  --stage-fg: #161412;
+  --wall-opacity: 1;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  container-type: size;
+  contain: layout paint;
+  overflow: hidden;
+  background-color: var(--stage-bg);
+  color: var(--stage-fg);
+  touch-action: none;
+  cursor: grab;
+}
+
+.root:active {
+  cursor: grabbing;
+}
+
+.root[data-focused="true"] {
+  cursor: default;
+}
+
+/* Sunlit gallery wall: clean diagonal architectural daylight + fine limewash plaster grain (zero color tint) */
+.ambientWall {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    128deg,
+    rgba(255, 253, 247, 0.52) 0%,
+    rgba(255, 252, 245, 0.06) 44%,
+    rgba(22, 19, 16, 0.05) 100%
+  );
+}
+
+.ambientWall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}

@@ -23,12 +23,12 @@ export const SEARCH_INDEX: SearchIndexItem[] = [
     tags: ["SVG Filters", "Lenis", "Carousel", "Typography", "Parallax"],
   },
   {
-    slug: "linen-scroll",
-    label: "Linen Scroll",
+    slug: "silk-carousel",
+    label: "Silk Carousel",
     subtitle:
-      "Curved linen exhibition scroll feed with velvety idle swells and tabletop cloth folds",
-    desc: "Centered editorial photo and video plates glide along varied diagonal axes with axis-matched cylindrical curvature, weighted scroll exhale, smooth velvety idle waves, and compression-buckled tabletop cloth folds under the pointer.",
-    tags: ["Three.js", "WebGL", "Lenis", "Editorial", "Gallery", "Video"],
+      "Diagonal 3D XPBD silk marquee with animated banner tags and vibrant die-cut focus folios",
+    desc: "Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cloth physics, a 4-channel domino page-load reveal, mirror-anchored WebGL banner tags with punched eyelets, and a 2-act click focus view paired with color-matched die-cut specification folios.",
+    tags: ["Three.js", "WebGL", "Cloth", "Editorial", "Gallery", "Shaders"],
   },
   {
     slug: "scroll-expand",

@@ -18,10 +18,10 @@ npx shadcn@latest add https://abssy.vercel.app/r/<slug>.json
   - Docs: https://abssy.vercel.app/components/gooey-loop/docs.md
   - Registry: https://abssy.vercel.app/r/gooey-loop.json
   - Summary: An endless horizontal reel where photos peek through bold letter cutouts. Scroll or drag to slide through the cards, and hover over a card's title to melt the cutout seam into a liquid lens.
-- **Linen Scroll** (Curved linen exhibition scroll feed with velvety idle swells and tabletop cloth folds)
-  - Docs: https://abssy.vercel.app/components/linen-scroll/docs.md
-  - Registry: https://abssy.vercel.app/r/linen-scroll.json
-  - Summary: Centered editorial photo and video plates glide along varied diagonal axes with axis-matched cylindrical curvature, weighted scroll exhale, smooth velvety idle waves, and compression-buckled tabletop cloth folds under the pointer.
+- **Silk Carousel** (Diagonal 3D XPBD silk marquee with animated banner tags and vibrant die-cut focus folios)
+  - Docs: https://abssy.vercel.app/components/silk-carousel/docs.md
+  - Registry: https://abssy.vercel.app/r/silk-carousel.json
+  - Summary: Twelve editorial prints glide along a diagonal 3D silk marquee with real XPBD cloth physics, a 4-channel domino page-load reveal, mirror-anchored WebGL banner tags with punched eyelets, and a 2-act click focus view paired with color-matched die-cut specification folios.
 - **Scroll Expand** (Split photo formations expanding smoothly into one full-bleed frame)
   - Docs: https://abssy.vercel.app/components/scroll-expand/docs.md
   - Registry: https://abssy.vercel.app/r/scroll-expand.json

@@ -10,7 +10,7 @@ import { StageLoadingFallback } from "@/site/showcase/StageLoadingFallback";
 const COMPONENT_LOADERS: Record<string, () => Promise<unknown>> = {
   "logo-folio": () => import("@/components/logo-folio"),
   "gooey-loop": () => import("@/components/gooey-loop"),
-  "linen-scroll": () => import("@/components/linen-scroll"),
+  "silk-carousel": () => import("@/components/silk-carousel"),
   "scroll-expand": () => import("@/components/scroll-expand"),
   "morph-grid": () => import("@/components/morph-grid"),
   "cyclorama-matrix": () => import("@/components/cyclorama-matrix"),
@@ -54,7 +54,7 @@ export const COMPONENT_IMPORTS: Record<string, React.ComponentType<ShowcaseCompo
     ssr: false,
     loading: StageLoadingFallback,
   }),
-  "linen-scroll": dynamic(() => import("@/components/linen-scroll"), {
+  "silk-carousel": dynamic(() => import("@/components/silk-carousel"), {
     ssr: false,
     loading: StageLoadingFallback,
   }),

@@ -11,12 +11,12 @@ import { meta as gimbalStream } from "@/components/gimbal-stream/meta";
 import { meta as gooeyLoop } from "@/components/gooey-loop/meta";
 import { meta as horizonLoader } from "@/components/horizon-loader/meta";
 import { meta as hoverShelf } from "@/components/hover-shelf/meta";
-import { meta as linenScroll } from "@/components/linen-scroll/meta";
 import { meta as logoFolio } from "@/components/logo-folio/meta";
 import { meta as morphGrid } from "@/components/morph-grid/meta";
 import { meta as parallaxBleed } from "@/components/parallax-bleed/meta";
 import { meta as reelCarousel } from "@/components/reel-carousel/meta";
 import { meta as scrollExpand } from "@/components/scroll-expand/meta";
+import { meta as silkCarousel } from "@/components/silk-carousel/meta";
 import { meta as sphereGallery } from "@/components/sphere-gallery/meta";
 import { meta as themeToggleRedesign } from "@/components/theme-toggle-redesign/meta";
 import { meta as tracklistGallery } from "@/components/tracklist-gallery/meta";
@@ -162,47 +162,45 @@ const ORDERED_DETAILS = (
       bundleWeight: { componentGzipKb: 10, label: "medium", heavyPeers: [] },
     },
     {
-      ...linenScroll,
+      ...silkCarousel,
       props: [
         {
-          key: "clothIntensity",
+          key: "clothSoftness",
           required: false,
           typeLabel: "number",
-          description:
-            "Strength of the tabletop cloth folds and velvety idle swells across each plate.",
-          optionsLabel: "0 to 1.8",
+          description: "Softness of the XPBD cloth constraints and flat-return tension.",
+          optionsLabel: "0.1 to 1.2",
+          defaultValue: "0.65",
+        },
+        {
+          key: "airDrag",
+          required: false,
+          typeLabel: "number",
+          description: "Aerodynamic drag along each sheet's surface normal during motion.",
+          optionsLabel: "0 to 2",
           defaultValue: "1.0",
         },
         {
-          key: "momentumFlex",
+          key: "weaveSheen",
           required: false,
           typeLabel: "number",
-          description: "Scroll momentum linen belly and weighted exhale settle strength.",
-          optionsLabel: "0 to 0.6",
-          defaultValue: "0.26",
-        },
-        {
-          key: "depthParallax",
-          required: false,
-          typeLabel: "number",
-          description: "Vertical scroll parallax depth travel as plates glide through the stage.",
-          optionsLabel: "0 to 1",
-          defaultValue: "0.55",
-        },
-        {
-          key: "curvature",
-          required: false,
-          typeLabel: "number",
-          description: "Directional cylindrical linen curve strength as plates enter and exit.",
+          description: "Grazing studio sheen across fabric folds.",
           optionsLabel: "0 to 1",
           defaultValue: "0.4",
         },
         {
+          key: "scrollFlow",
+          required: false,
+          typeLabel: "number",
+          description: "Glide speed and responsiveness of the orbital scroll.",
+          optionsLabel: "0.4 to 1.6",
+          defaultValue: "1.0",
+        },
+        {
           key: "spreads",
           required: false,
-          typeLabel: "LinenSpread[]",
-          description:
-            "Ordered solo editorial plates rendered along the centered exhibition stage.",
+          typeLabel: "SilkSpread[]",
+          description: "Ordered editorial plates arranged around the tilted 3D cloth orbit.",
           defaultValue: "DEFAULT_SPREADS",
           isContent: true,
         },
@@ -210,7 +208,7 @@ const ORDERED_DETAILS = (
           key: "dpr",
           required: false,
           typeLabel: "number",
-          description: "Maximum device pixel ratio for the WebGL canvas, capped at 1.75.",
+          description: "Maximum device pixel ratio for the WebGL canvas, capped at 2.",
           defaultValue: "1.75",
         },
         {
@@ -227,7 +225,7 @@ const ORDERED_DETAILS = (
           description: "Inline styles applied to the outer container.",
         },
       ],
-      bundleWeight: { componentGzipKb: 13.3, label: "heavy", heavyPeers: ["three"] },
+      bundleWeight: { componentGzipKb: 37.3, label: "heavy", heavyPeers: ["three"] },
     },
     {
       videoSrc: "/components/scroll-expand/preview.mp4",

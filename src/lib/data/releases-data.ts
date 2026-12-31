@@ -71,7 +71,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "dark-mirror-aisle",
       "sphere-gallery",
       "morph-grid",
-      "linen-scroll",
+      "silk-carousel",
       "tracklist-gallery",
       "hover-shelf",
       "reel-carousel",
@@ -169,13 +169,13 @@ export const RELEASES_DATA: ReleaseEntry[] = [
         ],
       },
       {
-        label: "Linen Scroll",
-        slug: "linen-scroll",
+        label: "Silk Carousel",
+        slug: "silk-carousel",
         items: [
-          "Rebuilt with centered solo plates and clean gallery captions",
-          "Added curved diagonal scroll motion and smooth glide-in entrance",
-          "Added gentle idle waves and soft cloth folds under the cursor",
-          "Upgraded media to sharper WebP stills and muted MP4 clips",
+          "Rebuilt and renamed as Silk Carousel on a diagonal 3D cloth marquee",
+          "Added a stepped 4-beat page load with smooth weighted scroll inertia",
+          "Added waving Silk and Carousel atelier tags with punched eyelets",
+          "Added click-to-inspect view with color-matched scrollable artwork folios",
         ],
       },
       {
@@ -355,7 +355,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
       "gimbal-stream",
       "deck-cursor",
       "horizon-loader",
-      "linen-scroll",
+      "silk-carousel",
       "parallax-bleed",
       "counter-reel",
       "ascii-motion",
@@ -377,7 +377,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "Polished Linen Scroll Component",
     summary:
       "Refined scroll fluidity, added smooth entry and exit fades, and balanced depth motion across media.",
-    affectedSlugs: ["linen-scroll"],
+    affectedSlugs: ["silk-carousel"],
     items: [
       "Smooth fade transitions as media enters and exits the viewport",
       "Balanced multi-layer depth glide between adjacent photos and videos",
@@ -393,7 +393,7 @@ export const RELEASES_DATA: ReleaseEntry[] = [
     title: "New in the collection: Linen Scroll",
     summary:
       "Added Linen Scroll, a vertical media runway that curves and unbends softly as you scroll.",
-    affectedSlugs: ["linen-scroll"],
+    affectedSlugs: ["silk-carousel"],
     items: [
       "Interactive curved scroll runway for mixed-media collections",
       "Velocity-responsive curvature that flexes dynamically with scroll speed",
